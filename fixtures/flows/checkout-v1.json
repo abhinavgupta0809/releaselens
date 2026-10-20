@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "checkout-v1",
+  "name": "Complete checkout",
+  "task": "Buy one item using the prepared test account",
+  "fixtureRef": "checkout-standard-v1",
+  "steps": [
+    {"id":"open","type":"navigate","path":"/products"},
+    {"id":"add","type":"activate","target":{"by":"role","role":"button","name":"Add Canvas Bag to cart","exact":true}},
+    {"id":"cart","type":"activate","target":{"by":"role","role":"link","name":"View cart","exact":true}},
+    {"id":"checkout","type":"activate","target":{"by":"role","role":"button","name":"Checkout","exact":true}},
+    {"id":"name","type":"enterText","target":{"by":"label","text":"Full name","exact":true},"valueRef":"fixture.fullName"},
+    {"id":"address","type":"enterText","target":{"by":"label","text":"Address","exact":true},"valueRef":"fixture.address"},
+    {"id":"review","type":"activate","target":{"by":"role","role":"button","name":"Review order","exact":true}},
+    {"id":"review-state","type":"checkpoint","label":"Order ready for submission"},
+    {"id":"submit","type":"activate","target":{"by":"role","role":"button","name":"Place order","exact":true}},
+    {"id":"success","type":"assertVisible","target":{"by":"role","role":"heading","name":"Order confirmed","exact":true}}
+  ]
+}
