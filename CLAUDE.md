@@ -52,3 +52,17 @@ If credentials or another external dependency are unavailable, complete independ
 ## Completion behavior
 
 For a requested phase, implement it, run its acceptance checks, repair relevant failures, and provide exact start/demo commands plus actual outcomes. Keep a concise progress log. Continue to the next authorized task when appropriate; do not rewrite the full architecture at every session.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in GitHub Issues for `abhinavgupta0809/releaselens` (via `gh`); `docs/BACKLOG.md` remains the authoritative phase/task order. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five-role vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the repo root; decision records in `docs/decisions/` (not `docs/adr/`; wherever a skill says `docs/adr/`, use `docs/decisions/`). See `docs/agents/domain.md`.
