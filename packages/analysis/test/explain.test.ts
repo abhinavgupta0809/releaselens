@@ -68,20 +68,21 @@ describe('live explainer', () => {
 });
 
 describe('createExplainerFromEnv', () => {
+  const ledger = { spentUsd: async () => 0, record: async () => undefined };
   test('no key → deterministic explainer', () => {
-    expect(createExplainerFromEnv({}, async () => undefined)).toBe(deterministicExplainer);
+    expect(createExplainerFromEnv({}, { saveModelCall: async () => undefined, ledger })).toBe(deterministicExplainer);
   });
 
   test('key without model → unavailable with reason', async () => {
     const { input } = harness();
-    const e = await createExplainerFromEnv({ ANTHROPIC_API_KEY: 'sk-test-SECRET' }, async () => undefined)(input);
+    const e = await createExplainerFromEnv({ ANTHROPIC_API_KEY: 'sk-test-SECRET' }, { saveModelCall: async () => undefined, ledger })(input);
     expect(e).toMatchObject({ provenance: 'unavailable', status: 'unavailable', unavailableReason: 'AI_MODEL not configured' });
   });
 
   test('saved model-call record never contains the API key', async () => {
     const { saved, save, input } = harness();
-    const leaky = fakeProvider(async () => { throw new Error('auth failed for key sk-test-SECRET'); });
-    const explain = createExplainerFromEnv({ ANTHROPIC_API_KEY: 'sk-test-SECRET', AI_MODEL: 'm' }, save, () => leaky);
+    const leaky = fakeProvider(async () => { throw new Error('auth failed for key sk-test-SECRET'); }, 'claude-haiku-5-5');
+    const explain = createExplainerFromEnv({ ANTHROPIC_API_KEY: 'sk-test-SECRET', AI_MODEL: 'claude-haiku-5-5', AI_BUDGET_USD: '10' }, { saveModelCall: save, ledger, makeProvider: () => leaky });
     await explain(input);
     expect(JSON.stringify(saved)).not.toContain('sk-test-SECRET');
     expect(saved[0]!.record.error).toContain('[redacted]');

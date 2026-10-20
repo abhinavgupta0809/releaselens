@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Explanation, Finding, ProfilePair, Run } from '@releaselens/contracts';
 import { AnthropicProvider } from './anthropic-provider';
+import { BudgetError, type SpendLedger, withBudget } from './budget';
 import { deterministicSummary } from './deterministic';
 import type { EvidenceBundle } from './evidence';
 import { renderPrompt } from './prompt';
@@ -73,10 +74,12 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
     let raw: unknown = null;
     let usage: ModelCallRecord['usage'] = null;
     let error: string | null = null;
+    let failureReason = 'provider_error';
     try {
       ({ raw, usage } = await provider.analyze({ system, user, images, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) }));
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
+      if (err instanceof BudgetError) failureReason = err.code;
     }
     const validation = error === null ? validateAnalysis(raw, { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
 
@@ -96,7 +99,7 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
     });
 
     const identity = { model: provider.model, promptVersion };
-    if (!validation) return { ...unavailableExplanation('provider_error'), ...identity };
+    if (!validation) return { ...unavailableExplanation(failureReason), ...identity };
     if (!validation.ok) {
       return {
         ...blank(), ...identity, provenance: 'unavailable', status: 'invalid',
@@ -107,21 +110,29 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
   };
 }
 
+export type ExplainerEnvDeps = {
+  saveModelCall: SaveModelCall;
+  ledger: SpendLedger;
+  makeProvider?: (apiKey: string, model: string) => AnalysisProvider;
+};
+
 /**
- * No key → deterministic summary (labelled). Key without AI_MODEL → visibly
- * unavailable. Both → live provider. The key never reaches a saved record.
+ * No key → deterministic summary (labelled). Key without AI_MODEL or
+ * AI_BUDGET_USD → visibly unavailable. All three → live provider behind the
+ * spend guard. The key never reaches a saved record.
  */
-export function createExplainerFromEnv(
-  env: Record<string, string | undefined>,
-  saveModelCall: SaveModelCall,
-  makeProvider: (apiKey: string, model: string) => AnalysisProvider = (apiKey, model) => new AnthropicProvider(apiKey, model),
-): Explainer {
+export function createExplainerFromEnv(env: Record<string, string | undefined>, deps: ExplainerEnvDeps): Explainer {
   const apiKey = env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) return deterministicExplainer;
   const model = env.AI_MODEL?.trim();
   if (!model) return async () => unavailableExplanation('AI_MODEL not configured');
+  const budget = Number(env.AI_BUDGET_USD);
+  if (!env.AI_BUDGET_USD?.trim() || !Number.isFinite(budget) || budget <= 0) {
+    return async () => unavailableExplanation('AI_BUDGET_USD not configured');
+  }
 
+  const makeProvider = deps.makeProvider ?? ((key: string, m: string) => new AnthropicProvider(key, m));
   const redactingSave: SaveModelCall = (runId, findingId, record) =>
-    saveModelCall(runId, findingId, JSON.parse(JSON.stringify(record).replaceAll(apiKey, '[redacted]')) as ModelCallRecord);
-  return createLiveExplainer(makeProvider(apiKey, model), redactingSave);
+    deps.saveModelCall(runId, findingId, JSON.parse(JSON.stringify(record).replaceAll(apiKey, '[redacted]')) as ModelCallRecord);
+  return createLiveExplainer(withBudget(makeProvider(apiKey, model), deps.ledger, budget), redactingSave);
 }

@@ -3,9 +3,10 @@ export { buildEvidenceBundle, observationId, type EvidenceBundle, type EvidenceI
 export { deterministicSummary } from './deterministic';
 export {
   createExplainerFromEnv, createLiveExplainer, deterministicExplainer, unavailableExplanation,
-  type ExplainInput, type Explainer, type ModelCallRecord, type SaveModelCall,
+  type ExplainInput, type Explainer, type ExplainerEnvDeps, type ModelCallRecord, type SaveModelCall,
 } from './explain';
 export { AnthropicProvider } from './anthropic-provider';
 export { renderPrompt, PROMPT_VERSION } from './prompt';
 export { validateAnalysis, type ValidationResult } from './validate';
 export type { AnalysisProvider, AnalysisRequest, AnalysisResult } from './provider';
+export { BudgetError, estimateCostUsd, PRICE_TABLE, withBudget, type SpendEntry, type SpendLedger } from './budget';

@@ -31,7 +31,7 @@ Resolved at install time and pinned exactly (`saveExact: true` in `pnpm-workspac
 | @fastify/formbody | 9.0.1 | demo-store |
 | playwright (bundled Chromium) | 1.64.1 | runner |
 | @anthropic-ai/sdk | 0.135.0 | analysis |
-| AI model (suggested `AI_MODEL`) | `claude-opus-5-5` — from the claude-api skill's model table cached 2026-10-06; not yet called live | analysis |
+| AI model (`AI_MODEL`, user decision: Haiku only, $10 budget) | `claude-haiku-5-5` — verified live 2026-10-20 (one call, grounded output, est. $0.0021) | analysis |
 
 ## Consequences
 

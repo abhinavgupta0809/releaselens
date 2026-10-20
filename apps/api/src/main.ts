@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { FlowSchema } from '@releaselens/contracts';
 import { chromium } from 'playwright';
 import { FileRunRepository } from './adapters/file-run-repository';
+import { FileSpendLedger } from './adapters/file-spend-ledger';
 import { InProcessDispatcher } from './adapters/in-process-dispatcher';
 import { LocalArtifactStore } from './adapters/local-artifact-store';
 import { loadConfig, REPO_ROOT } from './config';
@@ -24,11 +25,16 @@ const values = readJson('fixtures/data/checkout-standard-v1.json') as Record<str
 const repo = new FileRunRepository(config.dataDir);
 const artifacts = new LocalArtifactStore(config.dataDir);
 const fixtures = createFixtureClient();
-const explain = createExplainerFromEnv(process.env, createModelCallWriter(config.dataDir));
+const explain = createExplainerFromEnv(process.env, {
+  saveModelCall: createModelCallWriter(config.dataDir),
+  ledger: new FileSpendLedger(config.dataDir),
+});
 
 const aiMode = !process.env.ANTHROPIC_API_KEY?.trim()
   ? 'deterministic evidence summary (ANTHROPIC_API_KEY not set)'
-  : !process.env.AI_MODEL?.trim() ? 'unavailable (AI_MODEL not set)' : `live (${process.env.AI_MODEL.trim()})`;
+  : !process.env.AI_MODEL?.trim() ? 'unavailable (AI_MODEL not set)'
+    : !process.env.AI_BUDGET_USD?.trim() ? 'unavailable (AI_BUDGET_USD not set)'
+      : `live (${process.env.AI_MODEL.trim()}, budget $${process.env.AI_BUDGET_USD.trim()}, spent so far $${(await new FileSpendLedger(config.dataDir).spentUsd()).toFixed(4)})`;
 console.log(`Explanation mode: ${aiMode}`);
 
 const interrupted = await repo.recoverInterrupted();
