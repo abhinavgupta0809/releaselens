@@ -1,0 +1,73 @@
+:root {
+  --bg: #f7f7f8;
+  --surface: #ffffff;
+  --text: #1c1c1e;
+  --muted: #5b5b66;
+  --border: #d6d6dc;
+  --accent: #1d4ed8;
+  --danger: #b42318;
+  --ok: #1a7f37;
+  --warn: #9a6700;
+  --focus: #f59e0b;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+a { color: var(--accent); }
+.app-header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--text); }
+.scope { color: var(--muted); font-size: 0.85rem; }
+main { max-width: 1280px; margin: 0 auto; padding: 16px 24px 64px; }
+h1 { margin: 8px 0 12px; }
+.lede, .note { color: var(--muted); }
+.error { color: var(--danger); }
+.tag { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 0.8rem; color: var(--muted); }
+button { padding: 8px 16px; font: inherit; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.secondary { background: var(--surface); color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+.new-run { display: grid; gap: 12px; max-width: 640px; background: var(--surface); padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.new-run select { display: block; margin-top: 4px; padding: 6px; font: inherit; }
+fieldset { border: 1px solid var(--border); border-radius: 6px; }
+.profile-option, fieldset label { display: block; margin: 4px 0; }
+.run-list li { margin: 4px 0; }
+.identity { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
+.identity dt { font-weight: 600; }
+.identity dd { margin: 0; }
+.coverage { margin: 16px 0; padding: 12px 16px; background: var(--surface); border-left: 4px solid var(--accent); border-radius: 4px; }
+.coverage .headline { font-weight: 600; font-size: 1.05rem; margin: 0; }
+.banner { background: #fff4ce; border: 1px solid var(--warn); padding: 6px 10px; border-radius: 4px; }
+.pair { margin-top: 24px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.pair h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.cmp-observed_regression { color: var(--danger); }
+.cmp-no_detected_regression { color: var(--ok); }
+.cmp-inconclusive { color: var(--warn); }
+.timelines { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.timeline ol { padding-left: 20px; margin: 0; }
+.step { margin: 2px 0; }
+.step-id { font-family: ui-monospace, monospace; margin-right: 8px; }
+.step-type { color: var(--muted); margin-right: 8px; font-size: 0.85rem; }
+.step-failed .step-status { color: var(--danger); font-weight: 600; }
+.step-not_executed .step-status { color: var(--muted); font-style: italic; }
+.step-message { margin: 2px 0 4px; font-size: 0.9rem; }
+.outcome-blocked { color: var(--danger); }
+.outcome-completed { color: var(--ok); }
+.finding { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; }
+.evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.shot { margin: 0 0 12px; }
+.shot img { width: 100%; height: auto; border: 1px solid var(--border); border-radius: 4px; background: #fff; }
+.shot figcaption { font-size: 0.85rem; color: var(--muted); }
+.observation, .explanation, .review { border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+.provenance { margin: 0 0 8px; }
+.explanation-deterministic .provenance { color: var(--muted); }
+.explanation-unavailable .provenance { color: var(--warn); }
+.evidence-links a { margin: 0 4px; font-size: 0.8rem; white-space: nowrap; }
+.review h4 { margin-top: 0; }
+.note-field { display: block; margin: 8px 0; }
+.note-field textarea { display: block; width: 100%; font: inherit; margin-top: 4px; }
+.saved { color: var(--ok); }
+.saved-note { white-space: pre-wrap; }
+@media (max-width: 900px) {
+  .timelines, .finding, .evidence-grid { grid-template-columns: 1fr; }
+  main { padding: 12px; }
+}
