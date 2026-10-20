@@ -27,6 +27,9 @@ Resolved at install time and pinned exactly (`saveExact: true` in `pnpm-workspac
 | vitest | 5.0.5 | root dev |
 | @types/node | 26.6.5 | root dev |
 | zod | 4.6.7 | contracts |
+| fastify | 5.12.7 | demo-store, api |
+| @fastify/formbody | 9.0.1 | demo-store |
+| playwright (bundled Chromium) | 1.64.1 | runner |
 
 ## Consequences
 
