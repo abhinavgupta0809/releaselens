@@ -119,6 +119,15 @@ describe('executeFlow against the real demo store', () => {
     expect(r.steps.every((s) => s.status === 'not_executed')).toBe(true);
   });
 
+  test.each([5, 20, 50])('abort %i ms in (during browser setup) still returns promptly as cancelled', async (ms) => {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), ms);
+    const started = Date.now();
+    const r = await run('baseline', 'standard', controller.signal);
+    expect(r.status).toBe('cancelled');
+    expect(Date.now() - started).toBeLessThan(5_000);
+  }, 10_000);
+
   test('abort during execution stops with cancelled and keeps earlier step results', async () => {
     const controller = new AbortController();
     const pending = run('cand-02', 'standard', controller.signal);

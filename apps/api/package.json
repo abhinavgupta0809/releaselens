@@ -8,6 +8,7 @@
     "dev": "tsx watch src/main.ts"
   },
   "dependencies": {
+    "@releaselens/analysis": "workspace:*",
     "@releaselens/contracts": "workspace:*",
     "@releaselens/runner": "workspace:*",
     "fastify": "5.12.7",

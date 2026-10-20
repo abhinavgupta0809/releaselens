@@ -80,8 +80,13 @@ export async function executeFlow(opts: ExecuteOptions): Promise<ExecutionResult
 
   let context: BrowserContext | undefined;
   let measurements: ProfileMeasurement | null = null;
-  // Closing the context interrupts whatever Playwright call is waiting.
-  const onAbort = () => void context?.close().catch(() => undefined);
+  // Closing the context interrupts whatever Playwright call is waiting. It is
+  // only safe once setup has finished: closing a context while newPage() is in
+  // flight can leave that call pending forever.
+  let setupDone = false;
+  const onAbort = () => {
+    if (setupDone) void context?.close().catch(() => undefined);
+  };
   opts.signal.addEventListener('abort', onAbort, { once: true });
 
   try {
@@ -94,6 +99,8 @@ export async function executeFlow(opts: ExecuteOptions): Promise<ExecutionResult
     const page = await context.newPage();
     page.setDefaultTimeout(t.actionMs);
     page.setDefaultNavigationTimeout(t.navigationMs);
+    setupDone = true;
+    if (opts.signal.aborted) return { status: 'cancelled', outcome: 'not_executed', steps, measurements: null, error: null };
 
     const capture = async (obs: StepObservation, stage: CaptureStage): Promise<Buffer | null> => {
       try {

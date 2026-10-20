@@ -181,6 +181,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@releaselens/analysis':
+        specifier: workspace:*
+        version: link:../../packages/analysis
       '@releaselens/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -209,6 +212,12 @@ importers:
       fastify:
         specifier: 5.12.7
         version: 5.12.7
+
+  packages/analysis:
+    dependencies:
+      '@releaselens/contracts':
+        specifier: workspace:*
+        version: link:../contracts
 
   packages/contracts:
     dependencies:
