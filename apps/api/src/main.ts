@@ -16,7 +16,7 @@ import { buildServer } from './server';
 const readJson = (path: string): unknown => JSON.parse(readFileSync(resolve(REPO_ROOT, path), 'utf8'));
 
 // Optional local .env (server-side only; never committed).
-if (existsSync(resolve(REPO_ROOT, '.env'))) process.loadEnvFile(resolve(REPO_ROOT, '.env'));
+if (process.env.RL_DISABLE_DOTENV !== '1' && existsSync(resolve(REPO_ROOT, '.env'))) process.loadEnvFile(resolve(REPO_ROOT, '.env'));
 
 const config = loadConfig(process.env);
 const flow = FlowSchema.parse(readJson('fixtures/flows/checkout-v1.json'));
