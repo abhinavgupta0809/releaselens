@@ -30,6 +30,8 @@ Resolved at install time and pinned exactly (`saveExact: true` in `pnpm-workspac
 | fastify | 5.12.7 | demo-store, api |
 | @fastify/formbody | 9.0.1 | demo-store |
 | playwright (bundled Chromium) | 1.64.1 | runner |
+| @anthropic-ai/sdk | 0.135.0 | analysis |
+| AI model (suggested `AI_MODEL`) | `claude-opus-5-5` — from the claude-api skill's model table cached 2026-10-06; not yet called live | analysis |
 
 ## Consequences
 

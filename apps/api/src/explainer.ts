@@ -1,1 +1,1 @@
-export { deterministicExplainer, type Explainer } from '@releaselens/analysis';
+export { createExplainerFromEnv, deterministicExplainer, type Explainer } from '@releaselens/analysis';

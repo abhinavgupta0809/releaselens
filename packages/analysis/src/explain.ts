@@ -1,6 +1,11 @@
+import { createHash } from 'node:crypto';
 import type { Explanation, Finding, ProfilePair, Run } from '@releaselens/contracts';
+import { AnthropicProvider } from './anthropic-provider';
 import { deterministicSummary } from './deterministic';
 import type { EvidenceBundle } from './evidence';
+import { renderPrompt } from './prompt';
+import type { AnalysisProvider } from './provider';
+import { validateAnalysis } from './validate';
 
 export type ExplainInput = {
   run: Run;
@@ -11,6 +16,26 @@ export type ExplainInput = {
 };
 
 export type Explainer = (input: ExplainInput) => Promise<Explanation>;
+
+/** Everything needed to audit one model call later. Never contains credentials. */
+export type ModelCallRecord = {
+  model: string;
+  promptVersion: string;
+  system: string;
+  user: string;
+  imageIds: string[];
+  imageSha256: string[];
+  raw: unknown | null;
+  error: string | null;
+  validation: string[];
+  usage: { inputTokens: number; outputTokens: number } | null;
+  elapsedMs: number;
+  createdAt: string;
+};
+
+export type SaveModelCall = (runId: string, findingId: string, record: ModelCallRecord) => Promise<void>;
+
+const PROVIDER_TIMEOUT_MS = 60_000;
 
 const blank = (): Omit<Explanation, 'provenance' | 'status'> => ({
   summary: null, analysis: null, model: null, promptVersion: null, unavailableReason: null, validationErrors: [],
@@ -35,3 +60,68 @@ export const unavailableExplanation = (reason: string): Explanation => ({
   status: 'unavailable',
   unavailableReason: reason,
 });
+
+/**
+ * One grounded model call per finding. The original output is always saved;
+ * only output that passes validation is shown as an AI explanation.
+ */
+export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: SaveModelCall): Explainer {
+  return async ({ run, pair, finding, bundle, readImage }) => {
+    const { system, user, promptVersion } = renderPrompt(bundle, run.request.flowHash);
+    const images = await Promise.all(bundle.imageIds.map(async (id) => ({ id, png: await readImage(id) })));
+    const started = Date.now();
+    let raw: unknown = null;
+    let usage: ModelCallRecord['usage'] = null;
+    let error: string | null = null;
+    try {
+      ({ raw, usage } = await provider.analyze({ system, user, images, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) }));
+    } catch (err) {
+      error = err instanceof Error ? err.message : String(err);
+    }
+    const validation = error === null ? validateAnalysis(raw, { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
+
+    await saveModelCall(run.id, finding.id, {
+      model: provider.model,
+      promptVersion,
+      system,
+      user,
+      imageIds: images.map((i) => i.id),
+      imageSha256: images.map((i) => createHash('sha256').update(i.png).digest('hex')),
+      raw,
+      error,
+      validation: validation && !validation.ok ? validation.errors : [],
+      usage,
+      elapsedMs: Date.now() - started,
+      createdAt: new Date().toISOString(),
+    });
+
+    const identity = { model: provider.model, promptVersion };
+    if (!validation) return { ...unavailableExplanation('provider_error'), ...identity };
+    if (!validation.ok) {
+      return {
+        ...blank(), ...identity, provenance: 'unavailable', status: 'invalid',
+        unavailableReason: 'invalid_model_output', validationErrors: validation.errors,
+      };
+    }
+    return { ...blank(), ...identity, provenance: 'live_ai', status: 'complete', analysis: validation.analysis, summary: validation.analysis.summary };
+  };
+}
+
+/**
+ * No key → deterministic summary (labelled). Key without AI_MODEL → visibly
+ * unavailable. Both → live provider. The key never reaches a saved record.
+ */
+export function createExplainerFromEnv(
+  env: Record<string, string | undefined>,
+  saveModelCall: SaveModelCall,
+  makeProvider: (apiKey: string, model: string) => AnalysisProvider = (apiKey, model) => new AnthropicProvider(apiKey, model),
+): Explainer {
+  const apiKey = env.ANTHROPIC_API_KEY?.trim();
+  if (!apiKey) return deterministicExplainer;
+  const model = env.AI_MODEL?.trim();
+  if (!model) return async () => unavailableExplanation('AI_MODEL not configured');
+
+  const redactingSave: SaveModelCall = (runId, findingId, record) =>
+    saveModelCall(runId, findingId, JSON.parse(JSON.stringify(record).replaceAll(apiKey, '[redacted]')) as ModelCallRecord);
+  return createLiveExplainer(makeProvider(apiKey, model), redactingSave);
+}

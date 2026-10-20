@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { FlowSchema } from '@releaselens/contracts';
 import { chromium } from 'playwright';
@@ -6,12 +6,16 @@ import { FileRunRepository } from './adapters/file-run-repository';
 import { InProcessDispatcher } from './adapters/in-process-dispatcher';
 import { LocalArtifactStore } from './adapters/local-artifact-store';
 import { loadConfig, REPO_ROOT } from './config';
-import { deterministicExplainer } from './explainer';
+import { createExplainerFromEnv } from './explainer';
 import { createFixtureClient } from './fixture-client';
+import { createModelCallWriter } from './model-calls';
 import { createRunJob } from './run-job';
 import { buildServer } from './server';
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(resolve(REPO_ROOT, path), 'utf8'));
+
+// Optional local .env (server-side only; never committed).
+if (existsSync(resolve(REPO_ROOT, '.env'))) process.loadEnvFile(resolve(REPO_ROOT, '.env'));
 
 const config = loadConfig(process.env);
 const flow = FlowSchema.parse(readJson('fixtures/flows/checkout-v1.json'));
@@ -20,7 +24,12 @@ const values = readJson('fixtures/data/checkout-standard-v1.json') as Record<str
 const repo = new FileRunRepository(config.dataDir);
 const artifacts = new LocalArtifactStore(config.dataDir);
 const fixtures = createFixtureClient();
-const explain = deterministicExplainer;
+const explain = createExplainerFromEnv(process.env, createModelCallWriter(config.dataDir));
+
+const aiMode = !process.env.ANTHROPIC_API_KEY?.trim()
+  ? 'deterministic evidence summary (ANTHROPIC_API_KEY not set)'
+  : !process.env.AI_MODEL?.trim() ? 'unavailable (AI_MODEL not set)' : `live (${process.env.AI_MODEL.trim()})`;
+console.log(`Explanation mode: ${aiMode}`);
 
 const interrupted = await repo.recoverInterrupted();
 if (interrupted.length) console.log(`Marked ${interrupted.length} run(s) interrupted by the previous shutdown: ${interrupted.join(', ')}`);

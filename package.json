@@ -8,9 +8,12 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "analysis:smoke": "tsx scripts/analysis-smoke.ts"
   },
   "devDependencies": {
+    "@releaselens/analysis": "workspace:*",
+    "@releaselens/contracts": "workspace:*",
     "@types/node": "26.6.5",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
