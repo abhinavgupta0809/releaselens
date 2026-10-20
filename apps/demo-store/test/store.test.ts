@@ -1,0 +1,120 @@
+import type { FastifyInstance } from 'fastify';
+import { describe, expect, test } from 'vitest';
+import { buildStoreServer } from '../src/server';
+
+type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03';
+
+const cookieFrom = (res: { headers: Record<string, unknown> }): string => {
+  const raw = res.headers['set-cookie'];
+  const first = Array.isArray(raw) ? raw[0] : raw;
+  return String(first).split(';')[0]!;
+};
+
+async function newSession(s: FastifyInstance): Promise<string> {
+  const res = await s.inject({ method: 'POST', url: '/__fixture/sessions' });
+  const { sessionId, cookieName } = res.json();
+  return `${cookieName}=${sessionId}`;
+}
+
+const addToCart = (s: FastifyInstance, cookie: string, productId: string) =>
+  s.inject({ method: 'POST', url: '/cart/items', headers: { cookie }, payload: { productId } });
+
+const cartPage = async (s: FastifyInstance, cookie: string) =>
+  (await s.inject({ method: 'GET', url: '/cart', headers: { cookie } })).body;
+
+async function reachReview(s: FastifyInstance): Promise<{ cookie: string; html: string }> {
+  const cookie = await newSession(s);
+  await addToCart(s, cookie, 'canvas-bag');
+  await s.inject({
+    method: 'POST',
+    url: '/checkout/review',
+    headers: { cookie },
+    payload: { fullName: 'Ada Testperson', address: '1 Synthetic Way, Testville' },
+  });
+  const html = (await s.inject({ method: 'GET', url: '/review', headers: { cookie } })).body;
+  return { cookie, html };
+}
+
+async function reviewPage(build: Build): Promise<string> {
+  const s = build === 'baseline'
+    ? buildStoreServer({ role: 'baseline', initialBuild: 'baseline' })
+    : buildStoreServer({ role: 'candidate', initialBuild: build });
+  return (await reachReview(s)).html;
+}
+
+const placeOrderTag = (html: string) => html.match(/<button[^>]*class="place-order"[^>]*>/)?.[0] ?? '';
+const stripStyle = (html: string) => html.replace(/<style>[\s\S]*?<\/style>/, '<style></style>');
+const putBuild = (s: FastifyInstance, build: string) =>
+  s.inject({ method: 'PUT', url: '/__fixture/build', payload: { build } });
+
+describe('demo store', () => {
+  test('manual baseline checkout reaches Order confirmed', async () => {
+    const s = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
+    const { cookie } = await reachReview(s);
+    const placed = await s.inject({ method: 'POST', url: '/orders', headers: { cookie } });
+    expect(placed.statusCode).toBe(303);
+    expect(placed.headers.location).toBe('/confirmation');
+    const html = (await s.inject({ method: 'GET', url: '/confirmation', headers: { cookie } })).body;
+    expect(html).toContain('<h1>Order confirmed</h1>');
+  });
+
+  test('first visit without a session sets a fixture cookie', async () => {
+    const s = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
+    const res = await s.inject({ method: 'GET', url: '/products' });
+    expect(cookieFrom(res)).toMatch(/^rl_fixture_session=/);
+    expect(res.body).toContain('aria-label="Add Canvas Bag to cart"');
+    expect(res.body).toContain('>View cart</a>');
+  });
+
+  test('cand-02 disables Place order with items in cart; baseline does not', async () => {
+    expect(placeOrderTag(await reviewPage('cand-02'))).toMatch(/\sdisabled/);
+    expect(placeOrderTag(await reviewPage('baseline'))).not.toMatch(/\sdisabled/);
+    expect(placeOrderTag(await reviewPage('baseline'))).not.toBe('');
+  });
+
+  test('cand-03 hides Place order only under max-width 480px', async () => {
+    expect(await reviewPage('cand-03')).toMatch(/@media \(max-width: 480px\)\s*{\s*\.place-order\s*{\s*display:\s*none/);
+    expect(await reviewPage('baseline')).not.toContain('max-width: 480px');
+  });
+
+  test('cand-01 differs from baseline only inside <style>', async () => {
+    const cand = await reviewPage('cand-01');
+    const base = await reviewPage('baseline');
+    expect(stripStyle(cand)).toBe(stripStyle(base));
+    expect(cand).not.toBe(base);
+  });
+
+  test('baseline role refuses build changes; candidate validates build id', async () => {
+    const baseline = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
+    const candidate = buildStoreServer({ role: 'candidate', initialBuild: 'cand-01' });
+    expect((await putBuild(baseline, 'cand-02')).statusCode).toBe(409);
+    expect((await putBuild(candidate, 'cand-02')).statusCode).toBe(200);
+    expect((await candidate.inject({ method: 'GET', url: '/__fixture/build' })).json()).toEqual({ build: 'cand-02' });
+    expect((await putBuild(candidate, 'cand-99')).statusCode).toBe(400);
+    expect((await candidate.inject({ method: 'GET', url: '/__fixture/health' })).json()).toEqual({
+      ok: true, role: 'candidate', build: 'cand-02',
+    });
+  });
+
+  test('fixture sessions are isolated and reset clears them', async () => {
+    const s = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
+    const a = await newSession(s);
+    const b = await newSession(s);
+    await addToCart(s, a, 'canvas-bag');
+    expect(await cartPage(s, a)).toContain('Canvas Bag');
+    expect(await cartPage(s, b)).not.toContain('Canvas Bag');
+    const reset = await s.inject({ method: 'POST', url: '/__fixture/reset' });
+    expect(reset.json().cleared).toBeGreaterThanOrEqual(2);
+    expect(await cartPage(s, a)).not.toContain('Canvas Bag');
+  });
+
+  test('user-entered text is escaped on the review page', async () => {
+    const s = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
+    const cookie = await newSession(s);
+    await addToCart(s, cookie, 'canvas-bag');
+    await s.inject({ method: 'POST', url: '/checkout/review', headers: { cookie }, payload: { fullName: '<script>x</script>', address: 'A' } });
+    const html = (await s.inject({ method: 'GET', url: '/review', headers: { cookie } })).body;
+    expect(html).not.toContain('<script>x</script>');
+    expect(html).toContain('&lt;script&gt;x&lt;/script&gt;');
+  });
+});

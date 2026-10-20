@@ -1,0 +1,17 @@
+{
+  "name": "@releaselens/demo-store",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "@fastify/formbody": "9.0.1",
+    "@releaselens/contracts": "workspace:*",
+    "fastify": "5.12.7"
+  }
+}

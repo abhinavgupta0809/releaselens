@@ -1,0 +1,17 @@
+[
+  {
+    "build": "cand-01",
+    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "no_detected_regression" },
+    "description": "Benign control: noninteractive spacing and decorative border changes only"
+  },
+  {
+    "build": "cand-02",
+    "expectedByProfile": { "standard": "observed_regression", "reflow320": "observed_regression" },
+    "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item"
+  },
+  {
+    "build": "cand-03",
+    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "observed_regression" },
+    "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none"
+  }
+]
