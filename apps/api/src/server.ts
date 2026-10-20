@@ -1,0 +1,39 @@
+import type { Flow } from '@releaselens/contracts';
+import Fastify, { type FastifyInstance } from 'fastify';
+import type { ApiConfig } from './config';
+import type { FixtureClient } from './fixture-client';
+import type { ArtifactStore, JobDispatcher, RunRepository } from './ports';
+import { registerArtifactRoutes } from './routes/artifacts';
+import { registerHealthRoutes } from './routes/health';
+import { registerOptionsRoutes } from './routes/options';
+import { registerReviewRoutes } from './routes/reviews';
+import { registerRunRoutes } from './routes/runs';
+
+export type ServerDeps = {
+  repo: RunRepository;
+  artifacts: ArtifactStore;
+  dispatcher: JobDispatcher;
+  fixtures: FixtureClient;
+  config: ApiConfig;
+  flow: Flow;
+};
+
+export const apiError = (code: string, message: string) => ({ error: { code, message } });
+
+export function buildServer(deps: ServerDeps): FastifyInstance {
+  const app = Fastify({ logger: false });
+
+  app.setErrorHandler((err: { statusCode?: number; message: string }, _req, reply) => {
+    const status = err.statusCode && err.statusCode < 500 ? err.statusCode : 500;
+    if (status === 500) console.error(err);
+    return reply.code(status).send(apiError(status === 500 ? 'internal_error' : 'bad_request', status === 500 ? 'Internal error.' : err.message));
+  });
+  app.setNotFoundHandler((_req, reply) => reply.code(404).send(apiError('not_found', 'Not found.')));
+
+  registerOptionsRoutes(app);
+  registerRunRoutes(app, deps);
+  registerArtifactRoutes(app, deps);
+  registerReviewRoutes(app, deps);
+  registerHealthRoutes(app, deps);
+  return app;
+}
