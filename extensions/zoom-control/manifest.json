@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "ReleaseLens zoom control (worker only)",
+  "description": "Sets and reads native browser zoom for one approved tab during a ReleaseLens run. Never installed in a person's browser.",
+  "version": "0.1.0",
+  "permissions": ["tabs"],
+  "background": { "service_worker": "background.js" }
+}

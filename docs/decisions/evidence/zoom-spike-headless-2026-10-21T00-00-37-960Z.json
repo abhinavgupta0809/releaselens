@@ -1,0 +1,212 @@
+{
+  "ranAt": "2026-10-21T00:00:37.960Z",
+  "mode": "headless",
+  "host": "darwin/arm64",
+  "node": "v25.8.2",
+  "fatal": null,
+  "checks": [
+    {
+      "name": "per-origin: calibration width at 100%",
+      "pass": true,
+      "measured": 1280,
+      "expected": "≈1280 CSS px (±16)",
+      "informational": false
+    },
+    {
+      "name": "per-origin: getZoom after setZoom(4)",
+      "pass": true,
+      "measured": 3.9999999999999996,
+      "expected": "4 (±1e-6)",
+      "informational": false
+    },
+    {
+      "name": "per-origin: CSS width at 400%",
+      "pass": true,
+      "measured": 320,
+      "expected": "≈320 CSS px (±8)",
+      "informational": false
+    },
+    {
+      "name": "per-origin: devicePixelRatio at 400%",
+      "pass": true,
+      "measured": 4,
+      "expected": "≈4",
+      "informational": false
+    },
+    {
+      "name": "per-origin: zoom after full navigation",
+      "pass": true,
+      "measured": {
+        "zoom": 3.9999999999999996,
+        "innerWidth": 320
+      },
+      "expected": "zoom 4 and ≈320 CSS px",
+      "informational": false
+    },
+    {
+      "name": "per-origin: cand-03 Place order hidden at native 400%",
+      "pass": true,
+      "measured": false,
+      "expected": "false (defect reproduces)",
+      "informational": false
+    },
+    {
+      "name": "per-tab: calibration width at 100%",
+      "pass": true,
+      "measured": 1280,
+      "expected": "≈1280 CSS px (±16)",
+      "informational": true
+    },
+    {
+      "name": "per-tab: getZoom after setZoom(4)",
+      "pass": true,
+      "measured": 3.9999999999999996,
+      "expected": "4 (±1e-6)",
+      "informational": true
+    },
+    {
+      "name": "per-tab: CSS width at 400%",
+      "pass": true,
+      "measured": 320,
+      "expected": "≈320 CSS px (±8)",
+      "informational": true
+    },
+    {
+      "name": "per-tab: devicePixelRatio at 400%",
+      "pass": true,
+      "measured": 4,
+      "expected": "≈4",
+      "informational": true
+    },
+    {
+      "name": "per-tab: zoom after full navigation",
+      "pass": false,
+      "measured": {
+        "zoom": 1,
+        "innerWidth": 1280
+      },
+      "expected": "zoom 4 and ≈320 CSS px",
+      "informational": true
+    }
+  ],
+  "results": {
+    "per-origin": {
+      "scope": "per-origin",
+      "calibration": {
+        "innerWidth": 1280,
+        "innerHeight": 873,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1280,
+          "height": 873,
+          "scale": 1
+        }
+      },
+      "zoomResult": {
+        "tabId": 136906347,
+        "zoom": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-origin"
+        }
+      },
+      "zoomed": {
+        "innerWidth": 320,
+        "innerHeight": 218,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 320,
+          "height": 218.25,
+          "scale": 1
+        }
+      },
+      "screenshot": {
+        "bytes": 5496,
+        "width": 320,
+        "height": 218
+      },
+      "afterNav": {
+        "innerWidth": 320,
+        "innerHeight": 218,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 320,
+          "height": 218.25,
+          "scale": 1
+        }
+      },
+      "zoomAfterNav": {
+        "tabId": 136906347,
+        "zoom": 3.9999999999999996
+      },
+      "placeOrderVisible": false,
+      "browserVersion": "156.0.8078.4"
+    },
+    "per-tab": {
+      "scope": "per-tab",
+      "calibration": {
+        "innerWidth": 1280,
+        "innerHeight": 873,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1280,
+          "height": 873,
+          "scale": 1
+        }
+      },
+      "zoomResult": {
+        "tabId": 393260178,
+        "zoom": 3.9999999999999996,
+        "settings": {
+          "defaultZoomFactor": 1,
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      },
+      "zoomed": {
+        "innerWidth": 320,
+        "innerHeight": 218,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 4,
+        "visualViewport": {
+          "width": 320,
+          "height": 218.25,
+          "scale": 1
+        }
+      },
+      "screenshot": {
+        "bytes": 5496,
+        "width": 320,
+        "height": 218
+      },
+      "afterNav": {
+        "innerWidth": 1280,
+        "innerHeight": 873,
+        "outerWidth": 1280,
+        "outerHeight": 960,
+        "devicePixelRatio": 1,
+        "visualViewport": {
+          "width": 1280,
+          "height": 873,
+          "scale": 1
+        }
+      },
+      "zoomAfterNav": {
+        "tabId": 393260178,
+        "zoom": 1
+      },
+      "placeOrderVisible": null,
+      "browserVersion": "156.0.8078.4"
+    }
+  }
+}
