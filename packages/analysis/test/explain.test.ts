@@ -27,7 +27,7 @@ describe('live explainer', () => {
   test('valid grounded response → live_ai, complete, model recorded', async () => {
     const { saved, save, input } = harness();
     const e = await createLiveExplainer(fakeProvider(async () => response([analysis()])), save)(input);
-    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v1', summary: analysis().summary });
+    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v2', summary: analysis().summary });
     expect(e.analysis).toEqual(analysis());
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatchObject({ runId: 'run_test', findingId: 'fnd_test' });
@@ -52,18 +52,21 @@ describe('live explainer', () => {
     expect(saved[0]!.record.error).toContain('timeout');
   });
 
-  test('images are sent with their evidence IDs', async () => {
+  test('images are sent with their evidence IDs, and no code context is declared', async () => {
     const { save, input } = harness();
     let seen: string[] = [];
+    let codeContext: boolean | undefined;
     const provider: AnalysisProvider = {
       model: 'm',
       analyze: async (req) => {
         seen = req.images.map((i) => i.id);
+        codeContext = req.codeContext;
         return { raw: response([analysis()]), usage: null };
       },
     };
     await createLiveExplainer(provider, save)(input);
     expect(seen).toEqual(bundle.imageIds);
+    expect(codeContext).toBe(false);
   });
 });
 
@@ -92,12 +95,21 @@ describe('createExplainerFromEnv', () => {
 describe('renderPrompt', () => {
   test('uses the versioned prompt files and fills every placeholder', () => {
     const { system, user, promptVersion } = renderPrompt(bundle, 'abc123');
-    expect(promptVersion).toBe('finding-analysis/v1');
-    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v1/system.txt'), 'utf8'));
+    expect(promptVersion).toBe('finding-analysis/v2');
+    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v2/system.txt'), 'utf8'));
     expect(user).not.toMatch(/{{/);
     expect(user).toContain('FLOW VERSION: abc123');
     expect(user).toContain(IDS.candFailure);
     expect(user).toContain('CODE CONTEXT: none');
+  });
+
+  test('v2 states the no-diff rule for suggestedCause (BUILD_PLAN §10.3)', () => {
+    const { system } = renderPrompt(bundle, 'abc123');
+    expect(system).toContain('If CODE CONTEXT is none, set suggestedCause to null.');
+  });
+
+  test('v1 prompt files are kept unchanged for earlier records', () => {
+    expect(readFileSync(resolve(root, 'prompts/finding-analysis/v1/system.txt'), 'utf8')).not.toContain('If CODE CONTEXT is none');
   });
 
   test('prompt contains no ground-truth description text or build IDs', () => {

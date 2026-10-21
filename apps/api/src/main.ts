@@ -10,6 +10,7 @@ import { loadConfig, REPO_ROOT } from './config';
 import { createExplainerFromEnv } from './explainer';
 import { createFixtureClient } from './fixture-client';
 import { createModelCallWriter } from './model-calls';
+import { importRecordedRuns } from './recorded-runs';
 import { createRunJob } from './run-job';
 import { buildServer } from './server';
 
@@ -21,6 +22,10 @@ if (process.env.RL_DISABLE_DOTENV !== '1' && existsSync(resolve(REPO_ROOT, '.env
 const config = loadConfig(process.env);
 const flow = FlowSchema.parse(readJson('fixtures/flows/checkout-v1.json'));
 const values = readJson('fixtures/data/checkout-standard-v1.json') as Record<string, string>;
+
+// Recorded runs (fixtures/recorded-runs) are copied in before the adapters index the data directory.
+const importedRuns = importRecordedRuns(resolve(REPO_ROOT, 'fixtures/recorded-runs'), config.dataDir);
+if (importedRuns.length) console.log(`Imported recorded run(s): ${importedRuns.join(', ')}`);
 
 const repo = new FileRunRepository(config.dataDir);
 const artifacts = new LocalArtifactStore(config.dataDir);

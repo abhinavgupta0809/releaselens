@@ -24,7 +24,7 @@ const counting = (model = 'claude-haiku-5-5') => {
   };
   return { provider, calls: () => calls };
 };
-const req = { system: 's', user: 'u', images: [], signal: new AbortController().signal };
+const req = { system: 's', user: 'u', images: [], codeContext: false, signal: new AbortController().signal };
 
 describe('estimateCostUsd', () => {
   test('uses the Haiku 5.5 rate card chosen by prompt length', () => {

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { EvidenceBundle } from './evidence';
 
-export const PROMPT_VERSION = 'finding-analysis/v1';
+export const PROMPT_VERSION = 'finding-analysis/v2';
 const PROMPT_DIR = resolve(import.meta.dirname, '../../../prompts', PROMPT_VERSION);
 
 const CAPTURE_LIMITATIONS =

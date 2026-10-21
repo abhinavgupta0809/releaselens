@@ -8,11 +8,9 @@ Human-AI Interaction course project. Five people, eight weeks.
 
 ## Status
 
-**Planning done. Build starts Oct 20, 2026.** No application code yet.
+**Phase 0 prototype is built and runnable locally** (branch `phase0-prototype`; not yet merged to `main`). One checkout flow runs in real Chromium against a baseline and candidate build of a local demo store, with real screenshots, deterministic comparison, an explanation with visible provenance (live Claude Haiku when configured), and a review that survives refresh and API restart. Native 400% zoom is measured but **not integrated**; the narrow-screen demo uses a clearly labelled 320px reflow emulation.
 
-The first milestone is a working prototype on **Oct 22, 2026** (Phase 0): one checkout flow, real Playwright runs on both versions, real screenshots, an explanation with visible provenance, a review decision that survives refresh, and a harmless-change control.
-
-Live progress: [`docs/BUILD_STATUS.md`](docs/BUILD_STATUS.md).
+Details, evidence and open items: [`docs/BUILD_STATUS.md`](docs/BUILD_STATUS.md). Demo walkthrough: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
 
 ## Read these first
 
@@ -41,10 +39,18 @@ Roles from the plan. Put real names in at kickoff.
 
 ## Commands
 
-Planned for Phase 0, not built yet:
+Requires Node ≥22 (developed on 25.8.2) and pnpm (`npm install -g pnpm`).
 
-```text
-pnpm dev:prototype   # API, UI, baseline and candidate stores
-pnpm demo:reset      # restore synthetic fixture state
-pnpm test:prototype  # critical path, benign control, review persistence
+```bash
+pnpm install
+pnpm e2e:install       # once: Playwright's bundled Chromium
+pnpm dev:prototype     # web :3000, API :3001, baseline store :4100, candidate store :4101 (loopback only)
+pnpm demo:reset        # clear fixture sessions; add --delete-runs to remove local run data
+pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
+pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests
+pnpm typecheck
 ```
+
+Optional live AI explanation: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, `AI_MODEL` (team uses `claude-haiku-5-5`) and `AI_BUDGET_USD`. Without a key the report shows a labelled deterministic evidence summary. Tests never call the live model.
+
+Other scripts: `pnpm analysis:smoke <runId>` (one live model call on a saved run), `pnpm spike:zoom` (native zoom measurement), `pnpm demo:capture` (drives the UI and saves report screenshots to `docs/status/`; makes live model calls if `.env` is configured), `pnpm demo:save-run <runId>` (save a finished real run as a recorded backup).

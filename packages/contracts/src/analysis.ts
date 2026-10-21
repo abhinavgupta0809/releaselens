@@ -34,3 +34,9 @@ export const AnalysisResponseSchema = z.strictObject({
   noFindingReason: Text(600).nullable(),
 });
 export type AnalysisResponse = z.infer<typeof AnalysisResponseSchema>;
+
+// Used when no code diff was supplied: the output format itself only permits a null cause.
+export const AnalysisResponseNoCauseSchema = z.strictObject({
+  findings: z.array(FindingAnalysisSchema.extend({ suggestedCause: z.null() })).max(1),
+  noFindingReason: Text(600).nullable(),
+});

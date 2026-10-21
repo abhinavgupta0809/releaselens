@@ -27,7 +27,12 @@ beforeAll(async () => {
 });
 afterAll(() => server.close());
 
-const request = { system: 'SYSTEM', user: 'USER', images: [{ id: 'art_1', png: Buffer.from('png-bytes') }], signal: new AbortController().signal };
+const request = { system: 'SYSTEM', user: 'USER', images: [{ id: 'art_1', png: Buffer.from('png-bytes') }], codeContext: false, signal: new AbortController().signal };
+const causeSchema = () => {
+  const schema = (lastBody.output_config as { format: { schema: Record<string, any> } }).format.schema;
+  const deref = (node: Record<string, any>) => (node.$ref ? schema.$defs[node.$ref.split('/').pop()] : node);
+  return deref(deref(schema.properties.findings.items).properties.suggestedCause);
+};
 
 describe('AnthropicProvider wiring', () => {
   test('sends model, system, labelled base64 images and a JSON output format; returns parsed JSON and usage', async () => {
@@ -45,6 +50,14 @@ describe('AnthropicProvider wiring', () => {
 
     expect(out.raw).toEqual(response([analysis()]));
     expect(out.usage).toEqual({ inputTokens: 123, outputTokens: 45 });
+  });
+
+  test('without code context the output schema only allows a null suggestedCause', async () => {
+    reply = { status: 200, body: message(JSON.stringify(response([analysis()]))) };
+    await new AnthropicProvider('sk-test', 'm', { baseURL }).analyze(request);
+    expect(causeSchema()).toMatchObject({ type: 'null' });
+    await new AnthropicProvider('sk-test', 'm', { baseURL }).analyze({ ...request, codeContext: true });
+    expect(JSON.stringify(causeSchema())).toContain('codeEvidenceIds');
   });
 
   test('returns unparseable text as raw so the validator can reject it', async () => {

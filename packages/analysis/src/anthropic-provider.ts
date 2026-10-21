@@ -1,6 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
-import { AnalysisResponseSchema } from '@releaselens/contracts';
+import { AnalysisResponseNoCauseSchema, AnalysisResponseSchema } from '@releaselens/contracts';
 import type { AnalysisProvider, AnalysisRequest, AnalysisResult } from './provider';
 
 const TIMEOUT_MS = 45_000;
@@ -27,7 +27,7 @@ export class AnthropicProvider implements AnalysisProvider {
         max_tokens: 16_000,
         system: req.system,
         messages: [{ role: 'user', content }],
-        output_config: { format: zodOutputFormat(AnalysisResponseSchema) },
+        output_config: { format: zodOutputFormat(req.codeContext ? AnalysisResponseSchema : AnalysisResponseNoCauseSchema) },
       },
       { signal: req.signal },
     );

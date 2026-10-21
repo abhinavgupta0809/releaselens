@@ -61,7 +61,7 @@ fieldset { border: 1px solid var(--border); border-radius: 6px; }
 .provenance { margin: 0 0 8px; }
 .explanation-deterministic .provenance { color: var(--muted); }
 .explanation-unavailable .provenance { color: var(--warn); }
-.evidence-links a { margin: 0 4px; font-size: 0.8rem; white-space: nowrap; }
+.evidence-links a { display: inline-block; margin: 0 4px; font-size: 0.8rem; overflow-wrap: anywhere; }
 .review h4 { margin-top: 0; }
 .note-field { display: block; margin: 8px 0; }
 .note-field textarea { display: block; width: 100%; font: inherit; margin-top: 4px; }

@@ -5,6 +5,8 @@ export type AnalysisRequest = {
   system: string;
   user: string;
   images: { id: string; png: Buffer }[];
+  /** Whether code evidence (a diff) was supplied; without it no cause may be suggested. */
+  codeContext: boolean;
   signal: AbortSignal;
 };
 

@@ -76,7 +76,8 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
     let error: string | null = null;
     let failureReason = 'provider_error';
     try {
-      ({ raw, usage } = await provider.analyze({ system, user, images, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) }));
+      // Phase 0 supplies no code diff, so the model may not suggest a code cause.
+      ({ raw, usage } = await provider.analyze({ system, user, images, codeContext: false, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) }));
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
       if (err instanceof BudgetError) failureReason = err.code;
