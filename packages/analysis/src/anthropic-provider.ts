@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { AnalysisResponseNoCauseSchema, AnalysisResponseSchema } from '@releaselens/contracts';
-import type { AnalysisProvider, AnalysisRequest, AnalysisResult } from './provider';
+import { type AnalysisProvider, type AnalysisRequest, type AnalysisResult, ProviderResponseError } from './provider';
 
 const TIMEOUT_MS = 45_000;
 
@@ -21,7 +21,9 @@ export class AnthropicProvider implements AnalysisProvider {
     }
     content.push({ type: 'text', text: req.user });
 
-    const response = await this.client.messages.create(
+    let response: Anthropic.Message;
+    try {
+      response = await this.client.messages.create(
       {
         model: this.model,
         max_tokens: 16_000,
@@ -30,10 +32,19 @@ export class AnthropicProvider implements AnalysisProvider {
         output_config: { format: zodOutputFormat(req.codeContext ? AnalysisResponseSchema : AnalysisResponseNoCauseSchema) },
       },
       { signal: req.signal },
-    );
+      );
+    } catch (err) {
+      // An HTTP error response means the request was rejected and not billed.
+      // Timeouts and dropped connections are rethrown as-is: billing unknown.
+      if (err instanceof Anthropic.APIError && err.status !== undefined) {
+        throw new ProviderResponseError(`Anthropic API error ${err.status}: ${err.message}`, null, false);
+      }
+      throw err;
+    }
 
-    if (response.stop_reason === 'refusal') throw new Error('The model declined the request (refusal).');
-    if (response.stop_reason === 'max_tokens') throw new Error('The model output was truncated at max_tokens.');
+    const usage = { inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens };
+    if (response.stop_reason === 'refusal') throw new ProviderResponseError('The model declined the request (refusal).', usage);
+    if (response.stop_reason === 'max_tokens') throw new ProviderResponseError('The model output was truncated at max_tokens.', usage);
 
     const text = response.content.flatMap((b) => (b.type === 'text' ? [b.text] : [])).join('');
     let raw: unknown = text;
@@ -42,6 +53,6 @@ export class AnthropicProvider implements AnalysisProvider {
     } catch {
       // Keep the unparseable text as raw output; the validator rejects it.
     }
-    return { raw, usage: { inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens } };
+    return { raw, usage };
   }
 }

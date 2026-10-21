@@ -142,7 +142,7 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
           const { comparison, note } = classifyPair(p.baseline, p.candidate);
           if (comparison === 'observed_regression' || comparison === 'preexisting_failure') {
             const stepId = p.candidate.steps.find((s) => s.status === 'failed')!.stepId;
-            const bundle = buildEvidenceBundle({ ...r, pairs: [] }, p, stepId, flow.task);
+            const bundle = buildEvidenceBundle(r, p, stepId, flow.task);
             findings.push({
               id: `fnd_${randomUUID()}`,
               profileId: p.profileId,
@@ -159,12 +159,13 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
 
       run = await repo.update(runId, (r) => ({ ...r, stage: 'analyzing' }));
       for (const finding of run.findings) {
+        if (signal.aborted) break;
         const pair = run.pairs.find((p) => p.profileId === finding.profileId)!;
         const bundle = buildEvidenceBundle(run, pair, finding.stepId, flow.task);
         let explanation;
         try {
           explanation = await deps.explain({
-            run, pair, finding, bundle,
+            run, pair, finding, bundle, signal,
             readImage: async (id) => {
               const read = await artifacts.get(id);
               if (!read) throw new Error(`Artifact ${id} is missing`);
@@ -174,10 +175,22 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
         } catch {
           explanation = unavailableExplanation('explainer_error');
         }
+        if (signal.aborted) break;
         run = await repo.update(runId, (r) => ({
           ...r,
           findings: r.findings.map((f) => (f.id === finding.id ? { ...f, explanation } : f)),
         }));
+      }
+
+      // Cancelled during analysis: keep the comparison, mark unfinished explanations, never report completion.
+      if (signal.aborted) {
+        await repo.update(runId, (r) => ({
+          ...r,
+          status: 'cancelled',
+          stage: 'finished',
+          findings: r.findings.map((f) => (f.explanation.status === 'pending' ? { ...f, explanation: unavailableExplanation('cancelled') } : f)),
+        }));
+        return;
       }
 
       await repo.update(runId, (r) => {

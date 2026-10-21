@@ -173,9 +173,14 @@ export class FileRunRepository implements RunRepository {
           };
         };
         const pairs = r.pairs.map((p) => ({ ...p, baseline: interrupt(p.baseline), candidate: interrupt(p.candidate) }));
+        const findings = r.findings.map((f) =>
+          f.explanation.status === 'pending'
+            ? { ...f, explanation: { ...f.explanation, provenance: 'unavailable' as const, status: 'unavailable' as const, unavailableReason: 'interrupted' } }
+            : f);
         return {
           ...r,
           pairs,
+          findings,
           status: pairs.some((p) => p.comparison !== null) ? 'partial' : 'failed',
           stage: 'finished',
           error: { code: 'interrupted', message: 'The API restarted while this run was in progress.' },

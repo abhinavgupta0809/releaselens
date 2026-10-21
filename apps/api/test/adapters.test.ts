@@ -111,6 +111,23 @@ describe('FileRunRepository', () => {
     expect((await restarted.get(done.id))!.status).toBe('completed');
   });
 
+  test('recoverInterrupted resolves pending explanations instead of leaving them pending forever', async () => {
+    const repo = new FileRunRepository(dir);
+    const { id } = await repo.create(createInput());
+    await repo.update(id, (r) => ({
+      ...r, status: 'running', stage: 'analyzing',
+      pairs: [pair({ baseline: attempt({}), candidate: attempt({ side: 'candidate', buildId: 'cand-02', outcome: 'blocked' }), comparison: 'observed_regression' })],
+      findings: [{
+        id: 'fnd_p', profileId: 'standard', stepId: 'submit', comparison: 'observed_regression', evidenceIds: [],
+        explanation: { provenance: 'unavailable', status: 'pending', summary: null, analysis: null, model: null, promptVersion: null, unavailableReason: 'pending', validationErrors: [], createdAt: 't' },
+      }],
+    }));
+    await new FileRunRepository(dir).recoverInterrupted();
+    const recovered = (await new FileRunRepository(dir).get(id))!;
+    expect(recovered.status).toBe('partial');
+    expect(recovered.findings[0]!.explanation).toMatchObject({ provenance: 'unavailable', status: 'unavailable', unavailableReason: 'interrupted' });
+  });
+
   test('unknown manifest schemaVersion is rejected, not silently coerced', async () => {
     const repo = new FileRunRepository(dir);
     const { id } = await repo.create(createInput());

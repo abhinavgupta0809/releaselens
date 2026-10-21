@@ -7,6 +7,12 @@ import { findProduct, SESSION_COOKIE, type Session, SessionStore } from './sessi
 
 export type StoreOptions = { role: 'baseline' | 'candidate'; initialBuild: BuildId };
 
+/** The store is a local test fixture: it always binds to loopback. Only the port is configurable. */
+export function storeListenOptions(env: Record<string, string | undefined>): { host: '127.0.0.1'; port: number } {
+  const defaultPort = env.STORE_ROLE === 'candidate' ? 4101 : 4100;
+  return { host: '127.0.0.1', port: Number(env.PORT ?? defaultPort) };
+}
+
 const readCookie = (req: FastifyRequest, name: string): string | undefined => {
   for (const part of (req.headers.cookie ?? '').split(';')) {
     const [key, ...rest] = part.trim().split('=');

@@ -14,6 +14,8 @@ export type ExplainInput = {
   finding: Pick<Finding, 'id' | 'stepId' | 'evidenceIds'>;
   bundle: EvidenceBundle;
   readImage: (id: string) => Promise<Buffer>;
+  /** The run's cancellation signal; a cancelled run stops waiting on the model. */
+  signal?: AbortSignal;
 };
 
 export type Explainer = (input: ExplainInput) => Promise<Explanation>;
@@ -44,16 +46,13 @@ const blank = (): Omit<Explanation, 'provenance' | 'status'> => ({
 });
 
 /** Used when no model is configured: a labelled, evidence-citing fact summary, never presented as AI. */
-export const deterministicExplainer: Explainer = async ({ pair, finding, bundle }) => {
-  const failure = pair.candidate!.steps.find((s) => s.stepId === finding.stepId)!;
-  return {
-    ...blank(),
-    provenance: 'deterministic',
-    status: 'unavailable',
-    unavailableReason: 'not_configured',
-    summary: deterministicSummary(bundle, failure),
-  };
-};
+export const deterministicExplainer: Explainer = async ({ pair, bundle }) => ({
+  ...blank(),
+  provenance: 'deterministic',
+  status: 'unavailable',
+  unavailableReason: 'not_configured',
+  summary: deterministicSummary(bundle, pair),
+});
 
 export const unavailableExplanation = (reason: string): Explanation => ({
   ...blank(),
@@ -67,7 +66,7 @@ export const unavailableExplanation = (reason: string): Explanation => ({
  * only output that passes validation is shown as an AI explanation.
  */
 export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: SaveModelCall): Explainer {
-  return async ({ run, pair, finding, bundle, readImage }) => {
+  return async ({ run, pair, finding, bundle, readImage, signal }) => {
     const { system, user, promptVersion } = renderPrompt(bundle, run.request.flowHash);
     const images = await Promise.all(bundle.imageIds.map(async (id) => ({ id, png: await readImage(id) })));
     const started = Date.now();
@@ -77,7 +76,10 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
     let failureReason = 'provider_error';
     try {
       // Phase 0 supplies no code diff, so the model may not suggest a code cause.
-      ({ raw, usage } = await provider.analyze({ system, user, images, codeContext: false, signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) }));
+      const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+      ({ raw, usage } = await provider.analyze({
+        system, user, images, codeContext: false, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      }));
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
       if (err instanceof BudgetError) failureReason = err.code;

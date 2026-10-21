@@ -9,7 +9,7 @@ import { chromium } from 'playwright';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { FileRunRepository } from '../src/adapters/file-run-repository';
 import { LocalArtifactStore } from '../src/adapters/local-artifact-store';
-import { deterministicExplainer } from '../src/explainer';
+import { deterministicExplainer, type Explainer } from '../src/explainer';
 import { createFixtureClient, type FixtureClient } from '../src/fixture-client';
 import { createRunJob, initialPairs } from '../src/run-job';
 
@@ -40,7 +40,7 @@ async function unusedPort(): Promise<number> {
   return port;
 }
 
-type Overrides = { fixtures?: FixtureClient; candidateOrigin?: string; signal?: AbortSignal; onRepo?: (repo: FileRunRepository, id: string) => void };
+type Overrides = { fixtures?: FixtureClient; candidateOrigin?: string; signal?: AbortSignal; onRepo?: (repo: FileRunRepository, id: string) => void; explain?: Explainer };
 
 async function runToEnd(input: Omit<CreateRunInput, 'flowId'>, o: Overrides = {}): Promise<Run> {
   const dir = mkdtempSync(join(tmpdir(), 'rl-job-'));
@@ -53,7 +53,7 @@ async function runToEnd(input: Omit<CreateRunInput, 'flowId'>, o: Overrides = {}
     repo,
     artifacts: new LocalArtifactStore(dir),
     fixtures: o.fixtures ?? createFixtureClient(),
-    explain: deterministicExplainer,
+    explain: o.explain ?? deterministicExplainer,
     launchBrowser: () => chromium.launch(),
     origins: { baseline: origins.baseline, candidate: o.candidateOrigin ?? origins.candidate },
     flow,
@@ -151,5 +151,21 @@ describe('run job against real stores and Chromium', () => {
     expect(run.pairs[0]!.baseline).toMatchObject({ status: 'finished', outcome: 'completed' });
     expect(run.artifacts.some((a) => a.side === 'baseline')).toBe(true);
     expect(run.findings).toEqual([]);
+  });
+
+  test('cancel during analysis stops the model call and marks the run cancelled, keeping the comparison', async () => {
+    const controller = new AbortController();
+    let sawAbort = false;
+    const slowExplainer: Explainer = async (input) => {
+      controller.abort(); // the user cancels while the explanation is being prepared
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      sawAbort = input.signal?.aborted === true;
+      return deterministicExplainer(input);
+    };
+    const run = await runToEnd({ candidateBuild: 'cand-02', profiles: ['standard'] }, { signal: controller.signal, explain: slowExplainer });
+    expect(sawAbort).toBe(true);
+    expect(run.status).toBe('cancelled');
+    expect(run.pairs[0]!.comparison).toBe('observed_regression');
+    expect(run.findings[0]!.explanation).toMatchObject({ provenance: 'unavailable', unavailableReason: 'cancelled' });
   });
 });

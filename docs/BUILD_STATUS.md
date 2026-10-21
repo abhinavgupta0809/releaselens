@@ -19,12 +19,13 @@ New code/contracts:
 - Decisions: `docs/decisions/0001-phase0-stack.md`, `0002-native-zoom-spike.md`, `0003-explanation-guardrails.md`.
 
 Commands and actual verification outcomes (2026-10-20, darwin/arm64, Node 25.8.2):
-- `pnpm test:prototype` → Vitest 17 files / 120 tests passed, Playwright E2E 3 passed (regression → review → reload; benign control; reflow labelled honestly and zoom not claimed). Ports released afterwards.
+- `pnpm test:prototype` → Vitest 18 files / 128 tests passed, Playwright E2E 3 passed (regression → review → reload; benign control; reflow labelled honestly and zoom not claimed). Ports released afterwards.
 - `pnpm typecheck` → clean.
 - `pnpm analysis:smoke run_mvhbunys_ef6e83` → live_ai, complete, claude-haiku-5-5, 0 validation errors, 13.2 s.
 - `pnpm spike:zoom` → all gating checks pass in headless Chromium 156.0.8078.4 (per-origin scope): getZoom 4, innerWidth 320, DPR 4, persists across navigation; cand-03 defect reproduces at native 400%. Evidence `docs/decisions/evidence/zoom-spike-headless-2026-10-21T00-00-37-960Z.json`.
 - `pnpm demo:capture` → three UI runs; report screenshots in `docs/status/`.
-- Estimated model spend to date: **$0.0114 of $10** (`data/ai-spend.jsonl`, local only).
+- Estimated model spend to date: **$0.0114 of $10** (`data/ai-spend.jsonl`, gitignored, local to this machine; each machine with a key keeps its own ledger, so the Console limit is the team-wide cap).
+- Final whole-branch review (fresh reviewer): verdict "with fixes"; 0 critical, 5 important + 1 regraded minor fixed with regression tests (deterministic summary for pre-existing failures, pending explanations after restart, billed-failure accounting in the spend guard, ledger untracked from git, cancel during analysis, demo store pinned to loopback). Deferred minors listed at the end.
 
 Smoke checklist (PROTOTYPE_OCT22 §9) — observed by the build session:
 - [x] `pnpm dev:prototype` starts API, UI, and both store versions.
@@ -61,5 +62,14 @@ Needs a person (not doable by the build session):
 3. Native zoom human check in desktop Chrome (steps in docs/decisions/0002).
 4. Second-machine startup from README; backup video; rehearsal with `docs/DEMO_SCRIPT.md`.
 5. Set a $10 spend limit in the Anthropic Console; assign owner names; approve merging `phase0-prototype` to `main`.
+
+Deferred review minors (not fixed in Phase 0):
+- Cancel race: if a run finishes between the cancel request and the dispatcher, it can stay `cancelling`.
+- Fixture dying after the last step is labelled `deployment_changed` instead of infrastructure (still inconclusive, no finding).
+- Browser launch failure is labelled `fixture_error`.
+- A future-version manifest returns a generic 500.
+- `userImpact.evidenceIds` may be empty (observations already require ≥1 citation).
+- Reflow screenshots are viewport-only, so the hidden button's absence below the fold is not visible; consider full-page capture in P1.
+- No test yet closes a fixture server mid-run (reasoned, not tested).
 
 Next smallest buildable task: P1-01 — integrate native zoom as the `zoom400` runner profile (per-origin extension path from 0002) with per-execution getZoom/width verification and device-scale screenshots.

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import {
-  type AnalysisProvider, BudgetError, createExplainerFromEnv, createLiveExplainer, estimateCostUsd, type SpendLedger, withBudget,
+  type AnalysisProvider, BudgetError, ProviderResponseError, createExplainerFromEnv, createLiveExplainer, estimateCostUsd, type SpendLedger, withBudget,
 } from '../src/index';
 import { analysis, bundle, finding, pair, response, run } from './fixtures';
 
@@ -56,6 +56,30 @@ describe('withBudget', () => {
     const { provider, calls } = counting('claude-opus-5-5');
     await expect(withBudget(provider, memoryLedger(), 10).analyze(req)).rejects.toBeInstanceOf(BudgetError);
     expect(calls()).toBe(0);
+  });
+});
+
+describe('withBudget counts calls that fail after being billed', () => {
+  const throwing = (err: Error): AnalysisProvider => ({ model: 'claude-haiku-5-5', analyze: async () => { throw err; } });
+
+  test('a failure that carries usage (refusal, max_tokens) is recorded at that usage', async () => {
+    const ledger = memoryLedger();
+    const err = new ProviderResponseError('truncated at max_tokens', { inputTokens: 10_000, outputTokens: 16_000 });
+    await expect(withBudget(throwing(err), ledger, 10).analyze(req)).rejects.toThrow('max_tokens');
+    expect(ledger.entries).toEqual([expect.objectContaining({ outputTokens: 16_000, costUsd: expect.closeTo(0.009, 10) })]);
+  });
+
+  test('a rejected request (HTTP error, not billed) records nothing', async () => {
+    const ledger = memoryLedger();
+    const err = new ProviderResponseError('400 bad request', null, false);
+    await expect(withBudget(throwing(err), ledger, 10).analyze(req)).rejects.toThrow();
+    expect(ledger.entries).toEqual([]);
+  });
+
+  test('an unknown failure (timeout, dropped connection) is recorded at the worst case', async () => {
+    const ledger = memoryLedger();
+    await expect(withBudget(throwing(new Error('Request timed out')), ledger, 10).analyze(req)).rejects.toThrow();
+    expect(ledger.entries).toEqual([expect.objectContaining({ inputTokens: 100_000, outputTokens: 16_000 })]);
   });
 });
 

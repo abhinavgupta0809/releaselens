@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify';
 import { describe, expect, test } from 'vitest';
-import { buildStoreServer } from '../src/server';
+import { buildStoreServer, storeListenOptions } from '../src/server';
 
 type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03';
 
@@ -116,5 +116,10 @@ describe('demo store', () => {
     const html = (await s.inject({ method: 'GET', url: '/review', headers: { cookie } })).body;
     expect(html).not.toContain('<script>x</script>');
     expect(html).toContain('&lt;script&gt;x&lt;/script&gt;');
+  });
+
+  test('the store always binds to loopback, even if HOST is set', () => {
+    expect(storeListenOptions({ HOST: '0.0.0.0', STORE_ROLE: 'candidate' })).toEqual({ host: '127.0.0.1', port: 4101 });
+    expect(storeListenOptions({ PORT: '5000' })).toEqual({ host: '127.0.0.1', port: 5000 });
   });
 });

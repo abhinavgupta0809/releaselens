@@ -19,3 +19,14 @@ export interface AnalysisProvider {
   readonly model: string;
   analyze(req: AnalysisRequest): Promise<AnalysisResult>;
 }
+
+/**
+ * A provider failure with what is known about billing: `usage` when the API
+ * returned a (billed) response that could not be used, `billable: false` when
+ * the request was rejected outright and not charged.
+ */
+export class ProviderResponseError extends Error {
+  constructor(message: string, readonly usage: AnalysisResult['usage'], readonly billable = true) {
+    super(message);
+  }
+}

@@ -8,5 +8,5 @@ export {
 export { AnthropicProvider } from './anthropic-provider';
 export { renderPrompt, PROMPT_VERSION } from './prompt';
 export { validateAnalysis, type ValidationResult } from './validate';
-export type { AnalysisProvider, AnalysisRequest, AnalysisResult } from './provider';
+export { ProviderResponseError, type AnalysisProvider, type AnalysisRequest, type AnalysisResult } from './provider';
 export { BudgetError, estimateCostUsd, PRICE_TABLE, withBudget, type SpendEntry, type SpendLedger } from './budget';

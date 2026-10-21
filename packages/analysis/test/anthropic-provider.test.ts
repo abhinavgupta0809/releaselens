@@ -66,13 +66,15 @@ describe('AnthropicProvider wiring', () => {
     expect(out.raw).toBe('not json at all');
   });
 
-  test('a refusal stop reason is an error, not an analysis', async () => {
+  test('a refusal stop reason is an error that carries the billed usage', async () => {
     reply = { status: 200, body: message('', 'refusal') };
-    await expect(new AnthropicProvider('sk-test', 'm', { baseURL }).analyze(request)).rejects.toThrow(/refus/i);
+    await expect(new AnthropicProvider('sk-test', 'm', { baseURL }).analyze(request)).rejects.toMatchObject({
+      message: expect.stringMatching(/refus/i), usage: { inputTokens: 123, outputTokens: 45 }, billable: true,
+    });
   });
 
-  test('a 400 from the API is an error', async () => {
+  test('a 400 from the API is an error marked not billable', async () => {
     reply = { status: 400, body: { type: 'error', error: { type: 'invalid_request_error', message: 'bad' } } };
-    await expect(new AnthropicProvider('sk-test', 'm', { baseURL }).analyze(request)).rejects.toThrow();
+    await expect(new AnthropicProvider('sk-test', 'm', { baseURL }).analyze(request)).rejects.toMatchObject({ billable: false, usage: null });
   });
 });

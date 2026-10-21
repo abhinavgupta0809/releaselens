@@ -1,4 +1,4 @@
-import type { AnalysisProvider, AnalysisRequest, AnalysisResult } from './provider';
+import { type AnalysisProvider, type AnalysisRequest, type AnalysisResult, ProviderResponseError } from './provider';
 
 // Dated price table used only for the local spend guard. Source: the
 // claude-api skill's model guide (cached 2026-10-06). It is an estimate; the
@@ -13,7 +13,7 @@ export const PRICE_TABLE = {
   } as Record<string, { maxPromptTokens: number; inputPerMTok: number; outputPerMTok: number }[]>,
 };
 
-/** Worst case reserved before a call: a full-size prompt at the upper rate card plus max_tokens of output. */
+/** Worst case reserved before a call: a 100K-token prompt plus max_tokens of output. Also charged for failures of unknown billing. */
 const WORST_CASE = { inputTokens: 100_000, outputTokens: 16_000 };
 
 export type Usage = { inputTokens: number; outputTokens: number };
@@ -50,15 +50,29 @@ export function withBudget(provider: AnalysisProvider, ledger: SpendLedger, budg
       if (spent + worstCase > budgetUsd) {
         throw new BudgetError('budget_exhausted', `Estimated spend $${spent.toFixed(4)} of $${budgetUsd} leaves too little for another call.`);
       }
-      const result = await provider.analyze(req);
-      const usage = result.usage ?? WORST_CASE;
-      await ledger.record({
-        model: provider.model,
-        inputTokens: usage.inputTokens,
-        outputTokens: usage.outputTokens,
-        costUsd: estimateCostUsd(provider.model, usage) ?? worstCase,
-        at: new Date().toISOString(),
-      });
+      const charge = (usage: Usage) =>
+        ledger.record({
+          model: provider.model,
+          inputTokens: usage.inputTokens,
+          outputTokens: usage.outputTokens,
+          costUsd: estimateCostUsd(provider.model, usage) ?? worstCase,
+          at: new Date().toISOString(),
+        });
+      let result: AnalysisResult;
+      try {
+        result = await provider.analyze(req);
+      } catch (err) {
+        // Count failures that may have been billed: actual usage when known,
+        // nothing for a rejected request, the worst case when unknown.
+        if (err instanceof ProviderResponseError) {
+          if (err.usage) await charge(err.usage);
+          else if (err.billable) await charge(WORST_CASE);
+        } else {
+          await charge(WORST_CASE);
+        }
+        throw err;
+      }
+      await charge(result.usage ?? WORST_CASE);
       return result;
     },
   };
