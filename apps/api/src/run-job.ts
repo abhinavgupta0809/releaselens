@@ -7,6 +7,8 @@ import { executeFlow, PROFILES } from '@releaselens/runner';
 import type { Browser } from 'playwright';
 import type { ArtifactStore, JobHandler, RunRepository } from './ports';
 import type { FixtureClient } from './fixture-client';
+import type { LoadValues } from './fixture-values';
+import { probeOrigin } from './target-urls';
 
 export type RunJobDeps = {
   repo: RunRepository;
@@ -14,11 +16,40 @@ export type RunJobDeps = {
   fixtures: FixtureClient;
   explain: Explainer;
   launchBrowser: () => Promise<Browser>;
+  /** Demo-store origins, flow and values. Custom runs carry their own origins and flow. */
   origins: { baseline: string; candidate: string };
   flow: Flow;
   values: Record<string, string>;
+  /** Fixture values for custom flows; without it a custom flow can type nothing. */
+  loadValues?: LoadValues;
+  probeTarget?: (origin: string) => Promise<boolean>;
   timeouts?: Partial<{ navigationMs: number; actionMs: number; executionMs: number }>;
 };
+
+type ResolvedTarget = {
+  custom: boolean;
+  flow: Flow;
+  values: Record<string, string>;
+  sides: Record<Side, { origin: string; alsoAllow: string[] }>;
+};
+
+function resolveTarget(run: Run, deps: RunJobDeps): ResolvedTarget {
+  const { request } = run;
+  if (request.target === 'custom') {
+    return {
+      custom: true,
+      flow: request.flow,
+      values: deps.loadValues?.(request.flow.fixtureRef) ?? {},
+      sides: { baseline: request.baseline, candidate: request.candidate },
+    };
+  }
+  return {
+    custom: false,
+    flow: deps.flow,
+    values: deps.values,
+    sides: { baseline: { origin: deps.origins.baseline, alsoAllow: [] }, candidate: { origin: deps.origins.candidate, alsoAllow: [] } },
+  };
+}
 
 const now = () => new Date().toISOString();
 
@@ -42,21 +73,25 @@ class FixtureUnavailable extends Error {
 }
 
 export function createRunJob(deps: RunJobDeps): JobHandler {
-  const { repo, artifacts, fixtures, flow } = deps;
+  const { repo, artifacts, fixtures } = deps;
+  const probeTarget = deps.probeTarget ?? probeOrigin;
 
   return async (runId, signal) => {
     const queued = await repo.get(runId);
     if (!queued || queued.status !== 'queued') return;
     let run = await repo.update(runId, (r) => ({ ...r, status: 'running', stage: 'executing' }));
+    const target = resolveTarget(run, deps);
+    const { flow } = target;
+    const { request } = run;
     let browser: Browser | null = null;
 
     const executeSide = async (side: Side, pair: ProfilePair): Promise<{ attempt: ExecutionAttempt; refs: ArtifactRef[] }> => {
-      const origin = deps.origins[side];
+      const { origin, alsoAllow } = target.sides[side];
       const refs: ArtifactRef[] = [];
       const attempt: ExecutionAttempt = {
         id: `att_${randomUUID()}`,
         side,
-        buildId: side === 'baseline' ? 'baseline' : run.request.candidateBuild,
+        buildId: side === 'baseline' ? 'baseline' : request.target === 'custom' ? 'custom' : request.candidateBuild,
         origin,
         status: 'running',
         outcome: 'not_executed',
@@ -73,20 +108,29 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
         error: null,
       };
       try {
-        if (!(await fixtures.health(origin)).ok) {
-          throw new FixtureUnavailable('fixture_unavailable', `The ${side} app at ${origin} is not reachable.`);
+        let session: { cookieName: string; sessionId: string } | null = null;
+        if (request.target === 'custom') {
+          // A custom app has no fixture control routes: no build switch, no session, no reset.
+          if (!(await probeTarget(origin))) {
+            throw new FixtureUnavailable('target_unavailable', `The ${side} app at ${origin} did not respond.`);
+          }
+        } else {
+          if (!(await fixtures.health(origin)).ok) {
+            throw new FixtureUnavailable('fixture_unavailable', `The ${side} app at ${origin} is not reachable.`);
+          }
+          if (side === 'candidate') await fixtures.setBuild(origin, request.candidateBuild);
+          attempt.observedBuildBefore = await fixtures.getBuild(origin);
+          session = await fixtures.createSession(origin);
+          attempt.fixtureSessionId = session.sessionId;
         }
-        if (side === 'candidate') await fixtures.setBuild(origin, run.request.candidateBuild);
-        attempt.observedBuildBefore = await fixtures.getBuild(origin);
-        const session = await fixtures.createSession(origin);
-        attempt.fixtureSessionId = session.sessionId;
         browser ??= await deps.launchBrowser();
         const result = await executeFlow({
           browser,
           flow,
-          values: deps.values,
+          values: target.values,
           profileId: pair.profileId as 'standard' | 'reflow320',
           origin,
+          alsoAllow,
           session,
           signal,
           timeouts: deps.timeouts,
@@ -96,10 +140,10 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
             return ref.id;
           },
         });
-        attempt.observedBuildAfter = await fixtures.getBuild(origin);
+        if (!target.custom) attempt.observedBuildAfter = await fixtures.getBuild(origin);
         Object.assign(attempt, {
           status: result.status, outcome: result.outcome, steps: result.steps, measurements: result.measurements,
-          error: result.error, finishedAt: now(),
+          error: result.error, blockedOrigins: result.blockedOrigins, finishedAt: now(),
         });
       } catch (err) {
         Object.assign(attempt, {

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "testsmith-add-to-cart-v1",
+  "name": "Add a product to the cart",
+  "task": "Open Bolt Cutters from the home page and add it to the cart as a guest",
+  "fixtureRef": "testsmith-guest",
+  "steps": [
+    {"id":"open","type":"navigate","path":"/"},
+    {"id":"product","type":"activate","target":{"by":"role","role":"link","name":"Bolt Cutters","exact":false}},
+    {"id":"product-page","type":"assertVisible","target":{"by":"role","role":"heading","name":"Bolt Cutters","exact":true}},
+    {"id":"add","type":"activate","target":{"by":"role","role":"button","name":"Add to cart","exact":false}},
+    {"id":"added","type":"assertVisible","target":{"by":"role","role":"alert","name":"Product added to shopping cart","exact":false}}
+  ]
+}

@@ -64,7 +64,25 @@ export const ACTIONS: { value: ReviewAction; label: string }[] = [
   { value: 'investigate', label: 'Investigate' },
 ];
 
-export const buildLabel = (id: string) => (id === 'baseline' ? 'Baseline build' : `Candidate build ${id.replace('cand-', '')}`);
+export const buildLabel = (id: string) =>
+  id === 'baseline' ? 'Baseline build' : id === 'custom' ? 'Candidate' : `Candidate build ${id.replace('cand-', '')}`;
+
+export const candidateLabel = (run: Run) =>
+  run.request.target === 'custom' ? 'Candidate' : buildLabel(run.request.candidateBuild);
+
+const hostOf = (origin: string) => {
+  try {
+    return new URL(origin).host;
+  } catch {
+    return origin;
+  }
+};
+
+/** One-line description of what a run compared, for run lists. */
+export const runSubject = (run: Run) =>
+  run.request.target === 'custom'
+    ? `${run.request.flow.id}: ${hostOf(run.request.baseline.origin)} → ${hostOf(run.request.candidate.origin)}`
+    : buildLabel(run.request.candidateBuild);
 
 export const isActive = (run: Run) => ['queued', 'waiting_for_deployment', 'running', 'cancelling'].includes(run.status);
 

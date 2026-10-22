@@ -4,6 +4,30 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-10-21 / Tavishi with Claude Code (Opus 5.5)
+Current phase and task IDs: Custom targets — narrow early slice of P2-01 (flow input) on branch `custom-targets`, not merged. Phase 0 demo path unchanged. Decision: `docs/decisions/0004-custom-targets.md`.
+
+What runs end to end now: the Phase 0 path above, plus **Your app**: on http://127.0.0.1:3000 pick "Your app", enter a baseline and candidate origin (localhost always; public hosts only if listed in `RL_ALLOWED_TARGET_HOSTS`), optional extra origins per side, and a flow JSON → the same runner, comparison, evidence, explanation and review, with the flow stored in the run, no demo-store fixture calls, and blocked origins listed in the report.
+
+New code/contracts:
+- `packages/contracts`: `CreateRunInput` and `Run.request` are `demo | custom` unions (old manifests = demo); `ExecutionAttempt.buildId` adds `custom`; optional `blockedOrigins`; `OptionsView.customTargets`; flow roles add `alert`, `status`.
+- `packages/runner`: per-side `alsoAllow`, optional fixture session, `blockedOrigins` in results.
+- `apps/api`: `target-urls.ts` (origin/allowlist/public-address checks, reachability probe), `fixture-values.ts` (`<ref>.local.json` loader, missing-key check), custom path in `run-job.ts` and `routes/runs.ts`, `RL_ALLOWED_TARGET_HOSTS` in config.
+- `apps/web`: target switch, URL/extra-origin/flow fields with live flow validation; report shows URLs, the no-reset note and blocked origins.
+- `fixtures/flows/testsmith-add-to-cart-v1.json`; `.gitignore` adds `fixtures/data/*.local.json`.
+
+Commands and actual verification outcomes (2026-10-21, darwin/arm64, Node 23.3.0):
+- `pnpm typecheck` → clean.
+- `pnpm test` → 18 files / 136 tests passed. `apps/web/test/components.test.tsx` failed to start (undici/jsdom need a newer Node; also fails on 22.11; the same before this change). Not run here.
+- `pnpm test:e2e` → 6 passed (3 original + 3 custom-target).
+- Testsmith live runs (scratch data dir, not committed): run_mvicwcpp_bdd51d → observed regression at `added` in standard and reflow320 — candidate adds the item but shows no "Product added to shopping cart" confirmation; verified 2/2 in an unblocked browser. Earlier runs and what they showed are in decision 0004.
+
+Known limitations: see decision 0004 (no recorder/editor/auth/hosting, DNS rebinding not prevented at browser level, target data not reset, cross-origin redirects blocked, web component tests not run on this machine).
+
+Next smallest task: run `pnpm test` on Node 25 to cover the web component tests; then save run_mvicwcpp_bdd51d's equivalent as a recorded run if the team wants it in the demo.
+
+---
+
 Date / contributor: 2026-10-20 / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: Phase 0. P0-01, P0-02, P0-03, P0-05, P0-06, P0-07, P0-08 built and tested. P0-04 built (evidence) plus native-zoom spike measured. P0-09 done as honest reflow labelling; native zoom not integrated. P0-10 partly done (smoke checks, recorded runs, demo script); human checks open (below). Branch `phase0-prototype`, not merged to `main`.
 

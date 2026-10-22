@@ -6,6 +6,7 @@ import {
   FindingAnalysisSchema,
   FlowSchema,
   ReviewInputSchema,
+  RunSchema,
 } from '../src/index';
 
 const root = resolve(import.meta.dirname, '../../..');
@@ -63,6 +64,27 @@ describe('create-run input', () => {
       CreateRunInputSchema.safeParse({ candidateBuild: 'cand-02', flowId: 'checkout-v1', profiles: ['standard', 'reflow320'] })
         .success,
     ).toBe(true);
+  });
+});
+
+describe('custom targets (decision 0004)', () => {
+  const custom = { target: 'custom', baselineUrl: 'http://localhost:5000', candidateUrl: 'http://localhost:5001', flow: checkout, profiles: ['standard'] };
+
+  test('custom input needs both URLs and a valid flow; extra origins default to none', () => {
+    const parsed = CreateRunInputSchema.parse(custom);
+    expect(parsed).toMatchObject({ target: 'custom', baselineAlsoAllow: [], candidateAlsoAllow: [] });
+    expect(CreateRunInputSchema.safeParse({ ...custom, candidateUrl: '' }).success).toBe(false);
+    expect(CreateRunInputSchema.safeParse({ ...custom, flow: withStep({ id: 'x', type: 'runScript', code: '1' }) }).success).toBe(false);
+    expect(CreateRunInputSchema.safeParse({ ...custom, values: { password: 'x' } }).success).toBe(false);
+    expect(CreateRunInputSchema.safeParse({ ...custom, baselineAlsoAllow: Array(11).fill('http://localhost:1') }).success).toBe(false);
+  });
+
+  test('every recorded run manifest written before custom targets still parses as a demo run', () => {
+    for (const id of ['run_mvhcpcp5_78a9ee', 'run_mvhcprzi_786dab', 'run_mvhcpu0d_eef169']) {
+      const run = RunSchema.parse(readJson(`fixtures/recorded-runs/${id}/manifest.json`));
+      expect(run.request.target).toBeUndefined();
+      expect('candidateBuild' in run.request && run.request.candidateBuild).toMatch(/^cand-0\d$/);
+    }
   });
 });
 
