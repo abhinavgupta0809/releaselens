@@ -66,3 +66,6 @@ EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed an
 9. Answers to two questions: pointer cancellation reports a failed check (not evidence only); run the v3 live batch (results in `eval/results/2026-11-24-live-dev-v1-v3/`).
 
 Pointer cancellation (decision 0009) was built on branch `feat/pointer-cancellation` from answer 9 above. No model prompt changed; the profile label and the observation text the model sees gained the slide-off description.
+10. "do it and continue working" (approving: prompt v4, a cand-06 case in the next live batch, handoff task 3).
+
+**Model prompt changed:** `prompts/finding-analysis/v4/` = v3 plus three lines stating the output limits (6 observations, 4 uncertainties, 4 next checks; title 120, summary 500, other text 600 characters). v1–v3 are unchanged.

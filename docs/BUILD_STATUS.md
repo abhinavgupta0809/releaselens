@@ -4,6 +4,26 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, prompt v4 + dev-v2 batch) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: prompt v4 and a second live batch (decision 0008), with the pointer-cancellation case. Branch `feat/eval-v4-prompt` off `feat/pointer-cancellation` (PR #8, merged in after the two-phase probe fix).
+
+What runs end to end now: live explanations use `finding-analysis/v4`, which states the output limits. Eval set `eval/cases/dev-v2` = dev-v1 + `cand-06-pointer_cancel-submit` (from `run_mwuqdry1_77a871`, made with model calls off; standard no regression, slip-off observed regression).
+
+Changed contracts: none beyond PR #8. `PROMPT_VERSION` = v4.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- Prompt test: v4 states 6/4/4 and 120/500, and the schema accepts exactly those limits and rejects one more (checked by parsing, not by reading Zod internals).
+- **Live batch (approved by Abhinav)** `pnpm eval:run --mode live --set eval/cases/dev-v2 --repeats 3 --yes` → `eval/results/2026-11-24-live-dev-v2-v4/`: M1 12/15, M2 12/15, M3 1/15, M4 12/12, M5 11/12, M6 12/12, M7 4/5, p50 9282 ms / p95 12092 ms, estimated $0.0263 (total about $0.0775 of $10). Rejections: 2 × 7 observations (v4's stated limit didn't prevent it), 1 × `code_cause` flag on an honest-limit sentence (left for calibration). cand-06: category 3/3, impact 2/3.
+- `pnpm typecheck` → clean. `pnpm test` → 304 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 11 passed.
+
+Known limitations: observation overrun is unresolved (decision 0008 lists the options). The cand-06 case was frozen before the two-phase probe, so its evidence has no `actedOn`.
+
+Evidence paths or run IDs: `eval/cases/dev-v2/`, `eval/results/2026-11-24-live-dev-v2-v4/`.
+
+Next smallest task: handoff task 3 (accessibility-tree diff plus axe): check the `@axe-core/playwright` package first.
+
+---
+
 Date / contributor: 2026-11-24 (second session, pointer cancellation) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: handoff task 2, pointer cancellation (WCAG 2.2 SC 2.5.2) as the `pointer_cancel` profile. Decision `0009-pointer-cancellation-profile.md`. Branch `feat/pointer-cancellation` off `feat/eval-v3-prompt` (PR #7).
 
