@@ -54,3 +54,7 @@ The assistant wrote cand-05, its tests, EVALUATION_PLAN §9 and decision 0008. N
 3. "start EV-02 on a new branch"
 
 EV-02 was built on branch `feat/ev-02-claim-lint`. No model prompt text changed: the capture-limits string moved into `capture-limitations.ts` unchanged, so the prompt stays `finding-analysis/v2`. No live model calls were made; the replay re-scored saved output only.
+4. "Push everything to GitHub now for Tavishi to review and approve. Then we'll take a little break and then go on to the next steps When I tell you later"
+5. "start EV-01 on a new branch."
+
+EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed and no live model calls were made; the only model output used is saved output, replayed.

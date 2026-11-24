@@ -20,7 +20,9 @@
     "demo:save-run": "tsx scripts/save-recorded-run.ts",
     "demo:capture": "tsx scripts/capture-demo.ts",
     "demo:capture-pm": "tsx scripts/capture-pm-views.ts",
-    "eval:replay-validation": "tsx scripts/replay-validation.ts"
+    "eval:replay-validation": "tsx eval/scripts/run.ts --mode replay",
+    "eval:run": "tsx eval/scripts/run.ts",
+    "eval:freeze": "tsx eval/scripts/freeze.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

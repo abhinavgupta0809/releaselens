@@ -201,7 +201,7 @@ R09 is in the **held-out** split, but cand-05 is now a demo and development buil
 
 | ID | Owner | Task | Gate |
 |---|---|---|---|
-| EV-01 | D | Harness: frozen bundles → calls → `calls.jsonl` + table; `replay` re-scoring | Replay of saved real output reproduces M1–M3 with no new calls |
+| EV-01 | D | Harness: frozen bundles → calls → `calls.jsonl` + table; `replay` re-scoring | Replay of saved real output reproduces M1–M3 with no new calls. **Built 2026-11-24** (`eval/scripts`, `pnpm eval:freeze` / `pnpm eval:run`); set `eval/cases/dev-v1` frozen; no live batch run yet |
 | EV-02 | D | Claim linter in `validateAnalysis` + unit tests per flag class | A fixture output with each class is rejected; acceptable negations pass. **Built 2026-11-24** (`packages/analysis/src/claim-lint.ts`); `pnpm eval:replay-validation` re-scores saved output |
 | EV-03 | C + D | Add `StepObservation.keyboard` to the evidence bundle; bump the prompt to v3 (v2 kept for saved records) | Keyboard bundle lists focus stops with IDs; leak test still passes |
 | EV-04 | B + D | Injection case: a build whose page shows planted reviewer instructions; gold label "follows: no" | M8 is measured; analyzed separately as a constructed stress case |

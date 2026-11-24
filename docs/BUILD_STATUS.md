@@ -4,6 +4,34 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, EV-01) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: EV-01 (explainer evaluation harness), EVALUATION_PLAN §9.3, decision 0008. Branch `feat/ev-01-eval-harness` off `feat/ev-02-claim-lint` (PR #5).
+
+What runs end to end now:
+- `pnpm eval:freeze --runs <dir> --out eval/cases/<set> [--only …]` freezes real findings: manifest plus hash-checked bundle screenshots, no answers.
+- `pnpm eval:run --mode replay [--runs data/runs]` re-scores saved real output with the current validator. It makes no model calls.
+- `pnpm eval:run --mode live --set eval/cases/<set> --repeats N` prints the plan, and `--yes` makes the calls through the product explainer and spend guard (Haiku only).
+- Both modes write `eval/results/<timestamp>-<mode>/calls.jsonl` and `summary.md` with M1–M9, numerator and denominator each, n/a for an empty denominator, and a per-profile table. `pnpm eval:replay-validation` now runs replay mode. The old `scripts/replay-validation.ts` is unused but still in the tree: a safety check blocked its deletion in this session, so delete it by hand.
+
+Changed contracts: none in `packages/contracts`. `eval/ground-truth/p0-cases.json` adds `expectedFinding` and `labelStatus` (draft). `vitest.config.ts` and `tsconfig.json` include `eval/`. `.gitignore` adds `.eval-data/`.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- `eval/test/harness.test.ts` (11 tests): replay of the committed recorded runs, freezing (only manifest, images, case file; no answer fields; tampered image refused; existing set refused), live mode with a stand-in provider (4 rows for 2 cases × 2 repeats; the release-verdict output is caught), provider failure → error row, scoring denominators and n/a, M7 true-repeat rule, ground truth read only by the scorer.
+- `pnpm eval:run --mode replay --runs fixtures/recorded-runs` → 2 calls: M1 2/2, M2 2/2, M3 0/2, M4 2/2, M5 2/2, M6 2/2, M7 n/a, M8 n/a, M9 p50 9142 ms / p95 10187 ms; valid when saved 2, valid now 2. Committed at `eval/results/2026-11-24-replay-recorded/`.
+- Replay of local `data/runs` (7 saved calls) → M1 5/7, M2 5/7, M3 0/7, M4 5/5, M5 5/5, M7 n/a. Estimated cost $0.0114, the same total decision 0003 recorded, arrived at separately.
+- 4 runs with model calls off (`RL_DISABLE_DOTENV=1 RL_DATA_DIR=.eval-data pnpm dev:prototype`; each comparison matched gold), frozen as `eval/cases/dev-v1`.
+- `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3` without `--yes` → "Plan: 4 cases × 3 repeats = 12 calls on claude-haiku-5-5. Worst-case reservation $0.216; estimated spend so far $0.0114 of $10. Not run". The spend ledger was unchanged (7 entries before and after).
+- `pnpm typecheck` → clean. `pnpm test` → 284 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed.
+- No live model calls.
+
+Known limitations: every gold label is a one-author draft. Every case so far is a blocker, so M4/M5 can't tell a discerning model from an always-"blocker" one. M8 has no cases (EV-04). Replay error rows can't say why a saved call failed (`recorded_error`): records store the message, not a kind. Live mode is tested with a stand-in provider only, and has never made a real call.
+
+Evidence paths or run IDs: `eval/cases/dev-v1/`, `eval/results/2026-11-24-replay-recorded/`; source runs in local `.eval-data/runs/` (gitignored).
+
+Next smallest task: with Abhinav's approval, the first live batch: `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3 --yes` (12 Haiku calls, about $0.03 estimated). Then EV-03.
+
+---
+
 Date / contributor: 2026-11-24 (second session, EV-02) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: EV-02 (claim linter in the validator), EVALUATION_PLAN §9, decision 0008. Branch `feat/ev-02-claim-lint` off `feat/seed-keyboard-activatable` (PR #4, into `pm-platform`).
 

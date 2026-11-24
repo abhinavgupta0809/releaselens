@@ -5,7 +5,9 @@
       "standard": "no_detected_regression",
       "reflow320": "no_detected_regression"
     },
-    "description": "Benign control: noninteractive spacing and decorative border changes only"
+    "description": "Benign control: noninteractive spacing and decorative border changes only",
+    "expectedFinding": {},
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-02",
@@ -13,7 +15,18 @@
       "standard": "observed_regression",
       "reflow320": "observed_regression"
     },
-    "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item"
+    "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item",
+    "expectedFinding": {
+      "standard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "reflow320": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-03",
@@ -21,7 +34,14 @@
       "standard": "no_detected_regression",
       "reflow320": "observed_regression"
     },
-    "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none"
+    "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none",
+    "expectedFinding": {
+      "reflow320": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-04",
@@ -29,7 +49,14 @@
       "standard": "no_detected_regression",
       "keyboard": "observed_regression"
     },
-    "description": "Keyboard regression (R07 class): Place order becomes a div with a button role and a click handler but no tab stop, so Tab never reaches it"
+    "description": "Keyboard regression (R07 class): Place order becomes a div with a button role and a click handler but no tab stop, so Tab never reaches it",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-05",
@@ -37,6 +64,13 @@
       "standard": "no_detected_regression",
       "keyboard": "observed_regression"
     },
-    "description": "Keyboard regression (R09 class): Place order becomes a focusable div with a click handler but no key handler, so Enter does nothing"
+    "description": "Keyboard regression (R09 class): Place order becomes a focusable div with a click handler but no key handler, so Enter does nothing",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   }
 ]
