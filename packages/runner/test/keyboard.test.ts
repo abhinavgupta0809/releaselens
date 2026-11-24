@@ -94,6 +94,10 @@ describe('keyboard profile against the real demo store', () => {
     expect(step(r, 'address').keyboard!.focusSequence).toEqual([
       { key: 'Tab', role: 'textbox', name: 'Address', hasFocus: true, isTarget: true },
     ]);
+    // Target size is measured for acted-on targets as evidence only; it never fails a step.
+    expect(submit.targetSize).toMatchObject({ minimumCssPx: 24, belowMinimum: false, spacing: null });
+    expect(step(r, 'cart').targetSize).toMatchObject({ belowMinimum: expect.any(Boolean) });
+    expect(step(r, 'open').targetSize).toBeUndefined();
     // Every observation, keyboard evidence included, satisfies the shared contract.
     for (const s of r.steps) StepObservationSchema.parse(s);
   });
@@ -102,6 +106,7 @@ describe('keyboard profile against the real demo store', () => {
     const r = await store('cand-04', 'standard');
     expect(r).toMatchObject({ status: 'finished', outcome: 'completed' });
     expect(step(r, 'submit').keyboard).toBeUndefined();
+    expect(step(r, 'submit').targetSize).toMatchObject({ belowMinimum: false });
   });
 
   test('cand-04 is blocked in the keyboard profile: Place order is never reached by Tab', async () => {

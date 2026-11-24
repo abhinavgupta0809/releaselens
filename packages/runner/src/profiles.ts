@@ -19,12 +19,12 @@ export const PROFILES: Record<ProfileId, ProfileDefinition> = {
     viewport: { width: 1280, height: 960 },
     input: 'pointer',
   },
-  // Real key events only: Tab/Shift+Tab to reach a control, Enter or Space to
+  // Real key events only: Tab to reach a control, Enter or Space to
   // activate it. This observes keyboard operability in this flow; it is not a
   // screen-reader test and does not establish screen-reader usability.
   keyboard: {
     id: 'keyboard',
-    label: 'Keyboard only · Tab/Shift+Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test)',
+    label: 'Keyboard only · Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test)',
     verification: 'verified',
     viewport: { width: 1280, height: 960 },
     input: 'keyboard',
