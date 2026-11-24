@@ -230,6 +230,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@releaselens/analysis':
+        specifier: workspace:*
+        version: link:../../packages/analysis
       '@releaselens/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts

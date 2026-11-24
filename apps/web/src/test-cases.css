@@ -35,7 +35,6 @@
 .tc-table th, .tc-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .tc-source { display: grid; gap: 4px; }
-.app-nav { display: flex; gap: 12px; }
 @media (max-width: 760px) {
   .tc-layout { grid-template-columns: 1fr; }
   .tc-table thead { display: none; }

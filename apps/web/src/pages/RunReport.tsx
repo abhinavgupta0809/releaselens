@@ -1,74 +1,41 @@
-import type { ProfilePair, Run, RunView } from '@releaselens/contracts';
-import { useEffect, useMemo, useState } from 'react';
+import { checkState } from '@releaselens/analysis/plain-english';
+import type { Run, RunView } from '@releaselens/contracts';
+import { useEffect, useState } from 'react';
 import { api } from '../api';
-import { CoverageSummary } from '../components/CoverageSummary';
-import { EvidencePair } from '../components/EvidencePair';
-import { ExplanationPanel } from '../components/ExplanationPanel';
-import { ObservationPanel } from '../components/ObservationPanel';
+import { CheckSummaryCard, FailureCard } from '../components/CheckCard';
+import { ResultsMatrix } from '../components/ResultsMatrix';
 import { ReviewPanel } from '../components/ReviewPanel';
-import { StepTimeline } from '../components/StepTimeline';
-import {
-  buildLabel, candidateLabel, COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, formatTime, isActive, OUTCOME_LABEL, RUN_STATUS_LABEL, STAGE_LABEL,
-} from '../labels';
+import { VerdictHeader } from '../components/VerdictHeader';
+import { buildLabel, candidateLabel, formatTime, isActive, profileShort, testCaseName } from '../labels';
 
 const POLL_MS = 1_000;
 
 const alsoAllowed = (origins: string[]) => (origins.length ? ` (also allowed: ${origins.join(', ')})` : '');
 
-function PairSection({ run, pair, view }: { run: Run; pair: ProfilePair; view: RunView }) {
-  const labels = useMemo(() => evidenceLabels(run), [run]);
-  const finding = run.findings.find((f) => f.profileId === pair.profileId);
-  const review = finding ? view.reviews.find((r) => r.findingId === finding.id) ?? null : null;
-  const verification = pair.verification === 'emulated_reflow' ? 'Emulation — not native browser zoom'
-    : pair.verification === 'verified' ? 'Executed as labelled' : 'Unsupported';
-
+function RunDetails({ run }: { run: Run }) {
   return (
-    <section className="pair" aria-labelledby={`pair-${pair.profileId}`}>
-      <h2 id={`pair-${pair.profileId}`}>{pair.label}</h2>
-      <p className="tag">{verification}</p>
-      {pair.verification === 'unsupported' ? (
-        <p>Not executed — unsupported. This profile is excluded from coverage.</p>
-      ) : (
-        <>
-          <p className="outcomes">
-            Baseline: <strong>{pair.baseline ? OUTCOME_LABEL[pair.baseline.outcome] : 'Not executed'}</strong> · {candidateLabel(run)}:{' '}
-            <strong>{pair.candidate ? OUTCOME_LABEL[pair.candidate.outcome] : 'Not executed'}</strong>
-            {pair.comparison && (
-              <> · Comparison: <strong className={`cmp cmp-${pair.comparison}`}>{COMPARISON_LABEL[pair.comparison]}</strong></>
-            )}
-            {pair.comparisonNote && <> ({COMPARISON_NOTE[pair.comparisonNote] ?? pair.comparisonNote})</>}
-          </p>
-          {pair.candidate?.measurements && (
-            <p className="note">
-              Measured viewport: {pair.candidate.measurements.innerWidth}×{pair.candidate.measurements.innerHeight} CSS px, device pixel ratio{' '}
-              {pair.candidate.measurements.devicePixelRatio}, {pair.candidate.measurements.browserVersion}.
-            </p>
-          )}
-          {[pair.baseline, pair.candidate].map((a) => a && (a.blockedOrigins?.length ?? 0) > 0 && (
-            <p key={a.side} className="note">
-              {a.side === 'baseline' ? 'Baseline' : 'Candidate'}: requests to {a.blockedOrigins!.join(', ')} were blocked because the run did
-              not allow them. If the page needs them, the result may reflect the block rather than the app.
-            </p>
-          ))}
-          <div className="timelines">
-            {pair.baseline && <StepTimeline attempt={pair.baseline} />}
-            {pair.candidate && <StepTimeline attempt={pair.candidate} />}
-          </div>
-          {finding ? (
-            <div className="finding">
-              <EvidencePair run={run} pair={pair} stepId={finding.stepId} />
-              <div className="finding-side">
-                <ObservationPanel finding={finding} pair={pair} />
-                <ExplanationPanel explanation={finding.explanation} evidenceLabels={labels} />
-                <ReviewPanel key={`${finding.id}-${review?.revision ?? 0}`} finding={finding} review={review} />
-              </div>
-            </div>
-          ) : (
-            pair.comparison && (
-              <EvidencePair run={run} pair={pair} stepId={run.request.target === 'custom' ? run.request.flow.steps.at(-1)!.id : 'review-state'} />
-            )
-          )}
-        </>
+    <section className="run-details" aria-labelledby="run-details-title">
+      <h2 id="run-details-title">Run details</h2>
+      <dl className="identity">
+        {run.request.target === 'custom' ? (
+          <>
+            <dt>Old (baseline)</dt><dd>{run.request.baseline.origin}{alsoAllowed(run.request.baseline.alsoAllow)}</dd>
+            <dt>New (candidate)</dt><dd>{run.request.candidate.origin}{alsoAllowed(run.request.candidate.alsoAllow)}</dd>
+            <dt>Test case</dt><dd>{run.request.flow.id} · {run.request.flow.task} · version {run.request.flowHash.slice(0, 12)}</dd>
+          </>
+        ) : (
+          <>
+            <dt>Old (baseline)</dt><dd>{buildLabel('baseline')} (local demo store)</dd>
+            <dt>New (candidate)</dt><dd>{buildLabel(run.request.candidateBuild)} (local demo store)</dd>
+            <dt>Test case</dt><dd>checkout-v1 · version {run.request.flowHash.slice(0, 12)}</dd>
+          </>
+        )}
+        <dt>Run</dt><dd>{run.id} · started {formatTime(run.createdAt)}</dd>
+      </dl>
+      {run.request.target === 'custom' && (
+        <p className="note">
+          Your app: each side starts from a fresh browser with no cookies, but the app’s own data is not reset between runs.
+        </p>
       )}
     </section>
   );
@@ -101,46 +68,88 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
     };
   }, [runId]);
 
-  if (!view) return <p>{error ?? 'Loading run…'}</p>;
+  // Evidence links can point into a closed "For engineers" fold; open it so the jump lands on something visible.
+  useEffect(() => {
+    const reveal = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      const fold = target?.closest('details');
+      if (fold && !fold.open) {
+        fold.open = true;
+        target!.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', reveal);
+    return () => window.removeEventListener('hashchange', reveal);
+  }, []);
+
+  if (!view) return <p role="status">{error ?? 'Loading run…'}</p>;
   const { run } = view;
+  const active = isActive(run);
+  const needsAttention = run.pairs.filter((p) => !['passed', 'not_supported', 'running'].includes(checkState(p, active)));
+  const others = run.pairs.filter((p) => !needsAttention.includes(p));
+  const link = (path: string) => (e: React.MouseEvent) => { e.preventDefault(); navigate(path); };
 
   return (
-    <>
-      <p><a href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }}>← New comparison</a></p>
-      <h1>Comparison report</h1>
+    <div className="report">
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <a href="/runs" onClick={link('/runs')}>All runs</a>
+        <span aria-hidden="true"> / </span>
+        <a href="/" onClick={link('/')}>New comparison</a>
+      </nav>
+      <header className="report-head">
+        <p className="eyebrow">Comparison report</p>
+        <h1>{testCaseName(run)}</h1>
+        <p className="report-subject">
+          Old: <strong>{buildLabel('baseline')}</strong> <span aria-hidden="true">→</span> New: <strong>{candidateLabel(run)}</strong>
+          {' · '}{run.pairs.map((p) => profileShort(p.label)).join(', ')} · started {formatTime(run.createdAt)}
+        </p>
+      </header>
       {error && <p className="error" role="alert">Connection problem: {error}. Retrying.</p>}
-      <dl className="identity">
-        {run.request.target === 'custom' ? (
-          <>
-            <dt>Baseline</dt><dd>{run.request.baseline.origin}{alsoAllowed(run.request.baseline.alsoAllow)}</dd>
-            <dt>Candidate</dt><dd>{run.request.candidate.origin}{alsoAllowed(run.request.candidate.alsoAllow)}</dd>
-            <dt>Flow</dt><dd>{run.request.flow.id} · {run.request.flow.task} · version {run.request.flowHash.slice(0, 12)}</dd>
-          </>
-        ) : (
-          <>
-            <dt>Baseline</dt><dd>{buildLabel('baseline')} (local demo store)</dd>
-            <dt>Candidate</dt><dd>{buildLabel(run.request.candidateBuild)} (local demo store)</dd>
-            <dt>Flow</dt><dd>checkout-v1 · version {run.request.flowHash.slice(0, 12)}</dd>
-          </>
-        )}
-        <dt>Run</dt><dd>{run.id} · started {formatTime(run.createdAt)}</dd>
-        <dt>Status</dt>
-        <dd role="status" aria-live="polite">
-          {RUN_STATUS_LABEL[run.status]} — {STAGE_LABEL[run.stage]} · {run.progress.completedExecutions} of {run.progress.totalExecutions} browser executions finished
-        </dd>
-      </dl>
-      {isActive(run) && run.status !== 'cancelling' && (
+
+      <VerdictHeader run={run} />
+      {active && run.status !== 'cancelling' && (
         <button type="button" className="secondary" onClick={() => api.cancelRun(run.id).catch((e: Error) => setError(e.message))}>
           Cancel run
         </button>
       )}
-      {run.request.target === 'custom' && (
-        <p className="note">
-          Your app: each side starts from a fresh browser with no cookies, but the app’s own data is not reset between runs.
-        </p>
+
+      <ResultsMatrix run={run} />
+
+      {needsAttention.length > 0 && (
+        <section className="report-section" aria-labelledby="failures-title">
+          <h2 id="failures-title">What went wrong</h2>
+          <p className="section-lede">Each card says what the test saw in plain words. Raw errors are kept, unchanged, under “For engineers”.</p>
+          {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} />)}
+        </section>
       )}
-      <CoverageSummary run={run} />
-      {run.pairs.map((pair) => <PairSection key={pair.profileId} run={run} pair={pair} view={view} />)}
-    </>
+
+      {run.findings.length > 0 && (
+        <section className="report-section decision" aria-labelledby="decision-title">
+          <h2 id="decision-title">Your release decision</h2>
+          {run.findings.map((finding) => {
+            const pair = run.pairs.find((p) => p.profileId === finding.profileId);
+            const review = view.reviews.find((r) => r.findingId === finding.id) ?? null;
+            return (
+              <ReviewPanel
+                key={`${finding.id}-${review?.revision ?? 0}`}
+                finding={finding}
+                review={review}
+                title={pair ? `For ${profileShort(pair.label)}` : undefined}
+              />
+            );
+          })}
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section className="report-section" aria-labelledby="others-title">
+          <h2 id="others-title">{needsAttention.length > 0 ? 'Other checks' : 'Checks'}</h2>
+          {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} />)}
+        </section>
+      )}
+
+      <RunDetails run={run} />
+    </div>
   );
 }

@@ -52,6 +52,15 @@ test('reflow emulation is labelled honestly and native zoom is not claimed', asy
   await expect(page.getByText(/Not executed — unsupported/).first()).toBeVisible();
 });
 
+test('keyboard-only defect: mouse passes, keyboard fails, and the report says why in plain English', async ({ page }) => {
+  await startRun(page, 'Candidate build 04', [/Standard pointer/, /Keyboard only/]);
+  const keyboard = page.getByRole('region', { name: /Keyboard only/ });
+  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Someone using only a keyboard can.t reach the "Place order" button on the new version/).first()).toBeVisible();
+  await expect(page.getByText(/safe/i)).toHaveCount(0);
+});
+
 test.describe('your app (custom target, decision 0004)', () => {
   // The demo store stands in for "your app": two URLs and a pasted flow, no fixture control by the API.
   const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');

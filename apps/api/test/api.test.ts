@@ -190,5 +190,6 @@ describe('HTTP API', () => {
     const b = await createRun(app, 'cand-01');
     await pollUntilTerminal(app, b);
     expect((await app.inject('/api/v1/runs')).json().runs.map((r: { id: string }) => r.id)).toEqual([b, a]);
+    expect((await app.inject('/api/v1/runs?all=1')).json().runs.map((r: { id: string }) => r.id)).toEqual([b, a]);
   });
 });

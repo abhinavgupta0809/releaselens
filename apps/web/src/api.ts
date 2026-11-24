@@ -24,6 +24,7 @@ export const api = {
     request<{ runId: string }>('/api/v1/projects/demo/runs', { method: 'POST', body: JSON.stringify(input) }),
   getRun: (id: string) => request<RunView>(`/api/v1/runs/${encodeURIComponent(id)}`),
   listRuns: () => request<{ runs: Run[] }>('/api/v1/runs'),
+  listAllRuns: () => request<{ runs: Run[] }>('/api/v1/runs?all=1'),
   cancelRun: (id: string) => request<{ runId: string }>(`/api/v1/runs/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: '{}' }),
   saveReview: (findingId: string, input: ReviewInput) =>
     request<Review>(`/api/v1/findings/${encodeURIComponent(findingId)}/reviews`, { method: 'POST', body: JSON.stringify(input) }),

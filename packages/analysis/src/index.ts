@@ -10,3 +10,4 @@ export { renderPrompt, PROMPT_VERSION } from './prompt';
 export { validateAnalysis, type ValidationResult } from './validate';
 export { ProviderResponseError, type AnalysisProvider, type AnalysisRequest, type AnalysisResult } from './provider';
 export { BudgetError, estimateCostUsd, PRICE_TABLE, withBudget, type SpendEntry, type SpendLedger } from './budget';
+export * from './plain-english';

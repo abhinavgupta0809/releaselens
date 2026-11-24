@@ -20,6 +20,10 @@ export function classifyPair(baseline: ExecutionAttempt, candidate: ExecutionAtt
     return { comparison: 'preexisting_failure', note: null };
   }
   if (b === 'blocked' && c === 'completed') return { comparison: 'improvement', note: null };
+  // A step with no keyboard semantics (decision 0007) is unsupported, not a missing or ambiguous target.
+  if (baseline.status === 'unsupported' || candidate.status === 'unsupported') {
+    return { comparison: 'inconclusive', note: 'unsupported_action' };
+  }
   if (b === 'inconclusive' || c === 'inconclusive') return { comparison: 'inconclusive', note: 'flow_compatibility' };
   return { comparison: 'inconclusive', note: 'unclassified' };
 }
