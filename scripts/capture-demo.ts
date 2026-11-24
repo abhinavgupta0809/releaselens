@@ -23,8 +23,8 @@ async function run(page: Page, c: (typeof cases)[number]): Promise<string> {
   for (const name of c.profiles) await page.getByRole('checkbox', { name }).check();
   await page.getByRole('button', { name: 'Run comparison' }).click();
   await page.waitForURL(/\/runs\/run_/);
-  // Wait on the run status line itself (role=status in the identity block), not any page text.
-  await page.locator('.identity [role=status]').filter({ hasText: /^(All requested work finished|Partially completed|Failed|Cancelled) —/ }).waitFor({ timeout: 180_000 });
+  // Wait on the run status line itself (role=status in the verdict header), not any page text.
+  await page.locator('.verdict-status').filter({ hasText: /^(All requested work finished|Partially completed|Failed|Cancelled) —/ }).waitFor({ timeout: 180_000 });
   for (const img of await page.getByRole('img').all()) await img.scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   await page.screenshot({ path: resolve(out, c.file), fullPage: true });

@@ -4,6 +4,51 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 / Abhinav with Claude Code (Opus 5.5 lead; three Opus coders in parallel worktrees, one Haiku researcher)
+Current phase and task IDs: product direction for the PM: **a product manager without engineering time writes test cases, compares old vs new, and reads in plain English what passed, what failed and why, then makes the release decision.** Built on branch `pm-platform` = `main` + Tavishi's `custom-targets` + three feature branches:
+- `feat/test-cases`: P2-01 (flow editor, immutable versions). Decision `0005-test-case-authoring.md`.
+- `feat/keyboard`: P1-02 (keyboard semantic executor, focus sequence) plus a WCAG 2.2 SC 2.5.8 target-size measurement (evidence only). Decision `0007-keyboard-profile.md`.
+- `feat/results`: P1-08 in part (no unsupported or unexecuted profile appears passed), with a deterministic plain-English failure translator, a PM report, and runs history. No decision record. Branch notes are in `docs/status/feat-*-notes.md`.
+
+What runs end to end now: `pnpm dev:prototype` → **Test cases** (`/test-cases`): copy a built-in or write a new test case from plain steps (Go to page, Click, Type, Check visible, Checkpoint); problems show in plain English next to the field; each save is a new immutable version → **Run against old vs new** → New comparison runs that exact version → report: verdict counts ("1 of 2 checks failed on the new version"), a steps × profiles matrix with old/new cells, a "What went wrong" card per failure (plain-English headline, what it means for users, old vs new screenshots, explanation with provenance, raw errors under "For engineers"), then "Your release decision" (same review contract, PM wording) → **Runs** (`/runs`) lists every run with counts. The keyboard profile runs real Tab/Enter/Space with no programmatic focus or click. On `cand-04` ("Place order" is a clickable div with no tab stop), standard reports no detected regression, while keyboard reports an observed regression at `submit` (`not_keyboard_reachable`) and the report lists the Tab stops it saw.
+
+New code/contracts (all additive; `schemaVersion` stays 1; an old recorded manifest still parses in a test):
+- `packages/contracts`: `test-case.ts` (test case and version contracts, shared plain-English validation). `enums.ts`: profile `keyboard`, build `cand-04`, failure reasons `not_keyboard_reachable`, `not_keyboard_activatable`, `unsupported_action`. `run.ts`: optional `StepObservation.keyboard` (focus sequence, activation key, activation effect) and `.targetSize`; up to 4 profiles per run.
+- `packages/runner`: `keyboard.ts`, `target-size.ts`; `execute.ts` dispatches the keyboard profile. Only public read-only Playwright queries are used, and the existing integrity guard passes unchanged.
+- `packages/analysis`: `plain-english.ts` (deterministic, browser-safe, subpath export `@releaselens/analysis/plain-english`); `compare.ts` gives an unsupported step its own note, `unsupported_action`, instead of `flow_compatibility`.
+- `apps/api`: `/api/v1/test-cases` (list, get, get version, create, new version with a stale-base 409; built-ins read-only), a file-backed `FileTestCaseRepository` under `data/test-cases/`, and `GET /api/v1/runs?all=1`.
+- `apps/web`: `TestCases`, `TestCaseEditor`, `Runs`, `VerdictHeader`, `ResultsMatrix`, `CheckCard`, `CheckTag`; NewComparison test case picker; nav with New comparison / Test cases / Runs.
+- `apps/demo-store`: `cand-04` (keyboard-unreachable Place order).
+- `playwright.config.ts` waits on `/health/ready` through the Vite proxy (all four services), which fixes a first-test HTTP 502 race seen once after the merge.
+- `scripts/capture-pm-views.ts` (`pnpm demo:capture-pm`). `capture-demo.ts` waits on the new `.verdict-status` line.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2, on `pm-platform` after all merges):
+- `pnpm typecheck` → clean.
+- `pnpm test` → 25 files / 238 tests passed. This includes `apps/web/test/components.test.tsx`, which Tavishi's entry couldn't run on Node 23.
+- `pnpm test:e2e` → 9 passed: the 3 Phase 0 tests, 3 custom-target tests, 2 test-case tests (copy → edit → save v2 → run; plain-English validation blocks saving), and a new keyboard test (cand-04: mouse passes, keyboard fails, plain-English headline shown, zero `/safe/i` matches).
+- `pnpm --filter @releaselens/web build` → built.
+- `pnpm demo:capture-pm` (model calls off: `RL_DISABLE_DOTENV=1 RL_DATA_DIR=.capture-data`) → `docs/status/pm-report-cand04-keyboard.png`, `pm-report-cand02-standard.png`, `pm-test-case-editor.png`, `pm-runs-history.png`. Runs `run_mwumhsay_5a2207` (cand-04) and `run_mwumhv63_332686` (cand-02) are local only. Their explanations are the labelled deterministic summary, not live AI.
+- No live model calls this session.
+
+Known limitations:
+- Test cases: a saved version is checked for shape, not proven on the baseline before it can be run (§6.3 validation evidence). A run doesn't record which test case and version it came from; it's traceable only by flow id and hash. No per-version author, no delete or archive.
+- Keyboard: Tab only, no Shift+Tab (the guard forbids the `page.evaluate` needed to pick a direction; tab order wraps). No iframes. Two identical controls at the same spot could look like a cycle. A key press that changes nothing in the accessibility tree reads as "no effect". `not_keyboard_activatable` is tested only on a probe page and has no seeded demo candidate yet. This is not a screen-reader test, and the profile label says so.
+- Target size: evidence only, never fails a step. The spacing exception is computed from geometry; the inline, user-agent, equivalent and essential exceptions are listed as not evaluated.
+- Results view: the explanation and observation panels inside cards still use engineer wording. No screenshot drill-down from a matrix cell. Passed checks keep screenshots in a fold.
+- Native 400% zoom is still not integrated (P1-01 plan in `docs/superpowers/plans/`, not started).
+- Accessibility research for blind, low-vision and tremor users is in `docs/research/accessibility-testing-research.md` (WCAG 2.2 checks that automation can and can't support). Top next checks: pointer cancellation (2.5.2), accessibility-tree diff plus axe (4.1.2, 1.3.1), and text-spacing and forced-colors overrides.
+
+Evidence paths or run IDs: `docs/status/pm-*.png`; run IDs above (local `.capture-data/`, gitignored).
+
+Needs a person:
+1. Tavishi: review and approve the `pm-platform` → `main` PR (code owner for all files).
+2. A non-author clicks through Test cases → Run → Report → decision in a real browser (only automated E2E so far).
+3. Confirm the final presentation date and grading in Canvas (the brief says Dec 4); assign owners A–E.
+
+Next smallest task: seed a demo-store candidate whose "Place order" takes focus but ignores Enter (`not_keyboard_activatable`), then add pointer cancellation (SC 2.5.2) as evidence for tremor users.
+
+---
+
 Date / contributor: 2026-10-21 / Tavishi with Claude Code (Opus 5.5)
 Current phase and task IDs: Custom targets — narrow early slice of P2-01 (flow input) on branch `custom-targets`, not merged. Phase 0 demo path unchanged. Decision: `docs/decisions/0004-custom-targets.md`.
 
