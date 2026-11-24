@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { describe, expect, test } from 'vitest';
 import { buildStoreServer, storeListenOptions } from '../src/server';
 
-type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03' | 'cand-04' | 'cand-05';
+type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03' | 'cand-04' | 'cand-05' | 'cand-06';
 
 const cookieFrom = (res: { headers: Record<string, unknown> }): string => {
   const raw = res.headers['set-cookie'];
@@ -93,6 +93,15 @@ describe('demo store', () => {
     expect(control).toContain('tabindex="0"');
     expect(control).not.toMatch(/onkey/i);
     expect(page).not.toMatch(/<button[^>]*>Place order/);
+  });
+
+  test('cand-06 keeps a native Place order button that also submits on pointerdown, once', async () => {
+    const page = await reviewPage('cand-06');
+    const control = /<button type="submit" class="place-order"[^>]*>Place order<\/button>/.exec(page)?.[0] ?? '';
+    expect(control).toMatch(/onpointerdown="[^"]*requestSubmit\(\)/);
+    // The click after a pointer press must not submit a second time.
+    expect(control).toMatch(/onclick="if\(this\.dataset\.sent\)event\.preventDefault\(\)"/);
+    expect(control).not.toMatch(/onkey/i);
   });
 
   test('cand-01 differs from baseline only inside <style>', async () => {

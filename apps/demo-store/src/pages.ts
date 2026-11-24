@@ -87,6 +87,10 @@ const placeOrderControl = (build: BuildConfig, disabled: string) => {
       return `<div role="button" class="place-order" ${onclick}>Place order</div>`;
     case 'focusableNoKeys':
       return `<div role="button" tabindex="0" class="place-order" ${onclick}>Place order</div>`;
+    case 'actsOnPress':
+      // Submits on pointerdown, once; the click that follows a press is swallowed so the order isn't sent twice.
+      // Enter fires a click without a pointerdown, so the native submit still works from the keyboard.
+      return `<button type="submit" class="place-order"${disabled} onpointerdown="if(!this.dataset.sent){this.dataset.sent='1';this.form.requestSubmit()}" onclick="if(this.dataset.sent)event.preventDefault()">Place order</button>`;
     case 'button':
       return `<button type="submit" class="place-order"${disabled}>Place order</button>`;
   }

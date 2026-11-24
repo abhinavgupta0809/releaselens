@@ -4,6 +4,27 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, pointer cancellation) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: handoff task 2, pointer cancellation (WCAG 2.2 SC 2.5.2) as the `pointer_cancel` profile. Decision `0009-pointer-cancellation-profile.md`. Branch `feat/pointer-cancellation` off `feat/eval-v3-prompt` (PR #7).
+
+What runs end to end now: on New comparison, tick **Pointer slip-off**. For each click, the runner presses the control, slides 40 px off, and releases outside it (real mouse input only), then clicks normally if nothing happened. On **Candidate build 06** ("Place order" also submits on pointerdown), standard and keyboard pass, and slip-off reports an observed regression at `submit`. The report says: "Someone who presses the "Place order" button by mistake, for example because of a hand tremor, can't cancel it on the new version: it acted on the press, even though the pointer slid off before release." The impact cites WCAG 2.5.2 and says it's not a study with tremor users. "For engineers" shows the press and release points and the effect.
+
+Changed contracts (additive; `schemaVersion` stays 1): `ProfileIdSchema` + `pointer_cancel`; `FailureReasonSchema` + `pointer_not_cancellable`; `BuildIdSchema` + `cand-06`; optional `StepObservation.pointerCancellation` (`pressedAt`, `releasedAt`, `effect`). Runner: `observe.ts` (shared read-only effect observer; the keyboard `pressAndObserve` now uses it), `pointer-cancel.ts`. `actOn` now passes the runner's own classified failures through instead of re-classifying them. Gold labels: cand-06 added (draft).
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- `packages/runner/test/pointer-cancel.test.ts` written first. Release-point geometry; baseline completes with every probe `none`; cand-06 completes in standard and keyboard and fails under slip-off (`navigation`); a hover tooltip isn't an effect; a checkbox toggling on press is (`state_change`).
+- Found along the way: the probe detected the press, but `actOn` re-labelled the failure as `action_timeout` (checkbox) or `inconclusive` (after navigation). Fixed by rethrowing classified step failures.
+- `pnpm typecheck` → clean. `pnpm test` → 302 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 11 passed (new: cand-06 standard + slip-off in the UI, plain-English headline, no `/safe/i`).
+- No live model calls.
+
+Known limitations: decision 0009 "Not covered": activate steps only, no drag, exceptions not judged, no tremor-user claim. If no release point fits on screen, the step isn't probed; that shows only as a missing `pointerCancellation`, not in the PM view.
+
+Evidence paths or run IDs: test output only.
+
+Next smallest task: freeze a cand-06 slip-off case into a new eval set and include it in the next approved live batch (the first non-blocker gold label). Then handoff task 3 (accessibility-tree diff plus axe).
+
+---
+
 Date / contributor: 2026-11-24 (second session, prompt v3 + EV-03) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: fixes from the first live batch (decision 0008) and EV-03. Branch `feat/eval-v3-prompt` off `feat/ev-01-eval-harness` (PR #6).
 

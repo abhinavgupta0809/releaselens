@@ -43,6 +43,7 @@ function ForEngineers({ run, pair, t }: { run: Run; pair: ProfilePair; t: PlainE
                   <dd>Target facts: <code>{JSON.stringify({ matchCount: r.targetFacts.matchCount, hiddenMatchCount: r.targetFacts.hiddenMatchCount, visible: r.targetFacts.visible, enabled: r.targetFacts.enabled })}</code></dd>
                 )}
                 {r.keyboard != null && <dd>Keyboard evidence: <pre className="raw-error">{JSON.stringify(r.keyboard, null, 2)}</pre></dd>}
+                {r.pointerCancellation != null && <dd>Pointer slide-off probe (WCAG 2.5.2): <pre className="raw-error">{JSON.stringify(r.pointerCancellation, null, 2)}</pre></dd>}
                 {r.targetSize != null && <dd>Target size (WCAG 2.5.8 measurement, evidence only): <pre className="raw-error">{JSON.stringify(r.targetSize, null, 2)}</pre></dd>}
                 {r.attemptError && <dd>Runner error: <pre className="raw-error">{r.attemptError.code}: {r.attemptError.message}</pre></dd>}
               </div>

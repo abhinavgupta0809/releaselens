@@ -45,7 +45,10 @@ function describeKeyboard(k: KeyboardEvidence): string {
 }
 
 function describeObservation(side: Side, step: StepObservation): string {
-  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}${step.keyboard ? describeKeyboard(step.keyboard) : ''}`;
+  const slide = step.pointerCancellation
+    ? ` · pointer slide-off: pressed at (${step.pointerCancellation.pressedAt.x}, ${step.pointerCancellation.pressedAt.y}), released off the control at (${step.pointerCancellation.releasedAt.x}, ${step.pointerCancellation.releasedAt.y}); effect: ${step.pointerCancellation.effect.replace('_', ' ')}`
+    : '';
+  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}${step.keyboard ? describeKeyboard(step.keyboard) : ''}${slide}`;
   if (!step.failure) return base;
   const facts = step.targetFacts
     ? ` · matches visible=${step.targetFacts.matchCount}, hidden=${step.targetFacts.hiddenMatchCount}, visible=${step.targetFacts.visible}, enabled=${step.targetFacts.enabled}`

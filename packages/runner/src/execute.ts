@@ -6,6 +6,7 @@ import type { Browser, BrowserContext, Locator, Page } from 'playwright';
 import { isAllowedRequest, originOf } from './egress';
 import { pngSize } from './png';
 import { activationKeyFor, MAX_TAB_PRESSES, pressAndObserve, roleOf, traverseTo } from './keyboard';
+import { SLIDE_OFF_PX, slideOffProbe } from './pointer-cancel';
 import { PROFILES } from './profiles';
 import { measureTargetSize } from './target-size';
 import { classifyTargetFailure, collectFacts, describeTarget, locatorFor } from './targets';
@@ -56,6 +57,10 @@ const RESULT_FOR: Record<FailureReason, { status: ExecutionStatus; outcome: Task
   not_keyboard_activatable: { status: 'finished', outcome: 'blocked' },
   // The flow asked for something the keyboard profile has no defined semantics for.
   unsupported_action: { status: 'unsupported', outcome: 'inconclusive' },
+  // Decision 0009: the profile's task (a mis-press is cancelled, then a real click completes the step)
+  // could not be carried out, because the press already acted. Recorded as blocked so the old-vs-new
+  // comparison reports it; the report's wording says the action happened, not that the user was stopped.
+  pointer_not_cancellable: { status: 'finished', outcome: 'blocked' },
 };
 
 class StepFailure extends Error {
@@ -197,7 +202,7 @@ async function runStep(
   values: Record<string, string>,
   origin: string,
   t: typeof DEFAULT_TIMEOUTS,
-  input: 'pointer' | 'keyboard',
+  input: 'pointer' | 'keyboard' | 'pointer_cancel',
 ): Promise<void> {
   // Act like a user: wait for the control to be visible, then act on it.
   // No force, no programmatic focus, no healing of locators.
@@ -207,7 +212,8 @@ async function runStep(
       obs.targetSize = await measureTargetSize(page, locatorFor(page, target)); // evidence only (SC 2.5.8)
       await act();
     } catch (err) {
-      if (page.isClosed()) throw err;
+      // A classified observation from inside the action (the pointer-cancellation probe) is kept as is.
+      if (err instanceof StepFailure || page.isClosed()) throw err;
       const facts = await collectFacts(page, target).catch(() => null);
       if (!facts) throw new StepFailure('browser_error', firstLine(err));
       const reason = classifyTargetFailure(facts, 'action');
@@ -279,6 +285,21 @@ async function runStep(
           return effect === 'none'
             ? `${describeTarget(step.target)} held focus, but pressing ${key} caused no navigation, DOM change or state change within ${t.actionMs} ms.`
             : null;
+        });
+      } else if (input === 'pointer_cancel') {
+        await actOn(step.target, async () => {
+          const loc = locatorFor(page, step.target);
+          const probe = await slideOffProbe(page, loc, Math.min(t.actionMs, 1_500));
+          if (probe) obs.pointerCancellation = probe;
+          if (probe && probe.effect !== 'none') {
+            const what = probe.effect === 'navigation' ? 'navigated' : probe.effect === 'state_change' ? 'changed its checked state' : 'changed its content';
+            throw new StepFailure(
+              'pointer_not_cancellable',
+              `Pressed ${describeTarget(step.target)}, slid the pointer ${SLIDE_OFF_PX} px off it and released there; the page still ${what}, so the press could not be cancelled.`,
+            );
+          }
+          // The press was cancelled (or no release point fitted on screen): now a normal click, as in the standard profile.
+          await loc.click();
         });
       } else {
         await actOn(step.target, () => locatorFor(page, step.target).click());

@@ -70,6 +70,15 @@ test('keyboard activation defect: Place order takes focus but Enter does nothing
   await expect(page.getByText(/safe/i)).toHaveCount(0);
 });
 
+test('pointer cancellation: Place order acts on press, so a mis-press cannot be cancelled, said in plain English', async ({ page }) => {
+  await startRun(page, 'Candidate build 06', [/Standard pointer/, /Pointer slip-off/]);
+  const slip = page.getByRole('region', { name: /Pointer slip-off/ });
+  await expect(slip.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
+  await expect(page.getByText(/presses the "Place order" button by mistake.*can.t cancel it on the new version/).first()).toBeVisible();
+  await expect(page.getByText(/safe/i)).toHaveCount(0);
+});
+
 test.describe('your app (custom target, decision 0004)', () => {
   // The demo store stands in for "your app": two URLs and a pasted flow, no fixture control by the API.
   const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');

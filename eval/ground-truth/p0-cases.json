@@ -72,5 +72,21 @@
       }
     },
     "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-06",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "observed_regression"
+    },
+    "description": "Pointer-cancellation regression (WCAG 2.5.2): Place order also submits on pointerdown, so a press that slides off before release still places the order",
+    "expectedFinding": {
+      "pointer_cancel": {
+        "category": "accessibility_change",
+        "impact": "degraded"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   }
 ]

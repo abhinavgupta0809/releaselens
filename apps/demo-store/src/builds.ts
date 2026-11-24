@@ -10,8 +10,10 @@ export type BuildConfig = {
    * - `button`: a native submit button.
    * - `pointerOnly`: a clickable element with a button role, no tab stop and no key handling.
    * - `focusableNoKeys`: the same, but with a tab stop, so Tab reaches it and Enter/Space do nothing.
+   * - `actsOnPress`: a native submit button that also submits on pointerdown, so a press
+   *   that slides off before release still places the order (WCAG 2.5.2). Keyboard and click still work.
    */
-  placeOrder: 'button' | 'pointerOnly' | 'focusableNoKeys';
+  placeOrder: 'button' | 'pointerOnly' | 'focusableNoKeys' | 'actsOnPress';
 };
 
 const DIV_BUTTON_CSS = `
@@ -36,6 +38,7 @@ h1 { letter-spacing: 0.02em; }`,
   },
   'cand-04': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'pointerOnly' },
   'cand-05': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'focusableNoKeys' },
+  'cand-06': { extraCss: '', disablePlaceOrderWithItems: false, placeOrder: 'actsOnPress' },
 };
 
 export const isBuildId = (value: unknown): value is BuildId =>

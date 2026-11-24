@@ -143,6 +143,7 @@ export const FAILURE_SHORT: Record<AnyFailureReason, string> = {
   not_keyboard_reachable: 'Tab never reached it',
   not_keyboard_activatable: 'Enter/Space did nothing',
   unsupported_action: 'not supported',
+  pointer_not_cancellable: 'acted on press',
 };
 
 // The demo flow is fixed (flowId 'checkout-v1'); its definition gives element

@@ -193,7 +193,7 @@ These go in §6 formative sessions now and in §7's pilot later. The §7 pilot g
 
 ### 9.6 Corpus status and the cand-05 split question
 
-Built so far (mapping from `apps/demo-store/src/builds.ts`): cand-01 ≈ C01 (benign spacing), cand-02 ≈ R01, cand-03 ≈ R04, cand-04 ≈ R07, cand-05 ≈ R09. Gold labels for all five are in `eval/ground-truth/p0-cases.json`.
+Built so far (mapping from `apps/demo-store/src/builds.ts`): cand-01 ≈ C01 (benign spacing), cand-02 ≈ R01, cand-03 ≈ R04, cand-04 ≈ R07, cand-05 ≈ R09. Gold labels for all five are in `eval/ground-truth/p0-cases.json`. cand-06 (added 2026-11-24, decision 0009) is a new case class outside the original 24: Place order acts on press (WCAG 2.5.2), detected only by the `pointer_cancel` profile. It's in the development split. Its draft gold label (`accessibility_change`, `degraded`) is the first non-blocker label, so M4/M5 can start telling a model apart from an always-"blocker" answer once it's frozen and run.
 
 R09 is in the **held-out** split, but cand-05 is now a demo and development build: people will see live explanations of it while working on prompts. The cand-05 build doesn't count as held-out. Proposed: the held-out R09 case is built separately on a different control and journey (for example a settings toggle), labelled by someone who didn't build it, and frozen before any prompt change is tested on it. The alternative is to move R09 to the development split and accept that the held-out set has only R08 as a keyboard case. Owner D decides, and the choice is recorded in decision 0008 before held-out runs.
 

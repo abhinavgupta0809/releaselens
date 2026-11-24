@@ -144,6 +144,7 @@ const PROFILE_PHRASE: Partial<Record<string, string>> = {
   reflow320: 'a narrow 320px-wide window (a reflow emulation, not real browser zoom)',
   zoom400: 'browser zoom at 400%',
   keyboard: 'only a keyboard',
+  pointer_cancel: 'a pointer that slides off a control before releasing (a mis-press)',
 };
 
 export const profilePhrase = (pair: Pick<ProfilePair, 'profileId' | 'label'>) =>
@@ -182,10 +183,12 @@ function failureClause(reason: AnyFailureReason, el: string, stepType: string, f
     }
     case 'unsupported_action':
       return `this kind of step can't be done with this setup yet`;
+    case 'pointer_not_cancellable':
+      return `${el} acted when it was pressed, even though the pointer slid off it before release`;
   }
 }
 
-type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown';
+type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown' | 'no_cancel';
 
 const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   target_disabled: 'blocked',
@@ -200,6 +203,7 @@ const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   not_keyboard_reachable: 'blocked',
   not_keyboard_activatable: 'blocked',
   unsupported_action: 'unknown',
+  pointer_not_cancellable: 'no_cancel',
 };
 
 // ---------------------------------------------------------------------------
@@ -213,7 +217,7 @@ function keyboardOf(step: StepObservation | undefined): KeyboardEvidence | null 
   return k && typeof k === 'object' ? (k as KeyboardEvidence) : null;
 }
 
-const extra = (step: StepObservation | undefined, key: 'keyboard' | 'targetSize'): unknown =>
+const extra = (step: StepObservation | undefined, key: 'keyboard' | 'targetSize' | 'pointerCancellation'): unknown =>
   (step as Record<string, unknown> | undefined)?.[key] ?? null;
 
 /** Each Tab stop as `role "name"`. */
@@ -257,6 +261,8 @@ export type TechnicalRecord = {
   attemptError: { code: string; message: string } | null;
   /** Keyboard evidence (focus sequence, activation key, observed effect), verbatim. */
   keyboard: unknown;
+  /** WCAG 2.5.2 slide-off probe (press point, release point, effect), verbatim. */
+  pointerCancellation: unknown;
   /** WCAG 2.5.8 target-size measurement, verbatim. Evidence only; never a failure. */
   targetSize: unknown;
 };
@@ -293,7 +299,7 @@ function technical(a: ExecutionAttempt | null, stepId: string): TechnicalRecord 
   return {
     side: a.side, stepId, stepType: s.stepType, status: s.status, reason: reasonOf(s),
     message: s.failure?.message ?? null, targetFacts: s.targetFacts, attemptError: a.error,
-    keyboard: extra(s, 'keyboard'), targetSize: extra(s, 'targetSize'),
+    keyboard: extra(s, 'keyboard'), targetSize: extra(s, 'targetSize'), pointerCancellation: extra(s, 'pointerCancellation'),
   };
 }
 
@@ -339,6 +345,13 @@ function impactSentence(kind: ImpactKind, pair: ProfilePair, n: number, opts: Tr
       return "This says nothing about users yet. The test didn't run properly, so this check has no result. Run it again.";
     case 'unknown':
       return "Unknown. This step was never tried, so there's no evidence either way.";
+    case 'no_cancel':
+      return (
+        `In this test, a mis-press at step ${n} still went through: the pointer slid off before release, which should cancel a press (WCAG 2.5.2). ` +
+        'A mistaken press there, for example from a hand tremor, can\'t be taken back.' +
+        (baselinePassed ? ' On the old version, sliding off cancelled it.' : '') +
+        ' This is what an automated browser saw, not a study with people who have tremors.'
+      );
   }
 }
 
@@ -367,6 +380,8 @@ export function translateStep(pair: ProfilePair, stepId: string, opts: Translate
     const where = `The test stopped at step ${ref.n} of ${ref.total} (${what}).`;
     const headline = reason === 'not_keyboard_reachable'
       ? `Someone using only a keyboard can't reach ${el} on the new version: pressing Tab never landed on it. ${where} ` + baselineSentence(pair, stepId, reason)
+      : reason === 'pointer_not_cancellable'
+      ? `Someone who presses ${el} by mistake, for example because of a hand tremor, can't cancel it on the new version: it acted on the press, even though the pointer slid off before release. ${where} ` + baselineSentence(pair, stepId, reason)
       : `On the new version, ${failureClause(reason, el, stepType, cand.targetFacts, cand)}, so the test stopped at step ${ref.n} of ${ref.total} (${what}). ` +
         baselineSentence(pair, stepId, reason);
     const note = reason === 'not_keyboard_reachable' ? focusNote(cand, flowStep) : null;
@@ -424,7 +439,7 @@ export function translatePair(pair: ProfilePair, opts: TranslateOptions = {}): P
   const state = checkState(pair, opts.runActive);
   const profileLevel = (headline: string, userImpact: string): PlainEnglishFailure => {
     const tech = [pair.candidate, pair.baseline].flatMap((a): TechnicalRecord[] =>
-      a?.error ? [{ side: a.side, stepId: '', stepType: '', status: 'not_executed', reason: null, message: null, targetFacts: null, attemptError: a.error, keyboard: null, targetSize: null }] : [],
+      a?.error ? [{ side: a.side, stepId: '', stepType: '', status: 'not_executed', reason: null, message: null, targetFacts: null, attemptError: a.error, keyboard: null, targetSize: null, pointerCancellation: null }] : [],
     );
     return { state, stepId: null, stepNumber: null, totalSteps: null, headline, userImpact, evidenceNote: null, technical: tech };
   };
