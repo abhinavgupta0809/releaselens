@@ -88,8 +88,13 @@ export function replaySaved(runsDir: string): CallRow[] {
   return rows;
 }
 
+/** An authentication or permission refusal: every later call with the same key fails the same way. */
+export const isAuthFailure = (record: Pick<ModelCallRecord, 'error'>) =>
+  record.error !== null && /\b(?:401|403)\b|authentication_error|permission_error/.test(record.error);
+
 /**
  * Calls the explainer once per case per repeat, one call at a time.
+ * Stops the whole batch after the first call for which `shouldStop` is true.
  * `makeExplainer` receives the record sink; pass the product's
  * createExplainerFromEnv (live) or createLiveExplainer with a stand-in (tests).
  */
@@ -98,6 +103,7 @@ export async function runLive(
   makeExplainer: (save: SaveModelCall) => Explainer,
   repeats: number,
   onRecord: (row: CallRow, record: ModelCallRecord) => void,
+  shouldStop: (record: ModelCallRecord) => boolean = () => false,
 ): Promise<CallRow[]> {
   const rows: CallRow[] = [];
   for (const c of cases) {
@@ -122,6 +128,7 @@ export async function runLive(
       };
       onRecord(row, saved);
       rows.push(row);
+      if (shouldStop(saved)) return rows;
     }
   }
   return rows;

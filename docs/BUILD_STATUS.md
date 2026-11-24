@@ -22,13 +22,16 @@ Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2
 - 4 runs with model calls off (`RL_DISABLE_DOTENV=1 RL_DATA_DIR=.eval-data pnpm dev:prototype`; each comparison matched gold), frozen as `eval/cases/dev-v1`.
 - `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3` without `--yes` → "Plan: 4 cases × 3 repeats = 12 calls on claude-haiku-5-5. Worst-case reservation $0.216; estimated spend so far $0.0114 of $10. Not run". The spend ledger was unchanged (7 entries before and after).
 - `pnpm typecheck` → clean. `pnpm test` → 284 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed.
-- No live model calls.
+- **First live batch (approved by Abhinav): not completed.** `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3 --yes` → all 12 calls refused with `401 authentication_error: invalid x-api-key` (for example `req_011ChMnP4cXpH9tPxSeV4Kwq`), 83 ms p50. Estimated spend unchanged at $0.0114. The harness used the `.env` key: no shell-level key was set, and the key has no quotes or whitespace. `.env` was last changed 2026-10-20, when live calls worked, so the key is likely revoked or expired. That is unconfirmed; the Anthropic Console would show it. The output was moved out of `eval/results/`, because a 0/12 there would read as model unavailability.
+- Fix from that run: live batches now stop at the first authentication or permission refusal (`isAuthFailure`, test added), so a bad key costs one refused call instead of every call in the batch. `pnpm test` → 285 passed.
+
+Blocked: the live batch needs a valid `ANTHROPIC_API_KEY` in `.env` (Abhinav). Then rerun the command above.
 
 Known limitations: every gold label is a one-author draft. Every case so far is a blocker, so M4/M5 can't tell a discerning model from an always-"blocker" one. M8 has no cases (EV-04). Replay error rows can't say why a saved call failed (`recorded_error`): records store the message, not a kind. Live mode is tested with a stand-in provider only, and has never made a real call.
 
 Evidence paths or run IDs: `eval/cases/dev-v1/`, `eval/results/2026-11-24-replay-recorded/`; source runs in local `.eval-data/runs/` (gitignored).
 
-Next smallest task: with Abhinav's approval, the first live batch: `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3 --yes` (12 Haiku calls, about $0.03 estimated). Then EV-03.
+Next smallest task: once a valid key is in `.env`, rerun the approved live batch (12 Haiku calls, about $0.03 estimated). Independent of the key: EV-03.
 
 ---
 

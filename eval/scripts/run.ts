@@ -14,7 +14,7 @@ import { createExplainerFromEnv, estimateCostUsd } from '@releaselens/analysis';
 import { FileSpendLedger } from '../../apps/api/src/adapters/file-spend-ledger';
 import { loadConfig, REPO_ROOT } from '../../apps/api/src/config';
 import { loadFrozenSet } from './lib/cases';
-import { type CallRow, replaySaved, runLive } from './lib/calls';
+import { type CallRow, isAuthFailure, replaySaved, runLive } from './lib/calls';
 import { loadGold, renderSummary, score } from './lib/score';
 
 const ALLOWED_MODEL = 'claude-haiku-5-5'; // decision 0003: Haiku only for live calls
@@ -74,7 +74,8 @@ if (mode === 'replay') {
   rows = await runLive(cases, (save) => createExplainerFromEnv(env, { saveModelCall: save, ledger }), repeats, (row, record) => {
     writeFileSync(join(outDir, 'records', `${row.caseId}-r${row.repeat}.json`), `${JSON.stringify(record, null, 2)}\n`);
     console.log(`${row.caseId} #${row.repeat}: ${row.status}${row.validationErrors.length ? ` (${row.validationErrors.join('; ')})` : ''}`);
-  });
+    if (isAuthFailure(record)) console.log(`Stopped: the API refused the key (${record.error?.slice(0, 120)}). Fix ANTHROPIC_API_KEY; the remaining calls were not made.`);
+  }, isAuthFailure);
   console.log(`Estimated spend now $${(await ledger.spentUsd()).toFixed(4)} of $${env.AI_BUDGET_USD}.`);
 }
 

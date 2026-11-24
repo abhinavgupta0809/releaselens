@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { createLiveExplainer, type AnalysisProvider } from '@releaselens/analysis';
 import type { AnalysisResponse } from '@releaselens/contracts';
 import { freezeFindings, loadFrozenSet } from '../scripts/lib/cases';
-import { replaySaved, runLive, type CallRow } from '../scripts/lib/calls';
+import { isAuthFailure, replaySaved, runLive, type CallRow } from '../scripts/lib/calls';
 import { loadGold, renderSummary, score } from '../scripts/lib/score';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -96,6 +96,20 @@ describe('live mode, through the product explainer, with a stand-in provider', (
     ]);
     expect(rows[1]!.claimFlags).toEqual(['claim: release_verdict in summary']);
     expect(records).toHaveLength(4);
+  });
+
+  test('a batch stops at the first call that shouldStop rejects, so a bad key costs one call, not all of them', async () => {
+    const cases = loadFrozenSet(join(tmp, 'live-set'));
+    let calls = 0;
+    const unauthorised: AnalysisProvider = {
+      model: 'stand-in',
+      analyze: async () => { calls += 1; throw new Error('Anthropic API error 401: authentication_error'); },
+    };
+    const rows = await runLive(cases, (save) => createLiveExplainer(unauthorised, save), 3, () => {}, isAuthFailure);
+    expect(calls).toBe(1);
+    expect(rows).toHaveLength(1);
+    expect(isAuthFailure({ error: 'Anthropic API error 529: overloaded' })).toBe(false);
+    expect(isAuthFailure({ error: null })).toBe(false);
   });
 
   test('a provider failure is an error row, not a missing row', async () => {
