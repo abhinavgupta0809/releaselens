@@ -59,3 +59,4 @@ EV-02 was built on branch `feat/ev-02-claim-lint`. No model prompt text changed:
 
 EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed and no live model calls were made; the only model output used is saved output, replayed.
 6. "do it" (approving the 12-call live batch and the PR). The batch was refused by the API (invalid key); no model output was produced.
+7. "done" (after replacing the API key). The approved 12-call batch was rerun; results are in `eval/results/2026-11-24-live-dev-v1/`.

@@ -25,13 +25,13 @@ Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2
 - **First live batch (approved by Abhinav): not completed.** `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3 --yes` → all 12 calls refused with `401 authentication_error: invalid x-api-key` (for example `req_011ChMnP4cXpH9tPxSeV4Kwq`), 83 ms p50. Estimated spend unchanged at $0.0114. The harness used the `.env` key: no shell-level key was set, and the key has no quotes or whitespace. `.env` was last changed 2026-10-20, when live calls worked, so the key is likely revoked or expired. That is unconfirmed; the Anthropic Console would show it. The output was moved out of `eval/results/`, because a 0/12 there would read as model unavailability.
 - Fix from that run: live batches now stop at the first authentication or permission refusal (`isAuthFailure`, test added), so a bad key costs one refused call instead of every call in the batch. `pnpm test` → 285 passed.
 
-Blocked: the live batch needs a valid `ANTHROPIC_API_KEY` in `.env` (Abhinav). Then rerun the command above.
+- **Live batch rerun after Abhinav replaced the key** (same command, `eval/results/2026-11-24-live-dev-v1/`): 12 calls on `claude-haiku-5-5`, `finding-analysis/v2`. M1 8/12, M2 8/12, M3 2/12, M4 8/8, M5 8/8, M6 8/8, M7 4/4, M8 n/a, M9 p50 10226 ms / p95 13186 ms. By profile, M2: standard 3/3, keyboard 4/6, reflow320 1/3. Estimated cost $0.0221; the ledger went from $0.0114 to $0.0335, consistent. The 4 rejections: 2 cited observation IDs with the `obs:` prefix dropped (correct rejections), and 2 claim-linter flags that on the author's first reading are false positives ("…for screen readers are not established"; "unknown whether … hidden by CSS"). Details are in that summary. The linter rules weren't changed after seeing them.
 
 Known limitations: every gold label is a one-author draft. Every case so far is a blocker, so M4/M5 can't tell a discerning model from an always-"blocker" one. M8 has no cases (EV-04). Replay error rows can't say why a saved call failed (`recorded_error`): records store the message, not a kind. Live mode is tested with a stand-in provider only, and has never made a real call.
 
 Evidence paths or run IDs: `eval/cases/dev-v1/`, `eval/results/2026-11-24-replay-recorded/`; source runs in local `.eval-data/runs/` (gitignored).
 
-Next smallest task: once a valid key is in `.env`, rerun the approved live batch (12 Haiku calls, about $0.03 estimated). Independent of the key: EV-03.
+Next smallest task: decide on the two linter false positives (widen the assistive-tech disclaimer verbs; decide whether listing a possible code cause as unknown in `uncertainties` is allowed), and on making observation IDs harder to mis-copy. Then EV-03.
 
 ---
 
