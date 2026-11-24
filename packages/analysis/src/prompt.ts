@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { CAPTURE_LIMITATIONS } from './capture-limitations';
 import type { EvidenceBundle } from './evidence';
 
-export const PROMPT_VERSION = 'finding-analysis/v3';
+export const PROMPT_VERSION = 'finding-analysis/v4';
 const PROMPT_DIR = resolve(import.meta.dirname, '../../../prompts', PROMPT_VERSION);
 
 
@@ -22,6 +22,8 @@ export type RenderedPrompt = {
 };
 
 /**
+ * v4 = v3 plus the output limits stated in the prompt (the schema enforced them,
+ * the prompt never said them; 2 of 12 v3 outputs had 7 observations).
  * v3 lists evidence by short label (O1… observations, S1… screenshots).
  * Long IDs like `obs:att_…:submit` were mis-copied by the model in the
  * first live batch (eval/results/2026-11-24-live-dev-v1).

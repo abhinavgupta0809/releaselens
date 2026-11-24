@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-03-reflow320-submit",
+  "runId": "run_mwuowbh1_87f01c",
+  "findingId": "fnd_e1f91eae-efc2-4ad2-9f83-c727866e648f",
+  "task": "Buy one item using the prepared test account",
+  "bundleSha256": "10ca07cf546568a8cf9d632448074df5f3fc13d64fcb44afc13071153fd28e95",
+  "imageSha256": {
+    "art_dac1b542-fb29-46c4-9815-cdb976237cdc": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+    "art_8170ca50-5353-4cd8-9a5f-65f05036e5af": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+    "art_54ce5d4c-8e1f-4bad-a286-be9daacc02ed": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+    "art_232841aa-c10d-4274-997c-4d6a7f669185": "4e7958b9bc5bae717f0ee7ac208ebfc9442e94ff60da7459ca1b933ac87a82e3"
+  },
+  "frozenAt": "2026-11-24T13:29:28.712Z"
+}

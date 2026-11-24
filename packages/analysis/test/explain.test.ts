@@ -27,7 +27,7 @@ describe('live explainer', () => {
   test('valid grounded response → live_ai, complete, model recorded', async () => {
     const { saved, save, input } = harness();
     const e = await createLiveExplainer(fakeProvider(async () => response([analysis()])), save)(input);
-    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v3', summary: analysis().summary });
+    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v4', summary: analysis().summary });
     expect(e.analysis).toEqual(analysis());
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatchObject({ runId: 'run_test', findingId: 'fnd_test' });
@@ -120,8 +120,8 @@ describe('createExplainerFromEnv', () => {
 describe('renderPrompt', () => {
   test('uses the versioned prompt files and fills every placeholder', () => {
     const { system, user, promptVersion, aliases } = renderPrompt(bundle, 'abc123');
-    expect(promptVersion).toBe('finding-analysis/v3');
-    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v3/system.txt'), 'utf8'));
+    expect(promptVersion).toBe('finding-analysis/v4');
+    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v4/system.txt'), 'utf8'));
     expect(user).not.toMatch(/{{/);
     expect(user).toContain('FLOW VERSION: abc123');
     expect(user).toContain('CODE CONTEXT: none');
@@ -133,10 +133,27 @@ describe('renderPrompt', () => {
     expect(new Set(Object.values(aliases))).toEqual(new Set(bundle.items.map((i) => i.id)));
   });
 
-  test('v3 keeps the no-diff rule and asks for labels exactly as written', () => {
+  test('v4 keeps the no-diff rule and the labels, and states the schema limits', () => {
     const { system } = renderPrompt(bundle, 'abc123');
     expect(system).toContain('If CODE CONTEXT is none, set suggestedCause to null.');
     expect(system).toMatch(/short labels in square brackets/);
+    expect(system).toMatch(/at most 6 observations, 4 uncertainties and 4 next\s+checks/);
+  });
+
+  test('the limits stated in v4 match the output schema', async () => {
+    const { FindingAnalysisSchema } = await import('@releaselens/contracts');
+    const ok = (over: Parameters<typeof analysis>[0]) => FindingAnalysisSchema.safeParse(analysis(over)).success;
+    const obs = (n: number) => Array.from({ length: n }, () => ({ text: 'x', evidenceIds: [IDS.candSubmit] }));
+    const texts = (n: number) => Array.from({ length: n }, () => 'x');
+    expect([ok({ observations: obs(6) }), ok({ observations: obs(7) })]).toEqual([true, false]);
+    expect([ok({ uncertainties: texts(4) }), ok({ uncertainties: texts(5) })]).toEqual([true, false]);
+    expect([ok({ nextChecks: texts(4) }), ok({ nextChecks: texts(5) })]).toEqual([true, false]);
+    expect([ok({ title: 'x'.repeat(120) }), ok({ title: 'x'.repeat(121) })]).toEqual([true, false]);
+    expect([ok({ summary: 'x'.repeat(500) }), ok({ summary: 'x'.repeat(501) })]).toEqual([true, false]);
+  });
+
+  test('v3 prompt files are kept unchanged for earlier records', () => {
+    expect(readFileSync(resolve(root, 'prompts/finding-analysis/v3/system.txt'), 'utf8')).not.toMatch(/at most 6 observations/);
   });
 
   test('v2 prompt files are kept unchanged for earlier records', () => {
