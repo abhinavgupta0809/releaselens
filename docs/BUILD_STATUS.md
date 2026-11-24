@@ -17,11 +17,13 @@ Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2
 - `pnpm typecheck` → clean. `pnpm test` → 293 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed.
 - No live model calls.
 
-Known limitations: the label change is untested against the real model until a v3 live batch runs. The linter fixes were tuned on the same development cases they are scored on.
+- **v3 live batch (approved by Abhinav)** `pnpm eval:run --mode live --set eval/cases/dev-v1 --repeats 3 --yes` → `eval/results/2026-11-24-live-dev-v1-v3/`: M1 10/12, M2 10/12, M3 0/12, M4 10/10, M5 10/10, M6 10/10, M7 4/4, p50 5420 ms / p95 11552 ms, estimated $0.0177 (ledger $0.0335 → about $0.051). **0 cited IDs outside the bundle**, against 2 in v2. 2 new schema rejections: 7 observations where the schema allows 6. The prompt never states that limit, and the API did not enforce it.
+
+Known limitations: the linter fixes were tuned on the same development cases they are scored on. Twelve calls can't separate a v3 effect from chance. For the keyboard cases, v2 and v3 differ in evidence (Tab stops) as well as prompt.
 
 Evidence paths or run IDs: `eval/results/2026-11-24-live-dev-v1-rescored/`.
 
-Next smallest task: a v3 live batch on dev-v1 (12 Haiku calls, about $0.02 estimated), which needs Abhinav's approval, compared with the v2 batch. Independent of that: handoff task 2 (pointer cancellation, SC 2.5.2).
+Next smallest task: state the observation limit (at most 6) in the prompt as v4. That needs a decision; one sentence. Then pointer cancellation as a failed check (Abhinav chose this over evidence only).
 
 ---
 

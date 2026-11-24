@@ -63,3 +63,4 @@ EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed an
 8. "do it and continue working" (approving: widen the assistive-tech disclaimer, allow unknown-framed causes in uncertainties, make evidence IDs harder to mis-copy).
 
 **Model prompt changed:** `prompts/finding-analysis/v3/` = v2 plus four lines: evidence IDs are short bracketed labels to cite exactly, and keyboard observations list each Tab stop's role and name as the browser exposes them, not what a screen reader announced (none was run). The capture-limits text adds the Tab-stop sentence and says "full accessibility tree". The assistant wrote v3; v1 and v2 are unchanged.
+9. Answers to two questions: pointer cancellation reports a failed check (not evidence only); run the v3 live batch (results in `eval/results/2026-11-24-live-dev-v1-v3/`).
