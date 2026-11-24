@@ -19,6 +19,49 @@ export const TargetFactsSchema = z.object({
 });
 export type TargetFacts = z.infer<typeof TargetFactsSchema>;
 
+// Where focus was after one key press (decision 0007). Role and name are
+// Playwright's accessibility-tree reading of the focused element; they say
+// what an assistive technology would be told, not that one was used.
+export const FocusStopSchema = z.object({
+  key: z.enum(['Tab', 'Shift+Tab']),
+  role: z.string().nullable(),
+  name: z.string().nullable(),
+  // false when no element held focus (the document body, or focus left the page between tab cycles).
+  hasFocus: z.boolean(),
+  isTarget: z.boolean(),
+});
+export type FocusStop = z.infer<typeof FocusStopSchema>;
+
+export const KeyboardEvidenceSchema = z.object({
+  // The executor currently traverses forward only (tab order wraps); 'backward' is reserved for Shift+Tab traversal.
+  direction: z.enum(['forward', 'backward']),
+  maxPresses: z.number().int(),
+  // Every focus stop in order, including the target when it was reached.
+  focusSequence: z.array(FocusStopSchema),
+  reachedTarget: z.boolean(),
+  // Why traversal stopped: the target held focus, focus cycled back to its first stop, or the press budget ran out.
+  stoppedBy: z.enum(['reached', 'cycle', 'budget']),
+  activationKey: z.enum(['Enter', 'Space']).nullable(),
+  // What the page did after the activation key, observed read-only. null when no key was pressed.
+  // content_change: the page's accessibility tree changed; state_change: a checkbox's checked state changed.
+  activationEffect: z.enum(['navigation', 'content_change', 'state_change', 'none']).nullable(),
+});
+export type KeyboardEvidence = z.infer<typeof KeyboardEvidenceSchema>;
+
+// WCAG 2.2 SC 2.5.8 Target Size (Minimum) measurement. Evidence only: it never fails a step.
+export const TargetSizeSchema = z.object({
+  width: z.number(),
+  height: z.number(),
+  minimumCssPx: z.literal(24),
+  belowMinimum: z.boolean(),
+  // Spacing exception: an undersized target passes if a 24 px circle centred on it intersects
+  // no other target and no other undersized target's circle. null when the target is not undersized.
+  spacing: z.enum(['clear', 'overlaps']).nullable(),
+  // The inline, user-agent, equivalent and essential exceptions need human judgement; never evaluated here.
+  exceptionsNotEvaluated: z.array(z.enum(['inline', 'user_agent_control', 'equivalent', 'essential'])),
+});
+export type TargetSize = z.infer<typeof TargetSizeSchema>;
+
 export const StepObservationSchema = z.object({
   stepId: z.string(),
   stepType: z.string(),
@@ -29,6 +72,10 @@ export const StepObservationSchema = z.object({
   failure: z.object({ reason: FailureReasonSchema, message: z.string() }).nullable(),
   targetFacts: TargetFactsSchema.nullable(),
   artifactIds: z.array(z.string()),
+  // Absent on manifests written before decision 0007 and on steps the keyboard profile did not traverse.
+  keyboard: KeyboardEvidenceSchema.optional(),
+  // Absent on manifests written before decision 0007 and on steps without an acted-on target.
+  targetSize: TargetSizeSchema.optional(),
 });
 export type StepObservation = z.infer<typeof StepObservationSchema>;
 
@@ -122,7 +169,7 @@ export type Finding = z.infer<typeof FindingSchema>;
 const RequestedProfilesSchema = z
   .array(ProfileIdSchema)
   .min(1)
-  .max(3)
+  .max(4)
   .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' });
 
 export const CreateDemoRunInputSchema = z.strictObject({

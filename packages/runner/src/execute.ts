@@ -1,10 +1,11 @@
 import type {
-  CaptureStage, ExecutionStatus, FailureReason, Flow, ProfileMeasurement, Step, StepObservation, Target,
+  CaptureStage, ExecutionStatus, FailureReason, Flow, ProfileId, ProfileMeasurement, Step, StepObservation, Target,
   TargetFacts, TaskOutcome,
 } from '@releaselens/contracts';
-import type { Browser, BrowserContext, Page } from 'playwright';
+import type { Browser, BrowserContext, Locator, Page } from 'playwright';
 import { isAllowedRequest, originOf } from './egress';
 import { pngSize } from './png';
+import { activationKeyFor, MAX_TAB_PRESSES, pressAndObserve, roleOf, traverseTo } from './keyboard';
 import { PROFILES } from './profiles';
 import { classifyTargetFailure, collectFacts, describeTarget, locatorFor } from './targets';
 
@@ -12,7 +13,8 @@ export type ExecuteOptions = {
   browser: Browser;
   flow: Flow;
   values: Record<string, string>;
-  profileId: 'standard' | 'reflow320';
+  /** zoom400 is never executed (unsupported until native zoom is integrated). */
+  profileId: Exclude<ProfileId, 'zoom400'>;
   origin: string;
   /** Extra origins this side's page may load from; everything else is aborted. */
   alsoAllow?: string[];
@@ -48,6 +50,11 @@ const RESULT_FOR: Record<FailureReason, { status: ExecutionStatus; outcome: Task
   navigation_error: { status: 'infrastructure_error', outcome: 'inconclusive' },
   browser_error: { status: 'infrastructure_error', outcome: 'inconclusive' },
   cancelled: { status: 'cancelled', outcome: 'inconclusive' },
+  // Keyboard observations about the app: a user relying on the keyboard is blocked.
+  not_keyboard_reachable: { status: 'finished', outcome: 'blocked' },
+  not_keyboard_activatable: { status: 'finished', outcome: 'blocked' },
+  // The flow asked for something the keyboard profile has no defined semantics for.
+  unsupported_action: { status: 'unsupported', outcome: 'inconclusive' },
 };
 
 class StepFailure extends Error {
@@ -141,7 +148,7 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
       obs.startedAt = new Date(started).toISOString();
       try {
         if (started > deadline) throw new StepFailure('browser_error', `Execution time budget of ${t.executionMs} ms exceeded.`);
-        await runStep(page, step, obs, capture, opts.values, opts.origin, t);
+        await runStep(page, step, obs, capture, opts.values, opts.origin, t, PROFILES[opts.profileId].input);
         obs.status = 'passed';
         const png = await capture(obs, 'after');
         if (!measurements && step.type === 'navigate' && png) measurements = await measure(page, png, opts.browser);
@@ -151,8 +158,8 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
           : err instanceof StepFailure ? err : new StepFailure('browser_error', firstLine(err));
         obs.failure = { reason: failure.reason, message: failure.message };
         obs.targetFacts = failure.facts;
-        if (failure.reason === 'cancelled') {
-          obs.status = 'not_executed';
+        if (failure.reason === 'cancelled' || failure.reason === 'unsupported_action') {
+          obs.status = 'not_executed'; // An unexecuted step is never a passed step.
         } else {
           obs.status = 'failed';
           await capture(obs, 'failure');
@@ -189,6 +196,7 @@ async function runStep(
   values: Record<string, string>,
   origin: string,
   t: typeof DEFAULT_TIMEOUTS,
+  input: 'pointer' | 'keyboard',
 ): Promise<void> {
   // Act like a user: wait for the control to be visible, then act on it.
   // No force, no programmatic focus, no healing of locators.
@@ -203,6 +211,40 @@ async function runStep(
       const reason = classifyTargetFailure(facts, 'action');
       throw new StepFailure(reason, targetMessage(reason, target, facts, t.actionMs), facts);
     }
+  };
+
+  // Keyboard profile: wait (read-only) until exactly one visible, enabled target
+  // exists, then reach it with Tab/Shift+Tab only. Never focus() or click().
+  const reachByKeyboard = async (target: Target, act: (text: string) => Promise<string | null>) => {
+    const loc = locatorFor(page, target);
+    let facts: TargetFacts | null = null;
+    try {
+      await loc.waitFor({ state: 'visible' });
+      if (!(await waitEnabled(loc, t.actionMs))) {
+        facts = await collectFacts(page, target);
+        throw new StepFailure('target_disabled', targetMessage('target_disabled', target, facts, t.actionMs), facts);
+      }
+    } catch (err) {
+      if (err instanceof StepFailure || page.isClosed()) throw err;
+      facts = await collectFacts(page, target).catch(() => null);
+      if (!facts) throw new StepFailure('browser_error', firstLine(err));
+      const reason = classifyTargetFailure(facts, 'action');
+      throw new StepFailure(reason, targetMessage(reason, target, facts, t.actionMs), facts);
+    }
+    const what = describeTarget(target);
+    const unsupported = await act('check');
+    if (unsupported) throw new StepFailure('unsupported_action', unsupported);
+    const evidence = await traverseTo(page, loc, MAX_TAB_PRESSES);
+    obs.keyboard = evidence;
+    if (!evidence.reachedTarget) {
+      facts = await collectFacts(page, target).catch(() => null);
+      const how = evidence.stoppedBy === 'cycle'
+        ? `focus returned to its first stop after ${evidence.focusSequence.length} presses, so the whole tab order was seen`
+        : `the ${evidence.maxPresses}-press budget ran out`;
+      throw new StepFailure('not_keyboard_reachable', `Found 1 visible, enabled ${what}, but it never received focus from ${evidence.direction === 'forward' ? 'Tab' : 'Shift+Tab'}; ${how}.`, facts);
+    }
+    const problem = await act('perform');
+    if (problem) throw new StepFailure('not_keyboard_activatable', problem, await collectFacts(page, target).catch(() => null));
   };
 
   switch (step.type) {
@@ -220,7 +262,24 @@ async function runStep(
     }
     case 'activate': {
       await capture(obs, 'before');
-      await actOn(step.target, () => locatorFor(page, step.target).click());
+      if (input === 'keyboard') {
+        const loc = locatorFor(page, step.target);
+        let key: ReturnType<typeof activationKeyFor> = null;
+        await reachByKeyboard(step.target, async (phase) => {
+          if (phase === 'check') {
+            const role = await roleOf(page, step.target, loc);
+            key = activationKeyFor(role);
+            return key ? null : `The keyboard profile has no activation key for ${role ? `role "${role}"` : 'an element without a role'} (${describeTarget(step.target)}); the step was not run and no pointer fallback was used.`;
+          }
+          const effect = await pressAndObserve(page, loc, key!, t.actionMs);
+          obs.keyboard = { ...obs.keyboard!, activationKey: key, activationEffect: effect };
+          return effect === 'none'
+            ? `${describeTarget(step.target)} held focus, but pressing ${key} caused no navigation, DOM change or state change within ${t.actionMs} ms.`
+            : null;
+        });
+      } else {
+        await actOn(step.target, () => locatorFor(page, step.target).click());
+      }
       await page.waitForLoadState('load');
       if (page.url().startsWith('chrome-error://')) {
         throw new StepFailure('navigation_error', 'The page failed to load after this action.');
@@ -231,6 +290,14 @@ async function runStep(
       const key = step.valueRef.slice('fixture.'.length);
       const value = values[key];
       if (value === undefined) throw new StepFailure('browser_error', `Fixture value ${step.valueRef} is not defined.`);
+      if (input === 'keyboard') {
+        // Reach the field by Tab, then type into whatever holds focus: the active element was just verified.
+        await reachByKeyboard(step.target, async (phase) => {
+          if (phase === 'perform') await page.keyboard.type(value);
+          return null;
+        });
+        return;
+      }
       await actOn(step.target, async () => {
         const field = locatorFor(page, step.target);
         await field.click();
@@ -250,6 +317,16 @@ async function runStep(
       }
       return;
     }
+  }
+}
+
+// Read-only: poll until the control is enabled, as a pointer user would wait for it.
+async function waitEnabled(loc: Locator, ms: number): Promise<boolean> {
+  const until = Date.now() + ms;
+  for (;;) {
+    if (await loc.isEnabled({ timeout: 1_000 }).catch(() => false)) return true;
+    if (Date.now() >= until) return false;
+    await new Promise((r) => setTimeout(r, 100));
   }
 }
 

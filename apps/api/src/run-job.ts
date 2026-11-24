@@ -128,7 +128,7 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
           browser,
           flow,
           values: target.values,
-          profileId: pair.profileId as 'standard' | 'reflow320',
+          profileId: pair.profileId as Exclude<ProfileId, 'zoom400'>,
           origin,
           alsoAllow,
           session,
