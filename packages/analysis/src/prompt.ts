@@ -1,13 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { CAPTURE_LIMITATIONS } from './capture-limitations';
 import type { EvidenceBundle } from './evidence';
 
 export const PROMPT_VERSION = 'finding-analysis/v2';
 const PROMPT_DIR = resolve(import.meta.dirname, '../../../prompts', PROMPT_VERSION);
 
-const CAPTURE_LIMITATIONS =
-  'Viewport screenshots and recorded step results only. No DOM snapshot, accessibility tree, axe results, ' +
-  'console log or Playwright trace is included in this prototype.';
 
 const fill = (template: string, values: Record<string, string>) =>
   template.replace(/{{(\w+)}}/g, (_, key: string) => {

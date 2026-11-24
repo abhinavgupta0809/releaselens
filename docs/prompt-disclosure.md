@@ -50,3 +50,7 @@ Built with Claude Code (model: Claude Opus 5.5) on branch `feat/seed-keyboard-ac
 1. "\"Read docs/status/handoff-2026-11-24.md and continue.\" Also plan an AI eval and how would we measure them if they are not in the plan already? Look at PR number 3"
 
 The assistant wrote cand-05, its tests, EVALUATION_PLAN §9 and decision 0008. No model prompts changed and no live model calls were made.
+2. "yes open the PR against pm-platform. Don't do anything on the main. All the changes on main should be approved by Tavishi"
+3. "start EV-02 on a new branch"
+
+EV-02 was built on branch `feat/ev-02-claim-lint`. No model prompt text changed: the capture-limits string moved into `capture-limitations.ts` unchanged, so the prompt stays `finding-analysis/v2`. No live model calls were made; the replay re-scored saved output only.

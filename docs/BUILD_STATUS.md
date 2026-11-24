@@ -4,6 +4,28 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, EV-02) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: EV-02 (claim linter in the validator), EVALUATION_PLAN §9, decision 0008. Branch `feat/ev-02-claim-lint` off `feat/seed-keyboard-activatable` (PR #4, into `pm-platform`).
+
+What runs end to end now: everything below, plus live model output is now also checked for claims in its own wording. If an explanation says the release is safe or ready, gives a conformance verdict, claims assistive-technology use, names a code or DOM cause that isn't in the supplied text, or says an unexecuted step passed, it is rejected. The report then shows "AI explanation unavailable" with `claim: <class> in <field>`. That is the existing invalid-output path, and the error never repeats the banned wording. `pnpm eval:replay-validation [dataDir]` re-scores saved real output with the current validator and makes no model calls.
+
+Changed contracts: none in `packages/contracts`. Analysis-internal: `EvidenceItem.status` (optional, set on observations); new `lintClaims` and `ClaimClass` exports; `CAPTURE_LIMITATIONS` moved to `capture-limitations.ts` unchanged, so the prompt is still `finding-analysis/v2`.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- `packages/analysis/test/claim-lint.test.ts` written first: 19 of 31 failed before the linter existed. The 12 that passed were the acceptable-wording cases, which pass trivially without it.
+- First replay of saved real output flagged all 7 Haiku outputs as `code_cause`: a false positive from the model repeating the capture limits. Fixed by counting the capture limits as supplied text, with a regression test using a real Haiku sentence.
+- `pnpm eval:replay-validation` → 7 saved outputs (data/) · passed when saved 5 · pass now 5 · newly rejected 0 · with claim flags 0. `.capture-data` → 2 · 2 · 2 · 0 · 0.
+- `pnpm typecheck` → clean. `pnpm test` → 26 files / 273 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed.
+- No live model calls.
+
+Known limitations: rules work one sentence at a time and miss paraphrases (decision 0008 lists them). The linter's precision is unmeasured. Seven saved outputs on two bug types can't estimate it, so that waits for the human calibration (§9.4). `nextChecks` is exempt from every class except release verdict.
+
+Evidence paths or run IDs: saved model calls under `data/runs/run_mvh*/model-calls/` (local, gitignored).
+
+Next smallest task: EV-01 (frozen bundles → calls → `calls.jsonl` + table), reusing `scripts/replay-validation.ts` for replay mode. Or EV-03 (focus sequence in the bundle, prompt v3).
+
+---
+
 Date / contributor: 2026-11-24 (second session) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: handoff task 1 (seed `not_keyboard_activatable`), part of P1-02; AI evaluation plan (EVALUATION_PLAN §9, decision `0008-ai-evaluation-plan.md`, new tasks EV-01..06). Branch `feat/seed-keyboard-activatable` off `pm-platform`.
 

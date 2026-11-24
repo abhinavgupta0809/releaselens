@@ -6,6 +6,8 @@ export type EvidenceItem = {
   id: string;
   kind: 'observation' | 'screenshot';
   side: Side;
+  /** Set on observations: the recorded step status, so checks need not parse `text`. */
+  status?: StepObservation['status'];
   stepId: string;
   text: string;
 };
@@ -55,7 +57,7 @@ export function buildEvidenceBundle(run: Run, pair: ProfilePair, stepId: string,
   const items: EvidenceItem[] = [];
   const observe = (attempt: ExecutionAttempt, id: string) => {
     const step = attempt.steps.find((s) => s.stepId === id);
-    if (step) items.push({ id: observationId(attempt, id), kind: 'observation', side: attempt.side, stepId: id, text: describeObservation(attempt.side, step) });
+    if (step) items.push({ id: observationId(attempt, id), kind: 'observation', side: attempt.side, status: step.status, stepId: id, text: describeObservation(attempt.side, step) });
   };
 
   observe(candidate, stepId);
