@@ -31,11 +31,16 @@ export function chooseReleasePoint(box: Box, viewport: { width: number; height: 
   return found ? round(found) : null;
 }
 
+const PRESS_WINDOW_MS = 700;
+
 /**
- * Press, slide off, release. The "before" snapshot is taken with the pointer
- * already resting at the release point, so a hover effect on the control
- * (a tooltip that appears and goes again) is not read as the press acting.
- * Returns null when the control has no box or no release point fits.
+ * Press, slide off, release, observed in two phases: press-and-slide (before
+ * release), then the release outside the control. The "before" snapshot is
+ * taken with the pointer already resting at the release point, so a hover
+ * effect on the control (a tooltip that appears and goes again) is not read
+ * as the press acting. An effect that starts more than PRESS_WINDOW_MS after
+ * the press is attributed to the release. Returns null when the control has
+ * no box or no release point fits.
  */
 export async function slideOffProbe(page: Page, target: Locator, windowMs: number): Promise<PointerCancellation | null> {
   await target.scrollIntoViewIfNeeded();
@@ -47,11 +52,17 @@ export async function slideOffProbe(page: Page, target: Locator, windowMs: numbe
   const pressedAt = { x: Math.round((box.x + box.width / 2) * 100) / 100, y: Math.round((box.y + box.height / 2) * 100) / 100 };
 
   await page.mouse.move(releasedAt.x, releasedAt.y);
-  const effect = await observeEffect(page, target, async () => {
+  const onPress = await observeEffect(page, target, async () => {
     await page.mouse.move(pressedAt.x, pressedAt.y, { steps: 4 });
     await page.mouse.down();
     await page.mouse.move(releasedAt.x, releasedAt.y, { steps: 8 });
-    await page.mouse.up();
-  }, { windowMs, watchChecked: true });
-  return { pressedAt, releasedAt, effect };
+  }, { windowMs: Math.min(windowMs, PRESS_WINDOW_MS), watchChecked: true });
+  if (onPress !== 'none') {
+    await page.mouse.up().catch(() => undefined); // release the button; the result is already recorded
+    return { pressedAt, releasedAt, effect: onPress, actedOn: 'press' };
+  }
+  const onRelease = await observeEffect(page, target, () => page.mouse.up(), { windowMs, watchChecked: true });
+  return onRelease === 'none'
+    ? { pressedAt, releasedAt, effect: 'none' }
+    : { pressedAt, releasedAt, effect: onRelease, actedOn: 'release_outside' };
 }

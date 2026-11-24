@@ -17,6 +17,8 @@ Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2
 - `pnpm typecheck` → clean. `pnpm test` → 302 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 11 passed (new: cand-06 standard + slip-off in the UI, plain-English headline, no `/safe/i`).
 - No live model calls.
 
+- Amended the same day: the first PM headline said the button "acted on the press", but the probe observed press, slide and release together and couldn't tell which. The probe now observes the two phases and records `actedOn` (`press` | `release_outside`), and the wording names only that phase. `pnpm test` → 304 passed, `pnpm test:e2e` → 11 passed.
+
 Known limitations: decision 0009 "Not covered": activate steps only, no drag, exceptions not judged, no tremor-user claim. If no release point fits on screen, the step isn't probed; that shows only as a missing `pointerCancellation`, not in the PM view.
 
 Evidence paths or run IDs: test output only.

@@ -293,9 +293,12 @@ async function runStep(
           if (probe) obs.pointerCancellation = probe;
           if (probe && probe.effect !== 'none') {
             const what = probe.effect === 'navigation' ? 'navigated' : probe.effect === 'state_change' ? 'changed its checked state' : 'changed its content';
+            const when = probe.actedOn === 'press'
+              ? `the page ${what} before the button was released`
+              : `the page ${what} when the button was released there`;
             throw new StepFailure(
               'pointer_not_cancellable',
-              `Pressed ${describeTarget(step.target)}, slid the pointer ${SLIDE_OFF_PX} px off it and released there; the page still ${what}, so the press could not be cancelled.`,
+              `Pressed ${describeTarget(step.target)} and slid the pointer ${SLIDE_OFF_PX} px off it; ${when}, so the press could not be cancelled.`,
             );
           }
           // The press was cancelled (or no release point fitted on screen): now a normal click, as in the standard profile.
