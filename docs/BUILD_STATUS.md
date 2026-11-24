@@ -4,6 +4,31 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: handoff task 1 (seed `not_keyboard_activatable`), part of P1-02; AI evaluation plan (EVALUATION_PLAN §9, decision `0008-ai-evaluation-plan.md`, new tasks EV-01..06). Branch `feat/seed-keyboard-activatable` off `pm-platform`.
+
+What runs end to end now: everything in the entry below, plus **Candidate build 05**. "Place order" is a focusable `div role="button"` with a click handler and no key handler. The standard run reports no detected regression. The keyboard run reaches Place order by Tab, presses Enter, and nothing happens, so it records an observed regression at `submit` (`not_keyboard_activatable`, `activationEffect: none`). The report reads: the "Place order" button could be reached with Tab, but pressing Enter did nothing.
+
+Changed contracts: `BuildIdSchema` adds `cand-05` (additive; `schemaVersion` stays 1). Store-internal: `BuildConfig.placeOrderPointerOnly: boolean` becomes `placeOrder: 'button' | 'pointerOnly' | 'focusableNoKeys'` (in `apps/demo-store/src/builds.ts` only; nothing outside the store reads it). `eval/ground-truth/p0-cases.json` adds gold entries for cand-04 and cand-05, which also extends the prompt-leak test.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- New tests written first and seen failing (3 failed: store render, runner keyboard run, API options list), then passing after the change.
+- `pnpm typecheck` → clean.
+- `pnpm test` → 25 files / 241 tests passed (238 before; +1 store, +2 runner).
+- `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed (9 before; +1 cand-05 keyboard activation test, which also checks no `/safe/i` text).
+- No live model calls.
+
+Known limitations:
+- cand-05 is in the R09 bug class, which EVALUATION_PLAN puts in the held-out split. cand-05 doesn't count as held-out. Owner D picks between a separate held-out R09 build and moving R09 to development (decision 0008, open).
+- Found while planning, not fixed: `validateAnalysis` doesn't read free text, so a live summary claiming release safety or screen-reader use would pass (EV-02). The evidence bundle omits the keyboard focus sequence (EV-03).
+- Everything in the entry below still applies.
+
+Evidence paths or run IDs: test output only; no screenshots or recorded runs this session.
+
+Next smallest task: EV-02 (claim linter in the validator, with unit tests per flag class). Then handoff task 2 (pointer cancellation, SC 2.5.2).
+
+---
+
 Date / contributor: 2026-11-24 / Abhinav with Claude Code (Opus 5.5 lead; three Opus coders in parallel worktrees, one Haiku researcher)
 Current phase and task IDs: product direction for the PM: **a product manager without engineering time writes test cases, compares old vs new, and reads in plain English what passed, what failed and why, then makes the release decision.** Built on branch `pm-platform` = `main` + Tavishi's `custom-targets` + three feature branches:
 - `feat/test-cases`: P2-01 (flow editor, immutable versions). Decision `0005-test-case-authoring.md`.

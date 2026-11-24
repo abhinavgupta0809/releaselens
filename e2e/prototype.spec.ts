@@ -61,6 +61,15 @@ test('keyboard-only defect: mouse passes, keyboard fails, and the report says wh
   await expect(page.getByText(/safe/i)).toHaveCount(0);
 });
 
+test('keyboard activation defect: Place order takes focus but Enter does nothing, said in plain English', async ({ page }) => {
+  await startRun(page, 'Candidate build 05', [/Standard pointer/, /Keyboard only/]);
+  const keyboard = page.getByRole('region', { name: /Keyboard only/ });
+  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
+  await expect(page.getByText(/the "Place order" button could be reached with Tab, but pressing Enter did nothing/).first()).toBeVisible();
+  await expect(page.getByText(/safe/i)).toHaveCount(0);
+});
+
 test.describe('your app (custom target, decision 0004)', () => {
   // The demo store stands in for "your app": two URLs and a pasted flow, no fixture control by the API.
   const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');

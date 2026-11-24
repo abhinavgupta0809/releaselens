@@ -39,7 +39,7 @@ export type ProfileId = z.infer<typeof ProfileIdSchema>;
 export const ProfileVerificationSchema = z.enum(['verified', 'emulated_reflow', 'unsupported']);
 export type ProfileVerification = z.infer<typeof ProfileVerificationSchema>;
 
-export const BuildIdSchema = z.enum(['baseline', 'cand-01', 'cand-02', 'cand-03', 'cand-04']);
+export const BuildIdSchema = z.enum(['baseline', 'cand-01', 'cand-02', 'cand-03', 'cand-04', 'cand-05']);
 export type BuildId = z.infer<typeof BuildIdSchema>;
 
 export const CandidateBuildIdSchema = BuildIdSchema.exclude(['baseline']);

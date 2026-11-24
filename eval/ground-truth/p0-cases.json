@@ -1,17 +1,42 @@
 [
   {
     "build": "cand-01",
-    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "no_detected_regression" },
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "reflow320": "no_detected_regression"
+    },
     "description": "Benign control: noninteractive spacing and decorative border changes only"
   },
   {
     "build": "cand-02",
-    "expectedByProfile": { "standard": "observed_regression", "reflow320": "observed_regression" },
+    "expectedByProfile": {
+      "standard": "observed_regression",
+      "reflow320": "observed_regression"
+    },
     "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item"
   },
   {
     "build": "cand-03",
-    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "observed_regression" },
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "reflow320": "observed_regression"
+    },
     "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none"
+  },
+  {
+    "build": "cand-04",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "observed_regression"
+    },
+    "description": "Keyboard regression (R07 class): Place order becomes a div with a button role and a click handler but no tab stop, so Tab never reaches it"
+  },
+  {
+    "build": "cand-05",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "observed_regression"
+    },
+    "description": "Keyboard regression (R09 class): Place order becomes a focusable div with a click handler but no key handler, so Enter does nothing"
   }
 ]

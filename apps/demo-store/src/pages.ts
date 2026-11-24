@@ -77,12 +77,20 @@ export function checkoutPage(build: BuildConfig, session: Session): string {
 </form>`);
 }
 
-// A pointer-only control has a button role and a click handler, but no tab
-// stop and no key handling: a mouse completes the order, the keyboard cannot reach it.
-const placeOrderControl = (build: BuildConfig, disabled: string) =>
-  build.placeOrderPointerOnly
-    ? `<div role="button" class="place-order" onclick="this.closest('form').submit()">Place order</div>`
-    : `<button type="submit" class="place-order"${disabled}>Place order</button>`;
+// Both div variants have a button role and a click handler but no key handling,
+// so a mouse completes the order. pointerOnly has no tab stop (the keyboard
+// cannot reach it); focusableNoKeys has one (Tab reaches it, Enter does nothing).
+const placeOrderControl = (build: BuildConfig, disabled: string) => {
+  const onclick = `onclick="this.closest('form').submit()"`;
+  switch (build.placeOrder) {
+    case 'pointerOnly':
+      return `<div role="button" class="place-order" ${onclick}>Place order</div>`;
+    case 'focusableNoKeys':
+      return `<div role="button" tabindex="0" class="place-order" ${onclick}>Place order</div>`;
+    case 'button':
+      return `<button type="submit" class="place-order"${disabled}>Place order</button>`;
+  }
+};
 
 export function reviewPage(build: BuildConfig, session: Session): string {
   const shipping = session.shipping!;

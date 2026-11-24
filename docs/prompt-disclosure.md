@@ -42,3 +42,11 @@ Built with Claude Code (model: Claude Sonnet 5.5, then Claude Opus 5.5) on branc
 5. "done go ahead, again never commit or push anything"
 
 The assistant proposed the design, wrote the code, tests, the Testsmith flow and these documents, and investigated the live-site results recorded in docs/decisions/0004. No model prompts changed; explanations in the Testsmith runs were deterministic (no API key configured).
+
+## Development prompts (keyboard activation seed and AI evaluation plan, 2026-11-24)
+
+Built with Claude Code (model: Claude Opus 5.5) on branch `feat/seed-keyboard-activatable`, off `pm-platform`. Abhinav's prompt, verbatim:
+
+1. "\"Read docs/status/handoff-2026-11-24.md and continue.\" Also plan an AI eval and how would we measure them if they are not in the plan already? Look at PR number 3"
+
+The assistant wrote cand-05, its tests, EVALUATION_PLAN §9 and decision 0008. No model prompts changed and no live model calls were made.
