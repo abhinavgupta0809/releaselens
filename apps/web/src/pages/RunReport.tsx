@@ -68,6 +68,21 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
     };
   }, [runId]);
 
+  // Evidence links can point into a closed "For engineers" fold; open it so the jump lands on something visible.
+  useEffect(() => {
+    const reveal = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      const fold = target?.closest('details');
+      if (fold && !fold.open) {
+        fold.open = true;
+        target!.scrollIntoView();
+      }
+    };
+    window.addEventListener('hashchange', reveal);
+    return () => window.removeEventListener('hashchange', reveal);
+  }, []);
+
   if (!view) return <p role="status">{error ?? 'Loading run…'}</p>;
   const { run } = view;
   const active = isActive(run);

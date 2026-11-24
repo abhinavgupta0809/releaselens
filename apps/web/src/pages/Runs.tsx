@@ -5,15 +5,23 @@ import { api } from '../api';
 import { CheckTag } from '../components/CheckTag';
 import { candidateLabel, formatTime, isActive, RUN_STATUS_LABEL, runSubject, testCaseName } from '../labels';
 
+function Count({ tone, icon, label, n }: { tone: string; icon: string; label: string; n: number }) {
+  return (
+    <>
+      <span className={`check-tag check-${tone}`}><span className="check-icon" aria-hidden="true">{icon}</span>{label}</span> {n}
+    </>
+  );
+}
+
 /** Pass / fail / inconclusive counts for one run, as text plus icon. */
 function RunCounts({ run }: { run: Run }) {
   const c = countChecks(run.pairs, isActive(run));
   const inconclusive = c.needs_look + c.couldnt_run;
   return (
     <ul className="run-counts" aria-label={`${c.passed} passed, ${c.failedOnNew} failed, ${inconclusive} inconclusive, ${c.not_supported} not supported`}>
-      <li><CheckTag state="passed" /> {c.passed}</li>
-      <li><CheckTag state="new_problem" /> {c.failedOnNew}</li>
-      {inconclusive > 0 && <li><CheckTag state="needs_look" /> {inconclusive}</li>}
+      <li><Count tone="passed" icon="✓" label="Passed" n={c.passed} /></li>
+      <li><Count tone="new_problem" icon="✕" label="Failed" n={c.failedOnNew} /></li>
+      {inconclusive > 0 && <li><Count tone="needs_look" icon="?" label="Inconclusive" n={inconclusive} /></li>}
       {c.not_supported > 0 && <li><CheckTag state="not_supported" /> {c.not_supported}</li>}
       {c.running > 0 && <li><CheckTag state="running" /> {c.running}</li>}
     </ul>
