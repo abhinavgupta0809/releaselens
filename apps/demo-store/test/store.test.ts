@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { describe, expect, test } from 'vitest';
 import { buildStoreServer, storeListenOptions } from '../src/server';
 
-type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03';
+type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03' | 'cand-04';
 
 const cookieFrom = (res: { headers: Record<string, unknown> }): string => {
   const raw = res.headers['set-cookie'];
@@ -75,6 +75,15 @@ describe('demo store', () => {
   test('cand-03 hides Place order only under max-width 480px', async () => {
     expect(await reviewPage('cand-03')).toMatch(/@media \(max-width: 480px\)\s*{\s*\.place-order\s*{\s*display:\s*none/);
     expect(await reviewPage('baseline')).not.toContain('max-width: 480px');
+  });
+
+  test('cand-04 renders Place order as a pointer-only control: button role, no tab stop, no key handler', async () => {
+    const page = await reviewPage('cand-04');
+    const control = /<div role="button"[^>]*>Place order<\/div>/.exec(page)?.[0] ?? '';
+    expect(control).toContain('onclick=');
+    expect(control).not.toMatch(/tabindex|onkey/i);
+    expect(page).not.toMatch(/<button[^>]*>Place order/);
+    expect(await reviewPage('baseline')).toMatch(/<button type="submit" class="place-order">Place order<\/button>/);
   });
 
   test('cand-01 differs from baseline only inside <style>', async () => {

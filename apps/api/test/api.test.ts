@@ -86,6 +86,7 @@ describe('HTTP API', () => {
       { id: 'cand-01', label: 'Candidate build 01' },
       { id: 'cand-02', label: 'Candidate build 02' },
       { id: 'cand-03', label: 'Candidate build 03' },
+      { id: 'cand-04', label: 'Candidate build 04' },
     ]);
     expect(body.profiles.find((p: { id: string }) => p.id === 'zoom400').verification).toBe('unsupported');
   });

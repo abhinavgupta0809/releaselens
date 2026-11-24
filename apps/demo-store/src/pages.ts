@@ -77,6 +77,13 @@ export function checkoutPage(build: BuildConfig, session: Session): string {
 </form>`);
 }
 
+// A pointer-only control has a button role and a click handler, but no tab
+// stop and no key handling: a mouse completes the order, the keyboard cannot reach it.
+const placeOrderControl = (build: BuildConfig, disabled: string) =>
+  build.placeOrderPointerOnly
+    ? `<div role="button" class="place-order" onclick="this.closest('form').submit()">Place order</div>`
+    : `<button type="submit" class="place-order"${disabled}>Place order</button>`;
+
 export function reviewPage(build: BuildConfig, session: Session): string {
   const shipping = session.shipping!;
   const disabled = build.disablePlaceOrderWithItems && session.cart.size > 0 ? ' disabled' : '';
@@ -85,7 +92,7 @@ export function reviewPage(build: BuildConfig, session: Session): string {
 ${linesHtml(session)}
 <p>Ship to: ${escapeHtml(shipping.fullName)}, ${escapeHtml(shipping.address)}</p>
 </section>
-<form method="post" action="/orders"><button type="submit" class="place-order"${disabled}>Place order</button></form>`);
+<form method="post" action="/orders">${placeOrderControl(build, disabled)}</form>`);
 }
 
 export function confirmationPage(build: BuildConfig, session: Session): string {

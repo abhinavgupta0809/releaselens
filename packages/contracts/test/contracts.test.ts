@@ -86,6 +86,28 @@ describe('custom targets (decision 0004)', () => {
       expect('candidateBuild' in run.request && run.request.candidateBuild).toMatch(/^cand-0\d$/);
     }
   });
+
+  test('manifests written before the keyboard profile parse unchanged; new keyboard evidence parses too (decision 0007)', () => {
+    const old = readJson('fixtures/recorded-runs/run_mvhcpcp5_78a9ee/manifest.json') as {
+      pairs: { baseline: { steps: Record<string, unknown>[] } | null }[];
+    };
+    const parsed = RunSchema.parse(old);
+    const steps = parsed.pairs.flatMap((p) => p.baseline?.steps ?? []);
+    expect(steps.length).toBeGreaterThan(0);
+    expect(steps.every((s) => s.keyboard === undefined && s.targetSize === undefined)).toBe(true);
+
+    const withKeyboard = structuredClone(old);
+    Object.assign(withKeyboard.pairs[0]!.baseline!.steps[1]!, {
+      keyboard: {
+        direction: 'forward', maxPresses: 40, reachedTarget: false, stoppedBy: 'cycle', activationKey: null, activationEffect: null,
+        focusSequence: [{ key: 'Tab', role: 'link', name: 'Demo Store', hasFocus: true, isTarget: false }],
+      },
+      targetSize: { width: 20, height: 20, minimumCssPx: 24, belowMinimum: true, spacing: 'clear', exceptionsNotEvaluated: ['inline'] },
+      failure: { reason: 'not_keyboard_reachable', message: 'x' },
+    });
+    expect(RunSchema.safeParse(withKeyboard).success).toBe(true);
+    expect(CreateRunInputSchema.safeParse({ candidateBuild: 'cand-04', flowId: 'checkout-v1', profiles: ['standard', 'keyboard', 'reflow320', 'zoom400'] }).success).toBe(true);
+  });
 });
 
 describe('review input', () => {
