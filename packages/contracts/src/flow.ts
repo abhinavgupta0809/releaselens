@@ -2,7 +2,8 @@ import { z } from 'zod';
 
 // Flow DSL (BUILD_PLAN §6.3). Strict objects: unknown keys and unknown step
 // types are rejected so nothing executable can ride along in a flow.
-const AllowedRoleSchema = z.enum(['button', 'link', 'heading', 'textbox', 'checkbox']);
+// alert/status: confirmation and error messages that real apps announce (decision 0004).
+const AllowedRoleSchema = z.enum(['button', 'link', 'heading', 'textbox', 'checkbox', 'alert', 'status']);
 
 export const TargetSchema = z.discriminatedUnion('by', [
   z.strictObject({ by: z.literal('role'), role: AllowedRoleSchema, name: z.string().min(1), exact: z.boolean() }),

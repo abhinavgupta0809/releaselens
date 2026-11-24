@@ -28,6 +28,8 @@ button.secondary { background: var(--surface); color: var(--accent); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 .new-run { display: grid; gap: 12px; max-width: 640px; background: var(--surface); padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
 .new-run select { display: block; margin-top: 4px; padding: 6px; font: inherit; }
+.new-run input[type='url'] { display: block; width: 100%; margin-top: 4px; padding: 6px; font: inherit; box-sizing: border-box; }
+.new-run textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; }
 fieldset { border: 1px solid var(--border); border-radius: 6px; }
 .profile-option, fieldset label { display: block; margin: 4px 0; }
 .run-list li { margin: 4px 0; }

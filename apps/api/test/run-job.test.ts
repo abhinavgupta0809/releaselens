@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { FlowSchema, type CreateRunInput, type Run } from '@releaselens/contracts';
+import { FlowSchema, type CreateDemoRunInput, type Run } from '@releaselens/contracts';
 import { buildStoreServer } from '@releaselens/demo-store';
 import { flowHash } from '@releaselens/runner';
 import { chromium } from 'playwright';
@@ -42,7 +42,7 @@ async function unusedPort(): Promise<number> {
 
 type Overrides = { fixtures?: FixtureClient; candidateOrigin?: string; signal?: AbortSignal; onRepo?: (repo: FileRunRepository, id: string) => void; explain?: Explainer };
 
-async function runToEnd(input: Omit<CreateRunInput, 'flowId'>, o: Overrides = {}): Promise<Run> {
+async function runToEnd(input: Omit<CreateDemoRunInput, 'flowId'>, o: Overrides = {}): Promise<Run> {
   const dir = mkdtempSync(join(tmpdir(), 'rl-job-'));
   const repo = new FileRunRepository(dir);
   const run = await repo.create({
@@ -167,5 +167,72 @@ describe('run job against real stores and Chromium', () => {
     expect(run.status).toBe('cancelled');
     expect(run.pairs[0]!.comparison).toBe('observed_regression');
     expect(run.findings[0]!.explanation).toMatchObject({ provenance: 'unavailable', unavailableReason: 'cancelled' });
+  });
+});
+
+describe('custom target (decision 0004): the demo store used as if it were any app', () => {
+  // Custom runs must never call the demo store's control routes.
+  const noFixtureRoutes: FixtureClient = {
+    health: async () => { throw new Error('fixture route used'); },
+    setBuild: async () => { throw new Error('fixture route used'); },
+    getBuild: async () => { throw new Error('fixture route used'); },
+    createSession: async () => { throw new Error('fixture route used'); },
+  };
+
+  async function runCustom(build: 'cand-01' | 'cand-02', candidateOrigin?: string): Promise<Run> {
+    await candidateStore.inject({ method: 'PUT', url: '/__fixture/build', payload: { build } });
+    const dir = mkdtempSync(join(tmpdir(), 'rl-custom-'));
+    const repo = new FileRunRepository(dir);
+    const run = await repo.create({
+      request: {
+        target: 'custom',
+        baseline: { origin: origins.baseline, alsoAllow: [] },
+        candidate: { origin: candidateOrigin ?? origins.candidate, alsoAllow: [] },
+        flow,
+        profiles: ['standard'],
+        flowHash: flowHash(flow),
+      },
+      pairs: initialPairs(['standard']),
+    });
+    const job = createRunJob({
+      repo,
+      artifacts: new LocalArtifactStore(dir),
+      fixtures: noFixtureRoutes,
+      explain: deterministicExplainer,
+      launchBrowser: () => chromium.launch(),
+      origins: { baseline: 'http://127.0.0.1:9', candidate: 'http://127.0.0.1:9' },
+      flow: { ...flow, steps: [] },
+      values: {},
+      loadValues: (ref) => (ref === flow.fixtureRef ? values : null),
+      timeouts: { actionMs: 2_000, navigationMs: 5_000 },
+    });
+    await job(run.id, new AbortController().signal);
+    return (await repo.get(run.id))!;
+  }
+
+  test('regression found from the run’s own flow and origins, with no fixture session', async () => {
+    const run = await runCustom('cand-02');
+    expect(run.status).toBe('completed');
+    expect(run.pairs[0]!.comparison).toBe('observed_regression');
+    expect(run.findings.map((f) => f.stepId)).toEqual(['submit']);
+    expect(run.pairs[0]!.candidate).toMatchObject({
+      buildId: 'custom', origin: origins.candidate, fixtureSessionId: null, observedBuildBefore: null, observedBuildAfter: null, blockedOrigins: [],
+    });
+    expect(run.pairs[0]!.baseline).toMatchObject({ buildId: 'baseline', origin: origins.baseline, outcome: 'completed' });
+  });
+
+  test('benign candidate: no detected regression', async () => {
+    const run = await runCustom('cand-01');
+    expect(run.pairs[0]!.comparison).toBe('no_detected_regression');
+    expect(run.findings).toEqual([]);
+  });
+
+  test('candidate app down: target_unavailable, inconclusive, no finding', async () => {
+    const run = await runCustom('cand-02', `http://127.0.0.1:${await unusedPort()}`);
+    expect(run.pairs[0]!.candidate).toMatchObject({
+      status: 'infrastructure_error', outcome: 'inconclusive', error: { code: 'target_unavailable' },
+    });
+    expect(run.findings).toEqual([]);
+    expect(run.status).toBe('partial');
   });
 });

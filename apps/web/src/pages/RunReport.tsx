@@ -8,10 +8,12 @@ import { ObservationPanel } from '../components/ObservationPanel';
 import { ReviewPanel } from '../components/ReviewPanel';
 import { StepTimeline } from '../components/StepTimeline';
 import {
-  buildLabel, COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, formatTime, isActive, OUTCOME_LABEL, RUN_STATUS_LABEL, STAGE_LABEL,
+  buildLabel, candidateLabel, COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, formatTime, isActive, OUTCOME_LABEL, RUN_STATUS_LABEL, STAGE_LABEL,
 } from '../labels';
 
 const POLL_MS = 1_000;
+
+const alsoAllowed = (origins: string[]) => (origins.length ? ` (also allowed: ${origins.join(', ')})` : '');
 
 function PairSection({ run, pair, view }: { run: Run; pair: ProfilePair; view: RunView }) {
   const labels = useMemo(() => evidenceLabels(run), [run]);
@@ -29,7 +31,7 @@ function PairSection({ run, pair, view }: { run: Run; pair: ProfilePair; view: R
       ) : (
         <>
           <p className="outcomes">
-            Baseline: <strong>{pair.baseline ? OUTCOME_LABEL[pair.baseline.outcome] : 'Not executed'}</strong> · {buildLabel(run.request.candidateBuild)}:{' '}
+            Baseline: <strong>{pair.baseline ? OUTCOME_LABEL[pair.baseline.outcome] : 'Not executed'}</strong> · {candidateLabel(run)}:{' '}
             <strong>{pair.candidate ? OUTCOME_LABEL[pair.candidate.outcome] : 'Not executed'}</strong>
             {pair.comparison && (
               <> · Comparison: <strong className={`cmp cmp-${pair.comparison}`}>{COMPARISON_LABEL[pair.comparison]}</strong></>
@@ -42,6 +44,12 @@ function PairSection({ run, pair, view }: { run: Run; pair: ProfilePair; view: R
               {pair.candidate.measurements.devicePixelRatio}, {pair.candidate.measurements.browserVersion}.
             </p>
           )}
+          {[pair.baseline, pair.candidate].map((a) => a && (a.blockedOrigins?.length ?? 0) > 0 && (
+            <p key={a.side} className="note">
+              {a.side === 'baseline' ? 'Baseline' : 'Candidate'}: requests to {a.blockedOrigins!.join(', ')} were blocked because the run did
+              not allow them. If the page needs them, the result may reflect the block rather than the app.
+            </p>
+          ))}
           <div className="timelines">
             {pair.baseline && <StepTimeline attempt={pair.baseline} />}
             {pair.candidate && <StepTimeline attempt={pair.candidate} />}
@@ -56,7 +64,9 @@ function PairSection({ run, pair, view }: { run: Run; pair: ProfilePair; view: R
               </div>
             </div>
           ) : (
-            pair.comparison && <EvidencePair run={run} pair={pair} stepId="review-state" />
+            pair.comparison && (
+              <EvidencePair run={run} pair={pair} stepId={run.request.target === 'custom' ? run.request.flow.steps.at(-1)!.id : 'review-state'} />
+            )
           )}
         </>
       )}
@@ -100,9 +110,19 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
       <h1>Comparison report</h1>
       {error && <p className="error" role="alert">Connection problem: {error}. Retrying.</p>}
       <dl className="identity">
-        <dt>Baseline</dt><dd>{buildLabel('baseline')} (local demo store)</dd>
-        <dt>Candidate</dt><dd>{buildLabel(run.request.candidateBuild)} (local demo store)</dd>
-        <dt>Flow</dt><dd>checkout-v1 · version {run.request.flowHash.slice(0, 12)}</dd>
+        {run.request.target === 'custom' ? (
+          <>
+            <dt>Baseline</dt><dd>{run.request.baseline.origin}{alsoAllowed(run.request.baseline.alsoAllow)}</dd>
+            <dt>Candidate</dt><dd>{run.request.candidate.origin}{alsoAllowed(run.request.candidate.alsoAllow)}</dd>
+            <dt>Flow</dt><dd>{run.request.flow.id} · {run.request.flow.task} · version {run.request.flowHash.slice(0, 12)}</dd>
+          </>
+        ) : (
+          <>
+            <dt>Baseline</dt><dd>{buildLabel('baseline')} (local demo store)</dd>
+            <dt>Candidate</dt><dd>{buildLabel(run.request.candidateBuild)} (local demo store)</dd>
+            <dt>Flow</dt><dd>checkout-v1 · version {run.request.flowHash.slice(0, 12)}</dd>
+          </>
+        )}
         <dt>Run</dt><dd>{run.id} · started {formatTime(run.createdAt)}</dd>
         <dt>Status</dt>
         <dd role="status" aria-live="polite">
@@ -113,6 +133,11 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         <button type="button" className="secondary" onClick={() => api.cancelRun(run.id).catch((e: Error) => setError(e.message))}>
           Cancel run
         </button>
+      )}
+      {run.request.target === 'custom' && (
+        <p className="note">
+          Your app: each side starts from a fresh browser with no cookies, but the app’s own data is not reset between runs.
+        </p>
       )}
       <CoverageSummary run={run} />
       {run.pairs.map((pair) => <PairSection key={pair.profileId} run={run} pair={pair} view={view} />)}

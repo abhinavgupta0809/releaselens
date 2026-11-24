@@ -1,12 +1,50 @@
-import type { CandidateBuildId, OptionsView, ProfileId, Run } from '@releaselens/contracts';
-import { useEffect, useState } from 'react';
+import { type CandidateBuildId, type CreateRunInput, type Flow, FlowSchema, type OptionsView, type ProfileId, type Run } from '@releaselens/contracts';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
-import { buildLabel, formatTime, RUN_STATUS_LABEL } from '../labels';
+import { formatTime, RUN_STATUS_LABEL, runSubject } from '../labels';
+
+type Target = 'demo' | 'custom';
+
+// A starting point for "Your app": the step types and target kinds the runner supports.
+const EXAMPLE_FLOW = `{
+  "schemaVersion": 1,
+  "id": "login-v1",
+  "name": "Sign in",
+  "task": "Sign in with the prepared test account",
+  "fixtureRef": "my-app",
+  "steps": [
+    { "id": "open", "type": "navigate", "path": "/login" },
+    { "id": "email", "type": "enterText", "target": { "by": "label", "text": "Email", "exact": true }, "valueRef": "fixture.email" },
+    { "id": "password", "type": "enterText", "target": { "by": "label", "text": "Password", "exact": true }, "valueRef": "fixture.password" },
+    { "id": "submit", "type": "activate", "target": { "by": "role", "role": "button", "name": "Sign in", "exact": true } },
+    { "id": "signed-in", "type": "assertVisible", "target": { "by": "role", "role": "heading", "name": "My account", "exact": true } }
+  ]
+}`;
+
+const lines = (text: string) => text.split('\n').map((l) => l.trim()).filter(Boolean);
+
+function parseFlow(text: string): { flow: Flow | null; problems: string[] } {
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch (e) {
+    return { flow: null, problems: [`Not valid JSON: ${e instanceof Error ? e.message : String(e)}`] };
+  }
+  const parsed = FlowSchema.safeParse(json);
+  if (parsed.success) return { flow: parsed.data, problems: [] };
+  return { flow: null, problems: parsed.error.issues.map((i) => `${i.path.join('.') || 'flow'}: ${i.message}`) };
+}
 
 export function NewComparison({ navigate }: { navigate: (path: string) => void }) {
   const [options, setOptions] = useState<OptionsView | null>(null);
   const [runs, setRuns] = useState<Run[]>([]);
+  const [target, setTarget] = useState<Target>('demo');
   const [build, setBuild] = useState<CandidateBuildId>('cand-02');
+  const [baselineUrl, setBaselineUrl] = useState('');
+  const [candidateUrl, setCandidateUrl] = useState('');
+  const [baselineAlsoAllow, setBaselineAlsoAllow] = useState('');
+  const [candidateAlsoAllow, setCandidateAlsoAllow] = useState('');
+  const [flowText, setFlowText] = useState(EXAMPLE_FLOW);
   const [profiles, setProfiles] = useState<ProfileId[]>(['standard']);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -16,15 +54,30 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
     api.listRuns().then((r) => setRuns(r.runs)).catch(() => undefined);
   }, []);
 
+  const { flow, problems } = useMemo(() => parseFlow(flowText), [flowText]);
+
   const toggle = (id: ProfileId) =>
     setProfiles((current) => (current.includes(id) ? current.filter((p) => p !== id) : [...current, id]));
+
+  const ready = profiles.length > 0 && (target === 'demo' || (flow !== null && baselineUrl.trim() !== '' && candidateUrl.trim() !== ''));
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setSubmitting(true);
     setError(null);
+    const input: CreateRunInput = target === 'demo'
+      ? { candidateBuild: build, flowId: 'checkout-v1', profiles }
+      : {
+        target: 'custom',
+        baselineUrl: baselineUrl.trim(),
+        candidateUrl: candidateUrl.trim(),
+        baselineAlsoAllow: lines(baselineAlsoAllow),
+        candidateAlsoAllow: lines(candidateAlsoAllow),
+        flow: flow!,
+        profiles,
+      };
     try {
-      const { runId } = await api.createRun({ candidateBuild: build, flowId: 'checkout-v1', profiles });
+      const { runId } = await api.createRun(input);
       navigate(`/runs/${runId}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not start the run.');
@@ -32,23 +85,81 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
     }
   };
 
+  const allowedHosts = options?.customTargets.allowedHosts ?? [];
+
   return (
     <>
       <h1>New comparison</h1>
       <p className="lede">
-        Runs the prepared checkout task (“Buy one item using the prepared test account”) in real Chromium against the baseline and a
-        candidate build of the local demo store, then compares what happened.
+        Runs one task in real Chromium against a baseline and a candidate, then compares what happened. Use the local demo store, or
+        point it at two running versions of your own app.
       </p>
       {error && <p className="error" role="alert">{error}</p>}
       {options && (
         <form className="new-run" onSubmit={submit}>
-          <label>
-            Candidate build
-            <select value={build} onChange={(e) => setBuild(e.target.value as CandidateBuildId)}>
-              {options.builds.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
-            </select>
-          </label>
-          <p className="note">Baseline: the baseline build of the demo store. Flow: checkout-v1.</p>
+          <fieldset>
+            <legend>What to test</legend>
+            <label className="profile-option">
+              <input type="radio" name="target" checked={target === 'demo'} onChange={() => setTarget('demo')} />
+              Demo store (prepared checkout task)
+            </label>
+            <label className="profile-option">
+              <input type="radio" name="target" checked={target === 'custom'} onChange={() => setTarget('custom')} />
+              Your app (two URLs and a flow)
+            </label>
+          </fieldset>
+
+          {target === 'demo' ? (
+            <>
+              <label>
+                Candidate build
+                <select value={build} onChange={(e) => setBuild(e.target.value as CandidateBuildId)}>
+                  {options.builds.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+                </select>
+              </label>
+              <p className="note">Baseline: the baseline build of the demo store. Flow: checkout-v1.</p>
+            </>
+          ) : (
+            <>
+              <label>
+                Baseline URL (the version that works)
+                <input type="url" value={baselineUrl} onChange={(e) => setBaselineUrl(e.target.value)} placeholder="http://localhost:5000" required />
+              </label>
+              <label>
+                Candidate URL (the version to check)
+                <input type="url" value={candidateUrl} onChange={(e) => setCandidateUrl(e.target.value)} placeholder="http://localhost:5001" required />
+              </label>
+              <p className="note">
+                Origin only, no path. Allowed: localhost{allowedHosts.length > 0 ? `, ${allowedHosts.join(', ')}` : ''}.
+                {allowedHosts.length === 0 && ' Public hosts need RL_ALLOWED_TARGET_HOSTS in the API’s environment.'} Only test apps you own
+                or are permitted to automate; the runner really submits forms.
+              </p>
+              <details>
+                <summary>Other origins the pages may load from (for example an API host)</summary>
+                <label className="note-field">
+                  Baseline also allows (one origin per line)
+                  <textarea rows={2} value={baselineAlsoAllow} onChange={(e) => setBaselineAlsoAllow(e.target.value)} placeholder="https://api.example.com" />
+                </label>
+                <label className="note-field">
+                  Candidate also allows (one origin per line)
+                  <textarea rows={2} value={candidateAlsoAllow} onChange={(e) => setCandidateAlsoAllow(e.target.value)} placeholder="https://api-staging.example.com" />
+                </label>
+              </details>
+              <label className="note-field">
+                Flow (JSON)
+                <textarea className="code" rows={14} spellCheck={false} value={flowText} onChange={(e) => setFlowText(e.target.value)} />
+              </label>
+              {problems.length > 0 ? (
+                <ul className="error" aria-label="Flow problems">{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+              ) : (
+                <p className="note">
+                  Flow “{flow!.name}”: {flow!.steps.length} steps. Typed values are read on the API machine from
+                  fixtures/data/{flow!.fixtureRef}.local.json; they are never stored with the run or sent to the model.
+                </p>
+              )}
+            </>
+          )}
+
           <fieldset>
             <legend>Profiles to execute</legend>
             {options.profiles.map((p) => (
@@ -59,7 +170,7 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
               </label>
             ))}
           </fieldset>
-          <button type="submit" disabled={profiles.length === 0 || submitting}>{submitting ? 'Starting…' : 'Run comparison'}</button>
+          <button type="submit" disabled={!ready || submitting}>{submitting ? 'Starting…' : 'Run comparison'}</button>
         </form>
       )}
 
@@ -71,7 +182,7 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
           {runs.map((r) => (
             <li key={r.id}>
               <a href={`/runs/${r.id}`} onClick={(e) => { e.preventDefault(); navigate(`/runs/${r.id}`); }}>
-                {buildLabel(r.request.candidateBuild)} · {r.request.profiles.join(', ')}
+                {runSubject(r)} · {r.request.profiles.join(', ')}
               </a>{' '}
               · {RUN_STATUS_LABEL[r.status]} · {r.findings.length} finding{r.findings.length === 1 ? '' : 's'} · {formatTime(r.createdAt)}
               {r.source === 'recorded' && <span className="tag">recorded</span>}

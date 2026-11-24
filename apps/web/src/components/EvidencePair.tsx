@@ -1,6 +1,6 @@
 import type { ArtifactRef, ExecutionAttempt, ProfilePair, Run } from '@releaselens/contracts';
 import { artifactUrl } from '../api';
-import { buildLabel, STAGE_CAPTION } from '../labels';
+import { buildLabel, candidateLabel, STAGE_CAPTION } from '../labels';
 
 type Shot = { ref: ArtifactRef; caption: string };
 
@@ -65,7 +65,7 @@ export function EvidencePair({ run, pair, stepId }: { run: Run; pair: ProfilePai
           {baselineShots.map((s) => <Figure key={s.ref.id} shot={s} label="Baseline" />)}
         </div>
         <div>
-          <h5>{buildLabel(run.request.candidateBuild)}</h5>
+          <h5>{candidateLabel(run)}</h5>
           {candidateShots.map((s) => <Figure key={s.ref.id} shot={s} label="Candidate" />)}
         </div>
       </div>

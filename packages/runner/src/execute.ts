@@ -3,7 +3,7 @@ import type {
   TargetFacts, TaskOutcome,
 } from '@releaselens/contracts';
 import type { Browser, BrowserContext, Page } from 'playwright';
-import { isAllowedRequest } from './egress';
+import { isAllowedRequest, originOf } from './egress';
 import { pngSize } from './png';
 import { PROFILES } from './profiles';
 import { classifyTargetFailure, collectFacts, describeTarget, locatorFor } from './targets';
@@ -14,7 +14,10 @@ export type ExecuteOptions = {
   values: Record<string, string>;
   profileId: 'standard' | 'reflow320';
   origin: string;
-  session: { cookieName: string; sessionId: string };
+  /** Extra origins this side's page may load from; everything else is aborted. */
+  alsoAllow?: string[];
+  /** Demo-store fixture session. Custom targets start from a fresh, empty context instead. */
+  session: { cookieName: string; sessionId: string } | null;
   capture: (shot: { stepId: string; stage: CaptureStage; png: Buffer }) => Promise<string>;
   signal: AbortSignal;
   timeouts?: Partial<{ navigationMs: number; actionMs: number; executionMs: number }>;
@@ -26,6 +29,7 @@ export type ExecutionResult = {
   steps: StepObservation[];
   measurements: ProfileMeasurement | null;
   error: { code: string; message: string } | null;
+  blockedOrigins: string[];
 };
 
 const DEFAULT_TIMEOUTS = { navigationMs: 30_000, actionMs: 8_000, executionMs: 120_000 };
@@ -71,7 +75,13 @@ function targetMessage(reason: FailureReason, target: Target, facts: TargetFacts
 }
 
 export async function executeFlow(opts: ExecuteOptions): Promise<ExecutionResult> {
-  const t = { ...DEFAULT_TIMEOUTS, ...opts.timeouts };
+  const blocked = new Set<string>();
+  const result = await executeSteps(opts, blocked);
+  return { ...result, blockedOrigins: [...blocked].sort() };
+}
+
+async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise<Omit<ExecutionResult, 'blockedOrigins'>> {
+  const t ={ ...DEFAULT_TIMEOUTS, ...opts.timeouts };
   const steps: StepObservation[] = opts.flow.steps.map((s) => ({
     stepId: s.id, stepType: s.type, status: 'not_executed', startedAt: null, durationMs: null, url: null,
     failure: null, targetFacts: null, artifactIds: [],
@@ -93,9 +103,15 @@ export async function executeFlow(opts: ExecuteOptions): Promise<ExecutionResult
     context = await opts.browser.newContext({
       viewport: PROFILES[opts.profileId].viewport!, deviceScaleFactor: 1, locale: 'en-US', timezoneId: 'UTC',
     });
-    await context.addCookies([{ name: opts.session.cookieName, value: opts.session.sessionId, url: opts.origin }]);
-    await context.route('**/*', (route) =>
-      isAllowedRequest(route.request().url(), opts.origin) ? route.continue() : route.abort('blockedbyclient'));
+    if (opts.session) {
+      await context.addCookies([{ name: opts.session.cookieName, value: opts.session.sessionId, url: opts.origin }]);
+    }
+    await context.route('**/*', (route) => {
+      const url = route.request().url();
+      if (isAllowedRequest(url, opts.origin, opts.alsoAllow)) return route.continue();
+      blocked.add(originOf(url));
+      return route.abort('blockedbyclient');
+    });
     const page = await context.newPage();
     page.setDefaultTimeout(t.actionMs);
     page.setDefaultNavigationTimeout(t.navigationMs);

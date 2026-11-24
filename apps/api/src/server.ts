@@ -2,7 +2,9 @@ import type { Flow } from '@releaselens/contracts';
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { ApiConfig } from './config';
 import type { FixtureClient } from './fixture-client';
+import type { LoadValues } from './fixture-values';
 import type { ArtifactStore, JobDispatcher, RunRepository } from './ports';
+import type { ResolveHost } from './target-urls';
 import { registerArtifactRoutes } from './routes/artifacts';
 import { registerHealthRoutes } from './routes/health';
 import { registerOptionsRoutes } from './routes/options';
@@ -16,6 +18,10 @@ export type ServerDeps = {
   fixtures: FixtureClient;
   config: ApiConfig;
   flow: Flow;
+  /** Fixture values for custom flows; used only to check that every typed value exists. */
+  loadValues?: LoadValues;
+  /** DNS resolution for allowlisted hosts; tests substitute it. */
+  resolveHost?: ResolveHost;
 };
 
 export const apiError = (code: string, message: string) => ({ error: { code, message } });
@@ -30,7 +36,7 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
   });
   app.setNotFoundHandler((_req, reply) => reply.code(404).send(apiError('not_found', 'Not found.')));
 
-  registerOptionsRoutes(app);
+  registerOptionsRoutes(app, deps);
   registerRunRoutes(app, deps);
   registerArtifactRoutes(app, deps);
   registerReviewRoutes(app, deps);

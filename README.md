@@ -53,4 +53,21 @@ pnpm typecheck
 
 Optional live AI explanation: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`, `AI_MODEL` (team uses `claude-haiku-5-5`) and `AI_BUDGET_USD`. Without a key the report shows a labelled deterministic evidence summary. Tests never call the live model.
 
+### Testing your own app (branch `custom-targets`)
+
+On the home page choose **Your app**, enter the baseline and candidate origins (for example `http://localhost:5000` and `http://localhost:5001`), and paste a flow in the same JSON format as `fixtures/flows/checkout-v1.json`. Details and limits: `docs/decisions/0004-custom-targets.md`.
+
+- `localhost` is always allowed. Public hosts must be listed when starting the app: `RL_ALLOWED_TARGET_HOSTS=example.com,api.example.com pnpm dev:prototype`. Only test apps you own or are permitted to automate.
+- If the page loads from another origin (an API host, a CDN), add it under "Other origins". Anything not allowed is blocked and listed in the report.
+- Values typed by the flow (`"valueRef": "fixture.email"`) are read from `fixtures/data/<fixtureRef>.local.json`, which git ignores. Use a test account, never real customer data.
+- The app's own data is not reset between runs.
+
+Worked example (public practice site with a deliberately buggy version):
+
+```bash
+RL_ALLOWED_TARGET_HOSTS=practicesoftwaretesting.com,with-bugs.practicesoftwaretesting.com,api.practicesoftwaretesting.com,api-with-bugs.practicesoftwaretesting.com,cdnjs.cloudflare.com pnpm dev:prototype
+```
+
+Baseline `https://practicesoftwaretesting.com`, also allow `https://api.practicesoftwaretesting.com`; candidate `https://with-bugs.practicesoftwaretesting.com`, also allow `https://api-with-bugs.practicesoftwaretesting.com` and `https://cdnjs.cloudflare.com`; flow `fixtures/flows/testsmith-add-to-cart-v1.json`. Expected: observed regression at step `added` (no "Product added to shopping cart" confirmation on the buggy version). Live site data changes: if the baseline's product is out of stock, pick another product.
+
 Other scripts: `pnpm analysis:smoke <runId>` (one live model call on a saved run), `pnpm spike:zoom` (native zoom measurement), `pnpm demo:capture` (drives the UI and saves report screenshots to `docs/status/`; makes live model calls if `.env` is configured), `pnpm demo:save-run <runId>` (save a finished real run as a recorded backup).

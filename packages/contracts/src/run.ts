@@ -5,6 +5,7 @@ import {
   ExecutionStatusSchema, ExplanationProvenanceSchema, FailureReasonSchema, ProfileIdSchema,
   ProfileVerificationSchema, RunStageSchema, RunStatusSchema, SideSchema, TaskOutcomeSchema,
 } from './enums';
+import { FlowSchema } from './flow';
 
 const Timestamp = z.string();
 const ErrorInfo = z.object({ code: z.string(), message: z.string() });
@@ -44,10 +45,14 @@ export const ProfileMeasurementSchema = z.object({
 });
 export type ProfileMeasurement = z.infer<typeof ProfileMeasurementSchema>;
 
+// A custom target (decision 0004) has no demo build; its candidate side records 'custom'.
+export const AttemptBuildIdSchema = z.union([BuildIdSchema, z.literal('custom')]);
+export type AttemptBuildId = z.infer<typeof AttemptBuildIdSchema>;
+
 export const ExecutionAttemptSchema = z.object({
   id: z.string(),
   side: SideSchema,
-  buildId: BuildIdSchema,
+  buildId: AttemptBuildIdSchema,
   origin: z.string(),
   status: ExecutionStatusSchema,
   outcome: TaskOutcomeSchema,
@@ -59,6 +64,8 @@ export const ExecutionAttemptSchema = z.object({
   measurements: ProfileMeasurementSchema.nullable(),
   steps: z.array(StepObservationSchema),
   error: ErrorInfo.nullable(),
+  // Distinct origins whose requests the egress rule aborted. Absent on manifests written before it was recorded.
+  blockedOrigins: z.array(z.string()).optional(),
 });
 export type ExecutionAttempt = z.infer<typeof ExecutionAttemptSchema>;
 
@@ -112,16 +119,61 @@ export const FindingSchema = z.object({
 });
 export type Finding = z.infer<typeof FindingSchema>;
 
-export const CreateRunInputSchema = z.strictObject({
+const RequestedProfilesSchema = z
+  .array(ProfileIdSchema)
+  .min(1)
+  .max(3)
+  .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' });
+
+export const CreateDemoRunInputSchema = z.strictObject({
+  target: z.literal('demo').optional(),
   candidateBuild: CandidateBuildIdSchema,
   flowId: z.literal('checkout-v1'),
-  profiles: z
-    .array(ProfileIdSchema)
-    .min(1)
-    .max(3)
-    .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' }),
+  profiles: RequestedProfilesSchema,
 });
+export type CreateDemoRunInput = z.infer<typeof CreateDemoRunInputSchema>;
+
+// Shape only. Scheme, allowlist and resolved-address checks need DNS and the
+// API's configuration, so the API applies them before a run is created.
+const TargetUrlSchema = z.string().trim().min(1).max(300);
+
+export const CreateCustomRunInputSchema = z.strictObject({
+  target: z.literal('custom'),
+  baselineUrl: TargetUrlSchema,
+  candidateUrl: TargetUrlSchema,
+  // Extra origins each side's page may load from (for example its own API host).
+  baselineAlsoAllow: z.array(TargetUrlSchema).max(10).default([]),
+  candidateAlsoAllow: z.array(TargetUrlSchema).max(10).default([]),
+  flow: FlowSchema,
+  profiles: RequestedProfilesSchema,
+});
+export type CreateCustomRunInput = z.infer<typeof CreateCustomRunInputSchema>;
+
+export const CreateRunInputSchema = z.union([CreateCustomRunInputSchema, CreateDemoRunInputSchema]);
 export type CreateRunInput = z.infer<typeof CreateRunInputSchema>;
+
+const TargetSideSchema = z.object({ origin: z.string(), alsoAllow: z.array(z.string()) });
+
+export const DemoRunRequestSchema = z.object({
+  // Manifests written before custom targets have no target field; they are demo runs.
+  target: z.literal('demo').optional(),
+  candidateBuild: CandidateBuildIdSchema,
+  flowId: z.literal('checkout-v1'),
+  profiles: z.array(ProfileIdSchema),
+  flowHash: z.string(),
+});
+
+// The flow is stored with the run so the report and evidence always match what ran.
+// Fixture values are never stored here: they are read from local files at run time.
+export const CustomRunRequestSchema = z.object({
+  target: z.literal('custom'),
+  baseline: TargetSideSchema,
+  candidate: TargetSideSchema,
+  flow: FlowSchema,
+  profiles: z.array(ProfileIdSchema),
+  flowHash: z.string(),
+});
+export type CustomRunRequest = z.infer<typeof CustomRunRequestSchema>;
 
 export const RunSchema = z.object({
   schemaVersion: z.literal(1),
@@ -133,12 +185,7 @@ export const RunSchema = z.object({
   progress: z.object({ completedExecutions: z.number().int(), totalExecutions: z.number().int() }),
   createdAt: Timestamp,
   updatedAt: Timestamp,
-  request: z.object({
-    candidateBuild: CandidateBuildIdSchema,
-    flowId: z.literal('checkout-v1'),
-    profiles: z.array(ProfileIdSchema),
-    flowHash: z.string(),
-  }),
+  request: z.union([CustomRunRequestSchema, DemoRunRequestSchema]),
   pairs: z.array(ProfilePairSchema),
   artifacts: z.array(ArtifactRefSchema),
   findings: z.array(FindingSchema),
