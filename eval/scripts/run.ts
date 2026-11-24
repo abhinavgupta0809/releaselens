@@ -2,6 +2,8 @@
 //
 //   pnpm eval:run --mode replay [--runs data/runs]
 //       Re-scores saved real model output with the current validator. No model calls.
+//   pnpm eval:run --mode replay --results eval/results/<live run> --set eval/cases/<set>
+//       Re-scores an earlier live eval run's saved records the same way.
 //   pnpm eval:run --mode live --set eval/cases/<set> [--repeats 3] [--yes]
 //       Live calls through the product explainer and spend guard. Without --yes it
 //       prints the plan and stops. Live batches need Abhinav's approval (decision 0008).
@@ -14,7 +16,7 @@ import { createExplainerFromEnv, estimateCostUsd } from '@releaselens/analysis';
 import { FileSpendLedger } from '../../apps/api/src/adapters/file-spend-ledger';
 import { loadConfig, REPO_ROOT } from '../../apps/api/src/config';
 import { loadFrozenSet } from './lib/cases';
-import { type CallRow, isAuthFailure, replaySaved, runLive } from './lib/calls';
+import { type CallRow, isAuthFailure, replayResults, replaySaved, runLive } from './lib/calls';
 import { loadGold, renderSummary, score } from './lib/score';
 
 const ALLOWED_MODEL = 'claude-haiku-5-5'; // decision 0003: Haiku only for live calls
@@ -22,7 +24,7 @@ const WORST_CASE = { inputTokens: 100_000, outputTokens: 16_000 }; // matches th
 
 const { values } = parseArgs({
   options: {
-    mode: { type: 'string' }, runs: { type: 'string' }, set: { type: 'string' },
+    mode: { type: 'string' }, runs: { type: 'string' }, set: { type: 'string' }, results: { type: 'string' },
     repeats: { type: 'string' }, yes: { type: 'boolean' }, out: { type: 'string' },
   },
 });
@@ -38,7 +40,11 @@ const rel = (p: string) => relative(REPO_ROOT, p) || '.';
 
 let rows: CallRow[];
 let source: string;
-if (mode === 'replay') {
+if (mode === 'replay' && values.results) {
+  if (!values.set) throw new Error('--results needs --set eval/cases/<set> (the set the run used)');
+  source = `${rel(resolve(values.results))} on ${rel(resolve(values.set))}`;
+  rows = replayResults(resolve(values.results), resolve(values.set));
+} else if (mode === 'replay') {
   const runsDir = resolve(values.runs ?? join(REPO_ROOT, 'data/runs'));
   if (!existsSync(runsDir)) throw new Error(`No runs directory at ${runsDir}`);
   source = rel(runsDir);

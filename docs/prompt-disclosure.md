@@ -60,3 +60,6 @@ EV-02 was built on branch `feat/ev-02-claim-lint`. No model prompt text changed:
 EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed and no live model calls were made; the only model output used is saved output, replayed.
 6. "do it" (approving the 12-call live batch and the PR). The batch was refused by the API (invalid key); no model output was produced.
 7. "done" (after replacing the API key). The approved 12-call batch was rerun; results are in `eval/results/2026-11-24-live-dev-v1/`.
+8. "do it and continue working" (approving: widen the assistive-tech disclaimer, allow unknown-framed causes in uncertainties, make evidence IDs harder to mis-copy).
+
+**Model prompt changed:** `prompts/finding-analysis/v3/` = v2 plus four lines: evidence IDs are short bracketed labels to cite exactly, and keyboard observations list each Tab stop's role and name as the browser exposes them, not what a screen reader announced (none was run). The capture-limits text adds the Tab-stop sentence and says "full accessibility tree". The assistant wrote v3; v1 and v2 are unchanged.

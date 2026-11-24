@@ -7,10 +7,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  estimateCostUsd, lintClaims, validateAnalysis, type Explainer, type ModelCallRecord, type SaveModelCall,
+  estimateCostUsd, lintClaims, resolveAliases, validateAnalysis, type Explainer, type ModelCallRecord, type SaveModelCall,
 } from '@releaselens/analysis';
 import { AnalysisResponseSchema, type ProfileId } from '@releaselens/contracts';
-import { bundleHash, buildIdOf, contextOf, type FrozenCase, loadRun } from './cases';
+import { bundleHash, buildIdOf, contextOf, type FrozenCase, loadFrozenSet, loadRun } from './cases';
 
 export type CallStatus = 'valid' | 'invalid' | 'error';
 
@@ -56,6 +56,8 @@ function outputFields(raw: unknown, bundle: FrozenCase['bundle']) {
 }
 
 const costOf = (model: string, usage: CallRow['usage']) => (usage ? estimateCostUsd(model, usage) : null);
+/** v3+ records cite short labels; translate them exactly as the product does before scoring. */
+const resolved = (record: ModelCallRecord) => (record.evidenceAliases ? resolveAliases(record.raw, record.evidenceAliases) : record.raw);
 
 /** Re-scores every saved model call under `runsDir/<runId>/model-calls/`. Makes no model calls. */
 export function replaySaved(runsDir: string): CallRow[] {
@@ -70,7 +72,7 @@ export function replaySaved(runsDir: string): CallRow[] {
       if (!finding) continue;
       const { pair, bundle } = contextOf(run, finding);
       const savedStatus: CallStatus = record.error !== null ? 'error' : record.validation.length > 0 ? 'invalid' : 'valid';
-      const validation = record.error === null ? validateAnalysis(record.raw, { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
+      const validation = record.error === null ? validateAnalysis(resolved(record), { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
       rows.push({
         mode: 'replay', caseId: `${buildIdOf(run)}-${finding.profileId}-${finding.stepId}`, runId: run.id, findingId: finding.id,
         buildId: buildIdOf(run), profileId: finding.profileId, stepId: finding.stepId, repeat: 1,
@@ -79,13 +81,41 @@ export function replaySaved(runsDir: string): CallRow[] {
         errorKind: record.error === null ? null : 'recorded_error',
         savedStatus,
         validationErrors: validation && !validation.ok ? validation.errors : [],
-        ...outputFields(record.raw, bundle),
+        ...outputFields(resolved(record), bundle),
         usage: record.usage, estUsd: costOf(record.model, record.usage), elapsedMs: record.elapsedMs,
         bundleSha256: bundleHash(bundle), bundleChanged: false, raw: record.raw,
       });
     }
   }
   return rows;
+}
+
+/**
+ * Re-scores the saved records of an earlier live eval run (`<resultsDir>/records/<caseId>-r<n>.json`)
+ * against its frozen case set, with the current validator. Makes no model calls.
+ * The bundle is rebuilt by current code; `bundleChanged` marks cases where that differs from the frozen hash.
+ */
+export function replayResults(resultsDir: string, setDir: string): CallRow[] {
+  const cases = new Map(loadFrozenSet(setDir).map((c) => [c.caseId, c]));
+  const priorRows = readFileSync(join(resultsDir, 'calls.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as CallRow);
+  return priorRows.map((prior) => {
+    const c = cases.get(prior.caseId);
+    if (!c) throw new Error(`Case ${prior.caseId} is not in ${setDir}`);
+    const record = JSON.parse(readFileSync(join(resultsDir, 'records', `${prior.caseId}-r${prior.repeat}.json`), 'utf8')) as ModelCallRecord;
+    const validation = record.error === null
+      ? validateAnalysis(resolved(record), { bundle: c.bundle, stepId: c.finding.stepId, profileId: c.pair.profileId })
+      : null;
+    return {
+      ...prior,
+      mode: 'replay' as const,
+      status: validation === null ? 'error' as const : validation.ok ? 'valid' as const : 'invalid' as const,
+      savedStatus: prior.status,
+      validationErrors: validation && !validation.ok ? validation.errors : [],
+      ...outputFields(resolved(record), c.bundle),
+      bundleSha256: c.bundleSha256,
+      bundleChanged: c.bundleChanged,
+    };
+  });
 }
 
 /** An authentication or permission refusal: every later call with the same key fails the same way. */
@@ -122,7 +152,7 @@ export async function runLive(
         model: saved.model, promptVersion: saved.promptVersion, status,
         errorKind: status === 'error' ? explanation.unavailableReason : null,
         validationErrors: explanation.validationErrors,
-        ...outputFields(saved.raw, c.bundle),
+        ...outputFields(resolved(saved), c.bundle),
         usage: saved.usage, estUsd: costOf(saved.model, saved.usage), elapsedMs: saved.elapsedMs,
         bundleSha256: c.bundleSha256, bundleChanged: c.bundleChanged, raw: saved.raw,
       };

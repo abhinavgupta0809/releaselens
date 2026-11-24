@@ -4,6 +4,27 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, prompt v3 + EV-03) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: fixes from the first live batch (decision 0008) and EV-03. Branch `feat/eval-v3-prompt` off `feat/ev-01-eval-harness` (PR #6).
+
+What runs end to end now: live explanations use prompt **`finding-analysis/v3`**. The model sees evidence as `[O1]`/`[S1]` labels (images are sent as "Image evidence ID S1:"), and its citations are translated back to real IDs before validation. The report and saved runs are unchanged. Keyboard-profile observations now carry the Tab stops and the key's effect, so the model can ground a keyboard finding. The claim linter accepts the two honest sentences it wrongly flagged in the live batch. `pnpm eval:run --mode replay --results <live run> --set <set>` re-scores an earlier live run's saved records.
+
+Changed contracts: none in `packages/contracts`. Analysis: `ModelCallRecord.evidenceAliases` (optional; v3 records), `renderPrompt` returns `aliases`, new exports `evidenceAliases`, `resolveAliases`, `RenderedPrompt`; `PROMPT_VERSION` = v3; `CAPTURE_LIMITATIONS` text updated. Observation text for keyboard steps is longer, so frozen keyboard cases report `bundleChanged`.
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- New tests written first and seen failing (8): v3 prompt shape (labels, no real IDs in the text, complete label map), label translation, the two real Haiku sentences, keyboard observation text. An unknown label (`O9`) is rejected.
+- `pnpm eval:run --mode replay --results eval/results/2026-11-24-live-dev-v1 --set eval/cases/dev-v1` → M1 10/12, M2 10/12, M3 0/12, M4 10/10, M5 10/10, M6 10/10, M7 4/4; valid when saved 8, valid now 10, newly rejected 0, newly accepted 2; calls on a changed bundle 6 (the keyboard cases). Saved at `eval/results/2026-11-24-live-dev-v1-rescored/`.
+- `pnpm typecheck` → clean. `pnpm test` → 293 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 10 passed.
+- No live model calls.
+
+Known limitations: the label change is untested against the real model until a v3 live batch runs. The linter fixes were tuned on the same development cases they are scored on.
+
+Evidence paths or run IDs: `eval/results/2026-11-24-live-dev-v1-rescored/`.
+
+Next smallest task: a v3 live batch on dev-v1 (12 Haiku calls, about $0.02 estimated), which needs Abhinav's approval, compared with the v2 batch. Independent of that: handoff task 2 (pointer cancellation, SC 2.5.2).
+
+---
+
 Date / contributor: 2026-11-24 (second session, EV-01) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: EV-01 (explainer evaluation harness), EVALUATION_PLAN §9.3, decision 0008. Branch `feat/ev-01-eval-harness` off `feat/ev-02-claim-lint` (PR #5).
 

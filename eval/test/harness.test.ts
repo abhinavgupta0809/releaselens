@@ -5,7 +5,7 @@ import { afterAll, describe, expect, test } from 'vitest';
 import { createLiveExplainer, type AnalysisProvider } from '@releaselens/analysis';
 import type { AnalysisResponse } from '@releaselens/contracts';
 import { freezeFindings, loadFrozenSet } from '../scripts/lib/cases';
-import { isAuthFailure, replaySaved, runLive, type CallRow } from '../scripts/lib/calls';
+import { isAuthFailure, replayResults, replaySaved, runLive, type CallRow } from '../scripts/lib/calls';
 import { loadGold, renderSummary, score } from '../scripts/lib/score';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -57,6 +57,21 @@ describe('frozen cases', () => {
   });
 });
 
+describe('replay of an earlier live eval run', () => {
+  test('the committed 2026-11-24 live batch replays with every saved verdict reproduced or explained', () => {
+    const rows = replayResults(resolve(root, 'eval/results/2026-11-24-live-dev-v1'), resolve(root, 'eval/cases/dev-v1'));
+    expect(rows).toHaveLength(12);
+    expect(rows.every((r) => r.mode === 'replay' && r.savedStatus !== undefined)).toBe(true);
+    // The two dropped-prefix citations stay rejected under any linter change.
+    const prefix = rows.filter((r) => r.validationErrors.some((e) => e.includes('is not in the supplied bundle')));
+    expect(prefix.map((r) => `${r.caseId}#${r.repeat}`)).toEqual(['cand-03-reflow320-submit#1', 'cand-05-keyboard-submit#1']);
+    // The two outputs the first linter wrongly flagged now pass (decision 0008).
+    const fixed = rows.filter((r) => r.savedStatus === 'invalid' && r.status === 'valid').map((r) => `${r.caseId}#${r.repeat}`);
+    expect(fixed).toEqual(['cand-03-reflow320-submit#2', 'cand-04-keyboard-submit#3']);
+    expect(rows.filter((r) => r.savedStatus === 'valid' && r.status !== 'valid')).toEqual([]);
+  });
+});
+
 describe('live mode, through the product explainer, with a stand-in provider', () => {
   test('one row per case per repeat; outputs are validated exactly as in the product', async () => {
     const setDir = join(tmp, 'live-set');
@@ -68,8 +83,10 @@ describe('live mode, through the product explainer, with a stand-in provider', (
       model: 'stand-in',
       async analyze(req) {
         calls += 1;
-        const c = cases.find((x) => req.user.includes(x.bundle.items[0]!.id))!;
-        const id = c.bundle.items[0]!.id;
+        // Cases run in order, 2 repeats each. v3 prompts list evidence by label, never by real ID.
+        const c = cases[Math.floor((calls - 1) / 2)]!;
+        expect(req.user).not.toContain(c.bundle.items[0]!.id);
+        const id = 'O1';
         const out: AnalysisResponse = {
           noFindingReason: null,
           findings: [{

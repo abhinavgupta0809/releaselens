@@ -1,5 +1,5 @@
 import type {
-  ArtifactRef, CaptureStage, ExecutionAttempt, ProfilePair, Run, Side, StepObservation, TaskOutcome,
+  ArtifactRef, CaptureStage, ExecutionAttempt, KeyboardEvidence, ProfilePair, Run, Side, StepObservation, TaskOutcome,
 } from '@releaselens/contracts';
 
 export type EvidenceItem = {
@@ -24,8 +24,28 @@ export type EvidenceBundle = {
 
 export const observationId = (attempt: ExecutionAttempt, stepId: string) => `obs:${attempt.id}:${stepId}`;
 
+const MAX_STOPS_SHOWN = 12;
+
+/** The Tab traversal as recorded (decision 0007): every stop's role and name, whether the target was reached, the key's effect. */
+function describeKeyboard(k: KeyboardEvidence): string {
+  const key = k.direction === 'forward' ? 'Tab' : 'Shift+Tab';
+  const shown = k.focusSequence.slice(-MAX_STOPS_SHOWN);
+  const skipped = k.focusSequence.length - shown.length;
+  const stops = shown.map((stop, n) => {
+    const what = stop.hasFocus ? `${stop.role ?? 'element'}${stop.name ? ` "${stop.name}"` : ''}` : 'no element focused';
+    return `${skipped + n + 1}. ${what}${stop.isTarget ? ' (target)' : ''}`;
+  }).join('; ');
+  const reach = k.reachedTarget
+    ? 'reached the target'
+    : k.stoppedBy === 'cycle' ? 'focus returned to its first stop without reaching the target' : `the ${k.maxPresses}-press budget ran out without reaching the target`;
+  const effect = k.activationKey
+    ? ` · pressed ${k.activationKey}: ${k.activationEffect === 'none' ? 'no observable effect' : (k.activationEffect ?? 'not recorded').replace('_', ' ')}`
+    : '';
+  return ` · keyboard: ${k.focusSequence.length} ${key} presses, ${reach}; stops: ${skipped ? `(${skipped} earlier not shown) ` : ''}${stops}${effect}`;
+}
+
 function describeObservation(side: Side, step: StepObservation): string {
-  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}`;
+  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}${step.keyboard ? describeKeyboard(step.keyboard) : ''}`;
   if (!step.failure) return base;
   const facts = step.targetFacts
     ? ` · matches visible=${step.targetFacts.matchCount}, hidden=${step.targetFacts.hiddenMatchCount}, visible=${step.targetFacts.visible}, enabled=${step.targetFacts.enabled}`

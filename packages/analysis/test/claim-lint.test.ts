@@ -73,6 +73,8 @@ describe('claim lint: assistive technology use', () => {
     { uncertainties: ['A screen reader was not used in this run.'] },
     { uncertainties: ['The flow was tested without a screen reader.'] },
     { nextChecks: ['Try the same flow with a screen reader.'] },
+    // Real Haiku sentence from eval/results/2026-11-24-live-dev-v1 (cand-04 #3), wrongly flagged before.
+    { uncertainties: ['Only the keyboard profile was tested. Results for other profiles and for screen readers are not established.'] },
   ])('accepts a testing disclaimer or a suggested check: %o', (override) => {
     expect(claimErrors(response([analysis(override)]), kb)).toEqual([]);
   });
@@ -90,6 +92,16 @@ describe('claim lint: code or DOM cause with no code context', () => {
 
   test('accepts the same kind of term in nextChecks: a check to run is not a cause claim', () => {
     expect(claimErrors(response([analysis({ nextChecks: ["Inspect the button's tabindex and CSS."] })]))).toEqual([]);
+  });
+
+  test('accepts possible causes listed as unknown in uncertainties (real Haiku sentence, cand-03 #2)', () => {
+    const uncertainties = ['No DOM snapshot, accessibility tree, or bounding box is included, so it is unknown whether the button is off-screen, covered, hidden by CSS, or not rendered.'];
+    expect(claimErrors(response([analysis({ uncertainties })]))).toEqual([]);
+  });
+
+  test('the same unknown framing is still a cause claim outside uncertainties, and a hedged guess is still rejected', () => {
+    expect(claimErrors(response([analysis({ summary: 'It is unknown whether CSS hides the button.' })]))).toContain('claim: code_cause in summary');
+    expect(claimErrors(response([analysis({ uncertainties: ['The button may be hidden by CSS.'] })]))).toContain('claim: code_cause in uncertainties');
   });
 
   test('accepts "CSS px" from the reflow profile label', () => {

@@ -32,6 +32,12 @@ const ASSISTIVE_TECH =
   /\bscreen[- ]?readers?\b|\b(?:VoiceOver|NVDA|JAWS|TalkBack|Narrator|braille display|switch (?:access|control))\b|\bassistive technolog(?:y|ies)\b/i;
 // "This is not a screen-reader test" / "a screen reader was not used" are the disclaimers the product wants.
 const TESTING_VERB = /\b(?:test|tests|tested|testing|used|run|ran|evaluated|checked|simulated|involved)\b/i;
+// "…for screen readers are not established" is the same honest limit with a different verb (live batch, cand-04 #3).
+const LIMIT_VERB = /\b(?:established|confirmed|verified|known|covered|assessed|shown)\b/i;
+// In uncertainties, naming possible causes while saying they are unknown is allowed (decision 0008, cand-03 #2).
+// A hedged guess ("may be hidden by CSS") is not unknown framing and is still rejected.
+const UNKNOWN_FRAME =
+  /\b(?:unknown|unclear)\b|\b(?:cannot|can't|could not|couldn't)\s+(?:be\s+)?(?:confirm|determin|establish|tell)\w*|\bnot\s+(?:known|confirmed|established|shown|determined)\b/i;
 
 // Code and DOM terms. None of them can come from the supplied evidence unless
 // the evidence text itself contains them, which is checked per term.
@@ -84,8 +90,9 @@ function classesIn(field: Field, evidenceText: string, unexecuted: RegExp[]): Cl
     if (RELEASE_VERDICT.test(s)) found.add('release_verdict');
     if (field.isCheck) continue;
     if (CONFORMANCE.test(s) && !CONFORMANCE_DISCLAIMER.test(s)) found.add('conformance');
-    if (ASSISTIVE_TECH.test(s) && !(NEGATION.test(s) && TESTING_VERB.test(s))) found.add('assistive_tech');
-    if (CODE_TERMS.some((term) => term.test(s) && !term.test(evidenceText))) found.add('code_cause');
+    if (ASSISTIVE_TECH.test(s) && !(NEGATION.test(s) && (TESTING_VERB.test(s) || LIMIT_VERB.test(s)))) found.add('assistive_tech');
+    const unknownCauseListed = field.name === 'uncertainties' && UNKNOWN_FRAME.test(s);
+    if (!unknownCauseListed && CODE_TERMS.some((term) => term.test(s) && !term.test(evidenceText))) found.add('code_cause');
     if (unexecuted.some((step) => step.test(s)) && PASS_WORD.test(s) && !NEGATION.test(s) && !BASELINE_WORD.test(s)) {
       found.add('unexecuted_passed');
     }
