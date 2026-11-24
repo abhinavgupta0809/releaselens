@@ -11,7 +11,9 @@ export default defineConfig({
   use: { baseURL: 'http://127.0.0.1:3000', viewport: { width: 1400, height: 1000 } },
   webServer: {
     command: 'pnpm dev:prototype',
-    url: 'http://127.0.0.1:3000',
+    // Readiness through the Vite proxy: only answers once web, API and both stores are up.
+    // Polling bare :3000 let the first test load the page while the API was still starting (HTTP 502).
+    url: 'http://127.0.0.1:3000/health/ready',
     reuseExistingServer: false,
     timeout: 120_000,
     env: { RL_DATA_DIR: '.e2e-data', RL_DISABLE_DOTENV: '1' },
