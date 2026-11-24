@@ -42,6 +42,8 @@ function ForEngineers({ run, pair, t }: { run: Run; pair: ProfilePair; t: PlainE
                 {r.targetFacts && (
                   <dd>Target facts: <code>{JSON.stringify({ matchCount: r.targetFacts.matchCount, hiddenMatchCount: r.targetFacts.hiddenMatchCount, visible: r.targetFacts.visible, enabled: r.targetFacts.enabled })}</code></dd>
                 )}
+                {r.keyboard != null && <dd>Keyboard evidence: <pre className="raw-error">{JSON.stringify(r.keyboard, null, 2)}</pre></dd>}
+                {r.targetSize != null && <dd>Target size (WCAG 2.5.8 measurement, evidence only): <pre className="raw-error">{JSON.stringify(r.targetSize, null, 2)}</pre></dd>}
                 {r.attemptError && <dd>Runner error: <pre className="raw-error">{r.attemptError.code}: {r.attemptError.message}</pre></dd>}
               </div>
             ))}
@@ -90,6 +92,7 @@ export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
       </header>
       <RuleLine pair={pair} />
       {t && <p className="card-headline">{t.headline}</p>}
+      {t?.evidenceNote && <p className="evidence-note">{t.evidenceNote}</p>}
       {t && (
         <div className="impact">
           <h4>What this means for users</h4>

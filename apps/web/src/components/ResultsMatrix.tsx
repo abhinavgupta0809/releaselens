@@ -1,17 +1,18 @@
-import { checkState, describeStepPlainly } from '@releaselens/analysis/plain-english';
+import { checkState, describeStepPlainly, isUnsupportedStep, type AnyFailureReason } from '@releaselens/analysis/plain-english';
 import type { ExecutionAttempt, ProfilePair, Run } from '@releaselens/contracts';
 import { FAILURE_SHORT, flowStepsById, isActive, profileShort, stepOrder } from '../labels';
 import { CheckTag } from './CheckTag';
 
-type Cell = { icon: string; text: string; kind: 'passed' | 'failed' | 'not-run' };
+type Cell = { icon: string; text: string; kind: 'passed' | 'failed' | 'not-run' | 'unsupported' };
 
 function cellFor(attempt: ExecutionAttempt | null, stepId: string): Cell {
   const step = attempt?.steps.find((s) => s.stepId === stepId);
+  if (isUnsupportedStep(step)) return { icon: '–', text: 'Not supported', kind: 'unsupported' };
   if (!step || step.status === 'not_executed') {
     return { icon: '–', text: step?.failure?.reason === 'cancelled' ? 'Not run (cancelled)' : 'Not run', kind: 'not-run' };
   }
   if (step.status === 'passed') return { icon: '✓', text: 'Passed', kind: 'passed' };
-  return { icon: '✕', text: `Failed${step.failure ? `: ${FAILURE_SHORT[step.failure.reason]}` : ''}`, kind: 'failed' };
+  return { icon: '✕', text: `Failed${step.failure ? `: ${FAILURE_SHORT[step.failure.reason as AnyFailureReason]}` : ''}`, kind: 'failed' };
 }
 
 function StepCell({ cell, side, stepId, profileId }: { cell: Cell; side: 'old' | 'new'; stepId: string; profileId: string }) {

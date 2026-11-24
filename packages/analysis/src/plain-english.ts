@@ -9,6 +9,22 @@ import type {
  * reason; nothing here claims a cause in code or that a release is fine.
  */
 
+/**
+ * Keyboard-profile reasons from the keyboard branch. Listed here so the maps
+ * below are exhaustive before and after that merge (the union de-duplicates
+ * once FailureReason includes them).
+ */
+export type KeyboardFailureReason = 'not_keyboard_reachable' | 'not_keyboard_activatable' | 'unsupported_action';
+export type AnyFailureReason = FailureReason | KeyboardFailureReason;
+
+const reasonOf = (step: StepObservation | undefined): AnyFailureReason | null => (step?.failure?.reason as AnyFailureReason | undefined) ?? null;
+
+/** A step the runner could not perform under this profile: shown as not supported, never failed or passed. */
+export const isUnsupportedStep = (step: StepObservation | undefined) => reasonOf(step) === 'unsupported_action';
+
+const hasUnsupportedStep = (pair: ProfilePair) =>
+  [pair.baseline, pair.candidate].some((a) => (a?.status as string | undefined) === 'unsupported' || a?.steps.some(isUnsupportedStep));
+
 /** How one check (the test case under one profile, old vs new) is labelled for a PM. */
 export type CheckState =
   | 'passed' // the new version completed the task under this profile
@@ -25,6 +41,8 @@ export const CHECK_STATES: CheckState[] = [
 
 export function checkState(pair: ProfilePair, runActive = false): CheckState {
   if (pair.verification === 'unsupported') return 'not_supported';
+  // A real failure observed before an unsupported step still counts; otherwise the check is not supported.
+  if (hasUnsupportedStep(pair) && pair.comparison !== 'observed_regression' && pair.comparison !== 'preexisting_failure') return 'not_supported';
   switch (pair.comparison) {
     case 'no_detected_regression':
     case 'improvement':
@@ -135,7 +153,7 @@ export const profilePhrase = (pair: Pick<ProfilePair, 'profileId' | 'label'>) =>
 // Failure reasons in words
 
 /** What happened on one side at the step, as a clause ("the "Place order" button couldn't be found"). */
-function failureClause(reason: FailureReason, el: string, stepType: string, facts: TargetFacts | null): string {
+function failureClause(reason: AnyFailureReason, el: string, stepType: string, facts: TargetFacts | null, step?: StepObservation): string {
   const use = stepType === 'enterText' ? 'typed into' : 'clicked';
   switch (reason) {
     case 'target_disabled':
@@ -156,12 +174,20 @@ function failureClause(reason: FailureReason, el: string, stepType: string, fact
       return `the test browser hit an error`;
     case 'cancelled':
       return `the run was cancelled during this step`;
+    case 'not_keyboard_reachable':
+      return `pressing Tab never landed on ${el}`;
+    case 'not_keyboard_activatable': {
+      const key = keyboardOf(step)?.activationKey;
+      return `${el} could be reached with Tab, but pressing ${typeof key === 'string' && key ? key : 'Enter or Space'} did nothing`;
+    }
+    case 'unsupported_action':
+      return `this kind of step can't be done with this setup yet`;
   }
 }
 
 type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown';
 
-const IMPACT_OF: Record<FailureReason, ImpactKind> = {
+const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   target_disabled: 'blocked',
   target_hidden: 'blocked',
   action_timeout: 'blocked',
@@ -171,7 +197,50 @@ const IMPACT_OF: Record<FailureReason, ImpactKind> = {
   navigation_error: 'no_result',
   browser_error: 'no_result',
   cancelled: 'no_result',
+  not_keyboard_reachable: 'blocked',
+  not_keyboard_activatable: 'blocked',
+  unsupported_action: 'unknown',
 };
+
+// ---------------------------------------------------------------------------
+// Keyboard evidence (optional step fields from the keyboard branch). Read
+// defensively: the shape is owned by the runner, and is shown, never judged.
+
+type KeyboardEvidence = { focusSequence?: unknown; activationKey?: unknown; observedEffect?: unknown };
+
+function keyboardOf(step: StepObservation | undefined): KeyboardEvidence | null {
+  const k = (step as Record<string, unknown> | undefined)?.keyboard;
+  return k && typeof k === 'object' ? (k as KeyboardEvidence) : null;
+}
+
+const extra = (step: StepObservation | undefined, key: 'keyboard' | 'targetSize'): unknown =>
+  (step as Record<string, unknown> | undefined)?.[key] ?? null;
+
+/** Each Tab stop as `role "name"`. */
+export function focusStops(step: StepObservation | undefined): string[] {
+  const seq = keyboardOf(step)?.focusSequence;
+  if (!Array.isArray(seq)) return [];
+  return seq.map((stop) => {
+    if (typeof stop === 'string') return stop;
+    if (stop && typeof stop === 'object') {
+      const { role, name } = stop as { role?: unknown; name?: unknown };
+      return [typeof role === 'string' ? role : '', typeof name === 'string' && name ? `"${name}"` : ''].filter(Boolean).join(' ') || '(unnamed)';
+    }
+    return String(stop);
+  });
+}
+
+const MAX_STOPS = 8;
+
+/** A plain line about the recorded Tab stops, for not_keyboard_reachable. Only states what the sequence contains. */
+function focusNote(step: StepObservation | undefined, flowStep: Step | undefined): string | null {
+  const stops = focusStops(step);
+  if (!stops.length) return null;
+  const shown = stops.slice(0, MAX_STOPS).join(' → ') + (stops.length > MAX_STOPS ? ` → … (${stops.length} stops in all)` : ` (${stops.length} ${stops.length === 1 ? 'stop' : 'stops'})`);
+  const name = flowStep && 'target' in flowStep && flowStep.target.by === 'role' ? flowStep.target.name : null;
+  const absent = name && !stops.some((s) => s.includes(`"${name}"`));
+  return `Tab went through: ${shown}.${absent ? ` "${name}" was not one of the stops.` : ''}`;
+}
 
 // ---------------------------------------------------------------------------
 // The translation
@@ -182,10 +251,14 @@ export type TechnicalRecord = {
   stepId: string;
   stepType: string;
   status: StepObservation['status'];
-  reason: FailureReason | null;
+  reason: AnyFailureReason | null;
   message: string | null;
   targetFacts: TargetFacts | null;
   attemptError: { code: string; message: string } | null;
+  /** Keyboard evidence (focus sequence, activation key, observed effect), verbatim. */
+  keyboard: unknown;
+  /** WCAG 2.5.8 target-size measurement, verbatim. Evidence only; never a failure. */
+  targetSize: unknown;
 };
 
 export type PlainEnglishFailure = {
@@ -197,6 +270,8 @@ export type PlainEnglishFailure = {
   headline: string;
   /** What this means for users, limited to what the test observed. */
   userImpact: string;
+  /** A short factual note from extra evidence (e.g. the recorded Tab stops), or null. */
+  evidenceNote: string | null;
   /** Verbatim records for engineers; never rewritten. */
   technical: TechnicalRecord[];
 };
@@ -216,15 +291,17 @@ function technical(a: ExecutionAttempt | null, stepId: string): TechnicalRecord 
   const s = stepOf(a, stepId);
   if (!s) return null;
   return {
-    side: a.side, stepId, stepType: s.stepType, status: s.status, reason: s.failure?.reason ?? null,
+    side: a.side, stepId, stepType: s.stepType, status: s.status, reason: reasonOf(s),
     message: s.failure?.message ?? null, targetFacts: s.targetFacts, attemptError: a.error,
+    keyboard: extra(s, 'keyboard'), targetSize: extra(s, 'targetSize'),
   };
 }
 
 /** The step a PM should look at for this pair: the new version's first failure, else the old version's. */
 export function focusStepId(pair: ProfilePair): string | null {
   const failed = (a: ExecutionAttempt | null) => a?.steps.find((s) => s.status === 'failed')?.stepId ?? null;
-  return failed(pair.candidate) ?? failed(pair.baseline) ?? null;
+  const unsupported = (a: ExecutionAttempt | null) => a?.steps.find(isUnsupportedStep)?.stepId ?? null;
+  return failed(pair.candidate) ?? failed(pair.baseline) ?? unsupported(pair.candidate) ?? unsupported(pair.baseline) ?? null;
 }
 
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -234,12 +311,13 @@ function stepRef(attempt: ExecutionAttempt, stepId: string): { n: number; total:
   return { n: attempt.steps.findIndex((s) => s.stepId === stepId) + 1, total: attempt.steps.length };
 }
 
-function baselineSentence(pair: ProfilePair, stepId: string, candidateReason: FailureReason | null): string {
+function baselineSentence(pair: ProfilePair, stepId: string, candidateReason: AnyFailureReason | null): string {
   const b = stepOf(pair.baseline, stepId);
   if (!pair.baseline || !b) return "The old version wasn't run for this check, so there's nothing to compare with.";
   if (b.status === 'passed') return 'On the old version, the same step worked.';
+  if (isUnsupportedStep(b)) return 'On the old version, this step was not supported with this setup, so there is nothing to compare with.';
   if (b.status === 'not_executed') return "On the old version, this step wasn't reached, so there's nothing to compare with.";
-  if (b.failure?.reason && b.failure.reason === candidateReason) return 'The old version failed at the same step, the same way.';
+  if (reasonOf(b) && reasonOf(b) === candidateReason) return 'The old version failed at the same step, the same way.';
   return 'On the old version, this step failed too, for a different reason.';
 }
 
@@ -276,20 +354,32 @@ export function translateStep(pair: ProfilePair, stepId: string, opts: Translate
   const attempt = cand ? pair.candidate! : pair.baseline!;
   const ref = attempt ? stepRef(attempt, stepId) : { n: 0, total: 0 };
   const tech = [technical(pair.candidate, stepId), technical(pair.baseline, stepId)].filter((t): t is TechnicalRecord => t !== null);
-  const out = (headline: string, userImpact: string): PlainEnglishFailure => ({
-    state, stepId, stepNumber: ref.n || null, totalSteps: ref.total || null, headline, userImpact, technical: tech,
+  const out = (headline: string, userImpact: string, evidenceNote: string | null = null): PlainEnglishFailure => ({
+    state, stepId, stepNumber: ref.n || null, totalSteps: ref.total || null, headline, userImpact, evidenceNote, technical: tech,
   });
   const stepType = cand?.stepType ?? base?.stepType ?? flowStep?.type ?? 'unknown';
   const what = describeStepPlainly(stepType, flowStep, cand?.failure ? cand : base);
 
   // The new version failed at this step.
   if (cand?.status === 'failed' && cand.failure) {
+    const reason = reasonOf(cand)!;
     const el = elementFor(cand, flowStep);
-    const clause = failureClause(cand.failure.reason, el, stepType, cand.targetFacts);
-    const headline =
-      `On the new version, ${clause}, so the test stopped at step ${ref.n} of ${ref.total} (${what}). ` +
-      baselineSentence(pair, stepId, cand.failure.reason);
-    return out(headline, impactSentence(IMPACT_OF[cand.failure.reason], pair, ref.n, opts, base?.status === 'passed'));
+    const where = `The test stopped at step ${ref.n} of ${ref.total} (${what}).`;
+    const headline = reason === 'not_keyboard_reachable'
+      ? `Someone using only a keyboard can't reach ${el} on the new version: pressing Tab never landed on it. ${where} ` + baselineSentence(pair, stepId, reason)
+      : `On the new version, ${failureClause(reason, el, stepType, cand.targetFacts, cand)}, so the test stopped at step ${ref.n} of ${ref.total} (${what}). ` +
+        baselineSentence(pair, stepId, reason);
+    const note = reason === 'not_keyboard_reachable' ? focusNote(cand, flowStep) : null;
+    return out(headline, impactSentence(IMPACT_OF[reason] ?? 'unknown', pair, ref.n, opts, base?.status === 'passed'), note);
+  }
+
+  // A step this profile cannot perform (keyboard branch): not supported, never failed or passed.
+  if (isUnsupportedStep(cand) || (!cand && isUnsupportedStep(base))) {
+    return out(
+      `Step ${ref.n} of ${ref.total} (${what}) wasn't run using ${profilePhrase(pair)}: ReleaseLens can't do this kind of step that way yet, ` +
+        "so it's marked not supported rather than passed or failed.",
+      "Unknown. This step wasn't tested with this setup, so check it another way.",
+    );
   }
 
   // The new version never ran this step.
@@ -334,11 +424,15 @@ export function translatePair(pair: ProfilePair, opts: TranslateOptions = {}): P
   const state = checkState(pair, opts.runActive);
   const profileLevel = (headline: string, userImpact: string): PlainEnglishFailure => {
     const tech = [pair.candidate, pair.baseline].flatMap((a): TechnicalRecord[] =>
-      a?.error ? [{ side: a.side, stepId: '', stepType: '', status: 'not_executed', reason: null, message: null, targetFacts: null, attemptError: a.error }] : [],
+      a?.error ? [{ side: a.side, stepId: '', stepType: '', status: 'not_executed', reason: null, message: null, targetFacts: null, attemptError: a.error, keyboard: null, targetSize: null }] : [],
     );
-    return { state, stepId: null, stepNumber: null, totalSteps: null, headline, userImpact, technical: tech };
+    return { state, stepId: null, stepNumber: null, totalSteps: null, headline, userImpact, evidenceNote: null, technical: tech };
   };
 
+  if (state === 'not_supported' && pair.verification !== 'unsupported') {
+    const stepId = focusStepId(pair);
+    if (stepId) return translateStep(pair, stepId, opts);
+  }
   if (state === 'not_supported') {
     return profileLevel(
       `This check wasn't run under ${profilePhrase(pair)}. ReleaseLens can't run this setup reliably yet, so it was skipped instead of guessed.`,

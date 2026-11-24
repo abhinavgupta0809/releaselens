@@ -230,3 +230,62 @@ describe('check states and the verdict line', () => {
     expect(verdictHeadline(counts)).not.toMatch(/safe|ready|ship/i);
   });
 });
+
+describe('keyboard profile (values from the keyboard branch, keyed by string until merge)', () => {
+  const kbPair = (reason: string, extra: Record<string, unknown> = {}, over: Partial<ProfilePair> = {}): ProfilePair => {
+    const cand = attempt('candidate', 'submit');
+    const step = cand.steps.find((s) => s.stepId === 'submit')!;
+    Object.assign(step, { failure: { reason, message: `raw ${reason} message` }, ...extra });
+    return pair({ profileId: 'keyboard' as never, label: 'Keyboard only', candidate: cand, ...over });
+  };
+
+  test('not_keyboard_reachable: keyboard headline, Tab stops from evidence, verbatim record', () => {
+    const focusSequence = [{ role: 'link', name: 'View cart' }, { role: 'textbox', name: 'Address' }, { role: 'button', name: 'Review order' }];
+    const t = translateStep(kbPair('not_keyboard_reachable', { keyboard: { focusSequence, activationKey: null, observedEffect: null } }), 'submit', opts);
+    expect(t.headline).toBe(
+      'Someone using only a keyboard can\'t reach the "Place order" button on the new version: pressing Tab never landed on it. ' +
+        'The test stopped at step 3 of 4 (use the "Place order" button). On the old version, the same step worked.',
+    );
+    expect(t.evidenceNote).toBe('Tab went through: link "View cart" → textbox "Address" → button "Review order" (3 stops). "Place order" was not one of the stops.');
+    expect(t.userImpact).toContain('someone using only a keyboard couldn\'t get past step 3');
+    expect(t.technical[0]!.keyboard).toEqual({ focusSequence, activationKey: null, observedEffect: null });
+    expect(t.state).toBe('new_problem');
+  });
+
+  test('a long focus sequence is shortened, and absence is not claimed when the name is present', () => {
+    const focusSequence = Array.from({ length: 10 }, (_, i) => ({ role: 'link', name: i === 9 ? 'Place order' : `L${i}` }));
+    const t = translateStep(kbPair('not_keyboard_reachable', { keyboard: { focusSequence } }), 'submit', opts);
+    expect(t.evidenceNote).toMatch(/→ … \(10 stops in all\)\.$/);
+  });
+
+  test('not_keyboard_activatable names the key from the evidence', () => {
+    const t = translateStep(kbPair('not_keyboard_activatable', { keyboard: { activationKey: 'Enter', observedEffect: 'none' } }), 'submit', opts);
+    expect(t.headline).toContain('the "Place order" button could be reached with Tab, but pressing Enter did nothing, so the test stopped at step 3 of 4');
+    const fallback = translateStep(kbPair('not_keyboard_activatable'), 'submit', opts);
+    expect(fallback.headline).toContain('pressing Enter or Space did nothing');
+  });
+
+  test('unsupported_action is Not supported, never failed or passed', () => {
+    const cand = attempt('candidate', null);
+    cand.status = 'unsupported' as never;
+    cand.outcome = 'inconclusive';
+    cand.steps = cand.steps.map((s, i) => (i >= 1 ? { ...s, status: 'not_executed', failure: i === 1 ? { reason: 'unsupported_action' as never, message: 'raw' } : null } : s));
+    const p = pair({ profileId: 'keyboard' as never, label: 'Keyboard only', candidate: cand, comparison: 'inconclusive', comparisonNote: 'flow_compatibility' });
+    expect(checkState(p)).toBe('not_supported');
+    const t = translatePair(p, opts)!;
+    expect(t.state).toBe('not_supported');
+    expect(t.stepId).toBe('name');
+    expect(t.headline).toBe('Step 2 of 4 (fill in the "Full name" field) wasn\'t run using only a keyboard: ReleaseLens can\'t do this kind of step that way yet, so it\'s marked not supported rather than passed or failed.');
+    expect(t.headline.replace('rather than passed or failed', '')).not.toMatch(/failed|passed/);
+    expect(verdictHeadline(countChecks([p]))).toBe('0 of 1 check failed on the new version · 1 not supported');
+  });
+
+  test('targetSize is carried as evidence and never makes a passing step fail', () => {
+    const cand = attempt('candidate', null);
+    Object.assign(cand.steps[2]!, { targetSize: { width: 18, height: 18, meetsMinimum: false } });
+    const p = pair({ candidate: cand, comparison: 'no_detected_regression' });
+    expect(checkState(p)).toBe('passed');
+    expect(translatePair(p, opts)).toBeNull();
+    expect(translateStep(p, 'submit', opts).technical.find((r) => r.side === 'candidate')!.targetSize).toEqual({ width: 18, height: 18, meetsMinimum: false });
+  });
+});

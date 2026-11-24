@@ -111,3 +111,19 @@ describe('RunReport page order and decision', () => {
     expect(document.body.textContent).not.toMatch(/safe/i);
   });
 });
+
+describe('keyboard branch values', () => {
+  test('cand-04 gets a build label, and an unsupported_action step reads Not supported in the matrix', async () => {
+    const { buildLabel } = await import('../src/labels');
+    expect(buildLabel('cand-04')).toBe('Candidate build 04');
+    const run = recorded(BENIGN);
+    const base = run.pairs[0]!;
+    const cand = { ...base.candidate!, status: 'unsupported' as never, outcome: 'inconclusive' as const,
+      steps: base.candidate!.steps.map((s, i) => (i >= 4 ? { ...s, status: 'not_executed' as const, failure: i === 4 ? { reason: 'unsupported_action' as never, message: 'raw' } : null } : s)) };
+    const kb = { ...base, profileId: 'keyboard' as never, label: 'Keyboard only · real key traversal', candidate: cand, comparison: 'inconclusive' as const, comparisonNote: 'unsupported_action' };
+    render(<ResultsMatrix run={{ ...run, pairs: [kb] }} />);
+    expect(screen.getByTestId('cell-keyboard-new-name').textContent).toMatch(/Not supported/);
+    expect(screen.getByTestId('cell-keyboard-new-name').textContent).not.toMatch(/Failed|Passed/);
+    expect(screen.getByText('Not supported', { selector: '.check-tag' })).toBeTruthy();
+  });
+});

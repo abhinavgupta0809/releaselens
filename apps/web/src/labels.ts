@@ -1,6 +1,6 @@
-import type { CheckState } from '@releaselens/analysis/plain-english';
+import type { AnyFailureReason, CheckState } from '@releaselens/analysis/plain-english';
 import {
-  type CaptureStage, type ComparisonStatus, type FailureReason, type Flow, FlowSchema, type ReviewAction, type ReviewDisposition,
+  type CaptureStage, type ComparisonStatus, type Flow, FlowSchema, type ReviewAction, type ReviewDisposition,
   type Run, type RunStage, type RunStatus, type Step, type TaskOutcome,
 } from '@releaselens/contracts';
 import demoFlowJson from '../../../fixtures/flows/checkout-v1.json';
@@ -19,6 +19,7 @@ export const COMPARISON_NOTE: Record<string, string> = {
   deployment_changed: 'the candidate build changed during the run',
   flow_compatibility: 'a flow target was missing or ambiguous; not a confirmed user-impact regression',
   unclassified: 'the outcomes did not match a comparison rule',
+  unsupported_action: 'a step cannot be performed with this profile yet; not supported, not failed',
 };
 
 export const OUTCOME_LABEL: Record<TaskOutcome, string> = {
@@ -129,7 +130,7 @@ export const CHECK_TAG: Record<CheckState, { icon: string; label: string }> = {
   running: { icon: '…', label: 'Running' },
 };
 
-export const FAILURE_SHORT: Record<FailureReason, string> = {
+export const FAILURE_SHORT: Record<AnyFailureReason, string> = {
   target_disabled: 'disabled',
   target_hidden: 'not visible',
   target_missing: 'not found',
@@ -139,6 +140,9 @@ export const FAILURE_SHORT: Record<FailureReason, string> = {
   navigation_error: "page didn't load",
   browser_error: 'browser error',
   cancelled: 'cancelled',
+  not_keyboard_reachable: 'Tab never reached it',
+  not_keyboard_activatable: 'Enter/Space did nothing',
+  unsupported_action: 'not supported',
 };
 
 // The demo flow is fixed (flowId 'checkout-v1'); its definition gives element

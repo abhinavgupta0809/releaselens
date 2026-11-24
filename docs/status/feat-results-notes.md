@@ -54,3 +54,15 @@ running = no comparison yet on an active run.
 - The old `ExplanationPanel` and `ObservationPanel` text is unchanged (engineer-facing); only placement moved.
 - Passed checks show final-step screenshots in a fold; there is no per-cell screenshot drill-down from the matrix.
 - Screenshot images are `loading="lazy"`; images inside closed folds are not in the accessibility tree until opened.
+
+## Keyboard branch values (added after the team lead's note)
+Handled by string value until the keyboard branch merges: profile `keyboard`, build `cand-04` (existing `buildLabel` gives
+"Candidate build 04"), reasons `not_keyboard_reachable`, `not_keyboard_activatable`, `unsupported_action`.
+- `KeyboardFailureReason` / `AnyFailureReason` in plain-english.ts keep the maps exhaustive before and after merge.
+  After merge, `AnyFailureReason` can collapse to `FailureReason`, and the `as never` casts in tests can go.
+- `unsupported_action`: the check state is `not_supported` (unless a real regression was observed earlier), the matrix cell reads
+  "Not supported", and the headline says "marked not supported rather than passed or failed".
+- Optional step fields `keyboard` and `targetSize` are read defensively (assumed camelCase `focusSequence` of
+  `{role, name}`, `activationKey`, `observedEffect`), copied verbatim into the engineers fold, and never change a state.
+- `compare.ts` NOT touched: the keyboard branch should give `unsupported_action` its own comparison note
+  (`'unsupported_action'`). `COMPARISON_NOTE` in labels.ts already has wording for it.
