@@ -70,6 +70,18 @@ async function unusedPort(): Promise<number> {
   return port;
 }
 
+describe('executeFlow without a fixture session (custom target path)', () => {
+  test('a fresh context completes the flow and reports no blocked origins', async () => {
+    const result = await executeFlow({
+      browser, flow, values, profileId: 'standard', origin: origins.baseline, signal: new AbortController().signal,
+      session: null,
+      timeouts: { actionMs: 2_000, navigationMs: 5_000 },
+      capture: async () => 'shot',
+    });
+    expect(result).toMatchObject({ status: 'finished', outcome: 'completed', error: null, blockedOrigins: [] });
+  });
+});
+
 describe('executeFlow against the real demo store', () => {
   test('baseline standard completes and captures before/after shots', async () => {
     const r = await run('baseline', 'standard');

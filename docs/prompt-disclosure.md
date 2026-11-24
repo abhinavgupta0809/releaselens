@@ -30,3 +30,15 @@ The assistant wrote the implementation plan, code, tests, fixtures (demo store b
 ## Fixture generation
 
 The demo store, its three candidate builds and the synthetic customer data ("Ada Testperson", "1 Synthetic Way, Testville") were written by the assistant from PROTOTYPE_OCT22 §4 within the prompts above; no separate generation prompt was used. Evaluator ground truth is in `eval/ground-truth/p0-cases.json` and is never sent to the model.
+
+## Development prompts (custom targets session, 2026-10-21)
+
+Built with Claude Code (model: Claude Sonnet 5.5, then Claude Opus 5.5) on branch `custom-targets`. The team member made all commits and pushes; the assistant made none. Team member's prompts that shaped the work, verbatim, in order (questions answered only in chat are omitted):
+
+1. "okay how can i make it to test on real data? is it possible?"
+2. "I can change code, I'm a teammate. if we can do option 3 in a day that would be best case senario"
+3. "yes but different branch. first tell me how"
+4. "Public hosts: are localhost plus an env allowlist OK? (I recommend yes.) : yes / First real target: your own app, or Testsmith? : yes testsmitsh / Tomorrow's demo: this branch won't be merged before it, and main stays as it is. Is that fine? : yes but you will not push commit or do anything with github!!! ONLY I WILL COMMIT AND PUSH CHANGES"
+5. "done go ahead, again never commit or push anything"
+
+The assistant proposed the design, wrote the code, tests, the Testsmith flow and these documents, and investigated the live-site results recorded in docs/decisions/0004. No model prompts changed; explanations in the Testsmith runs were deterministic (no API key configured).

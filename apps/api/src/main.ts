@@ -4,11 +4,13 @@ import { FlowSchema } from '@releaselens/contracts';
 import { chromium } from 'playwright';
 import { FileRunRepository } from './adapters/file-run-repository';
 import { FileSpendLedger } from './adapters/file-spend-ledger';
+import { FileTestCaseRepository, loadBuiltinFlows } from './adapters/file-test-case-repository';
 import { InProcessDispatcher } from './adapters/in-process-dispatcher';
 import { LocalArtifactStore } from './adapters/local-artifact-store';
 import { loadConfig, REPO_ROOT } from './config';
 import { createExplainerFromEnv } from './explainer';
 import { createFixtureClient } from './fixture-client';
+import { createValuesLoader } from './fixture-values';
 import { createModelCallWriter } from './model-calls';
 import { importRecordedRuns } from './recorded-runs';
 import { createRunJob } from './run-job';
@@ -45,10 +47,15 @@ console.log(`Explanation mode: ${aiMode}`);
 const interrupted = await repo.recoverInterrupted();
 if (interrupted.length) console.log(`Marked ${interrupted.length} run(s) interrupted by the previous shutdown: ${interrupted.join(', ')}`);
 
+const loadValues = createValuesLoader(config.fixtureDataDir);
+console.log(`Custom targets: localhost${config.allowedTargetHosts.length ? `, ${config.allowedTargetHosts.join(', ')}` : ' only (set RL_ALLOWED_TARGET_HOSTS to allow public hosts)'}`);
+
 const dispatcher = new InProcessDispatcher(createRunJob({
-  repo, artifacts, fixtures, explain, launchBrowser: () => chromium.launch(), origins: config.origins, flow, values,
+  repo, artifacts, fixtures, explain, launchBrowser: () => chromium.launch(), origins: config.origins, flow, values, loadValues,
 }));
 
-const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow });
+const testCases = new FileTestCaseRepository(config.dataDir, loadBuiltinFlows(resolve(REPO_ROOT, 'fixtures/flows')));
+
+const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, loadValues, testCases });
 await app.listen({ host: config.host, port: config.port });
 console.log(`ReleaseLens API listening on http://${config.host}:${config.port} (data: ${config.dataDir})`);

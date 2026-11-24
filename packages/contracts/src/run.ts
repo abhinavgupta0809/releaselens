@@ -5,6 +5,7 @@ import {
   ExecutionStatusSchema, ExplanationProvenanceSchema, FailureReasonSchema, ProfileIdSchema,
   ProfileVerificationSchema, RunStageSchema, RunStatusSchema, SideSchema, TaskOutcomeSchema,
 } from './enums';
+import { FlowSchema } from './flow';
 
 const Timestamp = z.string();
 const ErrorInfo = z.object({ code: z.string(), message: z.string() });
@@ -18,6 +19,49 @@ export const TargetFactsSchema = z.object({
 });
 export type TargetFacts = z.infer<typeof TargetFactsSchema>;
 
+// Where focus was after one key press (decision 0007). Role and name are
+// Playwright's accessibility-tree reading of the focused element; they say
+// what an assistive technology would be told, not that one was used.
+export const FocusStopSchema = z.object({
+  key: z.enum(['Tab', 'Shift+Tab']),
+  role: z.string().nullable(),
+  name: z.string().nullable(),
+  // false when no element held focus (the document body, or focus left the page between tab cycles).
+  hasFocus: z.boolean(),
+  isTarget: z.boolean(),
+});
+export type FocusStop = z.infer<typeof FocusStopSchema>;
+
+export const KeyboardEvidenceSchema = z.object({
+  // The executor currently traverses forward only (tab order wraps); 'backward' is reserved for Shift+Tab traversal.
+  direction: z.enum(['forward', 'backward']),
+  maxPresses: z.number().int(),
+  // Every focus stop in order, including the target when it was reached.
+  focusSequence: z.array(FocusStopSchema),
+  reachedTarget: z.boolean(),
+  // Why traversal stopped: the target held focus, focus cycled back to its first stop, or the press budget ran out.
+  stoppedBy: z.enum(['reached', 'cycle', 'budget']),
+  activationKey: z.enum(['Enter', 'Space']).nullable(),
+  // What the page did after the activation key, observed read-only. null when no key was pressed.
+  // content_change: the page's accessibility tree changed; state_change: a checkbox's checked state changed.
+  activationEffect: z.enum(['navigation', 'content_change', 'state_change', 'none']).nullable(),
+});
+export type KeyboardEvidence = z.infer<typeof KeyboardEvidenceSchema>;
+
+// WCAG 2.2 SC 2.5.8 Target Size (Minimum) measurement. Evidence only: it never fails a step.
+export const TargetSizeSchema = z.object({
+  width: z.number(),
+  height: z.number(),
+  minimumCssPx: z.literal(24),
+  belowMinimum: z.boolean(),
+  // Spacing exception: an undersized target passes if a 24 px circle centred on it intersects
+  // no other target and no other undersized target's circle. null when the target is not undersized.
+  spacing: z.enum(['clear', 'overlaps']).nullable(),
+  // The inline, user-agent, equivalent and essential exceptions need human judgement; never evaluated here.
+  exceptionsNotEvaluated: z.array(z.enum(['inline', 'user_agent_control', 'equivalent', 'essential'])),
+});
+export type TargetSize = z.infer<typeof TargetSizeSchema>;
+
 export const StepObservationSchema = z.object({
   stepId: z.string(),
   stepType: z.string(),
@@ -28,6 +72,10 @@ export const StepObservationSchema = z.object({
   failure: z.object({ reason: FailureReasonSchema, message: z.string() }).nullable(),
   targetFacts: TargetFactsSchema.nullable(),
   artifactIds: z.array(z.string()),
+  // Absent on manifests written before decision 0007 and on steps the keyboard profile did not traverse.
+  keyboard: KeyboardEvidenceSchema.optional(),
+  // Absent on manifests written before decision 0007 and on steps without an acted-on target.
+  targetSize: TargetSizeSchema.optional(),
 });
 export type StepObservation = z.infer<typeof StepObservationSchema>;
 
@@ -44,10 +92,14 @@ export const ProfileMeasurementSchema = z.object({
 });
 export type ProfileMeasurement = z.infer<typeof ProfileMeasurementSchema>;
 
+// A custom target (decision 0004) has no demo build; its candidate side records 'custom'.
+export const AttemptBuildIdSchema = z.union([BuildIdSchema, z.literal('custom')]);
+export type AttemptBuildId = z.infer<typeof AttemptBuildIdSchema>;
+
 export const ExecutionAttemptSchema = z.object({
   id: z.string(),
   side: SideSchema,
-  buildId: BuildIdSchema,
+  buildId: AttemptBuildIdSchema,
   origin: z.string(),
   status: ExecutionStatusSchema,
   outcome: TaskOutcomeSchema,
@@ -59,6 +111,8 @@ export const ExecutionAttemptSchema = z.object({
   measurements: ProfileMeasurementSchema.nullable(),
   steps: z.array(StepObservationSchema),
   error: ErrorInfo.nullable(),
+  // Distinct origins whose requests the egress rule aborted. Absent on manifests written before it was recorded.
+  blockedOrigins: z.array(z.string()).optional(),
 });
 export type ExecutionAttempt = z.infer<typeof ExecutionAttemptSchema>;
 
@@ -112,16 +166,61 @@ export const FindingSchema = z.object({
 });
 export type Finding = z.infer<typeof FindingSchema>;
 
-export const CreateRunInputSchema = z.strictObject({
+const RequestedProfilesSchema = z
+  .array(ProfileIdSchema)
+  .min(1)
+  .max(4)
+  .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' });
+
+export const CreateDemoRunInputSchema = z.strictObject({
+  target: z.literal('demo').optional(),
   candidateBuild: CandidateBuildIdSchema,
   flowId: z.literal('checkout-v1'),
-  profiles: z
-    .array(ProfileIdSchema)
-    .min(1)
-    .max(3)
-    .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' }),
+  profiles: RequestedProfilesSchema,
 });
+export type CreateDemoRunInput = z.infer<typeof CreateDemoRunInputSchema>;
+
+// Shape only. Scheme, allowlist and resolved-address checks need DNS and the
+// API's configuration, so the API applies them before a run is created.
+const TargetUrlSchema = z.string().trim().min(1).max(300);
+
+export const CreateCustomRunInputSchema = z.strictObject({
+  target: z.literal('custom'),
+  baselineUrl: TargetUrlSchema,
+  candidateUrl: TargetUrlSchema,
+  // Extra origins each side's page may load from (for example its own API host).
+  baselineAlsoAllow: z.array(TargetUrlSchema).max(10).default([]),
+  candidateAlsoAllow: z.array(TargetUrlSchema).max(10).default([]),
+  flow: FlowSchema,
+  profiles: RequestedProfilesSchema,
+});
+export type CreateCustomRunInput = z.infer<typeof CreateCustomRunInputSchema>;
+
+export const CreateRunInputSchema = z.union([CreateCustomRunInputSchema, CreateDemoRunInputSchema]);
 export type CreateRunInput = z.infer<typeof CreateRunInputSchema>;
+
+const TargetSideSchema = z.object({ origin: z.string(), alsoAllow: z.array(z.string()) });
+
+export const DemoRunRequestSchema = z.object({
+  // Manifests written before custom targets have no target field; they are demo runs.
+  target: z.literal('demo').optional(),
+  candidateBuild: CandidateBuildIdSchema,
+  flowId: z.literal('checkout-v1'),
+  profiles: z.array(ProfileIdSchema),
+  flowHash: z.string(),
+});
+
+// The flow is stored with the run so the report and evidence always match what ran.
+// Fixture values are never stored here: they are read from local files at run time.
+export const CustomRunRequestSchema = z.object({
+  target: z.literal('custom'),
+  baseline: TargetSideSchema,
+  candidate: TargetSideSchema,
+  flow: FlowSchema,
+  profiles: z.array(ProfileIdSchema),
+  flowHash: z.string(),
+});
+export type CustomRunRequest = z.infer<typeof CustomRunRequestSchema>;
 
 export const RunSchema = z.object({
   schemaVersion: z.literal(1),
@@ -133,12 +232,7 @@ export const RunSchema = z.object({
   progress: z.object({ completedExecutions: z.number().int(), totalExecutions: z.number().int() }),
   createdAt: Timestamp,
   updatedAt: Timestamp,
-  request: z.object({
-    candidateBuild: CandidateBuildIdSchema,
-    flowId: z.literal('checkout-v1'),
-    profiles: z.array(ProfileIdSchema),
-    flowHash: z.string(),
-  }),
+  request: z.union([CustomRunRequestSchema, DemoRunRequestSchema]),
   pairs: z.array(ProfilePairSchema),
   artifacts: z.array(ArtifactRefSchema),
   findings: z.array(FindingSchema),

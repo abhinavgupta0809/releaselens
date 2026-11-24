@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { FlowSchema } from '@releaselens/contracts';
 import { describe, expect, test } from 'vitest';
-import { flowHash, isAllowedRequest, PROFILES, pngSize } from '../src/index';
+import { flowHash, isAllowedRequest, originOf, PROFILES, pngSize } from '../src/index';
 
 const root = resolve(import.meta.dirname, '../../..');
 const flow = FlowSchema.parse(JSON.parse(readFileSync(resolve(root, 'fixtures/flows/checkout-v1.json'), 'utf8')));
@@ -16,6 +16,20 @@ describe('egress', () => {
     expect(isAllowedRequest('https://example.com/', origin)).toBe(false);
     expect(isAllowedRequest('data:image/png;base64,AAAA', origin)).toBe(true);
     expect(isAllowedRequest('not a url', origin)).toBe(false);
+  });
+
+  test('also allows exactly the extra origins a run lists, nothing broader', () => {
+    const origin = 'http://127.0.0.1:5000';
+    const alsoAllow = ['https://api.example.test'];
+    expect(isAllowedRequest('https://api.example.test/products?page=1', origin, alsoAllow)).toBe(true);
+    expect(isAllowedRequest('http://api.example.test/products', origin, alsoAllow)).toBe(false);
+    expect(isAllowedRequest('https://cdn.api.example.test/x.js', origin, alsoAllow)).toBe(false);
+    expect(isAllowedRequest('https://api.example.test:8443/', origin, alsoAllow)).toBe(false);
+  });
+
+  test('records only the origin of a blocked request', () => {
+    expect(originOf('https://tracker.example.test/pixel?user=secret')).toBe('https://tracker.example.test');
+    expect(originOf('not a url')).toBe('unparseable URL');
   });
 });
 

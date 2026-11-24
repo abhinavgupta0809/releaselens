@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
 async function startRun(page: Page, build: string, profiles: RegExp[]) {
@@ -48,4 +50,52 @@ test('reflow emulation is labelled honestly and native zoom is not claimed', asy
   await expect(reflow.getByText('Emulation — not native browser zoom')).toBeVisible();
   await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
   await expect(page.getByText(/Not executed — unsupported/).first()).toBeVisible();
+});
+
+test('keyboard-only defect: mouse passes, keyboard fails, and the report says why in plain English', async ({ page }) => {
+  await startRun(page, 'Candidate build 04', [/Standard pointer/, /Keyboard only/]);
+  const keyboard = page.getByRole('region', { name: /Keyboard only/ });
+  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
+  await expect(page.getByText(/Someone using only a keyboard can.t reach the "Place order" button on the new version/).first()).toBeVisible();
+  await expect(page.getByText(/safe/i)).toHaveCount(0);
+});
+
+test.describe('your app (custom target, decision 0004)', () => {
+  // The demo store stands in for "your app": two URLs and a pasted flow, no fixture control by the API.
+  const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');
+
+  async function startCustomRun(page: Page, candidateUrl: string) {
+    await page.goto('/');
+    await page.getByRole('radio', { name: /Your app/ }).check();
+    await page.getByLabel(/Baseline URL/).fill('http://127.0.0.1:4100');
+    await page.getByLabel(/Candidate URL/).fill(candidateUrl);
+    await page.getByLabel('Flow (JSON)').fill(checkoutFlow);
+    await expect(page.getByText(/Flow “Complete checkout”: 10 steps/)).toBeVisible();
+    await page.getByRole('button', { name: 'Run comparison' }).click();
+  }
+
+  test('two URLs and a flow produce a real comparison report', async ({ page, request }) => {
+    await request.put('http://127.0.0.1:4101/__fixture/build', { data: { build: 'cand-02' } });
+    await startCustomRun(page, 'http://127.0.0.1:4101');
+    await expect(page).toHaveURL(/\/runs\/run_/);
+    await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });
+    await expect(page.getByText('http://127.0.0.1:4101', { exact: true })).toBeVisible();
+    await expect(page.getByText(/app’s own data is not reset/)).toBeVisible();
+    await expectImagesLoaded(page);
+  });
+
+  test('a public host that is not allowlisted is refused with a reason', async ({ page }) => {
+    await startCustomRun(page, 'https://example.com');
+    await expect(page.getByRole('alert')).toContainText('RL_ALLOWED_TARGET_HOSTS');
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('an invalid flow cannot be submitted', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('radio', { name: /Your app/ }).check();
+    await page.getByLabel('Flow (JSON)').fill('{ "steps": [ { "type": "runScript" } ] }');
+    await expect(page.getByRole('list', { name: 'Flow problems' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Run comparison' })).toBeDisabled();
+  });
 });

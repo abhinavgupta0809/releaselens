@@ -2,12 +2,16 @@ import type { Flow } from '@releaselens/contracts';
 import Fastify, { type FastifyInstance } from 'fastify';
 import type { ApiConfig } from './config';
 import type { FixtureClient } from './fixture-client';
+import type { LoadValues } from './fixture-values';
 import type { ArtifactStore, JobDispatcher, RunRepository } from './ports';
+import type { ResolveHost } from './target-urls';
 import { registerArtifactRoutes } from './routes/artifacts';
 import { registerHealthRoutes } from './routes/health';
 import { registerOptionsRoutes } from './routes/options';
 import { registerReviewRoutes } from './routes/reviews';
 import { registerRunRoutes } from './routes/runs';
+import { registerTestCaseRoutes } from './routes/test-cases';
+import type { TestCaseRepository } from './test-case-ports';
 
 export type ServerDeps = {
   repo: RunRepository;
@@ -16,6 +20,12 @@ export type ServerDeps = {
   fixtures: FixtureClient;
   config: ApiConfig;
   flow: Flow;
+  /** Fixture values for custom flows; used only to check that every typed value exists. */
+  loadValues?: LoadValues;
+  /** DNS resolution for allowlisted hosts; tests substitute it. */
+  resolveHost?: ResolveHost;
+  /** Test case library (P2-01); its routes are registered only when it is supplied. */
+  testCases?: TestCaseRepository;
 };
 
 export const apiError = (code: string, message: string) => ({ error: { code, message } });
@@ -30,10 +40,11 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
   });
   app.setNotFoundHandler((_req, reply) => reply.code(404).send(apiError('not_found', 'Not found.')));
 
-  registerOptionsRoutes(app);
+  registerOptionsRoutes(app, deps);
   registerRunRoutes(app, deps);
   registerArtifactRoutes(app, deps);
   registerReviewRoutes(app, deps);
   registerHealthRoutes(app, deps);
+  if (deps.testCases) registerTestCaseRoutes(app, deps.testCases);
   return app;
 }

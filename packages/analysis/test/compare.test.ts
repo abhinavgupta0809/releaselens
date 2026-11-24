@@ -30,6 +30,8 @@ describe('classifyPair', () => {
     ['both blocked at the same step', attempt('blocked'), attempt('blocked'), 'preexisting_failure', null],
     ['baseline blocked, candidate completes', attempt('blocked'), attempt('completed'), 'improvement', null],
     ['candidate flow compatibility problem', attempt('completed'), attempt('inconclusive'), 'inconclusive', 'flow_compatibility'],
+    ['candidate step unsupported by the profile', attempt('completed'), attempt('inconclusive', { status: 'unsupported' }), 'inconclusive', 'unsupported_action'],
+    ['baseline step unsupported by the profile', attempt('inconclusive', { status: 'unsupported' }), attempt('inconclusive', { status: 'unsupported' }), 'inconclusive', 'unsupported_action'],
     ['both blocked at different steps', attempt('blocked', { failedAt: 'open' }), attempt('blocked', { failedAt: 'submit' }), 'inconclusive', 'unclassified'],
   ] as const)('%s', (_name, baseline, candidate, comparison, note) => {
     expect(classifyPair(baseline, candidate)).toEqual({ comparison, note });

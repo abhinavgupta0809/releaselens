@@ -1,8 +1,13 @@
-import { CreateRunInputSchema, type Review, type Run, type RunView } from '@releaselens/contracts';
+import {
+  type CreateCustomRunInput, CreateCustomRunInputSchema, CreateDemoRunInputSchema, type CustomRunRequest, type Review,
+  type Run, type RunView,
+} from '@releaselens/contracts';
 import { flowHash } from '@releaselens/runner';
 import type { FastifyInstance } from 'fastify';
+import { missingValueKeys } from '../fixture-values';
 import { initialPairs } from '../run-job';
 import { apiError, type ServerDeps } from '../server';
+import { checkTargetUrl, type TargetCheck } from '../target-urls';
 
 const TERMINAL = new Set<Run['status']>(['completed', 'partial', 'failed', 'cancelled']);
 
@@ -12,21 +17,75 @@ const latestPerFinding = (reviews: Review[]): Review[] => {
   return [...latest.values()];
 };
 
-export function registerRunRoutes(app: FastifyInstance, { repo, dispatcher, flow }: ServerDeps) {
+const describeIssues = (error: { issues: { path: PropertyKey[]; message: string }[] }) =>
+  error.issues.map((i) => `${i.path.join('.') || 'body'}: ${i.message}`).join('; ');
+
+type CustomCheck = { ok: true; request: CustomRunRequest } | { ok: false; code: string; message: string };
+
+/** Origin safety and fixture-value checks for a custom target, before anything runs. */
+async function checkCustomRequest(input: CreateCustomRunInput, deps: ServerDeps): Promise<CustomCheck> {
+  const check = (url: string) => checkTargetUrl(url, deps.config.allowedTargetHosts, deps.resolveHost);
+  const side = async (url: string, alsoAllow: string[]) => {
+    const [main, ...extra] = await Promise.all([url, ...alsoAllow].map(check));
+    return { main: main!, extra };
+  };
+  const [baseline, candidate] = await Promise.all([
+    side(input.baselineUrl, input.baselineAlsoAllow),
+    side(input.candidateUrl, input.candidateAlsoAllow),
+  ]);
+  const problems = [baseline.main, ...baseline.extra, candidate.main, ...candidate.extra].flatMap((c) => (c.ok ? [] : [c.message]));
+  if (problems.length > 0) return { ok: false, code: 'target_not_allowed', message: problems.join(' ') };
+
+  const missing = missingValueKeys(input.flow, deps.loadValues?.(input.flow.fixtureRef) ?? null);
+  if (missing.length > 0) {
+    return {
+      ok: false,
+      code: 'fixture_values_missing',
+      message: `The flow types values that are not defined: ${missing.join(', ')}. Add them to fixtures/data/${input.flow.fixtureRef}.local.json (or ${input.flow.fixtureRef}.json).`,
+    };
+  }
+
+  const accepted = (checks: TargetCheck[]) => checks.flatMap((c) => (c.ok ? [c.origin] : []));
+  const origins = (s: typeof baseline) => ({ origin: accepted([s.main])[0]!, alsoAllow: [...new Set(accepted(s.extra))] });
+  return {
+    ok: true,
+    request: {
+      target: 'custom',
+      baseline: origins(baseline),
+      candidate: origins(candidate),
+      flow: input.flow,
+      profiles: input.profiles,
+      flowHash: flowHash(input.flow),
+    },
+  };
+}
+
+export function registerRunRoutes(app: FastifyInstance, deps: ServerDeps) {
+  const { repo, dispatcher, flow } = deps;
+
   app.post('/api/v1/projects/demo/runs', async (req, reply) => {
-    const parsed = CreateRunInputSchema.safeParse(req.body);
-    if (!parsed.success) {
-      return reply.code(400).send(apiError('validation_error', parsed.error.issues.map((i) => `${i.path.join('.') || 'body'}: ${i.message}`).join('; ')));
+    let request: Run['request'];
+    if ((req.body as { target?: unknown } | null)?.target === 'custom') {
+      const parsed = CreateCustomRunInputSchema.safeParse(req.body);
+      if (!parsed.success) return reply.code(400).send(apiError('validation_error', describeIssues(parsed.error)));
+      const checked = await checkCustomRequest(parsed.data, deps);
+      if (!checked.ok) return reply.code(400).send(apiError(checked.code, checked.message));
+      request = checked.request;
+    } else {
+      const parsed = CreateDemoRunInputSchema.safeParse(req.body);
+      if (!parsed.success) return reply.code(400).send(apiError('validation_error', describeIssues(parsed.error)));
+      request = { ...parsed.data, flowHash: flowHash(flow) };
     }
-    const run = await repo.create({
-      request: { ...parsed.data, flowHash: flowHash(flow) },
-      pairs: initialPairs(parsed.data.profiles),
-    });
+    const run = await repo.create({ request, pairs: initialPairs(request.profiles) });
     await dispatcher.enqueue(run.id);
     return reply.code(202).send({ runId: run.id });
   });
 
-  app.get('/api/v1/runs', async () => ({ runs: (await repo.list()).slice(0, 20) }));
+  // Newest first. The new-comparison page shows the latest 20; the runs history page asks for all (?all=1). Read-only.
+  app.get<{ Querystring: { all?: string } }>('/api/v1/runs', async (req) => {
+    const runs = await repo.list();
+    return { runs: req.query.all === '1' ? runs : runs.slice(0, 20) };
+  });
 
   app.get<{ Params: { id: string } }>('/api/v1/runs/:id', async (req, reply) => {
     const run = await repo.get(req.params.id);

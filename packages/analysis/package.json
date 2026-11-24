@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./plain-english": "./src/plain-english.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.135.0",
