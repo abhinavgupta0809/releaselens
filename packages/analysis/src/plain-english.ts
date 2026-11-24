@@ -487,3 +487,5 @@ export function translatePair(pair: ProfilePair, opts: TranslateOptions = {}): P
     impactSentence('no_result', pair, 0, opts, false),
   );
 }
+
+export * from './a11y-diff';

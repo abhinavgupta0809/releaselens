@@ -79,6 +79,17 @@ test('pointer cancellation: Place order acts on press, so a mis-press cannot be 
   await expect(page.getByText(/safe/i)).toHaveCount(0);
 });
 
+test('accessibility tree: cand-07 passes every check, and the report shows what assistive technology is told differently', async ({ page }) => {
+  await startRun(page, 'Candidate build 07', [/Standard pointer/]);
+  await expect(page.getByText('No regression detected in 1 completed comparison')).toBeVisible({ timeout: 90_000 });
+  const panel = page.getByRole('region', { name: 'What assistive technology is told' });
+  await expect(panel.getByText(/what the new version tells assistive technology changed/)).toBeVisible();
+  await expect(panel.getByText(/The link "Demo Store" no longer has a name/)).toBeVisible();
+  await expect(panel.getByText(/A list was removed/)).toBeVisible();
+  await expect(panel.getByText(/not a screen-reader test/)).toBeVisible();
+  await expect(page.getByText(/safe/i)).toHaveCount(0);
+});
+
 test.describe('your app (custom target, decision 0004)', () => {
   // The demo store stands in for "your app": two URLs and a pasted flow, no fixture control by the API.
   const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');

@@ -32,7 +32,7 @@ function layout(build: BuildConfig, session: Session, title: string, content: st
 <style>${BASE_CSS}${build.extraCss}</style>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="/products">Demo Store</a><nav><a href="/cart">View cart</a> <span>(${itemCount(session)} in cart)</span></nav></header>
+<header class="site-header"><a class="brand" href="/products">${build.treeOnlyChanges ? '<span aria-hidden="true">Demo Store</span>' : 'Demo Store'}</a><nav><a href="/cart">View cart</a> <span>(${itemCount(session)} in cart)</span></nav></header>
 <main>
 ${content}
 </main>
@@ -51,10 +51,14 @@ export function productsPage(build: BuildConfig, session: Session): string {
   return layout(build, session, 'Products', `<h1>Products</h1>\n${items}`);
 }
 
-function linesHtml(session: Session): string {
+function linesHtml(session: Session, asDivs = false): string {
   const lines = cartLines(session);
   const total = lines.reduce((sum, l) => sum + l.product.priceCents * l.quantity, 0);
-  return `<ul>${lines.map((l) => `<li>${l.product.name} × ${l.quantity} — ${money(l.product.priceCents * l.quantity)}</li>`).join('')}</ul>
+  const line = (l: (typeof lines)[number]) => `${l.product.name} × ${l.quantity} — ${money(l.product.priceCents * l.quantity)}`;
+  const list = asDivs
+    ? `<div class="summary-lines">${lines.map((l) => `<div>${line(l)}</div>`).join('')}</div>`
+    : `<ul>${lines.map((l) => `<li>${line(l)}</li>`).join('')}</ul>`;
+  return `${list}
 <p>Total: <strong>${money(total)}</strong></p>`;
 }
 
@@ -101,7 +105,7 @@ export function reviewPage(build: BuildConfig, session: Session): string {
   const disabled = build.disablePlaceOrderWithItems && session.cart.size > 0 ? ' disabled' : '';
   return layout(build, session, 'Review your order', `<h1>Review your order</h1>
 <section class="summary">
-${linesHtml(session)}
+${linesHtml(session, build.treeOnlyChanges)}
 <p>Ship to: ${escapeHtml(shipping.fullName)}, ${escapeHtml(shipping.address)}</p>
 </section>
 <form method="post" action="/orders">${placeOrderControl(build, disabled)}</form>`);

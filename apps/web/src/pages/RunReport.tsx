@@ -2,6 +2,7 @@ import { checkState } from '@releaselens/analysis/plain-english';
 import type { Run, RunView } from '@releaselens/contracts';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { AccessibilityTreeChanges } from '../components/AccessibilityTreeChanges';
 import { CheckSummaryCard, FailureCard } from '../components/CheckCard';
 import { ResultsMatrix } from '../components/ResultsMatrix';
 import { ReviewPanel } from '../components/ReviewPanel';
@@ -123,6 +124,8 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
           {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} />)}
         </section>
       )}
+
+      <AccessibilityTreeChanges run={run} />
 
       {run.findings.length > 0 && (
         <section className="report-section decision" aria-labelledby="decision-title">

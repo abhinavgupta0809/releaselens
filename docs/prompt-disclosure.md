@@ -69,3 +69,5 @@ Pointer cancellation (decision 0009) was built on branch `feat/pointer-cancellat
 10. "do it and continue working" (approving: prompt v4, a cand-06 case in the next live batch, handoff task 3).
 
 **Model prompt changed:** `prompts/finding-analysis/v4/` = v3 plus three lines stating the output limits (6 observations, 4 uncertainties, 4 next checks; title 120, summary 500, other text 600 characters). v1–v3 are unchanged.
+
+Accessibility-tree diff (decision 0010) was built on branch `feat/a11y-tree-diff` from answer 10. No model prompt changed, and the tree isn't sent to the model.

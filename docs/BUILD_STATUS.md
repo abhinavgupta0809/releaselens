@@ -4,6 +4,28 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-24 (second session, accessibility-tree diff) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: handoff task 3, first half: accessibility-tree diff as evidence (WCAG 4.1.2, 1.3.1). Decision `0010-accessibility-tree-diff.md`. Branch `feat/a11y-tree-diff` off `feat/eval-v4-prompt` (PR #9). axe is deferred to its own decision.
+
+What runs end to end now: every checkpoint records the page's accessibility tree, read-only and with typed values redacted. The report has a new section, **"What assistive technology is told"**, with one card per checkpoint, old vs new: a plain headline, one point per change (a lost name, a role change, a lost list or heading…), a caveat that it's not a screen-reader test and not necessarily a problem, and the raw lines under "For engineers". On **Candidate build 07**, every check passes, and the section shows: "The link "Demo Store" no longer has a name…" and "A list was removed…".
+
+Changed contracts (additive): `BuildIdSchema` + `cand-07`; optional `StepObservation.accessibilityTree` (`snapshot` ≤ 40,000 characters, `truncated`); `MAX_TREE_CHARS`. Analysis: `diffAccessibilityTree`, `describeTreeChange` (browser-safe, exported through `@releaselens/analysis/plain-english`). Web: `AccessibilityTreeChanges` in RunReport. Gold: cand-07 with `expectedTreeChange` (draft).
+
+Commands and actual verification outcomes (2026-11-24, darwin/arm64, Node 25.8.2):
+- Tests written first: diff and wording (6, seen failing first), runner against the real store (4), store markup (1), web section (2), E2E (1).
+- Found by an existing test: the first capture stored a typed name echoed on the review page ("Ship to: Zelda Uniquevalue-7f3a"). Typed values are now redacted before saving, with a test.
+- `pnpm typecheck` → clean. `pnpm test` → 319 passed. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 12 passed.
+- `pnpm view @axe-core/playwright` → 4.14.0, peer `playwright-core >= 1.0.0`, depends on `axe-core ~4.14.0` (MPL-2.0). Not installed.
+- No live model calls.
+
+Known limitations: decision 0010 "Not covered" (no AI input yet, checkpoints only, a textual diff). Redaction covers values the flow typed, not other personal data a page shows.
+
+Evidence paths or run IDs: test output only.
+
+Next smallest task: decide how axe may run (decision 0011: profile, read-only guarantee, licence, pin), then add axe rule results as evidence beside the tree diff.
+
+---
+
 Date / contributor: 2026-11-24 (second session, prompt v4 + dev-v2 batch) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: prompt v4 and a second live batch (decision 0008), with the pointer-cancellation case. Branch `feat/eval-v4-prompt` off `feat/pointer-cancellation` (PR #8, merged in after the two-phase probe fix).
 

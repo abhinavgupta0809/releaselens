@@ -76,6 +76,15 @@ export const PointerCancellationSchema = z.object({
 });
 export type PointerCancellation = z.infer<typeof PointerCancellationSchema>;
 
+// What the browser exposes to assistive technology at a checkpoint (decision 0010): Playwright's
+// ariaSnapshot of the page body, read-only. Evidence for an old-vs-new diff; it is not a screen-reader test.
+export const MAX_TREE_CHARS = 40_000;
+export const AccessibilityTreeSchema = z.object({
+  snapshot: z.string().max(MAX_TREE_CHARS),
+  truncated: z.boolean(),
+});
+export type AccessibilityTree = z.infer<typeof AccessibilityTreeSchema>;
+
 export const StepObservationSchema = z.object({
   stepId: z.string(),
   stepType: z.string(),
@@ -92,6 +101,8 @@ export const StepObservationSchema = z.object({
   targetSize: TargetSizeSchema.optional(),
   // Absent on manifests written before decision 0009 and outside the pointer-cancellation profile.
   pointerCancellation: PointerCancellationSchema.optional(),
+  // Absent on manifests written before decision 0010 and on steps other than checkpoints.
+  accessibilityTree: AccessibilityTreeSchema.optional(),
 });
 export type StepObservation = z.infer<typeof StepObservationSchema>;
 

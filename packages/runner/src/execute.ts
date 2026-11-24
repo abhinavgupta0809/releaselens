@@ -7,6 +7,7 @@ import { isAllowedRequest, originOf } from './egress';
 import { pngSize } from './png';
 import { activationKeyFor, MAX_TAB_PRESSES, pressAndObserve, roleOf, traverseTo } from './keyboard';
 import { SLIDE_OFF_PX, slideOffProbe } from './pointer-cancel';
+import { captureAccessibilityTree } from './a11y-tree';
 import { PROFILES } from './profiles';
 import { measureTargetSize } from './target-size';
 import { classifyTargetFailure, collectFacts, describeTarget, locatorFor } from './targets';
@@ -333,6 +334,7 @@ async function runStep(
       return;
     }
     case 'checkpoint':
+      obs.accessibilityTree = await captureAccessibilityTree(page, Object.values(values)); // evidence only (decision 0010)
       return;
     case 'assertVisible': {
       try {

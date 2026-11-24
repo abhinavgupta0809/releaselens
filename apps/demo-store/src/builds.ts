@@ -14,6 +14,12 @@ export type BuildConfig = {
    *   that slides off before release still places the order (WCAG 2.5.2). Keyboard and click still work.
    */
   placeOrder: 'button' | 'pointerOnly' | 'focusableNoKeys' | 'actsOnPress';
+  /**
+   * Accessibility-tree changes with no task impact (decision 0010): the header "Demo Store" link's
+   * text is hidden from assistive technology (the link loses its name), and order lines render as
+   * plain divs instead of a list. Every flow step still works.
+   */
+  treeOnlyChanges?: boolean;
 };
 
 const DIV_BUTTON_CSS = `
@@ -39,6 +45,7 @@ h1 { letter-spacing: 0.02em; }`,
   'cand-04': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'pointerOnly' },
   'cand-05': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'focusableNoKeys' },
   'cand-06': { extraCss: '', disablePlaceOrderWithItems: false, placeOrder: 'actsOnPress' },
+  'cand-07': { extraCss: '\n.summary-lines > div { padding-left: 24px; }', disablePlaceOrderWithItems: false, placeOrder: 'button', treeOnlyChanges: true },
 };
 
 export const isBuildId = (value: unknown): value is BuildId =>

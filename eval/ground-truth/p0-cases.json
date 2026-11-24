@@ -88,5 +88,26 @@
       }
     },
     "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-07",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "no_detected_regression"
+    },
+    "description": "Accessibility-tree change with no task impact (R10/1.3.1 class): the header Demo Store link text is aria-hidden so the link has no name, and order lines render as divs instead of a list",
+    "expectedTreeChange": {
+      "nameLost": [
+        {
+          "role": "link",
+          "name": "Demo Store"
+        }
+      ],
+      "structureLost": [
+        "list",
+        "listitem"
+      ]
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   }
 ]
