@@ -81,7 +81,7 @@ describe('every failure reason gets a PM headline, an impact, and the verbatim e
     cancelled: /the run was cancelled during this step/,
     not_keyboard_reachable: /Someone using only a keyboard can.t reach the "Place order" button on the new version: pressing Tab never landed on it/,
     not_keyboard_activatable: /the "Place order" button could be reached with Tab, but pressing Enter or Space did nothing/,
-    pointer_not_cancellable: /Someone who presses the "Place order" button by mistake, for example because of a hand tremor, can.t cancel it on the new version: it acted on the press/,
+    pointer_not_cancellable: /Someone who presses the "Place order" button by mistake, for example because of a hand tremor, can.t cancel it on the new version: it still acted, even though the pointer slid off it before release/,
   };
 
   test.each(FailureReasonSchema.options.filter((r) => r !== 'unsupported_action'))('%s', (reason) => {
@@ -104,6 +104,17 @@ describe('every failure reason gets a PM headline, an impact, and the verbatim e
     expect(t.userImpact).toContain('On the old version, sliding off cancelled it.');
     expect(t.userImpact).toContain('not a study with people who have tremors');
     expect(t.technical.find((r) => r.side === 'candidate')).toHaveProperty('pointerCancellation');
+  });
+
+  test('pointer_not_cancellable: the headline names only the phase the probe saw', () => {
+    const withPhase = (actedOn: 'press' | 'release_outside') => {
+      const cand = attempt('candidate', 'submit', 'pointer_not_cancellable');
+      const s = cand.steps.find((x) => x.stepId === 'submit')!;
+      Object.assign(s, { pointerCancellation: { pressedAt: { x: 1, y: 1 }, releasedAt: { x: 41, y: 1 }, effect: 'navigation', actedOn } });
+      return translateStep(pair({ profileId: 'pointer_cancel', candidate: cand }), 'submit', opts).headline;
+    };
+    expect(withPhase('press')).toMatch(/it acted as soon as it was pressed, before the pointer was released/);
+    expect(withPhase('release_outside')).toMatch(/it acted when the pointer was released, even though it had slid off the control first/);
   });
 
   test('blocking reasons say the task could not be finished in this test, and ask for a manual try', () => {

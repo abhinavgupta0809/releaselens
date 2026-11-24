@@ -184,7 +184,7 @@ function failureClause(reason: AnyFailureReason, el: string, stepType: string, f
     case 'unsupported_action':
       return `this kind of step can't be done with this setup yet`;
     case 'pointer_not_cancellable':
-      return `${el} acted when it was pressed, even though the pointer slid off it before release`;
+      return `${el} ${actedPhrase(step)}`;
   }
 }
 
@@ -205,6 +205,14 @@ const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   unsupported_action: 'unknown',
   pointer_not_cancellable: 'no_cancel',
 };
+
+/** What the slide-off probe saw, without claiming more than its phase (decision 0009). */
+function actedPhrase(step: StepObservation | undefined): string {
+  const acted = (step as { pointerCancellation?: { actedOn?: unknown } } | undefined)?.pointerCancellation?.actedOn;
+  if (acted === 'press') return 'acted as soon as it was pressed, before the pointer was released';
+  if (acted === 'release_outside') return 'acted when the pointer was released, even though it had slid off the control first';
+  return 'still acted, even though the pointer slid off it before release';
+}
 
 // ---------------------------------------------------------------------------
 // Keyboard evidence (optional step fields from the keyboard branch). Read
@@ -381,7 +389,7 @@ export function translateStep(pair: ProfilePair, stepId: string, opts: Translate
     const headline = reason === 'not_keyboard_reachable'
       ? `Someone using only a keyboard can't reach ${el} on the new version: pressing Tab never landed on it. ${where} ` + baselineSentence(pair, stepId, reason)
       : reason === 'pointer_not_cancellable'
-      ? `Someone who presses ${el} by mistake, for example because of a hand tremor, can't cancel it on the new version: it acted on the press, even though the pointer slid off before release. ${where} ` + baselineSentence(pair, stepId, reason)
+      ? `Someone who presses ${el} by mistake, for example because of a hand tremor, can't cancel it on the new version: it ${actedPhrase(cand)}. ${where} ` + baselineSentence(pair, stepId, reason)
       : `On the new version, ${failureClause(reason, el, stepType, cand.targetFacts, cand)}, so the test stopped at step ${ref.n} of ${ref.total} (${what}). ` +
         baselineSentence(pair, stepId, reason);
     const note = reason === 'not_keyboard_reachable' ? focusNote(cand, flowStep) : null;

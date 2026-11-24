@@ -22,6 +22,8 @@ const PROBE_PAGE = `<!doctype html><html lang="en"><head><title>Pointer probe</t
 <style>#tip{display:none} #hov:hover + #tip{display:block}</style></head><body>
 <button id="hov" type="button">Hover me</button><p id="tip">A tooltip</p>
 <input type="checkbox" id="box" onpointerdown="this.checked=!this.checked" onclick="event.preventDefault()"><label for="box">Subscribe</label>
+<button id="arm" type="button" onpointerdown="window.armed=true">Send</button><p id="out"></p>
+<script>document.addEventListener('pointerup', () => { if (window.armed) document.getElementById('out').textContent = 'Sent on release'; });</script>
 </body></html>`;
 const probe: Server = createServer((_req, res) => res.writeHead(200, { 'content-type': 'text/html' }).end(PROBE_PAGE));
 
@@ -93,8 +95,8 @@ describe('pointer-cancellation profile against the real demo store', () => {
     const r = await execute(origins.candidate, checkout, 'pointer_cancel', true);
     expect(r).toMatchObject({ status: 'finished', outcome: 'blocked', error: null });
     const submit = step(r, 'submit');
-    expect(submit).toMatchObject({ status: 'failed', failure: { reason: 'pointer_not_cancellable' }, pointerCancellation: { effect: 'navigation' } });
-    expect(submit.failure!.message).toMatch(/button "Place order", slid the pointer 40 px off it and released there; the page still navigated/);
+    expect(submit).toMatchObject({ status: 'failed', failure: { reason: 'pointer_not_cancellable' }, pointerCancellation: { effect: 'navigation', actedOn: 'press' } });
+    expect(submit.failure!.message).toMatch(/button "Place order" and slid the pointer 40 px off it; the page navigated before the button was released/);
     expect(step(r, 'success').status).toBe('not_executed');
     // Steps before Place order were cancellable and passed.
     expect(step(r, 'review')).toMatchObject({ status: 'passed', pointerCancellation: { effect: 'none' } });
@@ -110,6 +112,12 @@ describe('pointer-cancellation classifications', () => {
 
   test('a checkbox that toggles on press is not cancellable (state change)', async () => {
     const r = await execute(origins.probe, probeFlow({ id: 'box', type: 'activate', target: { by: 'role', role: 'checkbox', name: 'Subscribe', exact: true } }), 'pointer_cancel', false);
-    expect(step(r, 'box')).toMatchObject({ status: 'failed', failure: { reason: 'pointer_not_cancellable' }, pointerCancellation: { effect: 'state_change' } });
+    expect(step(r, 'box')).toMatchObject({ status: 'failed', failure: { reason: 'pointer_not_cancellable' }, pointerCancellation: { effect: 'state_change', actedOn: 'press' } });
+  });
+
+  test('a control that acts on a release anywhere is not cancellable either, and the phase says so', async () => {
+    const r = await execute(origins.probe, probeFlow({ id: 'send', type: 'activate', target: { by: 'role', role: 'button', name: 'Send', exact: true } }), 'pointer_cancel', false);
+    expect(step(r, 'send')).toMatchObject({ status: 'failed', failure: { reason: 'pointer_not_cancellable' }, pointerCancellation: { effect: 'content_change', actedOn: 'release_outside' } });
+    expect(step(r, 'send').failure!.message).toMatch(/changed its content when the button was released there/);
   });
 });

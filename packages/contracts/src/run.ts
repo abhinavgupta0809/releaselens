@@ -70,6 +70,9 @@ export const PointerCancellationSchema = z.object({
   pressedAt: Point,
   releasedAt: Point,
   effect: z.enum(['navigation', 'content_change', 'state_change', 'none']),
+  // When effect is not none: whether the page acted during press-and-slide (before release) or on the release
+  // outside the control. Absent when nothing happened, and on probes recorded before this field existed.
+  actedOn: z.enum(['press', 'release_outside']).optional(),
 });
 export type PointerCancellation = z.infer<typeof PointerCancellationSchema>;
 
