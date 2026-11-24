@@ -11,6 +11,8 @@ import { TestCaseError, type TestCaseRepository } from '../test-case-ports';
 
 const VERSION_FILE = /^v([1-9][0-9]{0,5})\.json$/;
 const now = () => new Date().toISOString();
+/** Ids the web app uses as routes (/test-cases/new). */
+const RESERVED_IDS = new Set(['new']);
 
 /** Built-in test cases: the example flows in fixtures/flows, read-only, version 1. Invalid files fail loudly. */
 export function loadBuiltinFlows(dir: string): Flow[] {
@@ -134,7 +136,7 @@ export class FileTestCaseRepository implements TestCaseRepository {
       const base = slugify(draft.name);
       for (let n = 1; n < 1000; n += 1) {
         const id = n === 1 ? base : `${base}-${n}`;
-        if (this.builtins.has(id)) continue;
+        if (this.builtins.has(id) || RESERVED_IDS.has(id)) continue;
         try {
           await mkdir(join(this.dir, id)); // exclusive claim on the id
         } catch (e) {

@@ -1,7 +1,11 @@
-import { type CandidateBuildId, type CreateRunInput, type Flow, FlowSchema, type OptionsView, type ProfileId, type Run } from '@releaselens/contracts';
+import {
+  type CandidateBuildId, type CreateRunInput, type Flow, FlowSchema, type OptionsView, type ProfileId, type Run, type TestCaseSummary,
+  type TestCaseVersion,
+} from '@releaselens/contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { formatTime, RUN_STATUS_LABEL, runSubject } from '../labels';
+import { testCaseApi } from '../test-cases/api';
 
 type Target = 'demo' | 'custom';
 
@@ -35,10 +39,22 @@ function parseFlow(text: string): { flow: Flow | null; problems: string[] } {
   return { flow: null, problems: parsed.error.issues.map((i) => `${i.path.join('.') || 'flow'}: ${i.message}`) };
 }
 
-export function NewComparison({ navigate }: { navigate: (path: string) => void }) {
+export function NewComparison({ navigate, search = '' }: { navigate: (path: string) => void; search?: string }) {
+  // ?testCase=<id>&version=<n> arrives from a test case's "Run against old vs new".
+  const linked = useMemo(() => {
+    const params = new URLSearchParams(search);
+    const id = params.get('testCase');
+    const version = Number(params.get('version'));
+    return id ? { id, version: Number.isInteger(version) && version >= 1 ? version : null } : null;
+  }, [search]);
   const [options, setOptions] = useState<OptionsView | null>(null);
   const [runs, setRuns] = useState<Run[]>([]);
-  const [target, setTarget] = useState<Target>('demo');
+  const [target, setTarget] = useState<Target>(linked ? 'custom' : 'demo');
+  const [testCases, setTestCases] = useState<TestCaseSummary[]>([]);
+  // '' means the engineer pastes flow JSON; otherwise a saved or built-in test case id.
+  const [testCaseId, setTestCaseId] = useState(linked?.id ?? '');
+  const [testCaseVersion, setTestCaseVersion] = useState<TestCaseVersion | null>(null);
+  const [testCaseError, setTestCaseError] = useState<string | null>(null);
   const [build, setBuild] = useState<CandidateBuildId>('cand-02');
   const [baselineUrl, setBaselineUrl] = useState('');
   const [candidateUrl, setCandidateUrl] = useState('');
@@ -52,9 +68,26 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
   useEffect(() => {
     api.getOptions().then(setOptions).catch((e: Error) => setError(`Cannot reach the API: ${e.message}`));
     api.listRuns().then((r) => setRuns(r.runs)).catch(() => undefined);
+    testCaseApi.list().then(setTestCases).catch(() => undefined);
   }, []);
 
-  const { flow, problems } = useMemo(() => parseFlow(flowText), [flowText]);
+  // Load the exact version to run: the linked one, or the latest when chosen from the list.
+  useEffect(() => {
+    setTestCaseVersion(null);
+    setTestCaseError(null);
+    if (!testCaseId) return;
+    let cancelled = false;
+    const pinned = linked?.id === testCaseId ? linked.version : null;
+    (pinned ? Promise.resolve(pinned) : testCaseApi.get(testCaseId).then((v) => v.versions[v.versions.length - 1]!.version))
+      .then((version) => testCaseApi.getVersion(testCaseId, version))
+      .then((v) => !cancelled && setTestCaseVersion(v))
+      .catch((e: Error) => !cancelled && setTestCaseError(`Cannot load that test case: ${e.message}`));
+    return () => { cancelled = true; };
+  }, [testCaseId, linked]);
+
+  const pasted = useMemo(() => parseFlow(flowText), [flowText]);
+  const flow = testCaseId ? testCaseVersion?.flow ?? null : pasted.flow;
+  const problems = testCaseId ? [] : pasted.problems;
 
   const toggle = (id: ProfileId) =>
     setProfiles((current) => (current.includes(id) ? current.filter((p) => p !== id) : [...current, id]));
@@ -145,6 +178,30 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
                   <textarea rows={2} value={candidateAlsoAllow} onChange={(e) => setCandidateAlsoAllow(e.target.value)} placeholder="https://api-staging.example.com" />
                 </label>
               </details>
+              <label>
+                Test case
+                <select value={testCaseId} onChange={(e) => setTestCaseId(e.target.value)}>
+                  <option value="">Paste flow JSON (engineers)</option>
+                  {testCases.map((t) => (
+                    <option key={t.id} value={t.id}>{t.name}{t.source === 'builtin' ? ' (built-in)' : ''}</option>
+                  ))}
+                </select>
+              </label>
+              {testCaseId ? (
+                testCaseError ? <p className="error" role="alert">{testCaseError}</p>
+                  : !testCaseVersion ? <p className="note">Loading test case…</p>
+                    : (
+                      <p className="note">
+                        Test case “{testCaseVersion.flow.name}”, version {testCaseVersion.version}: {testCaseVersion.flow.steps.length} steps.
+                        The run keeps this exact version even if the test case is edited later.{' '}
+                        <a href={`/test-cases/${testCaseVersion.testCaseId}`} onClick={(e) => { e.preventDefault(); navigate(`/test-cases/${testCaseVersion.testCaseId}`); }}>
+                          View or edit the test case
+                        </a>
+                        . Typed values are read on the API machine from fixtures/data/{testCaseVersion.flow.fixtureRef}.local.json.
+                      </p>
+                    )
+              ) : (
+              <>
               <label className="note-field">
                 Flow (JSON)
                 <textarea className="code" rows={14} spellCheck={false} value={flowText} onChange={(e) => setFlowText(e.target.value)} />
@@ -156,6 +213,8 @@ export function NewComparison({ navigate }: { navigate: (path: string) => void }
                   Flow “{flow!.name}”: {flow!.steps.length} steps. Typed values are read on the API machine from
                   fixtures/data/{flow!.fixtureRef}.local.json; they are never stored with the run or sent to the model.
                 </p>
+              )}
+              </>
               )}
             </>
           )}
