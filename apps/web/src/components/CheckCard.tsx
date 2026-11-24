@@ -1,0 +1,153 @@
+import { checkState, type PlainEnglishFailure, profilePhrase, translatePair } from '@releaselens/analysis/plain-english';
+import type { ProfilePair, Run } from '@releaselens/contracts';
+import { useMemo } from 'react';
+import { COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, flowStepsById, isActive, runFlow } from '../labels';
+import { CheckTag } from './CheckTag';
+import { EvidencePair } from './EvidencePair';
+import { ExplanationPanel } from './ExplanationPanel';
+import { ObservationPanel } from './ObservationPanel';
+import { StepTimeline } from './StepTimeline';
+
+export const verificationText = (pair: ProfilePair) =>
+  pair.verification === 'emulated_reflow' ? 'Emulation — not native browser zoom'
+    : pair.verification === 'verified' ? 'Executed as labelled' : 'Unsupported';
+
+/** Visible technical labels: the deterministic comparison rule and how the profile ran. */
+function RuleLine({ pair }: { pair: ProfilePair }) {
+  return (
+    <p className="rule-line">
+      {pair.comparison && (
+        <>Comparison rule: <strong className={`cmp cmp-${pair.comparison}`}>{COMPARISON_LABEL[pair.comparison]}</strong>
+          {pair.comparisonNote && <> ({COMPARISON_NOTE[pair.comparisonNote] ?? pair.comparisonNote})</>} · </>
+      )}
+      <span className="tag">{verificationText(pair)}</span>
+    </p>
+  );
+}
+
+function ForEngineers({ run, pair, t }: { run: Run; pair: ProfilePair; t: PlainEnglishFailure | null }) {
+  const finding = run.findings.find((f) => f.profileId === pair.profileId);
+  const m = pair.candidate?.measurements;
+  return (
+    <details className="engineers">
+      <summary>For engineers: recorded errors and step timelines</summary>
+      <div className="engineers-body">
+        {t && t.technical.length > 0 && (
+          <dl className="tech-records">
+            {t.technical.map((r) => (
+              <div key={`${r.side}-${r.stepId}`} className="tech-record">
+                <dt>{r.side === 'baseline' ? 'Old (baseline)' : 'New (candidate)'}{r.stepId && <> · step <code>{r.stepId}</code> ({r.stepType}) · {r.status.replace('_', ' ')}</>}</dt>
+                {r.reason && <dd>Reason: <code>{r.reason}</code></dd>}
+                {r.message && <dd><pre className="raw-error">{r.message}</pre></dd>}
+                {r.targetFacts && (
+                  <dd>Target facts: <code>{JSON.stringify({ matchCount: r.targetFacts.matchCount, hiddenMatchCount: r.targetFacts.hiddenMatchCount, visible: r.targetFacts.visible, enabled: r.targetFacts.enabled })}</code></dd>
+                )}
+                {r.attemptError && <dd>Runner error: <pre className="raw-error">{r.attemptError.code}: {r.attemptError.message}</pre></dd>}
+              </div>
+            ))}
+          </dl>
+        )}
+        {finding && <ObservationPanel finding={finding} pair={pair} />}
+        {m && (
+          <p className="note">
+            Measured viewport: {m.innerWidth}×{m.innerHeight} CSS px, device pixel ratio {m.devicePixelRatio}, {m.browserVersion}.
+          </p>
+        )}
+        {[pair.baseline, pair.candidate].map((a) => a && (a.blockedOrigins?.length ?? 0) > 0 && (
+          <p key={a.side} className="note">
+            {a.side === 'baseline' ? 'Baseline' : 'Candidate'}: requests to {a.blockedOrigins!.join(', ')} were blocked because the run did
+            not allow them. If the page needs them, the result may reflect the block rather than the app.
+          </p>
+        ))}
+        <div className="timelines">
+          {pair.baseline && <StepTimeline attempt={pair.baseline} />}
+          {pair.candidate && <StepTimeline attempt={pair.candidate} />}
+        </div>
+      </div>
+    </details>
+  );
+}
+
+/**
+ * One check that needs attention: the plain-English headline, user impact,
+ * old vs new screenshots, the explanation with its provenance, and the raw
+ * records folded away for engineers.
+ */
+export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
+  const labels = useMemo(() => evidenceLabels(run), [run]);
+  const flow = runFlow(run);
+  const active = isActive(run);
+  const t = translatePair(pair, { flowSteps: flowStepsById(run), task: flow?.task, runActive: active });
+  const finding = run.findings.find((f) => f.profileId === pair.profileId);
+  const state = checkState(pair, active);
+  const headingId = `pair-${pair.profileId}`;
+
+  return (
+    <section className={`check-card card-${state}`} aria-labelledby={headingId}>
+      <header className="card-head">
+        <CheckTag state={state} />
+        <h3 id={headingId}>{pair.label}</h3>
+      </header>
+      <RuleLine pair={pair} />
+      {t && <p className="card-headline">{t.headline}</p>}
+      {t && (
+        <div className="impact">
+          <h4>What this means for users</h4>
+          <p>{t.userImpact}</p>
+        </div>
+      )}
+      {t?.stepId && (pair.baseline || pair.candidate) && <EvidencePair run={run} pair={pair} stepId={t.stepId} />}
+      {finding ? (
+        <ExplanationPanel explanation={finding.explanation} evidenceLabels={labels} />
+      ) : (
+        state !== 'not_supported' && (
+          <p className="note">No explanation for this check. Explanations are prepared only when the comparison records a failure on the new version (a new problem, or one that was already broken).</p>
+        )
+      )}
+      {state !== 'not_supported' && <ForEngineers run={run} pair={pair} t={t} />}
+    </section>
+  );
+}
+
+/** A check that passed or could not be supported: compact, with screenshots on request. */
+export function CheckSummaryCard({ run, pair }: { run: Run; pair: ProfilePair }) {
+  const active = isActive(run);
+  const state = checkState(pair, active);
+  const headingId = `pair-${pair.profileId}`;
+  const finalStep = pair.candidate?.steps.at(-1)?.stepId;
+  const t = state === 'not_supported' ? translatePair(pair) : null;
+  return (
+    <section className={`check-card check-compact card-${state}`} aria-labelledby={headingId}>
+      <header className="card-head">
+        <CheckTag state={state} />
+        <h3 id={headingId}>{pair.label}</h3>
+      </header>
+      <RuleLine pair={pair} />
+      {state === 'passed' && pair.candidate && (
+        <p>
+          The new version finished all {pair.candidate.steps.length} steps using {profilePhrase(pair)}
+          {pair.baseline?.outcome === 'completed' ? ', and so did the old version.' : '. The old version did not.'}
+        </p>
+      )}
+      {state === 'running' && <p>Waiting for results.</p>}
+      {t && (
+        <>
+          <p>{t.headline}</p>
+          <p className="note">{t.userImpact}</p>
+        </>
+      )}
+      {state === 'passed' && finalStep && (
+        <details className="engineers">
+          <summary>Screenshots and step timelines</summary>
+          <div className="engineers-body">
+            <EvidencePair run={run} pair={pair} stepId={finalStep} />
+            <div className="timelines">
+              {pair.baseline && <StepTimeline attempt={pair.baseline} />}
+              {pair.candidate && <StepTimeline attempt={pair.candidate} />}
+            </div>
+          </div>
+        </details>
+      )}
+    </section>
+  );
+}

@@ -81,7 +81,11 @@ export function registerRunRoutes(app: FastifyInstance, deps: ServerDeps) {
     return reply.code(202).send({ runId: run.id });
   });
 
-  app.get('/api/v1/runs', async () => ({ runs: (await repo.list()).slice(0, 20) }));
+  // Newest first. The new-comparison page shows the latest 20; the runs history page asks for all (?all=1). Read-only.
+  app.get<{ Querystring: { all?: string } }>('/api/v1/runs', async (req) => {
+    const runs = await repo.list();
+    return { runs: req.query.all === '1' ? runs : runs.slice(0, 20) };
+  });
 
   app.get<{ Params: { id: string } }>('/api/v1/runs/:id', async (req, reply) => {
     const run = await repo.get(req.params.id);
