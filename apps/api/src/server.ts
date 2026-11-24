@@ -10,6 +10,8 @@ import { registerHealthRoutes } from './routes/health';
 import { registerOptionsRoutes } from './routes/options';
 import { registerReviewRoutes } from './routes/reviews';
 import { registerRunRoutes } from './routes/runs';
+import { registerTestCaseRoutes } from './routes/test-cases';
+import type { TestCaseRepository } from './test-case-ports';
 
 export type ServerDeps = {
   repo: RunRepository;
@@ -22,6 +24,8 @@ export type ServerDeps = {
   loadValues?: LoadValues;
   /** DNS resolution for allowlisted hosts; tests substitute it. */
   resolveHost?: ResolveHost;
+  /** Test case library (P2-01); its routes are registered only when it is supplied. */
+  testCases?: TestCaseRepository;
 };
 
 export const apiError = (code: string, message: string) => ({ error: { code, message } });
@@ -41,5 +45,6 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
   registerArtifactRoutes(app, deps);
   registerReviewRoutes(app, deps);
   registerHealthRoutes(app, deps);
+  if (deps.testCases) registerTestCaseRoutes(app, deps.testCases);
   return app;
 }
