@@ -1,0 +1,372 @@
+import type {
+  ExecutionAttempt, FailureReason, ProfilePair, Side, Step, StepObservation, Target, TargetFacts,
+} from '@releaselens/contracts';
+
+/**
+ * Plain-English translation of browser execution records for a product
+ * manager. Deterministic: no model call, no network, browser-safe (types only
+ * from contracts). Every sentence restates a recorded status or failure
+ * reason; nothing here claims a cause in code or that a release is fine.
+ */
+
+/** How one check (the test case under one profile, old vs new) is labelled for a PM. */
+export type CheckState =
+  | 'passed' // the new version completed the task under this profile
+  | 'new_problem' // the old version completed it, the new version did not
+  | 'already_broken' // both versions failed at the same step
+  | 'needs_look' // the outcome could not be classified without a person looking
+  | 'couldnt_run' // infrastructure, cancellation, or no execution recorded
+  | 'not_supported' // the profile cannot be executed honestly yet
+  | 'running'; // results are not in yet
+
+export const CHECK_STATES: CheckState[] = [
+  'new_problem', 'already_broken', 'needs_look', 'couldnt_run', 'not_supported', 'running', 'passed',
+];
+
+export function checkState(pair: ProfilePair, runActive = false): CheckState {
+  if (pair.verification === 'unsupported') return 'not_supported';
+  switch (pair.comparison) {
+    case 'no_detected_regression':
+    case 'improvement':
+      return 'passed';
+    case 'observed_regression':
+      return 'new_problem';
+    case 'preexisting_failure':
+      return 'already_broken';
+    case 'suspected_regression':
+      return 'needs_look';
+    case 'inconclusive':
+      return pair.comparisonNote === 'infrastructure' ? 'couldnt_run' : 'needs_look';
+    case null:
+      return runActive ? 'running' : 'couldnt_run';
+  }
+}
+
+export type CheckCounts = Record<CheckState, number> & { total: number; failedOnNew: number };
+
+export function countChecks(pairs: ProfilePair[], runActive = false): CheckCounts {
+  const counts = Object.fromEntries(CHECK_STATES.map((s) => [s, 0])) as Record<CheckState, number>;
+  for (const p of pairs) counts[checkState(p, runActive)]++;
+  return { ...counts, total: pairs.length, failedOnNew: counts.new_problem + counts.already_broken };
+}
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/**
+ * The verdict line: counts only. It never says the release is fine; when
+ * nothing failed it still names what was not tested.
+ */
+export function verdictHeadline(counts: CheckCounts): string {
+  const parts = [`${counts.failedOnNew} of ${plural(counts.total, 'check')} failed on the new version`];
+  if (counts.needs_look) parts.push(`${counts.needs_look} ${counts.needs_look === 1 ? 'needs' : 'need'} a look`);
+  if (counts.couldnt_run) parts.push(`${counts.couldnt_run} couldn't run`);
+  if (counts.not_supported) parts.push(`${counts.not_supported} not supported`);
+  if (counts.running) parts.push(`${counts.running} still running`);
+  return parts.join(' · ');
+}
+
+// ---------------------------------------------------------------------------
+// Elements and steps in words
+
+const ROLE_NOUN: Record<string, string> = {
+  button: 'button', link: 'link', heading: 'heading', textbox: 'text box', checkbox: 'checkbox', alert: 'message', status: 'message',
+};
+
+/** "the "Place order" button" from a flow target. */
+export function describeTargetPlainly(target: Target): string {
+  if (target.by === 'role') return `the "${target.name}" ${ROLE_NOUN[target.role] ?? target.role}`;
+  if (target.by === 'label') return `the "${target.text}" field`;
+  return `the element with test ID "${target.value}"`;
+}
+
+/**
+ * Fallback when the flow definition is not at hand: the runner's failure
+ * messages name the target as `button "Place order"` or `field labelled "Address"`.
+ */
+function targetFromMessage(message: string | undefined): string | null {
+  if (!message) return null;
+  const role = message.match(/\b(button|link|heading|textbox|checkbox|alert|status) "([^"]+)"/);
+  if (role) return `the "${role[2]}" ${ROLE_NOUN[role[1]!]}`;
+  const label = message.match(/field labelled "([^"]+)"/);
+  if (label) return `the "${label[1]}" field`;
+  const testId = message.match(/test ID "([^"]+)"/);
+  if (testId) return `the element with test ID "${testId[1]}"`;
+  return null;
+}
+
+function elementFor(step: StepObservation | undefined, flowStep: Step | undefined): string {
+  if (flowStep && 'target' in flowStep) return describeTargetPlainly(flowStep.target);
+  return targetFromMessage(step?.failure?.message) ?? 'the element this step looks for';
+}
+
+/** What the step tries to do, in words: "use the "Place order" button". */
+export function describeStepPlainly(stepType: string, flowStep?: Step, observed?: StepObservation): string {
+  const el = elementFor(observed, flowStep);
+  switch (flowStep?.type ?? stepType) {
+    case 'navigate':
+      return flowStep?.type === 'navigate' ? `open the page ${flowStep.path}` : 'open the starting page';
+    case 'activate':
+      return `use ${el}`;
+    case 'enterText':
+      return `fill in ${el}`;
+    case 'checkpoint':
+      return flowStep?.type === 'checkpoint' ? `reach "${flowStep.label}"` : 'reach a checkpoint';
+    case 'assertVisible':
+      return `check that ${el} appears`;
+    default:
+      return `run a "${stepType}" step`;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Profiles in words. Data-driven: unknown profile ids fall back to their label.
+
+const PROFILE_PHRASE: Partial<Record<string, string>> = {
+  standard: 'a mouse on a 1280×960 screen',
+  reflow320: 'a narrow 320px-wide window (a reflow emulation, not real browser zoom)',
+  zoom400: 'browser zoom at 400%',
+  keyboard: 'only a keyboard',
+};
+
+export const profilePhrase = (pair: Pick<ProfilePair, 'profileId' | 'label'>) =>
+  PROFILE_PHRASE[pair.profileId] ?? `the setup "${pair.label}"`;
+
+// ---------------------------------------------------------------------------
+// Failure reasons in words
+
+/** What happened on one side at the step, as a clause ("the "Place order" button couldn't be found"). */
+function failureClause(reason: FailureReason, el: string, stepType: string, facts: TargetFacts | null): string {
+  const use = stepType === 'enterText' ? 'typed into' : 'clicked';
+  switch (reason) {
+    case 'target_disabled':
+      return `${el} was on the page but stayed switched off (disabled) and couldn't be ${use}`;
+    case 'target_hidden':
+      return `${el} was in the page but not visible on screen and couldn't be ${use}`;
+    case 'target_missing':
+      return `${el} couldn't be found`;
+    case 'target_ambiguous':
+      return `${facts ? `${facts.matchCount} elements` : 'more than one element'} matched ${el}, so the test couldn't tell which one to use`;
+    case 'action_timeout':
+      return `${el} was visible and enabled, but ${stepType === 'enterText' ? 'typing into it' : 'clicking it'} didn't finish in time`;
+    case 'assertion_timeout':
+      return `${el} never appeared`;
+    case 'navigation_error':
+      return `the page couldn't be loaded`;
+    case 'browser_error':
+      return `the test browser hit an error`;
+    case 'cancelled':
+      return `the run was cancelled during this step`;
+  }
+}
+
+type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown';
+
+const IMPACT_OF: Record<FailureReason, ImpactKind> = {
+  target_disabled: 'blocked',
+  target_hidden: 'blocked',
+  action_timeout: 'blocked',
+  assertion_timeout: 'blocked',
+  target_missing: 'unclear_target',
+  target_ambiguous: 'unclear_target',
+  navigation_error: 'no_result',
+  browser_error: 'no_result',
+  cancelled: 'no_result',
+};
+
+// ---------------------------------------------------------------------------
+// The translation
+
+/** The recorded error, unchanged, for engineers. */
+export type TechnicalRecord = {
+  side: Side;
+  stepId: string;
+  stepType: string;
+  status: StepObservation['status'];
+  reason: FailureReason | null;
+  message: string | null;
+  targetFacts: TargetFacts | null;
+  attemptError: { code: string; message: string } | null;
+};
+
+export type PlainEnglishFailure = {
+  state: CheckState;
+  stepId: string | null;
+  stepNumber: number | null;
+  totalSteps: number | null;
+  /** One sentence a PM can read: what happened on the new version, then the old. */
+  headline: string;
+  /** What this means for users, limited to what the test observed. */
+  userImpact: string;
+  /** Verbatim records for engineers; never rewritten. */
+  technical: TechnicalRecord[];
+};
+
+export type TranslateOptions = {
+  /** Flow step definitions by step ID, when known, for element names. */
+  flowSteps?: Record<string, Step>;
+  /** The task the test case performs, e.g. "Buy one item using the prepared test account". */
+  task?: string;
+  runActive?: boolean;
+};
+
+const stepOf = (a: ExecutionAttempt | null, id: string) => a?.steps.find((s) => s.stepId === id);
+
+function technical(a: ExecutionAttempt | null, stepId: string): TechnicalRecord | null {
+  if (!a) return null;
+  const s = stepOf(a, stepId);
+  if (!s) return null;
+  return {
+    side: a.side, stepId, stepType: s.stepType, status: s.status, reason: s.failure?.reason ?? null,
+    message: s.failure?.message ?? null, targetFacts: s.targetFacts, attemptError: a.error,
+  };
+}
+
+/** The step a PM should look at for this pair: the new version's first failure, else the old version's. */
+export function focusStepId(pair: ProfilePair): string | null {
+  const failed = (a: ExecutionAttempt | null) => a?.steps.find((s) => s.status === 'failed')?.stepId ?? null;
+  return failed(pair.candidate) ?? failed(pair.baseline) ?? null;
+}
+
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const taskPhrase = (task?: string) => (task ? `"${lowerFirst(task.replace(/\.$/, ''))}"` : 'the task');
+
+function stepRef(attempt: ExecutionAttempt, stepId: string): { n: number; total: number } {
+  return { n: attempt.steps.findIndex((s) => s.stepId === stepId) + 1, total: attempt.steps.length };
+}
+
+function baselineSentence(pair: ProfilePair, stepId: string, candidateReason: FailureReason | null): string {
+  const b = stepOf(pair.baseline, stepId);
+  if (!pair.baseline || !b) return "The old version wasn't run for this check, so there's nothing to compare with.";
+  if (b.status === 'passed') return 'On the old version, the same step worked.';
+  if (b.status === 'not_executed') return "On the old version, this step wasn't reached, so there's nothing to compare with.";
+  if (b.failure?.reason && b.failure.reason === candidateReason) return 'The old version failed at the same step, the same way.';
+  return 'On the old version, this step failed too, for a different reason.';
+}
+
+function impactSentence(kind: ImpactKind, pair: ProfilePair, n: number, opts: TranslateOptions, baselinePassed: boolean): string {
+  const who = profilePhrase(pair);
+  switch (kind) {
+    case 'blocked':
+      return (
+        `In this test, someone using ${who} couldn't get past step ${n}, so they couldn't finish ${taskPhrase(opts.task)}.` +
+        (baselinePassed ? ' On the old version they could.' : '') +
+        ' This is what an automated browser saw; try the step yourself to confirm.'
+      );
+    case 'unclear_target':
+      return (
+        "This could be a real problem for users or a test that needs updating: the test couldn't find the exact element it looks for. " +
+        'Check the new version by hand before deciding.'
+      );
+    case 'no_result':
+      return "This says nothing about users yet. The test didn't run properly, so this check has no result. Run it again.";
+    case 'unknown':
+      return "Unknown. This step was never tried, so there's no evidence either way.";
+  }
+}
+
+/**
+ * Translate one step observation on one pair. Covers every failure reason,
+ * not-executed steps, and old-version-only failures.
+ */
+export function translateStep(pair: ProfilePair, stepId: string, opts: TranslateOptions = {}): PlainEnglishFailure {
+  const state = checkState(pair, opts.runActive);
+  const flowStep = opts.flowSteps?.[stepId];
+  const cand = stepOf(pair.candidate, stepId);
+  const base = stepOf(pair.baseline, stepId);
+  const attempt = cand ? pair.candidate! : pair.baseline!;
+  const ref = attempt ? stepRef(attempt, stepId) : { n: 0, total: 0 };
+  const tech = [technical(pair.candidate, stepId), technical(pair.baseline, stepId)].filter((t): t is TechnicalRecord => t !== null);
+  const out = (headline: string, userImpact: string): PlainEnglishFailure => ({
+    state, stepId, stepNumber: ref.n || null, totalSteps: ref.total || null, headline, userImpact, technical: tech,
+  });
+  const stepType = cand?.stepType ?? base?.stepType ?? flowStep?.type ?? 'unknown';
+  const what = describeStepPlainly(stepType, flowStep, cand?.failure ? cand : base);
+
+  // The new version failed at this step.
+  if (cand?.status === 'failed' && cand.failure) {
+    const el = elementFor(cand, flowStep);
+    const clause = failureClause(cand.failure.reason, el, stepType, cand.targetFacts);
+    const headline =
+      `On the new version, ${clause}, so the test stopped at step ${ref.n} of ${ref.total} (${what}). ` +
+      baselineSentence(pair, stepId, cand.failure.reason);
+    return out(headline, impactSentence(IMPACT_OF[cand.failure.reason], pair, ref.n, opts, base?.status === 'passed'));
+  }
+
+  // The new version never ran this step.
+  if (cand?.status === 'not_executed') {
+    const why = cand.failure?.reason === 'cancelled'
+      ? 'because the run was cancelled'
+      : pair.candidate?.steps.some((s) => s.status === 'failed')
+        ? 'because an earlier step stopped the test'
+        : "because the test didn't get that far";
+    return out(
+      `On the new version, step ${ref.n} of ${ref.total} (${what}) wasn't run ${why}. It hasn't passed or failed.`,
+      impactSentence('unknown', pair, ref.n, opts, false),
+    );
+  }
+
+  // Only the old version failed here; the new version got past it.
+  if (base?.status === 'failed' && base.failure && cand?.status === 'passed') {
+    const el = elementFor(base, flowStep);
+    return out(
+      `On the old version, ${failureClause(base.failure.reason, el, stepType, base.targetFacts)} at step ${ref.n} of ${ref.total} (${what}). ` +
+        'On the new version, the same step worked.',
+      'In this test the new version did better at this step than the old one.',
+    );
+  }
+
+  if (cand?.status === 'passed') {
+    return out(`Step ${ref.n} of ${ref.total} (${what}) worked on the new version.`, 'No problem was seen at this step in this test.');
+  }
+
+  // No candidate record of this step at all.
+  return out(
+    `The new version has no record of step "${stepId}", so this step wasn't tested.`,
+    impactSentence('unknown', pair, ref.n, opts, false),
+  );
+}
+
+/**
+ * One translation per check that needs attention, or null when it passed.
+ * Unsupported and never-run checks get a profile-level explanation.
+ */
+export function translatePair(pair: ProfilePair, opts: TranslateOptions = {}): PlainEnglishFailure | null {
+  const state = checkState(pair, opts.runActive);
+  const profileLevel = (headline: string, userImpact: string): PlainEnglishFailure => {
+    const tech = [pair.candidate, pair.baseline].flatMap((a): TechnicalRecord[] =>
+      a?.error ? [{ side: a.side, stepId: '', stepType: '', status: 'not_executed', reason: null, message: null, targetFacts: null, attemptError: a.error }] : [],
+    );
+    return { state, stepId: null, stepNumber: null, totalSteps: null, headline, userImpact, technical: tech };
+  };
+
+  if (state === 'not_supported') {
+    return profileLevel(
+      `This check wasn't run under ${profilePhrase(pair)}. ReleaseLens can't run this setup reliably yet, so it was skipped instead of guessed.`,
+      'Unknown. Nothing was tested for people who rely on this setup, so test it another way before relying on it.',
+    );
+  }
+  if (state === 'running') return null;
+
+  if (state === 'passed') return null;
+  const stepId = focusStepId(pair);
+  if (stepId) return translateStep(pair, stepId, opts);
+
+  // Nothing failed at a step, but the check has no usable result.
+  const err = pair.candidate?.error ?? pair.baseline?.error;
+  if (!pair.baseline || !pair.candidate) {
+    return profileLevel(
+      `This check has no result: ${!pair.candidate && !pair.baseline ? 'neither version was' : !pair.candidate ? 'the new version was not' : 'the old version was not'} run under ${profilePhrase(pair)}.`,
+      "Unknown. Without both versions there's nothing to compare.",
+    );
+  }
+  if (pair.comparisonNote === 'deployment_changed') {
+    return profileLevel(
+      'The new version changed while this check was running, so the two results may not belong to the same build.',
+      'Unknown. Run the check again once the deployment has settled.',
+    );
+  }
+  return profileLevel(
+    `This check didn't produce a clear result${err ? ': the test hit a problem before any step failed' : ''}.`,
+    impactSentence('no_result', pair, 0, opts, false),
+  );
+}
