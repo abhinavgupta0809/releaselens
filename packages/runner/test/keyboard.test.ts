@@ -62,7 +62,7 @@ async function execute(origin: string, flow: Flow, profileId: ExecuteOptions['pr
   return { ...result, stages };
 }
 
-async function store(build: 'baseline' | 'cand-04', profileId: ExecuteOptions['profileId']) {
+async function store(build: 'baseline' | 'cand-04' | 'cand-05', profileId: ExecuteOptions['profileId']) {
   if (build === 'baseline') return execute(origins.baseline, checkout, profileId, true);
   await candidate.inject({ method: 'PUT', url: '/__fixture/build', payload: { build } });
   return execute(origins.candidate, checkout, profileId, true);
@@ -126,6 +126,29 @@ describe('keyboard profile against the real demo store', () => {
     expect(step(r, 'success').status).toBe('not_executed');
     // The steps before submit really ran by keyboard.
     expect(step(r, 'review').keyboard?.activationEffect).toBe('navigation');
+  });
+});
+
+describe('keyboard profile against the seeded activation defect (cand-05)', () => {
+  test('cand-05 completes in the standard pointer profile', async () => {
+    const r = await store('cand-05', 'standard');
+    expect(r).toMatchObject({ status: 'finished', outcome: 'completed' });
+  });
+
+  test('cand-05 is blocked in the keyboard profile: Place order takes focus but Enter does nothing', async () => {
+    const r = await store('cand-05', 'keyboard');
+    expect(r).toMatchObject({ status: 'finished', outcome: 'blocked', error: null });
+    const submit = step(r, 'submit');
+    expect(submit).toMatchObject({
+      status: 'failed',
+      failure: { reason: 'not_keyboard_activatable' },
+      targetFacts: { matchCount: 1, visible: true, enabled: true },
+      keyboard: { reachedTarget: true, stoppedBy: 'reached', activationKey: 'Enter', activationEffect: 'none' },
+    });
+    // Focus really landed on the control by Tab before Enter was pressed.
+    expect(submit.keyboard!.focusSequence.at(-1)).toMatchObject({ key: 'Tab', role: 'button', name: 'Place order', isTarget: true });
+    expect(r.stages.submit).toContain('failure');
+    expect(step(r, 'success').status).toBe('not_executed');
   });
 });
 

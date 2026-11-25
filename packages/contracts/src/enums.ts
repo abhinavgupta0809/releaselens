@@ -33,13 +33,13 @@ export const ReviewActionSchema = z.enum(['fix_before_release', 'backlog', 'no_a
 export type ReviewAction = z.infer<typeof ReviewActionSchema>;
 
 // keyboard was added after the first manifests were written; older runs simply never list it.
-export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom400']);
+export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom400', 'pointer_cancel']);
 export type ProfileId = z.infer<typeof ProfileIdSchema>;
 
 export const ProfileVerificationSchema = z.enum(['verified', 'emulated_reflow', 'unsupported']);
 export type ProfileVerification = z.infer<typeof ProfileVerificationSchema>;
 
-export const BuildIdSchema = z.enum(['baseline', 'cand-01', 'cand-02', 'cand-03', 'cand-04']);
+export const BuildIdSchema = z.enum(['baseline', 'cand-01', 'cand-02', 'cand-03', 'cand-04', 'cand-05', 'cand-06', 'cand-07']);
 export type BuildId = z.infer<typeof BuildIdSchema>;
 
 export const CandidateBuildIdSchema = BuildIdSchema.exclude(['baseline']);
@@ -63,5 +63,7 @@ export const FailureReasonSchema = z.enum([
   // Keyboard profile (decision 0007). Reachability and key activation are separate observations;
   // an action with no defined keyboard semantics is unsupported, never a pointer fallback.
   'not_keyboard_reachable', 'not_keyboard_activatable', 'unsupported_action',
+  // Pointer-cancellation profile (decision 0009, WCAG 2.5.2): a press released off the control still acted.
+  'pointer_not_cancellable',
 ]);
 export type FailureReason = z.infer<typeof FailureReasonSchema>;

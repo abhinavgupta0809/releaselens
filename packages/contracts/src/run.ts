@@ -62,6 +62,29 @@ export const TargetSizeSchema = z.object({
 });
 export type TargetSize = z.infer<typeof TargetSizeSchema>;
 
+// WCAG 2.2 SC 2.5.2 Pointer Cancellation probe (decision 0009): a real press on the control's
+// centre, the pointer moved off it, and a release outside it. effect is what the page did,
+// observed read-only, measured against a snapshot taken with the pointer already at the release point.
+const Point = z.object({ x: z.number(), y: z.number() });
+export const PointerCancellationSchema = z.object({
+  pressedAt: Point,
+  releasedAt: Point,
+  effect: z.enum(['navigation', 'content_change', 'state_change', 'none']),
+  // When effect is not none: whether the page acted during press-and-slide (before release) or on the release
+  // outside the control. Absent when nothing happened, and on probes recorded before this field existed.
+  actedOn: z.enum(['press', 'release_outside']).optional(),
+});
+export type PointerCancellation = z.infer<typeof PointerCancellationSchema>;
+
+// What the browser exposes to assistive technology at a checkpoint (decision 0010): Playwright's
+// ariaSnapshot of the page body, read-only. Evidence for an old-vs-new diff; it is not a screen-reader test.
+export const MAX_TREE_CHARS = 40_000;
+export const AccessibilityTreeSchema = z.object({
+  snapshot: z.string().max(MAX_TREE_CHARS),
+  truncated: z.boolean(),
+});
+export type AccessibilityTree = z.infer<typeof AccessibilityTreeSchema>;
+
 export const StepObservationSchema = z.object({
   stepId: z.string(),
   stepType: z.string(),
@@ -76,6 +99,10 @@ export const StepObservationSchema = z.object({
   keyboard: KeyboardEvidenceSchema.optional(),
   // Absent on manifests written before decision 0007 and on steps without an acted-on target.
   targetSize: TargetSizeSchema.optional(),
+  // Absent on manifests written before decision 0009 and outside the pointer-cancellation profile.
+  pointerCancellation: PointerCancellationSchema.optional(),
+  // Absent on manifests written before decision 0010 and on steps other than checkpoints.
+  accessibilityTree: AccessibilityTreeSchema.optional(),
 });
 export type StepObservation = z.infer<typeof StepObservationSchema>;
 

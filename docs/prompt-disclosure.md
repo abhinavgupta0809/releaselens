@@ -42,3 +42,32 @@ Built with Claude Code (model: Claude Sonnet 5.5, then Claude Opus 5.5) on branc
 5. "done go ahead, again never commit or push anything"
 
 The assistant proposed the design, wrote the code, tests, the Testsmith flow and these documents, and investigated the live-site results recorded in docs/decisions/0004. No model prompts changed; explanations in the Testsmith runs were deterministic (no API key configured).
+
+## Development prompts (keyboard activation seed and AI evaluation plan, 2026-11-24)
+
+Built with Claude Code (model: Claude Opus 5.5) on branch `feat/seed-keyboard-activatable`, off `pm-platform`. Abhinav's prompt, verbatim:
+
+1. "\"Read docs/status/handoff-2026-11-24.md and continue.\" Also plan an AI eval and how would we measure them if they are not in the plan already? Look at PR number 3"
+
+The assistant wrote cand-05, its tests, EVALUATION_PLAN §9 and decision 0008. No model prompts changed and no live model calls were made.
+2. "yes open the PR against pm-platform. Don't do anything on the main. All the changes on main should be approved by Tavishi"
+3. "start EV-02 on a new branch"
+
+EV-02 was built on branch `feat/ev-02-claim-lint`. No model prompt text changed: the capture-limits string moved into `capture-limitations.ts` unchanged, so the prompt stays `finding-analysis/v2`. No live model calls were made; the replay re-scored saved output only.
+4. "Push everything to GitHub now for Tavishi to review and approve. Then we'll take a little break and then go on to the next steps When I tell you later"
+5. "start EV-01 on a new branch."
+
+EV-01 was built on branch `feat/ev-01-eval-harness`. No model prompts changed and no live model calls were made; the only model output used is saved output, replayed.
+6. "do it" (approving the 12-call live batch and the PR). The batch was refused by the API (invalid key); no model output was produced.
+7. "done" (after replacing the API key). The approved 12-call batch was rerun; results are in `eval/results/2026-11-24-live-dev-v1/`.
+8. "do it and continue working" (approving: widen the assistive-tech disclaimer, allow unknown-framed causes in uncertainties, make evidence IDs harder to mis-copy).
+
+**Model prompt changed:** `prompts/finding-analysis/v3/` = v2 plus four lines: evidence IDs are short bracketed labels to cite exactly, and keyboard observations list each Tab stop's role and name as the browser exposes them, not what a screen reader announced (none was run). The capture-limits text adds the Tab-stop sentence and says "full accessibility tree". The assistant wrote v3; v1 and v2 are unchanged.
+9. Answers to two questions: pointer cancellation reports a failed check (not evidence only); run the v3 live batch (results in `eval/results/2026-11-24-live-dev-v1-v3/`).
+
+Pointer cancellation (decision 0009) was built on branch `feat/pointer-cancellation` from answer 9 above. No model prompt changed; the profile label and the observation text the model sees gained the slide-off description.
+10. "do it and continue working" (approving: prompt v4, a cand-06 case in the next live batch, handoff task 3).
+
+**Model prompt changed:** `prompts/finding-analysis/v4/` = v3 plus three lines stating the output limits (6 observations, 4 uncertainties, 4 next checks; title 120, summary 500, other text 600 characters). v1–v3 are unchanged.
+
+Accessibility-tree diff (decision 0010) was built on branch `feat/a11y-tree-diff` from answer 10. No model prompt changed, and the tree isn't sent to the model.

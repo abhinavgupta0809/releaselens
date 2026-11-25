@@ -27,7 +27,7 @@ describe('live explainer', () => {
   test('valid grounded response → live_ai, complete, model recorded', async () => {
     const { saved, save, input } = harness();
     const e = await createLiveExplainer(fakeProvider(async () => response([analysis()])), save)(input);
-    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v2', summary: analysis().summary });
+    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete', model: 'fake-model', promptVersion: 'finding-analysis/v4', summary: analysis().summary });
     expect(e.analysis).toEqual(analysis());
     expect(saved).toHaveLength(1);
     expect(saved[0]).toMatchObject({ runId: 'run_test', findingId: 'fnd_test' });
@@ -64,9 +64,34 @@ describe('live explainer', () => {
         return { raw: response([analysis()]), usage: null };
       },
     };
-    await createLiveExplainer(provider, save)(input);
-    expect(seen).toEqual(bundle.imageIds);
+    const { saved } = harness();
+    await createLiveExplainer(provider, async (r, f, record) => { saved.push({ runId: r, findingId: f, record }); })(input);
+    // The model sees short labels; the saved record keeps the real IDs and the label map.
+    expect(seen).toEqual(['S1', 'S2', 'S3', 'S4']);
+    expect(saved[0]!.record.imageIds).toEqual(bundle.imageIds);
+    expect(saved[0]!.record.evidenceAliases).toMatchObject({ S1: bundle.imageIds[0], O1: bundle.items[0]!.id });
     expect(codeContext).toBe(false);
+  });
+
+  test('citations by short label are translated to real IDs before validation; the original output is saved as returned', async () => {
+    const { saved, save, input } = harness();
+    const byLabel = response([analysis({
+      observations: [{ text: 'Place order was disabled for 8000 ms.', evidenceIds: ['O1', 'S2'] }],
+      userImpact: { ...analysis().userImpact, evidenceIds: ['O1', 'O3'] },
+    })]);
+    const e = await createLiveExplainer(fakeProvider(async () => byLabel), save)(input);
+    expect(e).toMatchObject({ provenance: 'live_ai', status: 'complete' });
+    expect(e.analysis!.observations[0]!.evidenceIds).toEqual([IDS.candSubmit, IDS.candFailure]);
+    expect(e.analysis!.userImpact.evidenceIds).toEqual([IDS.candSubmit, IDS.baseSuccess]);
+    expect(saved[0]!.record.raw).toEqual(byLabel);
+  });
+
+  test('an unknown label stays unknown and is rejected, never guessed', async () => {
+    const { save, input } = harness();
+    const bad = response([analysis({ observations: [{ text: 'x', evidenceIds: ['O9'] }] })]);
+    const e = await createLiveExplainer(fakeProvider(async () => bad), save)(input);
+    expect(e).toMatchObject({ status: 'invalid' });
+    expect(e.validationErrors.join(' ')).toContain('O9');
   });
 });
 
@@ -94,18 +119,45 @@ describe('createExplainerFromEnv', () => {
 
 describe('renderPrompt', () => {
   test('uses the versioned prompt files and fills every placeholder', () => {
-    const { system, user, promptVersion } = renderPrompt(bundle, 'abc123');
-    expect(promptVersion).toBe('finding-analysis/v2');
-    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v2/system.txt'), 'utf8'));
+    const { system, user, promptVersion, aliases } = renderPrompt(bundle, 'abc123');
+    expect(promptVersion).toBe('finding-analysis/v4');
+    expect(system).toBe(readFileSync(resolve(root, 'prompts/finding-analysis/v4/system.txt'), 'utf8'));
     expect(user).not.toMatch(/{{/);
     expect(user).toContain('FLOW VERSION: abc123');
-    expect(user).toContain(IDS.candFailure);
     expect(user).toContain('CODE CONTEXT: none');
+    // v3: evidence is listed by short label; no real ID reaches the prompt text.
+    expect(user).toContain('[O1] candidate · step "submit"');
+    expect(user).toContain('[S2] candidate viewport screenshot, stage "failure"');
+    for (const item of bundle.items) expect(user).not.toContain(item.id);
+    expect(Object.keys(aliases)).toEqual(['O1', 'O2', 'O3', 'O4', 'S1', 'S2', 'S3', 'S4']);
+    expect(new Set(Object.values(aliases))).toEqual(new Set(bundle.items.map((i) => i.id)));
   });
 
-  test('v2 states the no-diff rule for suggestedCause (BUILD_PLAN §10.3)', () => {
+  test('v4 keeps the no-diff rule and the labels, and states the schema limits', () => {
     const { system } = renderPrompt(bundle, 'abc123');
     expect(system).toContain('If CODE CONTEXT is none, set suggestedCause to null.');
+    expect(system).toMatch(/short labels in square brackets/);
+    expect(system).toMatch(/at most 6 observations, 4 uncertainties and 4 next\s+checks/);
+  });
+
+  test('the limits stated in v4 match the output schema', async () => {
+    const { FindingAnalysisSchema } = await import('@releaselens/contracts');
+    const ok = (over: Parameters<typeof analysis>[0]) => FindingAnalysisSchema.safeParse(analysis(over)).success;
+    const obs = (n: number) => Array.from({ length: n }, () => ({ text: 'x', evidenceIds: [IDS.candSubmit] }));
+    const texts = (n: number) => Array.from({ length: n }, () => 'x');
+    expect([ok({ observations: obs(6) }), ok({ observations: obs(7) })]).toEqual([true, false]);
+    expect([ok({ uncertainties: texts(4) }), ok({ uncertainties: texts(5) })]).toEqual([true, false]);
+    expect([ok({ nextChecks: texts(4) }), ok({ nextChecks: texts(5) })]).toEqual([true, false]);
+    expect([ok({ title: 'x'.repeat(120) }), ok({ title: 'x'.repeat(121) })]).toEqual([true, false]);
+    expect([ok({ summary: 'x'.repeat(500) }), ok({ summary: 'x'.repeat(501) })]).toEqual([true, false]);
+  });
+
+  test('v3 prompt files are kept unchanged for earlier records', () => {
+    expect(readFileSync(resolve(root, 'prompts/finding-analysis/v3/system.txt'), 'utf8')).not.toMatch(/at most 6 observations/);
+  });
+
+  test('v2 prompt files are kept unchanged for earlier records', () => {
+    expect(readFileSync(resolve(root, 'prompts/finding-analysis/v2/system.txt'), 'utf8')).not.toMatch(/short labels/);
   });
 
   test('v1 prompt files are kept unchanged for earlier records', () => {

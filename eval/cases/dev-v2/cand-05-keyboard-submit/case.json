@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-05-keyboard-submit",
+  "runId": "run_mwuowmei_0cad47",
+  "findingId": "fnd_de1d07c9-0887-4aa0-84e6-4e29a12917a1",
+  "task": "Buy one item using the prepared test account",
+  "bundleSha256": "a677e029b1701f7ef3c5740f93d0ec3870224bac0bbaf35f79d2c91033fdb61a",
+  "imageSha256": {
+    "art_c7990d5b-e7ad-483d-8357-683d9b9eeadb": "3bc1f6e17b869d6231cb0764d227cf5e97911b7ae71d3a5a16a75066cddc3b88",
+    "art_9ebd5549-41d7-4f5c-a230-fc4c6b77f3ac": "76f623ff86403ae02cc020870c9f5caf9fce2617bbd92e67528d9a90a36a4786",
+    "art_7418ee45-3312-4de5-95d0-679343bda4ec": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+    "art_7a2c9e5e-9ad0-448b-b300-5ab2f33f142d": "19cb92ed072b67155d37e1a33ca052ac0e3a65e719b8a3d60212035cf38b9719"
+  },
+  "frozenAt": "2026-11-24T13:29:28.718Z"
+}

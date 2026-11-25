@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { describe, expect, test } from 'vitest';
 import { buildStoreServer, storeListenOptions } from '../src/server';
 
-type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03' | 'cand-04';
+type Build = 'baseline' | 'cand-01' | 'cand-02' | 'cand-03' | 'cand-04' | 'cand-05' | 'cand-06' | 'cand-07';
 
 const cookieFrom = (res: { headers: Record<string, unknown> }): string => {
   const raw = res.headers['set-cookie'];
@@ -84,6 +84,32 @@ describe('demo store', () => {
     expect(control).not.toMatch(/tabindex|onkey/i);
     expect(page).not.toMatch(/<button[^>]*>Place order/);
     expect(await reviewPage('baseline')).toMatch(/<button type="submit" class="place-order">Place order<\/button>/);
+  });
+
+  test('cand-05 renders Place order as a focusable control with a click handler but no key handling', async () => {
+    const page = await reviewPage('cand-05');
+    const control = /<div role="button"[^>]*>Place order<\/div>/.exec(page)?.[0] ?? '';
+    expect(control).toContain('onclick=');
+    expect(control).toContain('tabindex="0"');
+    expect(control).not.toMatch(/onkey/i);
+    expect(page).not.toMatch(/<button[^>]*>Place order/);
+  });
+
+  test('cand-06 keeps a native Place order button that also submits on pointerdown, once', async () => {
+    const page = await reviewPage('cand-06');
+    const control = /<button type="submit" class="place-order"[^>]*>Place order<\/button>/.exec(page)?.[0] ?? '';
+    expect(control).toMatch(/onpointerdown="[^"]*requestSubmit\(\)/);
+    // The click after a pointer press must not submit a second time.
+    expect(control).toMatch(/onclick="if\(this\.dataset\.sent\)event\.preventDefault\(\)"/);
+    expect(control).not.toMatch(/onkey/i);
+  });
+
+  test('cand-07 hides the brand link text from assistive technology and renders order lines as divs', async () => {
+    const page = await reviewPage('cand-07');
+    expect(page).toContain('<a class="brand" href="/products"><span aria-hidden="true">Demo Store</span></a>');
+    expect(page).toMatch(/<div class="summary-lines"><div>Canvas Bag × 1/);
+    expect(page).not.toMatch(/<ul>/);
+    expect(page).toMatch(/<button type="submit" class="place-order">Place order<\/button>/);
   });
 
   test('cand-01 differs from baseline only inside <style>', async () => {

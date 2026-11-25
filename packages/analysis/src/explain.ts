@@ -4,7 +4,7 @@ import { AnthropicProvider } from './anthropic-provider';
 import { BudgetError, type SpendLedger, withBudget } from './budget';
 import { deterministicSummary } from './deterministic';
 import type { EvidenceBundle } from './evidence';
-import { renderPrompt } from './prompt';
+import { renderPrompt, resolveAliases } from './prompt';
 import type { AnalysisProvider } from './provider';
 import { validateAnalysis } from './validate';
 
@@ -28,6 +28,8 @@ export type ModelCallRecord = {
   user: string;
   imageIds: string[];
   imageSha256: string[];
+  /** v3+: the short labels the model saw → real evidence IDs. `raw` cites labels; translate with resolveAliases. */
+  evidenceAliases?: Record<string, string>;
   raw: unknown | null;
   error: string | null;
   validation: string[];
@@ -67,8 +69,9 @@ export const unavailableExplanation = (reason: string): Explanation => ({
  */
 export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: SaveModelCall): Explainer {
   return async ({ run, pair, finding, bundle, readImage, signal }) => {
-    const { system, user, promptVersion } = renderPrompt(bundle, run.request.flowHash);
-    const images = await Promise.all(bundle.imageIds.map(async (id) => ({ id, png: await readImage(id) })));
+    const { system, user, promptVersion, aliases } = renderPrompt(bundle, run.request.flowHash);
+    const labelOf = new Map(Object.entries(aliases).map(([label, id]) => [id, label]));
+    const images = await Promise.all(bundle.imageIds.map(async (id) => ({ id, label: labelOf.get(id) ?? id, png: await readImage(id) })));
     const started = Date.now();
     let raw: unknown = null;
     let usage: ModelCallRecord['usage'] = null;
@@ -78,13 +81,13 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
       // Phase 0 supplies no code diff, so the model may not suggest a code cause.
       const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
       ({ raw, usage } = await provider.analyze({
-        system, user, images, codeContext: false, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+        system, user, images: images.map((i) => ({ id: i.label, png: i.png })), codeContext: false, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       }));
     } catch (err) {
       error = err instanceof Error ? err.message : String(err);
       if (err instanceof BudgetError) failureReason = err.code;
     }
-    const validation = error === null ? validateAnalysis(raw, { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
+    const validation = error === null ? validateAnalysis(resolveAliases(raw, aliases), { bundle, stepId: finding.stepId, profileId: pair.profileId }) : null;
 
     await saveModelCall(run.id, finding.id, {
       model: provider.model,
@@ -93,6 +96,7 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
       user,
       imageIds: images.map((i) => i.id),
       imageSha256: images.map((i) => createHash('sha256').update(i.png).digest('hex')),
+      evidenceAliases: aliases,
       raw,
       error,
       validation: validation && !validation.ok ? validation.errors : [],

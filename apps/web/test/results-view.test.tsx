@@ -5,6 +5,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
+import { AccessibilityTreeChanges } from '../src/components/AccessibilityTreeChanges';
 import { FailureCard } from '../src/components/CheckCard';
 import { ResultsMatrix } from '../src/components/ResultsMatrix';
 import { VerdictHeader } from '../src/components/VerdictHeader';
@@ -125,5 +126,39 @@ describe('keyboard branch values', () => {
     expect(screen.getByTestId('cell-keyboard-new-name').textContent).toMatch(/Not supported/);
     expect(screen.getByTestId('cell-keyboard-new-name').textContent).not.toMatch(/Failed|Passed/);
     expect(screen.getByText('Not supported', { selector: '.check-tag' })).toBeTruthy();
+  });
+});
+
+describe('AccessibilityTreeChanges (decision 0010)', () => {
+  const TREE = '- banner:\n  - link "Demo Store"\n- main:\n  - list:\n    - listitem: Canvas Bag × 1\n  - button "Place order"';
+  const withTrees = (cand: string): Run => {
+    const run = structuredClone(recorded(BENIGN));
+    const pair = run.pairs[0]!;
+    const add = (a: ExecutionAttempt | null, snapshot: string) => {
+      const s = a!.steps.find((x) => x.stepId === 'review-state')!;
+      Object.assign(s, { accessibilityTree: { snapshot, truncated: false } });
+    };
+    add(pair.baseline, TREE);
+    add(pair.candidate, cand);
+    return run;
+  };
+
+  test('a lost name and a lost list are shown in plain words, with the caveat, never as pass or fail', () => {
+    const cand = TREE.replace('link "Demo Store"', 'link').replace('  - list:\n    - listitem: Canvas Bag × 1', '  - text: Canvas Bag × 1');
+    render(<AccessibilityTreeChanges run={withTrees(cand)} />);
+    expect(screen.getByRole('heading', { name: 'What assistive technology is told' })).toBeTruthy();
+    expect(screen.getByText(/what the new version tells assistive technology changed/)).toBeTruthy();
+    expect(screen.getByText(/The link "Demo Store" no longer has a name/)).toBeTruthy();
+    expect(screen.getByText(/A list was removed/)).toBeTruthy();
+    expect(screen.getByText(/not a screen-reader test/)).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/\baccessible\b|\bsafe\b|Passed|Failed/);
+  });
+
+  test('identical trees read "the same"; runs without trees show nothing', () => {
+    render(<AccessibilityTreeChanges run={withTrees(TREE)} />);
+    expect(screen.getByText(/what each version tells assistive technology is the same/)).toBeTruthy();
+    cleanup();
+    const { container } = render(<AccessibilityTreeChanges run={recorded(BENIGN)} />);
+    expect(container.textContent).toBe('');
   });
 });

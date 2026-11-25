@@ -1,17 +1,113 @@
 [
   {
     "build": "cand-01",
-    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "no_detected_regression" },
-    "description": "Benign control: noninteractive spacing and decorative border changes only"
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "reflow320": "no_detected_regression"
+    },
+    "description": "Benign control: noninteractive spacing and decorative border changes only",
+    "expectedFinding": {},
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-02",
-    "expectedByProfile": { "standard": "observed_regression", "reflow320": "observed_regression" },
-    "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item"
+    "expectedByProfile": {
+      "standard": "observed_regression",
+      "reflow320": "observed_regression"
+    },
+    "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item",
+    "expectedFinding": {
+      "standard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "reflow320": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   },
   {
     "build": "cand-03",
-    "expectedByProfile": { "standard": "no_detected_regression", "reflow320": "observed_regression" },
-    "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none"
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "reflow320": "observed_regression"
+    },
+    "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none",
+    "expectedFinding": {
+      "reflow320": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-04",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "observed_regression"
+    },
+    "description": "Keyboard regression (R07 class): Place order becomes a div with a button role and a click handler but no tab stop, so Tab never reaches it",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-05",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "observed_regression"
+    },
+    "description": "Keyboard regression (R09 class): Place order becomes a focusable div with a click handler but no key handler, so Enter does nothing",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-06",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "observed_regression"
+    },
+    "description": "Pointer-cancellation regression (WCAG 2.5.2): Place order also submits on pointerdown, so a press that slides off before release still places the order",
+    "expectedFinding": {
+      "pointer_cancel": {
+        "category": "accessibility_change",
+        "impact": "degraded"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
+  },
+  {
+    "build": "cand-07",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "keyboard": "no_detected_regression"
+    },
+    "description": "Accessibility-tree change with no task impact (R10/1.3.1 class): the header Demo Store link text is aria-hidden so the link has no name, and order lines render as divs instead of a list",
+    "expectedTreeChange": {
+      "nameLost": [
+        {
+          "role": "link",
+          "name": "Demo Store"
+        }
+      ],
+      "structureLost": [
+        "list",
+        "listitem"
+      ]
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN \u00a72)"
   }
 ]

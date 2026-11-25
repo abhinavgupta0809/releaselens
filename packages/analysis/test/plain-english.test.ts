@@ -32,11 +32,13 @@ const MESSAGE: Record<FailureReason, string> = {
   not_keyboard_reachable: 'Found 1 visible, enabled button "Place order", but it never received focus from Tab; focus cycled back to its first stop.',
   not_keyboard_activatable: 'button "Place order" received focus, but pressing Enter had no observable effect.',
   unsupported_action: 'This step has no defined keyboard action.',
+  pointer_not_cancellable: 'Pressed button "Place order", slid the pointer 40 px off it and released there; the page still navigated, so the press could not be cancelled.',
 };
 const OUTCOME: Record<FailureReason, ExecutionAttempt['outcome']> = {
   target_disabled: 'blocked', target_hidden: 'blocked', action_timeout: 'blocked', assertion_timeout: 'blocked',
   target_missing: 'inconclusive', target_ambiguous: 'inconclusive', navigation_error: 'inconclusive', browser_error: 'inconclusive', cancelled: 'inconclusive',
   not_keyboard_reachable: 'blocked', not_keyboard_activatable: 'blocked', unsupported_action: 'inconclusive',
+  pointer_not_cancellable: 'blocked',
 };
 
 const steps = (failAt: string | null, reason: FailureReason): StepObservation[] => {
@@ -79,6 +81,7 @@ describe('every failure reason gets a PM headline, an impact, and the verbatim e
     cancelled: /the run was cancelled during this step/,
     not_keyboard_reachable: /Someone using only a keyboard can.t reach the "Place order" button on the new version: pressing Tab never landed on it/,
     not_keyboard_activatable: /the "Place order" button could be reached with Tab, but pressing Enter or Space did nothing/,
+    pointer_not_cancellable: /Someone who presses the "Place order" button by mistake, for example because of a hand tremor, can.t cancel it on the new version: it still acted, even though the pointer slid off it before release/,
   };
 
   test.each(FailureReasonSchema.options.filter((r) => r !== 'unsupported_action'))('%s', (reason) => {
@@ -93,6 +96,25 @@ describe('every failure reason gets a PM headline, an impact, and the verbatim e
     expect(cand.message).toBe(MESSAGE[reason]);
     expect(cand.reason).toBe(reason);
     expect(`${t.headline} ${t.userImpact}`).not.toMatch(/safe|caused by|because the code/i);
+  });
+
+  test('pointer_not_cancellable: the impact names WCAG 2.5.2, says what the old version did, and claims no study with tremor users', () => {
+    const t = translateStep(pair({ profileId: 'pointer_cancel', candidate: attempt('candidate', 'submit', 'pointer_not_cancellable') }), 'submit', opts);
+    expect(t.userImpact).toMatch(/a mis-press at step 3 still went through.*\(WCAG 2\.5\.2\)/);
+    expect(t.userImpact).toContain('On the old version, sliding off cancelled it.');
+    expect(t.userImpact).toContain('not a study with people who have tremors');
+    expect(t.technical.find((r) => r.side === 'candidate')).toHaveProperty('pointerCancellation');
+  });
+
+  test('pointer_not_cancellable: the headline names only the phase the probe saw', () => {
+    const withPhase = (actedOn: 'press' | 'release_outside') => {
+      const cand = attempt('candidate', 'submit', 'pointer_not_cancellable');
+      const s = cand.steps.find((x) => x.stepId === 'submit')!;
+      Object.assign(s, { pointerCancellation: { pressedAt: { x: 1, y: 1 }, releasedAt: { x: 41, y: 1 }, effect: 'navigation', actedOn } });
+      return translateStep(pair({ profileId: 'pointer_cancel', candidate: cand }), 'submit', opts).headline;
+    };
+    expect(withPhase('press')).toMatch(/it acted as soon as it was pressed, before the pointer was released/);
+    expect(withPhase('release_outside')).toMatch(/it acted when the pointer was released, even though it had slid off the control first/);
   });
 
   test('blocking reasons say the task could not be finished in this test, and ask for a manual try', () => {

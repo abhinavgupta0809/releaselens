@@ -1,0 +1,13 @@
+TASK: {{task_description}}
+FLOW VERSION: {{flow_hash}}
+PROFILE: {{verified_profile_description}}
+BASELINE OUTCOME: {{baseline_outcome}}
+CANDIDATE OUTCOME: {{candidate_outcome}}
+COMPARABILITY: {{compatibility_result}}
+OBSERVATIONS AND SIGNALS: {{sanitized_structured_evidence}}
+IMAGE INDEX: {{image_evidence_ids_and_capture_metadata}}
+CODE CONTEXT: {{sanitized_diff_hunks_or_none}}
+KNOWN CAPTURE LIMITATIONS: {{capture_limitations}}
+
+Analyze these supplied observations using the required schema. Refer to the image
+index when citing an attached image. Return an empty findings list if appropriate.

@@ -12,3 +12,4 @@ test-results/
 # Real test-account values for custom-target flows (decision 0004)
 fixtures/data/*.local.json
 .capture-data/
+.eval-data/

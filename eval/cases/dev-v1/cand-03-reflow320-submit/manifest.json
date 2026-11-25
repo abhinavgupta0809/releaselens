@@ -1,0 +1,1907 @@
+{
+  "schemaVersion": 1,
+  "id": "run_mwuowbh1_87f01c",
+  "projectId": "demo",
+  "source": "live",
+  "status": "completed",
+  "stage": "finished",
+  "progress": {
+    "completedExecutions": 4,
+    "totalExecutions": 4
+  },
+  "createdAt": "2026-11-24T12:47:28.789Z",
+  "updatedAt": "2026-11-24T12:47:39.596Z",
+  "request": {
+    "candidateBuild": "cand-03",
+    "flowId": "checkout-v1",
+    "profiles": [
+      "standard",
+      "reflow320"
+    ],
+    "flowHash": "d9d64a15ed2961ca3bab1055eed767ba1b1d851e9095060a827b05682c10d5ac"
+  },
+  "pairs": [
+    {
+      "profileId": "standard",
+      "verification": "verified",
+      "label": "Standard pointer · 1280×960 viewport · 100% zoom",
+      "baseline": {
+        "id": "att_2a7bba1f-0fb8-40ba-9d00-eb3dc5732ed2",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:4100",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-24T12:47:28.790Z",
+        "finishedAt": "2026-11-24T12:47:29.587Z",
+        "fixtureSessionId": "50c17060-5a9e-4607-a788-da4fa23bd306",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:28.895Z",
+            "durationMs": 35,
+            "url": "http://127.0.0.1:4100/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0bc1de28-3a72-4af0-be37-b498022d854d"
+            ]
+          },
+          {
+            "stepId": "add",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:28.930Z",
+            "durationMs": 103,
+            "url": "http://127.0.0.1:4100/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d3379580-31a4-4fd6-b5ef-c773f234ce84",
+              "art_222e4b82-fb6f-4ee7-90b4-cc9839425239"
+            ],
+            "targetSize": {
+              "width": 111.38,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "cart",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.033Z",
+            "durationMs": 89,
+            "url": "http://127.0.0.1:4100/cart",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_fcab8d03-fe33-41a4-bc10-e8b73ba22695",
+              "art_ec795732-bc56-43c9-bdf9-86ca41150ea6"
+            ],
+            "targetSize": {
+              "width": 67.8,
+              "height": 18,
+              "minimumCssPx": 24,
+              "belowMinimum": true,
+              "spacing": "clear",
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "checkout",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.122Z",
+            "durationMs": 102,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_80f51dac-123c-4778-b254-534c99947800",
+              "art_8a4991e1-d4c2-4123-b731-fc47f5875f66"
+            ],
+            "targetSize": {
+              "width": 101.59,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.224Z",
+            "durationMs": 87,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0404cda1-de43-4274-b2e4-d8dcc33128a6"
+            ],
+            "targetSize": {
+              "width": 360,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "address",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.311Z",
+            "durationMs": 48,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_9585f7eb-1d9e-4dfc-8cf3-bcb01a617265"
+            ],
+            "targetSize": {
+              "width": 360,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.359Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:4100/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_870074cf-0b90-4986-a2e9-dd2c47753ae9",
+              "art_34ee6400-8ef1-430c-a015-60b45de8b463"
+            ],
+            "targetSize": {
+              "width": 128.27,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.447Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:4100/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_bbe5dc4f-b1f3-48e2-b3d4-7237cc1e64e5"
+            ]
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.463Z",
+            "durationMs": 106,
+            "url": "http://127.0.0.1:4100/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4703ad7e-0337-482f-9637-c74a43500447",
+              "art_a737432a-dd35-4e57-a262-977773af4f7d"
+            ],
+            "targetSize": {
+              "width": 115.83,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.569Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:4100/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_255cfd2b-0c78-41d9-8e29-e5eaafe3b5f3"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_33d9d030-e275-46d1-80ea-d4b86856694d",
+        "side": "candidate",
+        "buildId": "cand-03",
+        "origin": "http://127.0.0.1:4101",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-24T12:47:29.587Z",
+        "finishedAt": "2026-11-24T12:47:30.302Z",
+        "fixtureSessionId": "7c9c9f97-6404-4922-b03e-4346ef02ad94",
+        "observedBuildBefore": "cand-03",
+        "observedBuildAfter": "cand-03",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.614Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:4101/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_99c1e38d-5e5d-41a0-957c-f9b7f8de1dd3"
+            ]
+          },
+          {
+            "stepId": "add",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.646Z",
+            "durationMs": 104,
+            "url": "http://127.0.0.1:4101/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_6aeb6ec6-a58a-4b2a-908b-4d202a689575",
+              "art_59191a40-a3c2-44e3-b206-c5ba1efbb549"
+            ],
+            "targetSize": {
+              "width": 111.38,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "cart",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.750Z",
+            "durationMs": 86,
+            "url": "http://127.0.0.1:4101/cart",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_2f458c87-6a58-4f32-a1ec-98f28fb25364",
+              "art_9eba2e13-bedf-4856-8188-5805be1b8073"
+            ],
+            "targetSize": {
+              "width": 67.8,
+              "height": 18,
+              "minimumCssPx": 24,
+              "belowMinimum": true,
+              "spacing": "clear",
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "checkout",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.836Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_5de9eb8c-87c5-460c-be1d-2e83e71dc09d",
+              "art_8cf5980a-713f-4fdb-8f9f-8ae931f0412e"
+            ],
+            "targetSize": {
+              "width": 101.59,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:29.941Z",
+            "durationMs": 84,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a8e36ac3-40f1-4dea-8cb4-3af5ce36704a"
+            ],
+            "targetSize": {
+              "width": 360,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "address",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.025Z",
+            "durationMs": 51,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a6179ecf-4445-4d98-936a-58843daed1c4"
+            ],
+            "targetSize": {
+              "width": 360,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.076Z",
+            "durationMs": 86,
+            "url": "http://127.0.0.1:4101/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a8758038-947e-4d5a-bf2f-31b96fb090e5",
+              "art_b323e1f1-692b-49d0-8ab7-64d7348e8ae6"
+            ],
+            "targetSize": {
+              "width": 128.27,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.162Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:4101/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_947fb1bb-d90f-4337-9ff5-164cc489ee8d"
+            ]
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.179Z",
+            "durationMs": 106,
+            "url": "http://127.0.0.1:4101/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b790f44a-1f7e-4e08-a053-ade1dc29f564",
+              "art_12e43b44-b3fb-4d6f-9a18-3e31094844bf"
+            ],
+            "targetSize": {
+              "width": 115.83,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.285Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:4101/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_13b67681-5efe-4ba3-9baf-66a0003ff03e"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "reflow320",
+      "verification": "emulated_reflow",
+      "label": "Reflow emulation · 320×240 CSS-px viewport · 100% zoom (not native browser zoom)",
+      "baseline": {
+        "id": "att_2bc1895a-15b6-48aa-bbdb-741de95905f3",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:4100",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-24T12:47:30.303Z",
+        "finishedAt": "2026-11-24T12:47:30.980Z",
+        "fixtureSessionId": "b6da670f-82af-4918-9029-445b66be8e04",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 320,
+          "innerHeight": 240,
+          "outerWidth": 320,
+          "outerHeight": 240,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 320,
+          "screenshotHeight": 240,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.329Z",
+            "durationMs": 24,
+            "url": "http://127.0.0.1:4100/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_849e6323-1cc3-4f86-a0a8-878c1f938a6c"
+            ]
+          },
+          {
+            "stepId": "add",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.353Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:4100/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_58d10d54-99b8-4a55-9b51-8ee356d0126c",
+              "art_269d70d8-28d3-4528-b251-713c2d313e9a"
+            ],
+            "targetSize": {
+              "width": 111.38,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "cart",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.458Z",
+            "durationMs": 89,
+            "url": "http://127.0.0.1:4100/cart",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_297e929c-06a2-42d5-ad6e-a41d649d7b9f",
+              "art_9fa8b7cf-6292-4877-9c72-4778a7290277"
+            ],
+            "targetSize": {
+              "width": 67.8,
+              "height": 18,
+              "minimumCssPx": 24,
+              "belowMinimum": true,
+              "spacing": "clear",
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "checkout",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.547Z",
+            "durationMs": 91,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_65401e88-8339-4baa-a2e0-8eb9d1ea7841",
+              "art_29c589c7-339d-46d0-9a0b-ba5aca3d4bc9"
+            ],
+            "targetSize": {
+              "width": 101.59,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.638Z",
+            "durationMs": 64,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_671481cd-3d47-4d0b-9804-f57615a29d78"
+            ],
+            "targetSize": {
+              "width": 288,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "address",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.702Z",
+            "durationMs": 50,
+            "url": "http://127.0.0.1:4100/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_34385b9b-c4ea-4525-992e-611858af215d"
+            ],
+            "targetSize": {
+              "width": 288,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.752Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:4100/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_27a23d22-5258-4570-bdc6-eb6e8076e773",
+              "art_04697681-b4cb-4e70-8a57-b323b06d1f2a"
+            ],
+            "targetSize": {
+              "width": 128.27,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.857Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:4100/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_88e6bedb-2082-448a-b2be-1d1e5e61a3b2"
+            ]
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.874Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:4100/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_54ce5d4c-8e1f-4bad-a286-be9daacc02ed",
+              "art_232841aa-c10d-4274-997c-4d6a7f669185"
+            ],
+            "targetSize": {
+              "width": 115.83,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:30.962Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:4100/confirmation",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_eb6144fc-c10f-4ff0-bef6-dd920e97ac31"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_ec0aa0f6-1ab8-4bfa-81df-4577a0bf0b93",
+        "side": "candidate",
+        "buildId": "cand-03",
+        "origin": "http://127.0.0.1:4101",
+        "status": "finished",
+        "outcome": "blocked",
+        "startedAt": "2026-11-24T12:47:30.981Z",
+        "finishedAt": "2026-11-24T12:47:39.590Z",
+        "fixtureSessionId": "c666e3e3-e154-4be3-b768-065a64c89e96",
+        "observedBuildBefore": "cand-03",
+        "observedBuildAfter": "cand-03",
+        "measurements": {
+          "innerWidth": 320,
+          "innerHeight": 240,
+          "outerWidth": 320,
+          "outerHeight": 240,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 320,
+          "screenshotHeight": 240,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.008Z",
+            "durationMs": 23,
+            "url": "http://127.0.0.1:4101/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_80253b12-e3d5-4ead-bc87-70d7a9ab0bf0"
+            ]
+          },
+          {
+            "stepId": "add",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.031Z",
+            "durationMs": 104,
+            "url": "http://127.0.0.1:4101/products",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_570be016-20f9-4c2f-a5c1-4789801ac69b",
+              "art_c1a24ca6-95c5-4dd0-893d-6528aa04bcfc"
+            ],
+            "targetSize": {
+              "width": 111.38,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "cart",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.135Z",
+            "durationMs": 90,
+            "url": "http://127.0.0.1:4101/cart",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_fa73f967-66a6-44f3-b943-7b5e935cba15",
+              "art_d3dcae4e-f30c-46f4-8e85-25f938391a16"
+            ],
+            "targetSize": {
+              "width": 67.8,
+              "height": 18,
+              "minimumCssPx": 24,
+              "belowMinimum": true,
+              "spacing": "clear",
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "checkout",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.225Z",
+            "durationMs": 104,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0327a843-44f2-4242-a2df-82db584da59e",
+              "art_3c180d52-28eb-4319-b8bf-9872f7debd7a"
+            ],
+            "targetSize": {
+              "width": 101.59,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.329Z",
+            "durationMs": 51,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_7ff2e1a0-3475-46f9-9885-dcfda8809c54"
+            ],
+            "targetSize": {
+              "width": 288,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "address",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.380Z",
+            "durationMs": 49,
+            "url": "http://127.0.0.1:4101/checkout?",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_cae76763-41be-4d86-bd9e-d5d830853050"
+            ],
+            "targetSize": {
+              "width": 288,
+              "height": 38,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.429Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:4101/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_97be31ea-a8fa-4f28-9071-cc5f35a7fe8b",
+              "art_cf9f35f3-208e-45b9-bd73-b92d932f3a7d"
+            ],
+            "targetSize": {
+              "width": 128.27,
+              "height": 40,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-24T12:47:31.534Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:4101/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_96649166-9a11-4943-a6ac-f7498d68db6f"
+            ]
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "failed",
+            "startedAt": "2026-11-24T12:47:31.551Z",
+            "durationMs": 8035,
+            "url": "http://127.0.0.1:4101/review",
+            "failure": {
+              "reason": "target_hidden",
+              "message": "button \"Place order\" exists in the page (1 hidden match) but was not visible within 8000 ms."
+            },
+            "targetFacts": {
+              "matchCount": 0,
+              "hiddenMatchCount": 1,
+              "visible": null,
+              "enabled": null,
+              "boundingBox": null
+            },
+            "artifactIds": [
+              "art_dac1b542-fb29-46c4-9815-cdb976237cdc",
+              "art_8170ca50-5353-4cd8-9a5f-65f05036e5af"
+            ]
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "observed_regression",
+      "comparisonNote": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_0bc1de28-3a72-4af0-be37-b498022d854d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "5c0e465e015a505d6bcc4238aab90e1ee8332df662477cb55d2c5209a0e43f60",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:28.928Z"
+    },
+    {
+      "id": "art_d3379580-31a4-4fd6-b5ef-c773f234ce84",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "add",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "5c0e465e015a505d6bcc4238aab90e1ee8332df662477cb55d2c5209a0e43f60",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:28.944Z"
+    },
+    {
+      "id": "art_222e4b82-fb6f-4ee7-90b4-cc9839425239",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "add",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e3a486d6d8d4a5b76595d4b7ada359182b6300aa8bdab4a4bf8d0561c15d39d9",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.033Z"
+    },
+    {
+      "id": "art_fcab8d03-fe33-41a4-bc10-e8b73ba22695",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "cart",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e3a486d6d8d4a5b76595d4b7ada359182b6300aa8bdab4a4bf8d0561c15d39d9",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.049Z"
+    },
+    {
+      "id": "art_ec795732-bc56-43c9-bdf9-86ca41150ea6",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "cart",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e31c21c6d52f011024ed136726d2d1be450ad2b5bab6567f7be1b926b5269df4",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.120Z"
+    },
+    {
+      "id": "art_80f51dac-123c-4778-b254-534c99947800",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "checkout",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e31c21c6d52f011024ed136726d2d1be450ad2b5bab6567f7be1b926b5269df4",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.137Z"
+    },
+    {
+      "id": "art_8a4991e1-d4c2-4123-b731-fc47f5875f66",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "checkout",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "0deaf1e7a0168aeb4cba274b319d71369db9ec7687b62f7a30e038756ffdf735",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.224Z"
+    },
+    {
+      "id": "art_0404cda1-de43-4274-b2e4-d8dcc33128a6",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "9795913e95ad048c4f70972e8795ab527cbbf7949bfe908ec41aa2b52e73ff3b",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.311Z"
+    },
+    {
+      "id": "art_9585f7eb-1d9e-4dfc-8cf3-bcb01a617265",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "address",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "1953004f59bdb37aac8129e739a48d5df3e2349a15963ecd680a4d9f2691dcc3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.359Z"
+    },
+    {
+      "id": "art_870074cf-0b90-4986-a2e9-dd2c47753ae9",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "1953004f59bdb37aac8129e739a48d5df3e2349a15963ecd680a4d9f2691dcc3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.375Z"
+    },
+    {
+      "id": "art_34ee6400-8ef1-430c-a015-60b45de8b463",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.447Z"
+    },
+    {
+      "id": "art_bbe5dc4f-b1f3-48e2-b3d4-7237cc1e64e5",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.462Z"
+    },
+    {
+      "id": "art_4703ad7e-0337-482f-9637-c74a43500447",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.480Z"
+    },
+    {
+      "id": "art_a737432a-dd35-4e57-a262-977773af4f7d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "d255ae093b6bfd39adfcacbf98d40fec283a42270846674fe18a8edfff9ea3fb",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.568Z"
+    },
+    {
+      "id": "art_255cfd2b-0c78-41d9-8e29-e5eaafe3b5f3",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "d255ae093b6bfd39adfcacbf98d40fec283a42270846674fe18a8edfff9ea3fb",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.585Z"
+    },
+    {
+      "id": "art_99c1e38d-5e5d-41a0-957c-f9b7f8de1dd3",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "5c0e465e015a505d6bcc4238aab90e1ee8332df662477cb55d2c5209a0e43f60",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.644Z"
+    },
+    {
+      "id": "art_6aeb6ec6-a58a-4b2a-908b-4d202a689575",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "add",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "5c0e465e015a505d6bcc4238aab90e1ee8332df662477cb55d2c5209a0e43f60",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.660Z"
+    },
+    {
+      "id": "art_59191a40-a3c2-44e3-b206-c5ba1efbb549",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "add",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e3a486d6d8d4a5b76595d4b7ada359182b6300aa8bdab4a4bf8d0561c15d39d9",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.749Z"
+    },
+    {
+      "id": "art_2f458c87-6a58-4f32-a1ec-98f28fb25364",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "cart",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e3a486d6d8d4a5b76595d4b7ada359182b6300aa8bdab4a4bf8d0561c15d39d9",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.766Z"
+    },
+    {
+      "id": "art_9eba2e13-bedf-4856-8188-5805be1b8073",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "cart",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e31c21c6d52f011024ed136726d2d1be450ad2b5bab6567f7be1b926b5269df4",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.836Z"
+    },
+    {
+      "id": "art_5de9eb8c-87c5-460c-be1d-2e83e71dc09d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "checkout",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e31c21c6d52f011024ed136726d2d1be450ad2b5bab6567f7be1b926b5269df4",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.853Z"
+    },
+    {
+      "id": "art_8cf5980a-713f-4fdb-8f9f-8ae931f0412e",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "checkout",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "0deaf1e7a0168aeb4cba274b319d71369db9ec7687b62f7a30e038756ffdf735",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:29.941Z"
+    },
+    {
+      "id": "art_a8e36ac3-40f1-4dea-8cb4-3af5ce36704a",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "9795913e95ad048c4f70972e8795ab527cbbf7949bfe908ec41aa2b52e73ff3b",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.025Z"
+    },
+    {
+      "id": "art_a6179ecf-4445-4d98-936a-58843daed1c4",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "address",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "1953004f59bdb37aac8129e739a48d5df3e2349a15963ecd680a4d9f2691dcc3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.076Z"
+    },
+    {
+      "id": "art_a8758038-947e-4d5a-bf2f-31b96fb090e5",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "1953004f59bdb37aac8129e739a48d5df3e2349a15963ecd680a4d9f2691dcc3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.090Z"
+    },
+    {
+      "id": "art_b323e1f1-692b-49d0-8ab7-64d7348e8ae6",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.162Z"
+    },
+    {
+      "id": "art_947fb1bb-d90f-4337-9ff5-164cc489ee8d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.179Z"
+    },
+    {
+      "id": "art_b790f44a-1f7e-4e08-a053-ade1dc29f564",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "44330f305c5f23ca4ce123ce675d7bea70a42e985391aabdfb9b0c18bf7a7a8c",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.195Z"
+    },
+    {
+      "id": "art_12e43b44-b3fb-4d6f-9a18-3e31094844bf",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "cc36c7942b02e623072560cf9cc860ef0de46df63e06f5511e8c4c27d20fefb7",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.285Z"
+    },
+    {
+      "id": "art_13b67681-5efe-4ba3-9baf-66a0003ff03e",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "cc36c7942b02e623072560cf9cc860ef0de46df63e06f5511e8c4c27d20fefb7",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.300Z"
+    },
+    {
+      "id": "art_849e6323-1cc3-4f86-a0a8-878c1f938a6c",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "53fcffddadf82150dd1307f0814f6f9fd6af93ca7dc3cf9e613ddbd8f0a60621",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.351Z"
+    },
+    {
+      "id": "art_58d10d54-99b8-4a55-9b51-8ee356d0126c",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "add",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "53fcffddadf82150dd1307f0814f6f9fd6af93ca7dc3cf9e613ddbd8f0a60621",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.368Z"
+    },
+    {
+      "id": "art_269d70d8-28d3-4528-b251-713c2d313e9a",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "add",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dbe06c25d9241ab005009e88340b0d127aeab7ac53ffd84460103e7b5e45c1e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.458Z"
+    },
+    {
+      "id": "art_297e929c-06a2-42d5-ad6e-a41d649d7b9f",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "cart",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "dbe06c25d9241ab005009e88340b0d127aeab7ac53ffd84460103e7b5e45c1e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.475Z"
+    },
+    {
+      "id": "art_9fa8b7cf-6292-4877-9c72-4778a7290277",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "cart",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "c8c181c5b44d2eef1e1957fdc7e4e4b2f82fc623d48f0a2977c63a56c37a5456",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.547Z"
+    },
+    {
+      "id": "art_65401e88-8339-4baa-a2e0-8eb9d1ea7841",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "checkout",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "c8c181c5b44d2eef1e1957fdc7e4e4b2f82fc623d48f0a2977c63a56c37a5456",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.563Z"
+    },
+    {
+      "id": "art_29c589c7-339d-46d0-9a0b-ba5aca3d4bc9",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "checkout",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "2bb849e7dd0eb60bc6101dd3ca9cd7072c641a14ae6d2b01992035f3a426f949",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.635Z"
+    },
+    {
+      "id": "art_671481cd-3d47-4d0b-9804-f57615a29d78",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "3a4ac4241f2827aeb92a8a533f0d984a9d85a0cabb82ac1a3b046c67bee83d79",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.701Z"
+    },
+    {
+      "id": "art_34385b9b-c4ea-4525-992e-611858af215d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "address",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "e0e6a166cd731b431578965889fc39474381f87430a5b9ea79200b82a6ee2b72",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.752Z"
+    },
+    {
+      "id": "art_27a23d22-5258-4570-bdc6-eb6e8076e773",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "e0e6a166cd731b431578965889fc39474381f87430a5b9ea79200b82a6ee2b72",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.785Z"
+    },
+    {
+      "id": "art_04697681-b4cb-4e70-8a57-b323b06d1f2a",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.857Z"
+    },
+    {
+      "id": "art_88e6bedb-2082-448a-b2be-1d1e5e61a3b2",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.874Z"
+    },
+    {
+      "id": "art_54ce5d4c-8e1f-4bad-a286-be9daacc02ed",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.890Z"
+    },
+    {
+      "id": "art_232841aa-c10d-4274-997c-4d6a7f669185",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "4e7958b9bc5bae717f0ee7ac208ebfc9442e94ff60da7459ca1b933ac87a82e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.962Z"
+    },
+    {
+      "id": "art_eb6144fc-c10f-4ff0-bef6-dd920e97ac31",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "4e7958b9bc5bae717f0ee7ac208ebfc9442e94ff60da7459ca1b933ac87a82e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:30.978Z"
+    },
+    {
+      "id": "art_80253b12-e3d5-4ead-bc87-70d7a9ab0bf0",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "53fcffddadf82150dd1307f0814f6f9fd6af93ca7dc3cf9e613ddbd8f0a60621",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.030Z"
+    },
+    {
+      "id": "art_570be016-20f9-4c2f-a5c1-4789801ac69b",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "add",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "53fcffddadf82150dd1307f0814f6f9fd6af93ca7dc3cf9e613ddbd8f0a60621",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.047Z"
+    },
+    {
+      "id": "art_c1a24ca6-95c5-4dd0-893d-6528aa04bcfc",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "add",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dbe06c25d9241ab005009e88340b0d127aeab7ac53ffd84460103e7b5e45c1e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.135Z"
+    },
+    {
+      "id": "art_fa73f967-66a6-44f3-b943-7b5e935cba15",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "cart",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "dbe06c25d9241ab005009e88340b0d127aeab7ac53ffd84460103e7b5e45c1e3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.152Z"
+    },
+    {
+      "id": "art_d3dcae4e-f30c-46f4-8e85-25f938391a16",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "cart",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "c8c181c5b44d2eef1e1957fdc7e4e4b2f82fc623d48f0a2977c63a56c37a5456",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.224Z"
+    },
+    {
+      "id": "art_0327a843-44f2-4242-a2df-82db584da59e",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "checkout",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "c8c181c5b44d2eef1e1957fdc7e4e4b2f82fc623d48f0a2977c63a56c37a5456",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.241Z"
+    },
+    {
+      "id": "art_3c180d52-28eb-4319-b8bf-9872f7debd7a",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "checkout",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "2bb849e7dd0eb60bc6101dd3ca9cd7072c641a14ae6d2b01992035f3a426f949",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.328Z"
+    },
+    {
+      "id": "art_7ff2e1a0-3475-46f9-9885-dcfda8809c54",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "3a4ac4241f2827aeb92a8a533f0d984a9d85a0cabb82ac1a3b046c67bee83d79",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.379Z"
+    },
+    {
+      "id": "art_cae76763-41be-4d86-bd9e-d5d830853050",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "address",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "e0e6a166cd731b431578965889fc39474381f87430a5b9ea79200b82a6ee2b72",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.429Z"
+    },
+    {
+      "id": "art_97be31ea-a8fa-4f28-9071-cc5f35a7fe8b",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "e0e6a166cd731b431578965889fc39474381f87430a5b9ea79200b82a6ee2b72",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.461Z"
+    },
+    {
+      "id": "art_cf9f35f3-208e-45b9-bd73-b92d932f3a7d",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.534Z"
+    },
+    {
+      "id": "art_96649166-9a11-4943-a6ac-f7498d68db6f",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "reflow320",
+      "stage": "after",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.550Z"
+    },
+    {
+      "id": "art_dac1b542-fb29-46c4-9815-cdb976237cdc",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "reflow320",
+      "stage": "before",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:31.567Z"
+    },
+    {
+      "id": "art_8170ca50-5353-4cd8-9a5f-65f05036e5af",
+      "runId": "run_mwuowbh1_87f01c",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "reflow320",
+      "stage": "failure",
+      "sha256": "dd6ce569fb7ac47bebea667c559f0a75163b00561e6335f5626a385e13e938a3",
+      "width": 320,
+      "height": 240,
+      "contentType": "image/png",
+      "createdAt": "2026-11-24T12:47:39.586Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_e1f91eae-efc2-4ad2-9f83-c727866e648f",
+      "profileId": "reflow320",
+      "stepId": "submit",
+      "comparison": "observed_regression",
+      "evidenceIds": [
+        "obs:att_ec0aa0f6-1ab8-4bfa-81df-4577a0bf0b93:submit",
+        "obs:att_2bc1895a-15b6-48aa-bbdb-741de95905f3:submit",
+        "obs:att_2bc1895a-15b6-48aa-bbdb-741de95905f3:success",
+        "obs:att_ec0aa0f6-1ab8-4bfa-81df-4577a0bf0b93:success",
+        "art_dac1b542-fb29-46c4-9815-cdb976237cdc",
+        "art_8170ca50-5353-4cd8-9a5f-65f05036e5af",
+        "art_54ce5d4c-8e1f-4bad-a286-be9daacc02ed",
+        "art_232841aa-c10d-4274-997c-4d6a7f669185"
+      ],
+      "explanation": {
+        "provenance": "deterministic",
+        "status": "unavailable",
+        "summary": "Under Reflow emulation · 320×240 CSS-px viewport · 100% zoom (not native browser zoom), the candidate did not complete step \"submit\": button \"Place order\" exists in the page (1 hidden match) but was not visible within 8000 ms. [obs:att_ec0aa0f6-1ab8-4bfa-81df-4577a0bf0b93:submit] The baseline completed the same step [obs:att_2bc1895a-15b6-48aa-bbdb-741de95905f3:submit] and passed its final check \"success\" [obs:att_2bc1895a-15b6-48aa-bbdb-741de95905f3:success]. Candidate steps after \"submit\" were not executed, so they are neither passed nor failed [obs:att_ec0aa0f6-1ab8-4bfa-81df-4577a0bf0b93:success]. Candidate screenshots for this step [art_dac1b542-fb29-46c4-9815-cdb976237cdc, art_8170ca50-5353-4cd8-9a5f-65f05036e5af]. Baseline screenshots for the same step [art_54ce5d4c-8e1f-4bad-a286-be9daacc02ed, art_232841aa-c10d-4274-997c-4d6a7f669185].",
+        "analysis": null,
+        "model": null,
+        "promptVersion": null,
+        "unavailableReason": "not_configured",
+        "validationErrors": [],
+        "createdAt": "2026-11-24T12:47:39.594Z"
+      }
+    }
+  ],
+  "error": null
+}

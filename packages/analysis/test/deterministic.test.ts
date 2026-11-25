@@ -43,3 +43,28 @@ describe('deterministic summary states only recorded facts', () => {
     expect(s).toContain('[obs:att_baseline:submit]');
   });
 });
+
+describe('keyboard evidence reaches the observation text (EV-03)', () => {
+  test('a keyboard step lists its Tab stops, whether the target was reached, and what the key press did', async () => {
+    const { buildEvidenceBundle } = await import('../src/index');
+    const { pair: base, run: baseRun } = await import('./fixtures');
+    const kbStep = {
+      ...base.candidate!.steps[0]!,
+      failure: { reason: 'not_keyboard_activatable' as const, message: 'button "Place order" received focus, but pressing Enter had no observable effect.' },
+      keyboard: {
+        direction: 'forward' as const, maxPresses: 40, reachedTarget: true, stoppedBy: 'reached' as const, activationKey: 'Enter' as const, activationEffect: 'none' as const,
+        focusSequence: [
+          { key: 'Tab' as const, role: 'link', name: 'Demo Store', hasFocus: true, isTarget: false },
+          { key: 'Tab' as const, role: 'button', name: 'Place order', hasFocus: true, isTarget: true },
+        ],
+      },
+    };
+    const kbPair = { ...base, profileId: 'keyboard' as const, candidate: { ...base.candidate!, steps: [kbStep] } };
+    const runWithArtifacts = { ...baseRun, artifacts: [] } as typeof baseRun;
+    const b = buildEvidenceBundle(runWithArtifacts, kbPair, 'submit', 'Buy one item');
+    const text = b.items.find((i) => i.side === 'candidate' && i.stepId === 'submit')!.text;
+    expect(text).toContain('keyboard: 2 Tab presses, reached the target');
+    expect(text).toContain('1. link "Demo Store"; 2. button "Place order" (target)');
+    expect(text).toContain('pressed Enter: no observable effect');
+  });
+});
