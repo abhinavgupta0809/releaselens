@@ -13,3 +13,13 @@ test-results/
 fixtures/data/*.local.json
 .capture-data/
 .eval-data/
+# Claude Code session files: instructions, handoffs, agent setup and plans.
+# Kept on each person's machine, not in the repo.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+docs/agents/
+docs/superpowers/
+docs/START_HERE_PROMPT.md
+docs/HANDOFF_README.md
+docs/status/handoff-*.md
