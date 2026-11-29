@@ -7,15 +7,7 @@ import { eventDone, eventHome, eventRegister, eventReview } from './event';
 import { cartPage, checkoutPage, confirmationPage, productsPage, reviewPage } from './pages';
 import { findDoctor, findProduct, findSlot, SESSION_COOKIE, type Session, SessionStore } from './sessions';
 
-export type StoreOptions = {
-  role: 'baseline' | 'candidate';
-  initialBuild: BuildId;
-  /**
-   * Set on the preview instances people click around in (decision 0013). Cookies ignore ports, so each instance needs its
-   * own cookie name or the old and new previews would steal each other's session. A preview's build never changes.
-   */
-  preview?: { cookieName: string };
-};
+export type StoreOptions = { role: 'baseline' | 'candidate'; initialBuild: BuildId };
 
 /** The store is a local test fixture: it always binds to loopback. Only the port is configurable. */
 export function storeListenOptions(env: Record<string, string | undefined>): { host: '127.0.0.1'; port: number } {
@@ -36,16 +28,15 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
   app.register(formbody);
 
   const sessions = new SessionStore();
-  const cookieName = opts.preview?.cookieName ?? SESSION_COOKIE;
   let build: BuildId = opts.role === 'baseline' ? 'baseline' : opts.initialBuild;
 
   // Find the caller's session or start a new one (manual browsing works
   // without the API creating a session first).
   const session = (req: FastifyRequest, reply: FastifyReply): Session => {
-    const existing = sessions.get(readCookie(req, cookieName));
+    const existing = sessions.get(readCookie(req, SESSION_COOKIE));
     if (existing) return existing;
     const id = sessions.create();
-    reply.header('set-cookie', `${cookieName}=${id}; Path=/; HttpOnly; SameSite=Lax`);
+    reply.header('set-cookie', `${SESSION_COOKIE}=${id}; Path=/; HttpOnly; SameSite=Lax`);
     return sessions.get(id)!;
   };
   const html = (reply: FastifyReply, body: string) => reply.type('text/html; charset=utf-8').send(body);
@@ -182,7 +173,6 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
   app.get('/__fixture/health', () => ({ ok: true, role: opts.role, build }));
   app.get('/__fixture/build', () => ({ build }));
   app.put('/__fixture/build', (req, reply) => {
-    if (opts.preview) return reply.code(409).send({ error: { code: 'preview_locked', message: 'A preview always serves the build it was started with.' } });
     if (opts.role === 'baseline') return reply.code(409).send({ error: { code: 'baseline_locked', message: 'The baseline instance always serves the baseline build.' } });
     const requested = (req.body as Record<string, unknown> | undefined)?.build;
     if (!isBuildId(requested) || requested === 'baseline') {
@@ -191,15 +181,7 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
     build = requested;
     return { build };
   });
-  app.post('/__fixture/sessions', () => ({ sessionId: sessions.create(), cookieName }));
-  // "Start over" in the preview: a fresh session, then the app's first page. Local paths only.
-  app.get<{ Querystring: { to?: string } }>('/__preview/restart', (req, reply) => {
-    if (!opts.preview) return reply.code(404).send({ error: { code: 'not_found', message: 'Not found.' } });
-    const to = req.query.to ?? '/';
-    if (!/^\/[a-z/-]*$/.test(to) || to.startsWith('//')) return reply.code(400).send({ error: { code: 'bad_path', message: 'Local paths only.' } });
-    reply.header('set-cookie', `${cookieName}=${sessions.create()}; Path=/; HttpOnly; SameSite=Lax`);
-    return reply.redirect(to, 302);
-  });
+  app.post('/__fixture/sessions', () => ({ sessionId: sessions.create(), cookieName: SESSION_COOKIE }));
   app.post('/__fixture/reset', () => ({ cleared: sessions.reset() }));
 
   return app;

@@ -1,10 +1,10 @@
 import { type OptionsView, type ProfileId } from '@releaselens/contracts';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { CodeDiffView } from '../components/CodeDiff';
 import { FlowStrip } from '../components/FlowStrip';
 import { Icon, type IconName } from '../components/Icon';
-import { LivePair, SizeToggle } from '../components/LivePair';
+import { PrototypePair, SizeToggle } from '../components/Prototype';
 import { Stepper, type StepId } from '../components/Stepper';
 import { PROFILE_PLAIN } from '../labels';
 import { findRelease, type Size } from '../prototypes';
@@ -25,6 +25,12 @@ const TASKS: Record<string, string> = {
 export function Compare({ buildId, step, navigate }: { buildId: string; step: StepId; navigate: (path: string) => void }) {
   const found = findRelease(buildId);
   const [size, setSize] = useState<Size>('laptop');
+  const [open, setOpen] = useState({ screen: 'start', jump: 0 });
+  const pair = useRef<HTMLDivElement | null>(null);
+  const openScreen = (screen: string) => {
+    setOpen((o) => ({ screen, jump: o.jump + 1 }));
+    pair.current?.scrollIntoView({ block: 'start' });
+  };
   const [chosen, setChosen] = useState<ProfileId[]>(PEOPLE.map((p) => p.id));
   const [options, setOptions] = useState<OptionsView | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -75,14 +81,16 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
         <section aria-labelledby="look-title">
           <div className="section-bar">
             <div>
-              <h2 id="look-title">Use both versions yourself</h2>
-              <p className="section-lede">These are the real apps, running. <strong>{TASKS[scenario.id]}</strong> Try it on both, then switch to phone size, then try with only Tab and Enter.</p>
+              <h2 id="look-title">Click through both versions</h2>
+              <p className="section-lede"><strong>{TASKS[scenario.id]}</strong> Do it on both, then switch to the phone, then try with only Tab and Enter.</p>
             </div>
             <SizeToggle size={size} onChange={setSize} />
           </div>
-          <LivePair scenario={scenario} build={build} size={size} />
+          <div ref={pair}><PrototypePair scenario={scenario} build={build} size={size} start={open.screen} jump={open.jump} /></div>
+          <p className="note">Clickable HTML/CSS copies of the two versions, with their real buttons. Nothing is bought, booked or sent.</p>
           <h2 className="spaced">Old flow and new flow, screen by screen</h2>
-          <FlowStrip scenario={scenario} build={build} size={size} />
+          <p className="section-lede">Select any screen to open it on both versions above.</p>
+          <FlowStrip scenario={scenario} build={build} size={size} onPick={openScreen} />
           <p className="actions"><a className="button" href={at('code')} onClick={go(at('code'))}>Next: see the code difference <Icon name="right" /></a></p>
         </section>
       )}

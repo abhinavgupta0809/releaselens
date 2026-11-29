@@ -15,12 +15,12 @@ Open http://127.0.0.1:3000. **Run Shop A, Shop B and Shop C once beforehand** (a
 
 ## Script
 
-1. **The question (30 s).** Start page. "AI can tell you what changed in the HTML, CSS and API. These two redesigns differ by one line of CSS. One locks people out." Point at the two screens.
-2. **Try both versions (60 s).** Walk through the shop example. Buy a bag on *Live today*, then on *Next release A*. Switch to **Phone size** and do it again: no Place order button. Scroll to old flow / new flow.
+1. **The question (30 s).** Start page. "AI can tell you what changed in the HTML, CSS and API. These two redesigns differ by one line of CSS. One locks people out." The three phones are clickable: place the order on *Live today*, look for the button on *Next release A*, place it on *Next release C*.
+2. **Try both versions (60 s).** Walk through the shop example. Buy a bag on *Live today*, then on *Next release A*. Switch to **Phone** and do it again: no Place order button. Select any picture in old flow / new flow to open that screen on both.
 3. **Code difference (30 s).** Four releases, by lines changed. "Guess which one stops someone." Open the actual changes if asked.
-4. **Test it like people (60 s).** Four people; **Run the test**; watch who is trying what. (Run it beforehand too; about 40 to 50 seconds.)
-5. **Result (60 s).** "People on a small screen can't buy a bag." Code difference beside regression test. Replay.
-6. **The AI and you (45 s).** Browser facts beside the AI explanation with its source; then save a decision and reload.
+4. **Test it like people (60 s).** Four people; **Run the test**; watch the browser's real screens on both devices. (Run it beforehand too; about 40 to 50 seconds.)
+5. **Result (60 s).** "People on a small screen can't buy a bag." Code difference beside regression test. The problem is marked on the phone. Press **Click through it yourself**, then **What the test saw**.
+6. **The AI and you (45 s).** *How this was tested* (the browser tests, the AI explains, a checker reads the answer) and *How far to trust this* (12 of 12 caught, 0 of 24 false alarms for small screens, on apps we built). Then save a decision and reload.
 7. **What you can't see (30 s).** Release B: the two screens look the same, Tab never reaches the button. Optional: Event B for shaky hands.
 8. **No crying wolf (15 s).** Release C: full redesign, nothing flagged.
 9. **How well it works (90 s).** 36 of 36 caught, 0 of 108 false alarms; screenshots flag all 3 harmless redesigns; right every time: Haiku 4 of 9, Opus 3 of 9. Then: our own checker was too strict. We fixed its "e.g." bug, left the scores as measured, and show the rescored number beside them (Opus 6 of 9).

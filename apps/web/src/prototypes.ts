@@ -36,7 +36,21 @@ export const linesChanged = (d: LineDiff) =>
   d.added + d.removed === 0 ? 'no change' : [d.added && `+${d.added}`, d.removed && `−${d.removed}`].filter(Boolean).join(' ') + (d.added + d.removed === 1 ? ' line' : ' lines');
 export const callsChanged = (c: CodeDiff['api']) => (c.changed === 0 ? 'no change' : `${c.changed} of ${c.calls} requests changed`);
 
-const PREVIEW_BASE = Number(import.meta.env.VITE_PREVIEW_PORT ?? 4200);
-/** The hand-usable copy of a version. Same host as this page, so its session cookie works inside the frame. */
-export const previewOrigin = (id: CandidateBuildId | 'live') =>
-  `${window.location.protocol}//${window.location.hostname}:${id === 'live' ? PREVIEW_BASE : PREVIEW_BASE + Number(id.slice('cand-'.length))}`;
+/** A screen of the clickable HTML/CSS copy of a version (scripts/build-prototypes.ts). */
+export const prototypeUrl = (id: CandidateBuildId | Scenario, screen: string) =>
+  `/prototypes/${typeof id === 'string' ? id : `${id.id}-live`}/${PAGES[findScenarioId(id)]?.[screen] ?? 'start'}.html`;
+/** Every step of the flow, so a prototype can open on any screen. The middle steps assume the flow's own choices. */
+const PAGES: Record<string, Record<string, string>> = {
+  shop: { start: 'start', cart: 'cart-bag', details: 'details-bag', review: 'review-bag', done: 'done' },
+  clinic: { start: 'start', times: 'times-rivera', details: 'details-rivera-1030', review: 'review-rivera-1030', done: 'done' },
+  event: { start: 'start', details: 'details', review: 'review', done: 'done' },
+};
+const findScenarioId = (id: CandidateBuildId | Scenario) => (typeof id === 'string' ? findRelease(id)?.scenario.id ?? 'shop' : id.id);
+
+/** The screen a flow step happens on, so a prototype can open where a test stopped. */
+const STEP_SCREENS: Record<string, Record<string, string>> = {
+  shop: { checkout: 'cart', name: 'details', address: 'details', review: 'details', 'review-state': 'review', submit: 'review', success: 'review' },
+  clinic: { slot: 'times', name: 'details', phone: 'details', review: 'details', 'review-state': 'review', submit: 'review', success: 'review' },
+  event: { name: 'details', email: 'details', review: 'details', 'review-state': 'review', submit: 'review', success: 'review' },
+};
+export const screenOfStep = (scenario: string, stepId: string) => STEP_SCREENS[scenario]?.[stepId] ?? 'start';

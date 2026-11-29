@@ -26,7 +26,8 @@
     "eval:detect": "tsx eval/scripts/detect.ts",
     "eval:models": "tsx eval/scripts/models.ts",
     "eval:judge": "tsx eval/scripts/judge.ts",
-    "eval:publish": "tsx eval/scripts/publish.ts"
+    "eval:publish": "tsx eval/scripts/publish.ts",
+    "demo:prototypes": "tsx scripts/build-prototypes.ts && tsx scripts/capture-prototypes.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "0.135.0",

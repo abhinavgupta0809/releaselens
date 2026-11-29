@@ -151,6 +151,10 @@ test.describe('demo apps (decision 0012)', () => {
     await expect(card.getByText('It’s here on the other version. Missing here.')).toBeVisible();
     await expect(card.getByRole('region', { name: 'How this was tested' }).getByText(/A real browser tried both/)).toBeVisible();
     await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('12 of 12')).toBeVisible();
+    await card.getByRole('button', { name: 'Click through it yourself' }).click();
+    await expect(card.frameLocator('iframe[title="Live today: click through it"]').getByRole('button', { name: 'Place order' })).toBeVisible();
+    await expect(card.frameLocator('iframe[title="Next release A: click through it"]').getByRole('button', { name: 'Place order' })).toBeHidden();
+    await card.getByRole('button', { name: 'What the test saw' }).click();
     await card.getByRole('button', { name: 'Start over' }).click();
     await expect(card.getByText('Step 1 of 10')).toBeVisible();
     await card.getByRole('button', { name: 'Play' }).click();
@@ -184,29 +188,102 @@ test.describe('demo apps (decision 0012)', () => {
 });
 
 test.describe('the walk-through (decision 0013)', () => {
-  test('both versions are really usable: a visitor can buy on the old one and not on the new one at phone size', async ({ page }) => {
+  test('both phones can be clicked through: a visitor can buy on the old one and not on the new one', async ({ page }) => {
     await page.goto('/compare/cand-08');
-    await page.getByRole('button', { name: 'Phone size' }).click();
-    for (const [title, buys] of [['Live today: use it yourself', true], ['Next release A: use it yourself', false]] as const) {
-      const app = page.frameLocator(`iframe[title="${title}"]`);
+    await page.getByRole('button', { name: 'Phone' }).click();
+    for (const [name, buys] of [['Live today', true], ['Next release A', false]] as const) {
+      const app = page.frameLocator(`iframe[title="${name}: click through it"]`);
+      const where = page.getByRole('region', { name: `${name}, clickable` });
       await app.getByRole('button', { name: 'Add Canvas Bag to cart' }).click();
+      await expect(app.getByText('(1 in cart)')).toBeVisible();
       await app.getByRole('link', { name: 'View cart' }).click();
+      await expect(where.getByText('Screen 2 of 5: Check the cart')).toBeVisible();
       await app.getByRole('button', { name: 'Checkout' }).click();
-      await app.getByLabel('Full name').fill('Ada');
+      await app.getByLabel('Full name').fill('Grace Hopper');
       await app.getByLabel('Address').fill('1 Way');
       await app.getByRole('button', { name: 'Review order' }).click();
-      await expect(app.getByRole('heading', { name: 'Review your order' })).toBeVisible();
+      await expect(app.getByText('Ship to: Grace Hopper, 1 Way')).toBeVisible();
       if (buys) {
         await app.getByRole('button', { name: 'Place order' }).click();
         await expect(app.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
+        await expect(where.getByText('Finished: order placed')).toBeVisible();
       } else {
         await expect(app.getByRole('button', { name: 'Place order' })).toBeHidden();
       }
     }
-    // Start over empties only that version's cart.
-    await page.getByRole('region', { name: 'Live today, usable' }).getByRole('button', { name: 'Start over' }).click();
-    await expect(page.frameLocator('iframe[title="Live today: use it yourself"]').getByText('(0 in cart)')).toBeVisible();
-    await expect(page.frameLocator('iframe[title="Next release A: use it yourself"]').getByRole('heading', { name: 'Review your order' })).toBeVisible();
+    await page.getByRole('region', { name: 'Live today, clickable' }).getByRole('button', { name: 'Start over' }).click();
+    await expect(page.frameLocator('iframe[title="Live today: click through it"]').getByText('(0 in cart)')).toBeVisible();
+    // Any picture in the flow opens that screen on both.
+    await page.getByRole('button', { name: 'Open screen 4 on both: Review the order' }).first().click();
+    for (const name of ['Live today', 'Next release A']) await expect(page.frameLocator(`iframe[title="${name}: click through it"]`).getByRole('heading', { name: 'Review your order' })).toBeVisible();
+  });
+
+  test('the planted problems are real in the prototypes: keyboard, slipped press and disabled button', async ({ page }) => {
+    const frame = (p: Page, name: string) => p.frameLocator(`iframe[title="${name}: click through it"]`);
+    // Shop B: Tab never lands on Place order; on the old version it does and Enter buys.
+    await page.goto('/compare/cand-09');
+    await page.getByRole('button', { name: 'Open screen 4 on both: Review the order' }).first().click();
+    for (const [name, reaches] of [['Live today', true], ['Next release B', false]] as const) {
+      await frame(page, name).getByRole('heading', { name: 'Review your order' }).click();
+      await page.keyboard.press('Tab'); // Place order is the next thing after the heading
+      await expect(frame(page, name).locator('.place-order:focus')).toHaveCount(reaches ? 1 : 0);
+      if (reaches) {
+        await page.keyboard.press('Enter');
+        await expect(frame(page, name).getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
+      }
+    }
+    // Event B: pressing, sliding off and letting go submits on the new version only.
+    await page.goto('/compare/cand-17');
+    await page.getByRole('button', { name: 'Open screen 3 on both: Check your seat' }).first().click();
+    for (const [name, submits] of [['Live today', false], ['Next release B', true]] as const) {
+      const button = frame(page, name).getByRole('button', { name: 'Reserve my seat' });
+      await button.scrollIntoViewIfNeeded();
+      const box = (await button.boundingBox())!;
+      await page.mouse.move(box.x + 10, box.y + 10);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width + 60, box.y + 10, { steps: 5 });
+      await page.mouse.up();
+      const done = frame(page, name).getByRole('heading', { name: 'Seat reserved' });
+      if (submits) await expect(done).toBeVisible();
+      else await expect(done).toBeHidden();
+    }
+    // Clinic A: Confirm booking is off.
+    await page.goto('/compare/cand-12');
+    await page.getByRole('button', { name: 'Open screen 4 on both: Review the booking' }).first().click();
+    await expect(frame(page, 'Next release A').getByRole('button', { name: 'Confirm booking' })).toBeDisabled();
+    await expect(frame(page, 'Live today').getByRole('button', { name: 'Confirm booking' })).toBeEnabled();
+  });
+
+  test('the start page’s phones are clickable where they stand', async ({ page }) => {
+    await page.goto('/');
+    const proof = page.getByRole('region', { name: /Two redesigns/ });
+    const phone = (name: string) => proof.frameLocator(`iframe[title="${name}: click through it"]`);
+    await phone('Live today').getByRole('button', { name: 'Place order' }).click();
+    await expect(phone('Live today').getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
+    await expect(phone('Next release A').getByRole('button', { name: 'Place order' })).toBeHidden();
+    await phone('Next release C').getByRole('button', { name: 'Place order' }).click();
+    await expect(phone('Next release C').getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
+  });
+
+  test('the clinic and event websites click through to the end on the live version', async ({ page }) => {
+    await page.goto('/');
+    const live = (heading: string) => page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: heading }) }).frameLocator('iframe[title="Live today: click through it"]');
+    const clinic = live('Clinic: book a visit');
+    await clinic.getByRole('button', { name: 'Choose Dr. Okafor' }).click();
+    await clinic.getByRole('button', { name: '2:15 PM' }).click();
+    await clinic.getByLabel('Full name').fill('Ada');
+    await clinic.getByLabel('Phone').fill('555');
+    await clinic.getByRole('button', { name: 'Review booking' }).click();
+    await expect(clinic.getByText('Tuesday, 2:15 PM')).toBeVisible();
+    await clinic.getByRole('button', { name: 'Confirm booking' }).click();
+    await expect(clinic.getByRole('heading', { name: 'Booking confirmed' })).toBeVisible();
+    const event = live('Event: reserve a seat');
+    await event.getByRole('link', { name: 'Get a seat' }).click();
+    await event.getByLabel('Full name').fill('Ada');
+    await event.getByLabel('Email').fill('a@example.test');
+    await event.getByRole('button', { name: 'Continue' }).click();
+    await event.getByRole('button', { name: 'Reserve my seat' }).click();
+    await expect(event.getByRole('heading', { name: 'Seat reserved' })).toBeVisible();
   });
 
   test('old flow and new flow are shown screen by screen, and an unreached screen is never a picture', async ({ page }) => {
@@ -224,7 +301,7 @@ test.describe('the walk-through (decision 0013)', () => {
     await page.getByRole('link', { name: /Next: see the code difference/ }).click();
     await expect(page.getByText('The difference doesn’t say').first()).toBeVisible();
     await page.getByRole('link', { name: 'Back', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Use both versions yourself' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Click through both versions' })).toBeVisible();
     await page.goto('/compare/nope');
     await expect(page.getByRole('link', { name: /Choose an app/ })).toBeVisible();
   });

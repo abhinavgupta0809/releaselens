@@ -93,3 +93,6 @@ From 9 and 10 the assistant fixed the claim checker's sentence splitting and bui
 11. "When we say a release on the phone, there should actually be a small phone simulator shown before and after. It should visually showcase what the problem is and how the AI is testing it and what evals it ran against so that we have some level of confidence"
 
 From 11 the assistant built decision 0014. The UI says a real browser tests and the AI explains, because that is what happens. No model prompt changed. Three live Haiku calls were made while checking the screens (one was withheld by the checker for length).
+12. "The phone screen should be clickable, like a clickable prototype, and not just like renders similarly for the website, build a simple HTML/CSS"
+
+From 12 the assistant replaced the preview servers with generated, clickable HTML/CSS prototypes. No model prompt changed and no paid call was made.

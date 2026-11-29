@@ -8,6 +8,7 @@ import { HowTested, TrackRecord } from './HowTested';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ObservationPanel } from './ObservationPanel';
 import { Replay } from './Replay';
+import { ReplayOrTry } from './ReplayOrTry';
 import { StepTimeline } from './StepTimeline';
 
 export const verificationText = (pair: ProfilePair) =>
@@ -111,7 +112,7 @@ export function FailureCard({ run, pair, navigate }: { run: Run; pair: ProfilePa
       </header>
       <p className="technical-label">{pair.label}</p>
       {t && <p className="card-headline">{t.headline}</p>}
-      {pair.baseline && pair.candidate && <Replay run={run} pair={pair} />}
+      {pair.baseline && pair.candidate && <ReplayOrTry run={run} pair={pair} />}
       <div className="saw-and-ai">
         <div className="saw">
           <h4>What the browser saw</h4>

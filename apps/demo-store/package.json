@@ -7,8 +7,7 @@
     ".": "./src/server.ts"
   },
   "scripts": {
-    "start": "tsx src/main.ts",
-    "preview": "tsx src/preview.ts"
+    "start": "tsx src/main.ts"
   },
   "dependencies": {
     "@fastify/formbody": "9.0.1",

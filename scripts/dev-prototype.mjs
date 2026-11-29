@@ -6,15 +6,14 @@ import { waitFor } from './lib/wait-for.mjs';
 // Every port can be moved (for example so tests don't collide with a running demo); hosts cannot.
 const port = (name, fallback) => String(Number(process.env[name] ?? fallback));
 const P = {
-  web: port('WEB_PORT', 3000), api: port('API_PORT', 3001), baseline: port('BASELINE_PORT', 4100), candidate: port('CANDIDATE_PORT', 4101), preview: port('PREVIEW_PORT', 4200),
+  web: port('WEB_PORT', 3000), api: port('API_PORT', 3001), baseline: port('BASELINE_PORT', 4100), candidate: port('CANDIDATE_PORT', 4101),
 };
 
 const services = [
   { name: 'baseline-store', args: ['--filter', '@releaselens/demo-store', 'start'], env: { STORE_ROLE: 'baseline', PORT: P.baseline }, ready: `http://127.0.0.1:${P.baseline}/__fixture/health` },
   { name: 'candidate-store', args: ['--filter', '@releaselens/demo-store', 'start'], env: { STORE_ROLE: 'candidate', PORT: P.candidate }, ready: `http://127.0.0.1:${P.candidate}/__fixture/health` },
-  { name: 'previews', args: ['--filter', '@releaselens/demo-store', 'preview'], env: { PREVIEW_PORT: P.preview }, ready: `http://127.0.0.1:${P.preview}/__fixture/health` },
   { name: 'api', args: ['--filter', '@releaselens/api', 'start'], env: { API_PORT: P.api, BASELINE_PORT: P.baseline, CANDIDATE_PORT: P.candidate }, ready: `http://127.0.0.1:${P.api}/health/ready` },
-  { name: 'web', args: ['--filter', '@releaselens/web', 'dev'], env: { WEB_PORT: P.web, API_PORT: P.api, VITE_PREVIEW_PORT: P.preview }, ready: `http://127.0.0.1:${P.web}/` },
+  { name: 'web', args: ['--filter', '@releaselens/web', 'dev'], env: { WEB_PORT: P.web, API_PORT: P.api }, ready: `http://127.0.0.1:${P.web}/` },
 ];
 
 const children = [];
@@ -61,7 +60,6 @@ ReleaseLens prototype is ready (local, single user, loopback only):
   Open this        http://127.0.0.1:${P.web}
   API              http://127.0.0.1:${P.api}  (health: /health/ready)
   Stores under test http://127.0.0.1:${P.baseline} and ${P.candidate}
-  Previews         http://127.0.0.1:${P.preview}
 Press Ctrl-C to stop everything.`);
 } catch (err) {
   console.error(`Startup failed: ${err.message}`);

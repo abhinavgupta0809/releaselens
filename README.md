@@ -46,7 +46,7 @@ Here's what we said we'd do, and what we actually did.
 
 ## The three demo apps
 
-Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: try both versions (they really run, side by side, with the old and new flow screen by screen), see the code difference, test it like people, decide.
+Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: try both versions (clickable, side by side, on a simulated phone or laptop, with the old and new flow screen by screen), see the code difference, test it like people, decide.
 
 | App | Next release A | B | C | D |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ You'll need Node 24 (24.15 or newer) and pnpm (`npm install -g pnpm`). We develo
 ```bash
 pnpm install
 pnpm e2e:install       # once: Playwright's bundled Chromium
-pnpm dev:prototype     # web :3000, API :3001, stores :4100/:4101, previews :4200 and :4208-4219 (loopback only)
+pnpm dev:prototype     # web :3000, API :3001, stores :4100/:4101 (loopback only)
 pnpm demo:reset        # clear fixture sessions; add --delete-runs to remove local run data
 pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
 pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests

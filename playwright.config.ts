@@ -3,7 +3,7 @@ import { defineConfig } from '@playwright/test';
 // End-to-end test of the real prototype: real stores, API, runner and UI.
 // Uses its own data dir and ignores .env so test runs never spend model budget.
 // Its own ports, so a running demo is never disturbed.
-export const E2E_PORTS = { WEB_PORT: '3100', API_PORT: '3101', BASELINE_PORT: '4300', CANDIDATE_PORT: '4301', PREVIEW_PORT: '4400' };
+export const E2E_PORTS = { WEB_PORT: '3100', API_PORT: '3101', BASELINE_PORT: '4300', CANDIDATE_PORT: '4301' };
 const web = `http://127.0.0.1:${E2E_PORTS.WEB_PORT}`;
 
 export default defineConfig({
