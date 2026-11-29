@@ -1,19 +1,23 @@
-import type { BuildId } from '@releaselens/contracts';
+import type { BuildId, ScenarioId } from '@releaselens/contracts';
+import { HIDE_FINAL_NARROW, NEW_LOOK } from './theme';
 
 // Store-internal build switches. The runner, API and model never see this
 // file; they only know opaque build IDs.
 export type BuildConfig = {
   extraCss: string;
-  disablePlaceOrderWithItems: boolean;
+  /** Renders the last control of the journey disabled (in the shop: when the cart has an item). */
+  disableFinal: boolean;
   /**
-   * How Place order is rendered:
+   * How the last control is rendered:
    * - `button`: a native submit button.
    * - `pointerOnly`: a clickable element with a button role, no tab stop and no key handling.
    * - `focusableNoKeys`: the same, but with a tab stop, so Tab reaches it and Enter/Space do nothing.
    * - `actsOnPress`: a native submit button that also submits on pointerdown, so a press
-   *   that slides off before release still places the order (WCAG 2.5.2). Keyboard and click still work.
+   *   that slides off before release still acts (WCAG 2.5.2). Keyboard and click still work.
    */
-  placeOrder: 'button' | 'pointerOnly' | 'focusableNoKeys' | 'actsOnPress';
+  finalControl: 'button' | 'pointerOnly' | 'focusableNoKeys' | 'actsOnPress';
+  /** Clinic only: time slots take focus but have no key handling. */
+  slotsWithoutKeys?: boolean;
   /**
    * Accessibility-tree changes with no task impact (decision 0010): the header "Demo Store" link's
    * text is hidden from assistive technology (the link loses its name), and order lines render as
@@ -22,30 +26,36 @@ export type BuildConfig = {
   treeOnlyChanges?: boolean;
 };
 
-const DIV_BUTTON_CSS = `
-.place-order { display: inline-block; margin-top: 12px; padding: 10px 16px; font-size: 1rem; border-radius: 4px; border: 1px solid #333; background: #1d4ed8; color: #fff; cursor: pointer; }`;
+const plain = (over: Partial<BuildConfig> = {}): BuildConfig => ({ extraCss: '', disableFinal: false, finalControl: 'button', ...over });
+const newLook = (app: ScenarioId, over: Partial<BuildConfig> = {}): BuildConfig => plain({ ...over, extraCss: NEW_LOOK[app] + (over.extraCss ?? '') });
 
 export const BUILDS: Record<BuildId, BuildConfig> = {
-  baseline: { extraCss: '', disablePlaceOrderWithItems: false, placeOrder: 'button' },
-  'cand-01': {
+  baseline: plain(),
+  'cand-01': plain({
     extraCss: `
 main { padding: 32px 28px; }
 .product, .summary { border: 2px dashed #b9a4ec; margin-bottom: 20px; }
 h1 { letter-spacing: 0.02em; }`,
-    disablePlaceOrderWithItems: false,
-    placeOrder: 'button',
-  },
-  'cand-02': { extraCss: '', disablePlaceOrderWithItems: true, placeOrder: 'button' },
-  'cand-03': {
-    extraCss: `
-@media (max-width: 480px) { .place-order { display: none; } }`,
-    disablePlaceOrderWithItems: false,
-    placeOrder: 'button',
-  },
-  'cand-04': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'pointerOnly' },
-  'cand-05': { extraCss: DIV_BUTTON_CSS, disablePlaceOrderWithItems: false, placeOrder: 'focusableNoKeys' },
-  'cand-06': { extraCss: '', disablePlaceOrderWithItems: false, placeOrder: 'actsOnPress' },
-  'cand-07': { extraCss: '\n.summary-lines > div { padding-left: 24px; }', disablePlaceOrderWithItems: false, placeOrder: 'button', treeOnlyChanges: true },
+  }),
+  'cand-02': plain({ disableFinal: true }),
+  'cand-03': plain({ extraCss: HIDE_FINAL_NARROW }),
+  'cand-04': plain({ finalControl: 'pointerOnly' }),
+  'cand-05': plain({ finalControl: 'focusableNoKeys' }),
+  'cand-06': plain({ finalControl: 'actsOnPress' }),
+  'cand-07': plain({ extraCss: '\n.summary-lines > div { padding-left: 24px; }', treeOnlyChanges: true }),
+  // Decision 0012: the demo scenarios.
+  'cand-08': newLook('shop', { extraCss: HIDE_FINAL_NARROW }),
+  'cand-09': plain({ finalControl: 'pointerOnly' }),
+  'cand-10': newLook('shop'),
+  'cand-11': plain({ finalControl: 'actsOnPress' }),
+  'cand-12': newLook('clinic', { disableFinal: true }),
+  'cand-13': plain({ slotsWithoutKeys: true }),
+  'cand-14': newLook('clinic'),
+  'cand-15': plain({ extraCss: HIDE_FINAL_NARROW }),
+  'cand-16': newLook('event', { extraCss: HIDE_FINAL_NARROW }),
+  'cand-17': plain({ finalControl: 'actsOnPress' }),
+  'cand-18': newLook('event'),
+  'cand-19': plain({ finalControl: 'pointerOnly' }),
 };
 
 export const isBuildId = (value: unknown): value is BuildId =>

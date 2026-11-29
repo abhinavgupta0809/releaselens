@@ -8,7 +8,21 @@ export const PRODUCTS = [
 ] as const;
 export type Product = (typeof PRODUCTS)[number];
 
+export const DOCTORS = [
+  { id: 'rivera', name: 'Dr. Rivera', specialty: 'General practice' },
+  { id: 'okafor', name: 'Dr. Okafor', specialty: 'Physical therapy' },
+] as const;
+export const SLOTS = [
+  { id: '0900', label: '9:00 AM' },
+  { id: '1030', label: '10:30 AM' },
+  { id: '1415', label: '2:15 PM' },
+] as const;
+export const findDoctor = (id: unknown) => DOCTORS.find((d) => d.id === id);
+export const findSlot = (id: unknown) => SLOTS.find((s) => s.id === id);
+
 export type Session = {
+  clinic: { doctorId: string | null; slotId: string | null; details: { fullName: string; phone: string } | null; booked: boolean };
+  event: { details: { fullName: string; email: string } | null; reserved: boolean };
   cart: Map<string, number>;
   shipping: { fullName: string; address: string } | null;
   orderNumber: string | null;
@@ -22,7 +36,11 @@ export class SessionStore {
 
   create(): string {
     const id = randomUUID();
-    this.sessions.set(id, { cart: new Map(), shipping: null, orderNumber: null });
+    this.sessions.set(id, {
+      cart: new Map(), shipping: null, orderNumber: null,
+      clinic: { doctorId: null, slotId: null, details: null, booked: false },
+      event: { details: null, reserved: false },
+    });
     return id;
   }
 

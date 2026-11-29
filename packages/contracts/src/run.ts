@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { FindingAnalysisSchema } from './analysis';
 import {
-  AnalysisStatusSchema, BuildIdSchema, CandidateBuildIdSchema, CaptureStageSchema, ComparisonStatusSchema,
+  AnalysisStatusSchema, BuildIdSchema, CandidateBuildIdSchema, CaptureStageSchema, ComparisonStatusSchema, DemoFlowIdSchema,
   ExecutionStatusSchema, ExplanationProvenanceSchema, FailureReasonSchema, ProfileIdSchema,
   ProfileVerificationSchema, RunStageSchema, RunStatusSchema, SideSchema, TaskOutcomeSchema,
 } from './enums';
@@ -202,7 +202,7 @@ const RequestedProfilesSchema = z
 export const CreateDemoRunInputSchema = z.strictObject({
   target: z.literal('demo').optional(),
   candidateBuild: CandidateBuildIdSchema,
-  flowId: z.literal('checkout-v1'),
+  flowId: DemoFlowIdSchema,
   profiles: RequestedProfilesSchema,
 });
 export type CreateDemoRunInput = z.infer<typeof CreateDemoRunInputSchema>;
@@ -232,7 +232,7 @@ export const DemoRunRequestSchema = z.object({
   // Manifests written before custom targets have no target field; they are demo runs.
   target: z.literal('demo').optional(),
   candidateBuild: CandidateBuildIdSchema,
-  flowId: z.literal('checkout-v1'),
+  flowId: DemoFlowIdSchema,
   profiles: z.array(ProfileIdSchema),
   flowHash: z.string(),
 });

@@ -1,6 +1,6 @@
 import {
   type CreateCustomRunInput, CreateCustomRunInputSchema, CreateDemoRunInputSchema, type CustomRunRequest, type Review,
-  type Run, type RunView,
+  flowIdOfBuild, type Run, type RunView,
 } from '@releaselens/contracts';
 import { flowHash } from '@releaselens/runner';
 import type { FastifyInstance } from 'fastify';
@@ -74,7 +74,11 @@ export function registerRunRoutes(app: FastifyInstance, deps: ServerDeps) {
     } else {
       const parsed = CreateDemoRunInputSchema.safeParse(req.body);
       if (!parsed.success) return reply.code(400).send(apiError('validation_error', describeIssues(parsed.error)));
-      request = { ...parsed.data, flowHash: flowHash(flow) };
+      const needed = flowIdOfBuild(parsed.data.candidateBuild);
+      if (parsed.data.flowId !== needed) {
+        return reply.code(400).send(apiError('build_flow_mismatch', `${parsed.data.candidateBuild} runs with the ${needed} flow, not ${parsed.data.flowId}.`));
+      }
+      request = { ...parsed.data, flowHash: flowHash(deps.demoFlows?.[needed]?.flow ?? flow) };
     }
     const run = await repo.create({ request, pairs: initialPairs(request.profiles) });
     await dispatcher.enqueue(run.id);

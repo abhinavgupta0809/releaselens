@@ -4,6 +4,7 @@ import type { ApiConfig } from './config';
 import type { FixtureClient } from './fixture-client';
 import type { LoadValues } from './fixture-values';
 import type { ArtifactStore, JobDispatcher, RunRepository } from './ports';
+import type { DemoFlows } from './run-job';
 import type { ResolveHost } from './target-urls';
 import { registerArtifactRoutes } from './routes/artifacts';
 import { registerHealthRoutes } from './routes/health';
@@ -20,6 +21,8 @@ export type ServerDeps = {
   fixtures: FixtureClient;
   config: ApiConfig;
   flow: Flow;
+  /** The other prepared demo flows (decision 0012). */
+  demoFlows?: DemoFlows;
   /** Fixture values for custom flows; used only to check that every typed value exists. */
   loadValues?: LoadValues;
   /** DNS resolution for allowlisted hosts; tests substitute it. */

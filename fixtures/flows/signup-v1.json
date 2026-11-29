@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "signup-v1",
+  "name": "Reserve a seat",
+  "task": "Reserve one seat using the prepared test guest",
+  "fixtureRef": "signup-standard-v1",
+  "steps": [
+    {"id":"open","type":"navigate","path":"/event"},
+    {"id":"ticket","type":"activate","target":{"by":"role","role":"link","name":"Get a seat","exact":true}},
+    {"id":"name","type":"enterText","target":{"by":"label","text":"Full name","exact":true},"valueRef":"fixture.fullName"},
+    {"id":"email","type":"enterText","target":{"by":"label","text":"Email","exact":true},"valueRef":"fixture.email"},
+    {"id":"review","type":"activate","target":{"by":"role","role":"button","name":"Continue","exact":true}},
+    {"id":"review-state","type":"checkpoint","label":"Seat ready to reserve"},
+    {"id":"submit","type":"activate","target":{"by":"role","role":"button","name":"Reserve my seat","exact":true}},
+    {"id":"success","type":"assertVisible","target":{"by":"role","role":"heading","name":"Seat reserved","exact":true}}
+  ]
+}

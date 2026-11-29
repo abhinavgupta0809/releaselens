@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "booking-v1",
+  "name": "Book a visit",
+  "task": "Book one visit using the prepared test patient",
+  "fixtureRef": "booking-standard-v1",
+  "steps": [
+    {"id":"open","type":"navigate","path":"/clinic"},
+    {"id":"doctor","type":"activate","target":{"by":"role","role":"button","name":"Choose Dr. Rivera","exact":true}},
+    {"id":"slot","type":"activate","target":{"by":"role","role":"button","name":"10:30 AM","exact":true}},
+    {"id":"name","type":"enterText","target":{"by":"label","text":"Full name","exact":true},"valueRef":"fixture.fullName"},
+    {"id":"phone","type":"enterText","target":{"by":"label","text":"Phone","exact":true},"valueRef":"fixture.phone"},
+    {"id":"review","type":"activate","target":{"by":"role","role":"button","name":"Review booking","exact":true}},
+    {"id":"review-state","type":"checkpoint","label":"Booking ready to confirm"},
+    {"id":"submit","type":"activate","target":{"by":"role","role":"button","name":"Confirm booking","exact":true}},
+    {"id":"success","type":"assertVisible","target":{"by":"role","role":"heading","name":"Booking confirmed","exact":true}}
+  ]
+}

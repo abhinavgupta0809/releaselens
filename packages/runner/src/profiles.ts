@@ -50,6 +50,14 @@ export const PROFILES: Record<ProfileId, ProfileDefinition> = {
     viewport: { width: 320, height: 240 },
     input: 'pointer',
   },
+  // Decision 0012. Phone-sized and tall enough that the control under test is on screen in the screenshot.
+  small_screen: {
+    id: 'small_screen',
+    label: 'Small screen · 390×844 CSS-px viewport · 100% zoom (not a real phone, not browser zoom)',
+    verification: 'emulated_reflow',
+    viewport: { width: 390, height: 844 },
+    input: 'pointer',
+  },
   zoom400: {
     id: 'zoom400',
     label: 'Native 400% browser zoom — not verified; not executed',

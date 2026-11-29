@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { buildEvidenceBundle, classifyPair, type Explainer, unavailableExplanation } from '@releaselens/analysis';
 import type {
-  ArtifactRef, ExecutionAttempt, Finding, Flow, ProfileId, ProfilePair, Run, Side,
+  ArtifactRef, DemoFlowId, ExecutionAttempt, Finding, Flow, ProfileId, ProfilePair, Run, Side,
 } from '@releaselens/contracts';
 import { executeFlow, PROFILES } from '@releaselens/runner';
 import type { Browser } from 'playwright';
@@ -20,11 +20,15 @@ export type RunJobDeps = {
   origins: { baseline: string; candidate: string };
   flow: Flow;
   values: Record<string, string>;
+  /** The other prepared demo flows (decision 0012); checkout-v1 falls back to `flow`/`values`. */
+  demoFlows?: DemoFlows;
   /** Fixture values for custom flows; without it a custom flow can type nothing. */
   loadValues?: LoadValues;
   probeTarget?: (origin: string) => Promise<boolean>;
   timeouts?: Partial<{ navigationMs: number; actionMs: number; executionMs: number }>;
 };
+
+export type DemoFlows = Partial<Record<DemoFlowId, { flow: Flow; values: Record<string, string> }>>;
 
 type ResolvedTarget = {
   custom: boolean;
@@ -45,8 +49,7 @@ function resolveTarget(run: Run, deps: RunJobDeps): ResolvedTarget {
   }
   return {
     custom: false,
-    flow: deps.flow,
-    values: deps.values,
+    ...(deps.demoFlows?.[request.flowId] ?? { flow: deps.flow, values: deps.values }),
     sides: { baseline: { origin: deps.origins.baseline, alsoAllow: [] }, candidate: { origin: deps.origins.candidate, alsoAllow: [] } },
   };
 }

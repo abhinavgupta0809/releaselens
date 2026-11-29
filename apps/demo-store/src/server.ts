@@ -1,9 +1,11 @@
 import formbody from '@fastify/formbody';
-import type { BuildId } from '@releaselens/contracts';
+import { type BuildId, type ScenarioId, scenarioOfBuild } from '@releaselens/contracts';
 import Fastify, { type FastifyInstance, type FastifyReply, type FastifyRequest } from 'fastify';
 import { BUILDS, isBuildId } from './builds';
+import { clinicDetails, clinicDone, clinicHome, clinicReview, clinicTimes } from './clinic';
+import { eventDone, eventHome, eventRegister, eventReview } from './event';
 import { cartPage, checkoutPage, confirmationPage, productsPage, reviewPage } from './pages';
-import { findProduct, SESSION_COOKIE, type Session, SessionStore } from './sessions';
+import { findDoctor, findProduct, findSlot, SESSION_COOKIE, type Session, SessionStore } from './sessions';
 
 export type StoreOptions = { role: 'baseline' | 'candidate'; initialBuild: BuildId };
 
@@ -38,7 +40,10 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
     return sessions.get(id)!;
   };
   const html = (reply: FastifyReply, body: string) => reply.type('text/html; charset=utf-8').send(body);
-  const config = () => BUILDS[build];
+  // A build changes only its own app; the other two serve the baseline.
+  const configFor = (app: ScenarioId) => BUILDS[build !== 'baseline' && scenarioOfBuild(build).id === app ? build : 'baseline'];
+  const config = () => configFor('shop');
+  const field = (req: FastifyRequest, name: string) => String((req.body as Record<string, unknown> | undefined)?.[name] ?? '').trim();
 
   app.get('/', (_req, reply) => reply.redirect('/products', 302));
   app.get('/products', (req, reply) => html(reply, productsPage(config(), session(req, reply))));
@@ -89,6 +94,80 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
     if (!s.orderNumber) return reply.redirect('/products', 302);
     return html(reply, confirmationPage(config(), s));
   });
+
+  app.get('/clinic', (req, reply) => {
+    session(req, reply);
+    return html(reply, clinicHome(configFor('clinic')));
+  });
+  app.post('/clinic/doctor', (req, reply) => {
+    const doctor = findDoctor(field(req, 'doctorId'));
+    if (!doctor) return reply.code(400).send('Unknown doctor');
+    session(req, reply).clinic.doctorId = doctor.id;
+    return reply.redirect('/clinic/times', 303);
+  });
+  app.get('/clinic/times', (req, reply) => {
+    const s = session(req, reply);
+    return s.clinic.doctorId ? html(reply, clinicTimes(configFor('clinic'), s)) : reply.redirect('/clinic', 302);
+  });
+  app.post('/clinic/slot', (req, reply) => {
+    const s = session(req, reply);
+    const slot = findSlot(field(req, 'slotId'));
+    if (!slot) return reply.code(400).send('Unknown time');
+    s.clinic.slotId = slot.id;
+    return reply.redirect('/clinic/details', 303);
+  });
+  app.get('/clinic/details', (req, reply) => {
+    const s = session(req, reply);
+    return s.clinic.slotId ? html(reply, clinicDetails(configFor('clinic'))) : reply.redirect('/clinic', 302);
+  });
+  app.post('/clinic/details', (req, reply) => {
+    const s = session(req, reply);
+    const details = { fullName: field(req, 'fullName'), phone: field(req, 'phone') };
+    if (!details.fullName || !details.phone) return reply.redirect('/clinic/details', 303);
+    s.clinic.details = details;
+    return reply.redirect('/clinic/review', 303);
+  });
+  const clinicReady = (s: Session) => s.clinic.doctorId && s.clinic.slotId && s.clinic.details;
+  app.get('/clinic/review', (req, reply) => {
+    const s = session(req, reply);
+    return clinicReady(s) ? html(reply, clinicReview(configFor('clinic'), s)) : reply.redirect('/clinic', 302);
+  });
+  app.post('/clinic/book', (req, reply) => {
+    const s = session(req, reply);
+    if (!clinicReady(s)) return reply.redirect('/clinic', 303);
+    s.clinic = { doctorId: null, slotId: null, details: null, booked: true };
+    return reply.redirect('/clinic/done', 303);
+  });
+  app.get('/clinic/done', (req, reply) =>
+    (session(req, reply).clinic.booked ? html(reply, clinicDone(configFor('clinic'))) : reply.redirect('/clinic', 302)));
+
+  app.get('/event', (req, reply) => {
+    session(req, reply);
+    return html(reply, eventHome(configFor('event')));
+  });
+  app.get('/event/register', (req, reply) => {
+    session(req, reply);
+    return html(reply, eventRegister(configFor('event')));
+  });
+  app.post('/event/details', (req, reply) => {
+    const s = session(req, reply);
+    const details = { fullName: field(req, 'fullName'), email: field(req, 'email') };
+    if (!details.fullName || !details.email) return reply.redirect('/event/register', 303);
+    s.event.details = details;
+    return reply.redirect('/event/review', 303);
+  });
+  app.get('/event/review', (req, reply) => {
+    const s = session(req, reply);
+    return s.event.details ? html(reply, eventReview(configFor('event'), s)) : reply.redirect('/event', 302);
+  });
+  app.post('/event/reserve', (req, reply) => {
+    const s = session(req, reply);
+    if (!s.event.details) return reply.redirect('/event', 303);
+    s.event = { details: null, reserved: true };
+    return reply.redirect('/event/done', 303);
+  });
+  app.get('/event/done', (req, reply) =>
+    (session(req, reply).event.reserved ? html(reply, eventDone(configFor('event'))) : reply.redirect('/event', 302)));
 
   // Test-only fixture control. Bound to loopback by main.ts.
   app.get('/__fixture/health', () => ({ ok: true, role: opts.role, build }));

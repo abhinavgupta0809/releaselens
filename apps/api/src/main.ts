@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { FlowSchema } from '@releaselens/contracts';
+import { type DemoFlowId, FlowSchema } from '@releaselens/contracts';
 import { chromium } from 'playwright';
 import { FileRunRepository } from './adapters/file-run-repository';
 import { FileSpendLedger } from './adapters/file-spend-ledger';
@@ -13,7 +13,7 @@ import { createFixtureClient } from './fixture-client';
 import { createValuesLoader } from './fixture-values';
 import { createModelCallWriter } from './model-calls';
 import { importRecordedRuns } from './recorded-runs';
-import { createRunJob } from './run-job';
+import { createRunJob, type DemoFlows } from './run-job';
 import { buildServer } from './server';
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(resolve(REPO_ROOT, path), 'utf8'));
@@ -24,6 +24,11 @@ if (process.env.RL_DISABLE_DOTENV !== '1' && existsSync(resolve(REPO_ROOT, '.env
 const config = loadConfig(process.env);
 const flow = FlowSchema.parse(readJson('fixtures/flows/checkout-v1.json'));
 const values = readJson('fixtures/data/checkout-standard-v1.json') as Record<string, string>;
+const demoFlow = (id: DemoFlowId) => {
+  const parsed = FlowSchema.parse(readJson(`fixtures/flows/${id}.json`));
+  return { flow: parsed, values: readJson(`fixtures/data/${parsed.fixtureRef}.json`) as Record<string, string> };
+};
+const demoFlows: DemoFlows = { 'checkout-v1': { flow, values }, 'booking-v1': demoFlow('booking-v1'), 'signup-v1': demoFlow('signup-v1') };
 
 // Recorded runs (fixtures/recorded-runs) are copied in before the adapters index the data directory.
 const importedRuns = importRecordedRuns(resolve(REPO_ROOT, 'fixtures/recorded-runs'), config.dataDir);
@@ -51,11 +56,11 @@ const loadValues = createValuesLoader(config.fixtureDataDir);
 console.log(`Custom targets: localhost${config.allowedTargetHosts.length ? `, ${config.allowedTargetHosts.join(', ')}` : ' only (set RL_ALLOWED_TARGET_HOSTS to allow public hosts)'}`);
 
 const dispatcher = new InProcessDispatcher(createRunJob({
-  repo, artifacts, fixtures, explain, launchBrowser: () => chromium.launch(), origins: config.origins, flow, values, loadValues,
+  repo, artifacts, fixtures, explain, launchBrowser: () => chromium.launch(), origins: config.origins, flow, values, demoFlows, loadValues,
 }));
 
 const testCases = new FileTestCaseRepository(config.dataDir, loadBuiltinFlows(resolve(REPO_ROOT, 'fixtures/flows')));
 
-const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, loadValues, testCases });
+const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, demoFlows, loadValues, testCases });
 await app.listen({ host: config.host, port: config.port });
 console.log(`ReleaseLens API listening on http://${config.host}:${config.port} (data: ${config.dataDir})`);
