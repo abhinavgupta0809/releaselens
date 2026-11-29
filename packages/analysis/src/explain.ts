@@ -67,7 +67,7 @@ export const unavailableExplanation = (reason: string): Explanation => ({
  * One grounded model call per finding. The original output is always saved;
  * only output that passes validation is shown as an AI explanation.
  */
-export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: SaveModelCall): Explainer {
+export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: SaveModelCall, timeoutMs = PROVIDER_TIMEOUT_MS): Explainer {
   return async ({ run, pair, finding, bundle, readImage, signal }) => {
     const { system, user, promptVersion, aliases } = renderPrompt(bundle, run.request.flowHash);
     const labelOf = new Map(Object.entries(aliases).map(([label, id]) => [id, label]));
@@ -79,7 +79,7 @@ export function createLiveExplainer(provider: AnalysisProvider, saveModelCall: S
     let failureReason = 'provider_error';
     try {
       // Phase 0 supplies no code diff, so the model may not suggest a code cause.
-      const timeout = AbortSignal.timeout(PROVIDER_TIMEOUT_MS);
+      const timeout = AbortSignal.timeout(timeoutMs);
       ({ raw, usage } = await provider.analyze({
         system, user, images: images.map((i) => ({ id: i.label, png: i.png })), codeContext: false, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       }));

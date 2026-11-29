@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-16-small_screen-submit",
+  "runId": "run_mx2cnv67_2e4517",
+  "findingId": "fnd_e03765e6-5ea0-4fa9-8b9e-f2eb4287f91f",
+  "task": "Reserve one seat using the prepared test guest",
+  "bundleSha256": "ed4787dd0c71838f025b460f6cef38f856c78e89be887c1e1a843a88a02f8e9e",
+  "imageSha256": {
+    "art_f150f922-2abf-4e1d-9d76-7b4bd5ce7307": "96676a15a3db575329fe95613a766cbe1d735e4e7932ddb8beb8befe8f1e0e73",
+    "art_9d1b34c4-5930-4c1b-ab5e-4448a10c76c9": "96676a15a3db575329fe95613a766cbe1d735e4e7932ddb8beb8befe8f1e0e73",
+    "art_5dacd18e-7de9-4665-9d25-1ab3868d99f0": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+    "art_3201a0da-059d-4168-817c-be6043b605b7": "eee4734189efc9629c2d15d6cbc95e4d7160d3e3e32cb2a0701ff4b3ef57c120"
+  },
+  "frozenAt": "2026-11-29T21:30:00.875Z"
+}

@@ -1,0 +1,3503 @@
+{
+  "schemaVersion": 1,
+  "id": "run_mx2cp3c8_1087c8",
+  "projectId": "demo",
+  "source": "live",
+  "status": "completed",
+  "stage": "finished",
+  "progress": {
+    "completedExecutions": 8,
+    "totalExecutions": 8
+  },
+  "createdAt": "2026-11-29T21:28:05.672Z",
+  "updatedAt": "2026-11-29T21:28:38.827Z",
+  "request": {
+    "candidateBuild": "cand-13",
+    "flowId": "booking-v1",
+    "profiles": [
+      "standard",
+      "small_screen",
+      "keyboard",
+      "pointer_cancel"
+    ],
+    "flowHash": "719bb83e99bbac2fa93e43b390345cf2d81bc3d9de79f4e6f1941471dc23a34e"
+  },
+  "pairs": [
+    {
+      "profileId": "standard",
+      "verification": "verified",
+      "label": "Standard pointer · 1280×960 viewport · 100% zoom",
+      "baseline": {
+        "id": "att_cae301dd-6bd6-45e7-b9db-6df12f4214de",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58794",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:05.673Z",
+        "finishedAt": "2026-11-29T21:28:06.403Z",
+        "fixtureSessionId": "9b5c68af-d16e-4969-9688-b68e8a1425f9",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:05.795Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58794/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_823ec15a-4521-4c2c-ad0e-83f68feaba71"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:05.828Z",
+            "durationMs": 106,
+            "url": "http://127.0.0.1:58794/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d4a12ee7-d9ee-4a66-a912-701c1ca5905c",
+              "art_641a191a-44be-431f-b4f3-43688dfd5773"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:05.934Z",
+            "durationMs": 108,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_78eee433-496e-4414-b5ac-185f747abb98",
+              "art_01f89984-44fe-4894-a788-bebd2fb0410e"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.042Z",
+            "durationMs": 81,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d9318a79-e14d-4eb0-af40-fa36b022e9bb"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.123Z",
+            "durationMs": 52,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c31a1e3a-92d8-4842-866a-34bfc7afb130"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.175Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ac88c8da-beca-4945-92f2-3da0718fdeb1",
+              "art_4514bb3f-9427-48cb-b7fb-602cb6d5b673"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.263Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_1cbbd1ba-661d-4eb8-8418-52364b1fa21b"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.296Z",
+            "durationMs": 89,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4157f806-456b-45f3-88f5-9802dbb03766",
+              "art_46dfe19f-0c58-4ff2-8b0d-976c80574c48"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.385Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4abc5981-5b30-45b7-bad6-6cef8132ee1d"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_9e876764-265d-4b46-bc2f-87e1264ced2b",
+        "side": "candidate",
+        "buildId": "cand-13",
+        "origin": "http://127.0.0.1:58795",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:06.404Z",
+        "finishedAt": "2026-11-29T21:28:07.056Z",
+        "fixtureSessionId": "ab8c29ca-6e3a-4eed-b831-a25cb0ad5c05",
+        "observedBuildBefore": "cand-13",
+        "observedBuildAfter": "cand-13",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.432Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58795/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_207aa5b7-3fbd-4115-ad27-4bb18f9761e0"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.465Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:58795/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_57f06920-3126-41b2-9b30-67a4d2524560",
+              "art_a41d89db-3976-4371-9506-59b5c7bfe38e"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.570Z",
+            "durationMs": 107,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_822dcb66-f9be-44bb-9a6c-eccdbc660f6c",
+              "art_44cd792a-5d5c-4b28-b05c-a91804259e92"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.677Z",
+            "durationMs": 85,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_90a3c260-4a8c-4e2b-8c53-7d4b4f176303"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.762Z",
+            "durationMs": 54,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_2c912e5b-69ec-4276-a57e-826114630160"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.816Z",
+            "durationMs": 83,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ab07fa38-8995-4455-9266-c9c1955d6523",
+              "art_fa109cf2-a899-4a07-a577-18d919660eb3"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.899Z",
+            "durationMs": 35,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4658d4a7-984a-4a62-a839-90703ca7d51b"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:06.934Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_766e4d1a-2b9a-4cae-a8e9-82f693061df0",
+              "art_1a776139-8056-4fa8-9b54-4dad7bb475d6"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.022Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c7ec57c7-e75a-4d52-a07a-9e6f86e9e8d9"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "small_screen",
+      "verification": "emulated_reflow",
+      "label": "Small screen · 390×844 CSS-px viewport · 100% zoom (not a real phone, not browser zoom)",
+      "baseline": {
+        "id": "att_b981bf95-6e9f-4a2b-bdfc-0c30bdd08943",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58794",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:07.057Z",
+        "finishedAt": "2026-11-29T21:28:07.675Z",
+        "fixtureSessionId": "38c2bbee-8fbb-4796-8800-bf74be420f5a",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "outerWidth": 390,
+          "outerHeight": 844,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 390,
+          "screenshotHeight": 844,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.085Z",
+            "durationMs": 27,
+            "url": "http://127.0.0.1:58794/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_49ef8989-0d3d-4189-b65a-4a9f3266ea31"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.112Z",
+            "durationMs": 107,
+            "url": "http://127.0.0.1:58794/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a0a0888d-2f5a-424d-b67d-21e39c0642d8",
+              "art_f4f25773-ae14-40e8-89a0-40a2b57f1097"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.219Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b392533a-d1d1-40e1-aef5-4047a5e6a159",
+              "art_8578eb7a-8f1b-4614-a40a-87abf585bced"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.324Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_e409e888-74f9-4ceb-ba8b-b1d31cf0237a"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.412Z",
+            "durationMs": 46,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_6d2e112c-1155-4431-843e-923240d2eef7"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.458Z",
+            "durationMs": 89,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_9e58b9ad-d04e-4a4f-8b99-fcfc12ca8d69",
+              "art_545955f0-59ac-40ed-a38e-b3f5572cd210"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.547Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_1e769343-323a-484e-a4e5-342db53e29fa"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.564Z",
+            "durationMs": 90,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_34a9be17-dc70-44f5-af70-51f4eb99bda8",
+              "art_8cbdc5dd-bc42-4f6f-847c-63cbdfb9f758"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.654Z",
+            "durationMs": 19,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d3963674-a97b-4014-afe1-8e92423897ad"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_b2d3dd97-1c8e-46da-9982-8fe997994de1",
+        "side": "candidate",
+        "buildId": "cand-13",
+        "origin": "http://127.0.0.1:58795",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:07.676Z",
+        "finishedAt": "2026-11-29T21:28:08.331Z",
+        "fixtureSessionId": "77452d96-8aa9-49d8-bfcb-9e7663709b42",
+        "observedBuildBefore": "cand-13",
+        "observedBuildAfter": "cand-13",
+        "measurements": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "outerWidth": 390,
+          "outerHeight": 844,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 390,
+          "screenshotHeight": 844,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.709Z",
+            "durationMs": 27,
+            "url": "http://127.0.0.1:58795/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_dc89c340-6609-4015-a8a1-72d583633b66"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.736Z",
+            "durationMs": 105,
+            "url": "http://127.0.0.1:58795/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0a2ad6a1-b88d-4537-95e5-d6d658294737",
+              "art_f9b53230-20b6-4a45-a53c-34c15bf340e9"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.841Z",
+            "durationMs": 108,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ec5b207f-0a31-4554-b074-cc66a5594635",
+              "art_b40e97e5-f32b-45a6-87a1-3b672e5d52d1"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:07.949Z",
+            "durationMs": 87,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_03c84a43-0130-46ee-8be3-c6a12489ef5b"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.036Z",
+            "durationMs": 48,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_52f2fe6e-2f46-4022-91be-9c004e9f72f3"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.084Z",
+            "durationMs": 90,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_6b3d8659-a1ae-428d-9ae4-2847ee902793",
+              "art_883c419f-3fd1-41cb-85d1-f8a47aad4fc3"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.174Z",
+            "durationMs": 29,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_7928602d-5b07-40a3-ad79-d429c8d5f707"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.203Z",
+            "durationMs": 110,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ded326f5-3e68-4307-9d06-f41a0d94c2b7",
+              "art_157c1f25-1b06-45f9-8b6e-ad62f806ffde"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.313Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_7ee013df-3f9e-47a0-be67-ce7a49adb88c"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "keyboard",
+      "verification": "verified",
+      "label": "Keyboard only · Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test)",
+      "baseline": {
+        "id": "att_257c979e-61f2-43d7-a2c1-e12685ed08bd",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58794",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:08.332Z",
+        "finishedAt": "2026-11-29T21:28:08.809Z",
+        "fixtureSessionId": "5ea40cec-770b-4a15-a218-c9f407a57480",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.397Z",
+            "durationMs": 37,
+            "url": "http://127.0.0.1:58794/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f9bc0bd0-077d-4fea-baa8-21bdb04b8858"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.434Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58794/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a458fa23-5a2d-4304-b83d-deac5df7c102",
+              "art_e90f3ef5-8e52-472f-bbd8-21d5b9ffcd0f"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Choose Dr. Rivera",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.522Z",
+            "durationMs": 75,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4843cfc5-a6c0-473e-b119-94aa6e6478f7",
+              "art_0e0d6aaf-e246-4631-9b59-0e498b9b472b"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "9:00 AM",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "10:30 AM",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.597Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_76a4dc1f-b4b4-4fa8-9a56-05105dff187d"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Full name",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.630Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_2d821acf-08e4-483b-9dbd-932b6325fe9b"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Phone",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.647Z",
+            "durationMs": 55,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_7cad6859-af57-4455-892e-fa034645263b",
+              "art_b9638172-7012-4353-b134-7fa06dd32c83"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Review booking",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.702Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c17983ff-9bd6-4e81-a19f-d866aa35c7b6"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.719Z",
+            "durationMs": 76,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_dc46dfc2-da4d-4f8e-8d5f-9118103b78fc",
+              "art_54a9c7f7-a25e-4031-8121-b40d23dea39c"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Confirm booking",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.795Z",
+            "durationMs": 12,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_39065c88-03d0-454f-8f36-e1d5d71671fc"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_3abcdd7c-915e-4b7e-9509-965082ade049",
+        "side": "candidate",
+        "buildId": "cand-13",
+        "origin": "http://127.0.0.1:58795",
+        "status": "finished",
+        "outcome": "blocked",
+        "startedAt": "2026-11-29T21:28:08.811Z",
+        "finishedAt": "2026-11-29T21:28:17.051Z",
+        "fixtureSessionId": "c986fded-957b-492d-93e5-03f2d38ed63d",
+        "observedBuildBefore": "cand-13",
+        "observedBuildAfter": "cand-13",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.841Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58795/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_256f6831-2c79-4d08-9943-a615d98f2307"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:08.873Z",
+            "durationMs": 71,
+            "url": "http://127.0.0.1:58795/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_91360443-9249-4a52-8b1d-c5c6113f5dc2",
+              "art_5dcd2033-0dba-43d9-92ca-be6c929c11a8"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Choose Dr. Rivera",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "failed",
+            "startedAt": "2026-11-29T21:28:08.944Z",
+            "durationMs": 8103,
+            "url": "http://127.0.0.1:58795/clinic/times",
+            "failure": {
+              "reason": "not_keyboard_activatable",
+              "message": "button \"10:30 AM\" held focus, but pressing Enter caused no navigation, DOM change or state change within 8000 ms."
+            },
+            "targetFacts": {
+              "matchCount": 1,
+              "hiddenMatchCount": 0,
+              "visible": true,
+              "enabled": true,
+              "boundingBox": {
+                "x": 392.171875,
+                "y": 186.09375,
+                "width": 107.046875,
+                "height": 42
+              }
+            },
+            "artifactIds": [
+              "art_0e0a0c3b-ba0a-48e1-9310-062d44c73e16",
+              "art_aa58c1e2-efac-42ba-b021-fc93ecaa9c32"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Harbor Clinic",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "9:00 AM",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "10:30 AM",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "none"
+            },
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "observed_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "pointer_cancel",
+      "verification": "verified",
+      "label": "Pointer slip-off · press, slide off and release before each click · 1280×960 viewport · 100% zoom (WCAG 2.5.2 check)",
+      "baseline": {
+        "id": "att_3399aea6-cb1e-4b4d-8ce8-dff352ba2aff",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58794",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:17.055Z",
+        "finishedAt": "2026-11-29T21:28:27.898Z",
+        "fixtureSessionId": "7efcb136-3a29-4786-aa43-d3a663e0b91a",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:17.102Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58794/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_09caad3e-84c7-479f-ab6a-557d0100eb42"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:17.135Z",
+            "durationMs": 2639,
+            "url": "http://127.0.0.1:58794/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_e37833b8-2377-4516-be93-eb01c8804848",
+              "art_6eab2f8a-0c52-4070-abad-88745feb2905"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 343.71,
+                "y": 275.28
+              },
+              "releasedAt": {
+                "x": 430.42,
+                "y": 275.28
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:19.774Z",
+            "durationMs": 2606,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_cd419540-96cf-4bae-bf96-08f31b10a4e2",
+              "art_d9a07698-1143-4d17-a30f-ef19b6578dbd"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 445.7,
+                "y": 207.09
+              },
+              "releasedAt": {
+                "x": 539.22,
+                "y": 207.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.380Z",
+            "durationMs": 84,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b2d62ca3-e270-4eca-9b51-c0e3e7fa0f45"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.464Z",
+            "durationMs": 51,
+            "url": "http://127.0.0.1:58794/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_33f93d3b-f33a-4c7c-99bc-7fa4b286f869"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.515Z",
+            "durationMs": 2675,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_829c79ed-2448-49e8-97cf-4cf0717f99c5",
+              "art_b584c5b2-f026-479c-b46c-c0dfc18f131e"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 760.16,
+                "y": 265.09
+              },
+              "releasedAt": {
+                "x": 876.14,
+                "y": 265.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:25.190Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58794/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c1c35372-2d22-4852-8dec-ee77bc6a8376"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:25.222Z",
+            "durationMs": 2642,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_8f698956-7248-4835-995b-f0af1d095ba3",
+              "art_d9b1d73d-3232-4b68-88a9-2bea367e2b12"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 359.22,
+                "y": 313.09
+              },
+              "releasedAt": {
+                "x": 478.44,
+                "y": 313.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:27.864Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58794/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f54594ba-78ab-40a7-bb92-35600d6e37c3"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_60fb5356-a0c0-4d4f-b6f2-48c0586f80b4",
+        "side": "candidate",
+        "buildId": "cand-13",
+        "origin": "http://127.0.0.1:58795",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:27.900Z",
+        "finishedAt": "2026-11-29T21:28:38.822Z",
+        "fixtureSessionId": "1b27118d-c7db-4c35-a75f-86921e7ca7d4",
+        "observedBuildBefore": "cand-13",
+        "observedBuildAfter": "cand-13",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:27.943Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58795/clinic",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_e2cfbae2-a2ea-4706-9b84-e21513acae46"
+            ]
+          },
+          {
+            "stepId": "doctor",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:27.975Z",
+            "durationMs": 2673,
+            "url": "http://127.0.0.1:58795/clinic/times",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c1465768-6bc7-4b17-a26d-a7fc693a929c",
+              "art_bd8bcd92-656e-4935-9d84-36245c380f6f"
+            ],
+            "targetSize": {
+              "width": 93.42,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 343.71,
+                "y": 275.28
+              },
+              "releasedAt": {
+                "x": 430.42,
+                "y": 275.28
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "slot",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:30.648Z",
+            "durationMs": 2623,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a5bec615-e524-4564-b82b-25c542da5e00",
+              "art_e4a6388c-bb1b-42e5-a995-8db1bc3232a0"
+            ],
+            "targetSize": {
+              "width": 107.05,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 445.7,
+                "y": 207.09
+              },
+              "releasedAt": {
+                "x": 539.22,
+                "y": 207.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:33.271Z",
+            "durationMs": 84,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_5ef9ae83-4004-4160-8b8d-1e8d480d3433"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "phone",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:33.355Z",
+            "durationMs": 48,
+            "url": "http://127.0.0.1:58795/clinic/details",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ce415250-f6ff-4051-956f-5746e832e952"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:33.403Z",
+            "durationMs": 2675,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_8303f4d8-f9c9-4b8d-96bd-65c721f55777",
+              "art_bbfbcedc-22d4-4a77-bd92-413a9c3b80b5"
+            ],
+            "targetSize": {
+              "width": 151.95,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 760.16,
+                "y": 265.09
+              },
+              "releasedAt": {
+                "x": 876.14,
+                "y": 265.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:36.078Z",
+            "durationMs": 34,
+            "url": "http://127.0.0.1:58795/clinic/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4db73d67-2eaf-4d9d-a807-33c5c96fb94c"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Harbor Clinic\":\n    - /url: /clinic\n  - text: Open today\n- main:\n  - heading \"Review your booking\" [level=1]\n  - list:\n    - listitem: Dr. Rivera\n    - listitem: Tuesday, 10:30 AM\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Confirm booking\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:36.112Z",
+            "durationMs": 2677,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a69f3faf-5669-4826-87c3-011d6424efb3",
+              "art_50e49f3e-f01c-4a0b-abb2-eb3f59fc70fa"
+            ],
+            "targetSize": {
+              "width": 158.44,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 359.22,
+                "y": 313.09
+              },
+              "releasedAt": {
+                "x": 478.44,
+                "y": 313.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:38.789Z",
+            "durationMs": 31,
+            "url": "http://127.0.0.1:58795/clinic/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d777f5f0-75f0-49d3-ae75-aa22825cfd99"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_823ec15a-4521-4c2c-ad0e-83f68feaba71",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:05.827Z"
+    },
+    {
+      "id": "art_d4a12ee7-d9ee-4a66-a912-701c1ca5905c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:05.842Z"
+    },
+    {
+      "id": "art_641a191a-44be-431f-b4f3-43688dfd5773",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:05.934Z"
+    },
+    {
+      "id": "art_78eee433-496e-4414-b5ac-185f747abb98",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:05.950Z"
+    },
+    {
+      "id": "art_01f89984-44fe-4894-a788-bebd2fb0410e",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "5d179f71c7232306246d6985d9b1e826ce83ae79180b1d860e47388cf837dd22",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.042Z"
+    },
+    {
+      "id": "art_d9318a79-e14d-4eb0-af40-fa36b022e9bb",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "0554597cc2a64d7ee7590133c68c62f7e5e33ce130b4cac9699909719f29fc26",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.123Z"
+    },
+    {
+      "id": "art_c31a1e3a-92d8-4842-866a-34bfc7afb130",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "phone",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.175Z"
+    },
+    {
+      "id": "art_ac88c8da-beca-4945-92f2-3da0718fdeb1",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.191Z"
+    },
+    {
+      "id": "art_4514bb3f-9427-48cb-b7fb-602cb6d5b673",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.262Z"
+    },
+    {
+      "id": "art_1cbbd1ba-661d-4eb8-8418-52364b1fa21b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.296Z"
+    },
+    {
+      "id": "art_4157f806-456b-45f3-88f5-9802dbb03766",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.311Z"
+    },
+    {
+      "id": "art_46dfe19f-0c58-4ff2-8b0d-976c80574c48",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.384Z"
+    },
+    {
+      "id": "art_4abc5981-5b30-45b7-bad6-6cef8132ee1d",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.400Z"
+    },
+    {
+      "id": "art_207aa5b7-3fbd-4115-ad27-4bb18f9761e0",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.464Z"
+    },
+    {
+      "id": "art_57f06920-3126-41b2-9b30-67a4d2524560",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.480Z"
+    },
+    {
+      "id": "art_a41d89db-3976-4371-9506-59b5c7bfe38e",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.570Z"
+    },
+    {
+      "id": "art_822dcb66-f9be-44bb-9a6c-eccdbc660f6c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.584Z"
+    },
+    {
+      "id": "art_44cd792a-5d5c-4b28-b05c-a91804259e92",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "5d179f71c7232306246d6985d9b1e826ce83ae79180b1d860e47388cf837dd22",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.677Z"
+    },
+    {
+      "id": "art_90a3c260-4a8c-4e2b-8c53-7d4b4f176303",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "0554597cc2a64d7ee7590133c68c62f7e5e33ce130b4cac9699909719f29fc26",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.762Z"
+    },
+    {
+      "id": "art_2c912e5b-69ec-4276-a57e-826114630160",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "phone",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.813Z"
+    },
+    {
+      "id": "art_ab07fa38-8995-4455-9266-c9c1955d6523",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.825Z"
+    },
+    {
+      "id": "art_fa109cf2-a899-4a07-a577-18d919660eb3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.899Z"
+    },
+    {
+      "id": "art_4658d4a7-984a-4a62-a839-90703ca7d51b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.933Z"
+    },
+    {
+      "id": "art_766e4d1a-2b9a-4cae-a8e9-82f693061df0",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:06.950Z"
+    },
+    {
+      "id": "art_1a776139-8056-4fa8-9b54-4dad7bb475d6",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.021Z"
+    },
+    {
+      "id": "art_c7ec57c7-e75a-4d52-a07a-9e6f86e9e8d9",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.054Z"
+    },
+    {
+      "id": "art_49ef8989-0d3d-4189-b65a-4a9f3266ea31",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "a93eecb6009f4add172a1589b56e4c36a8d45e3d7a244eda832b0bfa6920de4a",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.111Z"
+    },
+    {
+      "id": "art_a0a0888d-2f5a-424d-b67d-21e39c0642d8",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "a93eecb6009f4add172a1589b56e4c36a8d45e3d7a244eda832b0bfa6920de4a",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.127Z"
+    },
+    {
+      "id": "art_f4f25773-ae14-40e8-89a0-40a2b57f1097",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "e3cc01dce53797239f3d101203afcb54570d06388ac77a9338ed98b8a94c2b6d",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.218Z"
+    },
+    {
+      "id": "art_b392533a-d1d1-40e1-aef5-4047a5e6a159",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "e3cc01dce53797239f3d101203afcb54570d06388ac77a9338ed98b8a94c2b6d",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.234Z"
+    },
+    {
+      "id": "art_8578eb7a-8f1b-4614-a40a-87abf585bced",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "5b56909e2ca6044c735c4c8946c27da63843d8ba7b85b3a501a0942c276c61f2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.324Z"
+    },
+    {
+      "id": "art_e409e888-74f9-4ceb-ba8b-b1d31cf0237a",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "0b134b73344b13d511fba2fe9c4c6c40d9d4fcd00567082d995746542d854888",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.412Z"
+    },
+    {
+      "id": "art_6d2e112c-1155-4431-843e-923240d2eef7",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "phone",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "f03aa4be705317001dade96395daf2a365b4ac83d1f5a1f6862dbc97f5351004",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.458Z"
+    },
+    {
+      "id": "art_9e58b9ad-d04e-4a4f-8b99-fcfc12ca8d69",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "f03aa4be705317001dade96395daf2a365b4ac83d1f5a1f6862dbc97f5351004",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.475Z"
+    },
+    {
+      "id": "art_545955f0-59ac-40ed-a38e-b3f5572cd210",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.547Z"
+    },
+    {
+      "id": "art_1e769343-323a-484e-a4e5-342db53e29fa",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.563Z"
+    },
+    {
+      "id": "art_34a9be17-dc70-44f5-af70-51f4eb99bda8",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.580Z"
+    },
+    {
+      "id": "art_8cbdc5dd-bc42-4f6f-847c-63cbdfb9f758",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9f950250f9d234555d1e969493c5801d16421b071cb446b86ae0f7129a2ea9a2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.654Z"
+    },
+    {
+      "id": "art_d3963674-a97b-4014-afe1-8e92423897ad",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9f950250f9d234555d1e969493c5801d16421b071cb446b86ae0f7129a2ea9a2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.672Z"
+    },
+    {
+      "id": "art_dc89c340-6609-4015-a8a1-72d583633b66",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "a93eecb6009f4add172a1589b56e4c36a8d45e3d7a244eda832b0bfa6920de4a",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.735Z"
+    },
+    {
+      "id": "art_0a2ad6a1-b88d-4537-95e5-d6d658294737",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "a93eecb6009f4add172a1589b56e4c36a8d45e3d7a244eda832b0bfa6920de4a",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.753Z"
+    },
+    {
+      "id": "art_f9b53230-20b6-4a45-a53c-34c15bf340e9",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "e3cc01dce53797239f3d101203afcb54570d06388ac77a9338ed98b8a94c2b6d",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.840Z"
+    },
+    {
+      "id": "art_ec5b207f-0a31-4554-b074-cc66a5594635",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "e3cc01dce53797239f3d101203afcb54570d06388ac77a9338ed98b8a94c2b6d",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.858Z"
+    },
+    {
+      "id": "art_b40e97e5-f32b-45a6-87a1-3b672e5d52d1",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "5b56909e2ca6044c735c4c8946c27da63843d8ba7b85b3a501a0942c276c61f2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:07.948Z"
+    },
+    {
+      "id": "art_03c84a43-0130-46ee-8be3-c6a12489ef5b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "0b134b73344b13d511fba2fe9c4c6c40d9d4fcd00567082d995746542d854888",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.036Z"
+    },
+    {
+      "id": "art_52f2fe6e-2f46-4022-91be-9c004e9f72f3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "phone",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "f03aa4be705317001dade96395daf2a365b4ac83d1f5a1f6862dbc97f5351004",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.084Z"
+    },
+    {
+      "id": "art_6b3d8659-a1ae-428d-9ae4-2847ee902793",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "f03aa4be705317001dade96395daf2a365b4ac83d1f5a1f6862dbc97f5351004",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.098Z"
+    },
+    {
+      "id": "art_883c419f-3fd1-41cb-85d1-f8a47aad4fc3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.173Z"
+    },
+    {
+      "id": "art_7928602d-5b07-40a3-ad79-d429c8d5f707",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.202Z"
+    },
+    {
+      "id": "art_ded326f5-3e68-4307-9d06-f41a0d94c2b7",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "9138826be4166ff8113e0c0fde37e0cee4a1a6e350aeb58db4075304075f4e60",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.227Z"
+    },
+    {
+      "id": "art_157c1f25-1b06-45f9-8b6e-ad62f806ffde",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9f950250f9d234555d1e969493c5801d16421b071cb446b86ae0f7129a2ea9a2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.312Z"
+    },
+    {
+      "id": "art_7ee013df-3f9e-47a0-be67-ce7a49adb88c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "9f950250f9d234555d1e969493c5801d16421b071cb446b86ae0f7129a2ea9a2",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.329Z"
+    },
+    {
+      "id": "art_f9bc0bd0-077d-4fea-baa8-21bdb04b8858",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.432Z"
+    },
+    {
+      "id": "art_a458fa23-5a2d-4304-b83d-deac5df7c102",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.449Z"
+    },
+    {
+      "id": "art_e90f3ef5-8e52-472f-bbd8-21d5b9ffcd0f",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.521Z"
+    },
+    {
+      "id": "art_4843cfc5-a6c0-473e-b119-94aa6e6478f7",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.538Z"
+    },
+    {
+      "id": "art_0e0d6aaf-e246-4631-9b59-0e498b9b472b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "5d179f71c7232306246d6985d9b1e826ce83ae79180b1d860e47388cf837dd22",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.597Z"
+    },
+    {
+      "id": "art_76a4dc1f-b4b4-4fa8-9a56-05105dff187d",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "0554597cc2a64d7ee7590133c68c62f7e5e33ce130b4cac9699909719f29fc26",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.630Z"
+    },
+    {
+      "id": "art_2d821acf-08e4-483b-9dbd-932b6325fe9b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "phone",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.646Z"
+    },
+    {
+      "id": "art_7cad6859-af57-4455-892e-fa034645263b",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.664Z"
+    },
+    {
+      "id": "art_b9638172-7012-4353-b134-7fa06dd32c83",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.702Z"
+    },
+    {
+      "id": "art_c17983ff-9bd6-4e81-a19f-d866aa35c7b6",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.719Z"
+    },
+    {
+      "id": "art_dc46dfc2-da4d-4f8e-8d5f-9118103b78fc",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.735Z"
+    },
+    {
+      "id": "art_54a9c7f7-a25e-4031-8121-b40d23dea39c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.794Z"
+    },
+    {
+      "id": "art_39065c88-03d0-454f-8f36-e1d5d71671fc",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.807Z"
+    },
+    {
+      "id": "art_256f6831-2c79-4d08-9943-a615d98f2307",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.872Z"
+    },
+    {
+      "id": "art_91360443-9249-4a52-8b1d-c5c6113f5dc2",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.888Z"
+    },
+    {
+      "id": "art_5dcd2033-0dba-43d9-92ca-be6c929c11a8",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.944Z"
+    },
+    {
+      "id": "art_0e0a0c3b-ba0a-48e1-9310-062d44c73e16",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:08.960Z"
+    },
+    {
+      "id": "art_aa58c1e2-efac-42ba-b021-fc93ecaa9c32",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "keyboard",
+      "stage": "failure",
+      "sha256": "0196477db1cbd5de5e19b36d2235be919643ee12cf0d862973f01d752c45257d",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.047Z"
+    },
+    {
+      "id": "art_09caad3e-84c7-479f-ab6a-557d0100eb42",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.133Z"
+    },
+    {
+      "id": "art_e37833b8-2377-4516-be93-eb01c8804848",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.149Z"
+    },
+    {
+      "id": "art_6eab2f8a-0c52-4070-abad-88745feb2905",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "doctor",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:19.773Z"
+    },
+    {
+      "id": "art_cd419540-96cf-4bae-bf96-08f31b10a4e2",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:19.789Z"
+    },
+    {
+      "id": "art_d9a07698-1143-4d17-a30f-ef19b6578dbd",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "slot",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "5d179f71c7232306246d6985d9b1e826ce83ae79180b1d860e47388cf837dd22",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.380Z"
+    },
+    {
+      "id": "art_b2d62ca3-e270-4eca-9b51-c0e3e7fa0f45",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "0554597cc2a64d7ee7590133c68c62f7e5e33ce130b4cac9699909719f29fc26",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.464Z"
+    },
+    {
+      "id": "art_33f93d3b-f33a-4c7c-99bc-7fa4b286f869",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "phone",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.514Z"
+    },
+    {
+      "id": "art_829c79ed-2448-49e8-97cf-4cf0717f99c5",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.530Z"
+    },
+    {
+      "id": "art_b584c5b2-f026-479c-b46c-c0dfc18f131e",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.189Z"
+    },
+    {
+      "id": "art_c1c35372-2d22-4852-8dec-ee77bc6a8376",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.222Z"
+    },
+    {
+      "id": "art_8f698956-7248-4835-995b-f0af1d095ba3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.239Z"
+    },
+    {
+      "id": "art_d9b1d73d-3232-4b68-88a9-2bea367e2b12",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.863Z"
+    },
+    {
+      "id": "art_f54594ba-78ab-40a7-bb92-35600d6e37c3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.895Z"
+    },
+    {
+      "id": "art_e2cfbae2-a2ea-4706-9b84-e21513acae46",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.974Z"
+    },
+    {
+      "id": "art_c1465768-6bc7-4b17-a26d-a7fc693a929c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "ce697f5a71248847e44942d10ab1f9ce6499f126bcbc4d9d0ed275bf88b493b5",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.991Z"
+    },
+    {
+      "id": "art_bd8bcd92-656e-4935-9d84-36245c380f6f",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "doctor",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:30.648Z"
+    },
+    {
+      "id": "art_a5bec615-e524-4564-b82b-25c542da5e00",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "2761586d14f63eb42aefc400000f29a89d9074007d6809d6915274ace8973bc1",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:30.662Z"
+    },
+    {
+      "id": "art_e4a6388c-bb1b-42e5-a995-8db1bc3232a0",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "slot",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "5d179f71c7232306246d6985d9b1e826ce83ae79180b1d860e47388cf837dd22",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:33.271Z"
+    },
+    {
+      "id": "art_5ef9ae83-4004-4160-8b8d-1e8d480d3433",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "0554597cc2a64d7ee7590133c68c62f7e5e33ce130b4cac9699909719f29fc26",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:33.355Z"
+    },
+    {
+      "id": "art_ce415250-f6ff-4051-956f-5746e832e952",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "phone",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:33.403Z"
+    },
+    {
+      "id": "art_8303f4d8-f9c9-4b8d-96bd-65c721f55777",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "13832b278892258d9da8616b3799c183ef55a8605e78fb2893d8d4583a1d7865",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:33.421Z"
+    },
+    {
+      "id": "art_bbfbcedc-22d4-4a77-bd92-413a9c3b80b5",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:36.078Z"
+    },
+    {
+      "id": "art_4db73d67-2eaf-4d9d-a807-33c5c96fb94c",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:36.112Z"
+    },
+    {
+      "id": "art_a69f3faf-5669-4826-87c3-011d6424efb3",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "e5ee2e9b234aa763f68824696d7a0c23b5bc5c189d68592fdfe47a7edafde782",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:36.127Z"
+    },
+    {
+      "id": "art_50e49f3e-f01c-4a0b-abb2-eb3f59fc70fa",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:38.788Z"
+    },
+    {
+      "id": "art_d777f5f0-75f0-49d3-ae75-aa22825cfd99",
+      "runId": "run_mx2cp3c8_1087c8",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "b418a88184c59dc4c58d09509ce22c832310385c854bf706a51a633a86b1c365",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:38.820Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_28cf48aa-c246-4589-9c83-39b5a997e594",
+      "profileId": "keyboard",
+      "stepId": "slot",
+      "comparison": "observed_regression",
+      "evidenceIds": [
+        "obs:att_3abcdd7c-915e-4b7e-9509-965082ade049:slot",
+        "obs:att_257c979e-61f2-43d7-a2c1-e12685ed08bd:slot",
+        "obs:att_257c979e-61f2-43d7-a2c1-e12685ed08bd:success",
+        "obs:att_3abcdd7c-915e-4b7e-9509-965082ade049:success",
+        "art_0e0a0c3b-ba0a-48e1-9310-062d44c73e16",
+        "art_aa58c1e2-efac-42ba-b021-fc93ecaa9c32",
+        "art_4843cfc5-a6c0-473e-b119-94aa6e6478f7",
+        "art_0e0d6aaf-e246-4631-9b59-0e498b9b472b"
+      ],
+      "explanation": {
+        "provenance": "deterministic",
+        "status": "unavailable",
+        "summary": "Under Keyboard only · Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test), the candidate did not complete step \"slot\": button \"10:30 AM\" held focus, but pressing Enter caused no navigation, DOM change or state change within 8000 ms. [obs:att_3abcdd7c-915e-4b7e-9509-965082ade049:slot] The baseline completed the same step [obs:att_257c979e-61f2-43d7-a2c1-e12685ed08bd:slot] and passed its final check \"success\" [obs:att_257c979e-61f2-43d7-a2c1-e12685ed08bd:success]. Candidate steps after \"slot\" were not executed, so they are neither passed nor failed [obs:att_3abcdd7c-915e-4b7e-9509-965082ade049:success]. Candidate screenshots for this step [art_0e0a0c3b-ba0a-48e1-9310-062d44c73e16, art_aa58c1e2-efac-42ba-b021-fc93ecaa9c32]. Baseline screenshots for the same step [art_4843cfc5-a6c0-473e-b119-94aa6e6478f7, art_0e0d6aaf-e246-4631-9b59-0e498b9b472b].",
+        "analysis": null,
+        "model": null,
+        "promptVersion": null,
+        "unavailableReason": "not_configured",
+        "validationErrors": [],
+        "createdAt": "2026-11-29T21:28:38.826Z"
+      }
+    }
+  ],
+  "error": null
+}

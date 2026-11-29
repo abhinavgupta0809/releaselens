@@ -18,8 +18,10 @@ const WORST_CASE = { inputTokens: 100_000, outputTokens: 16_000 };
 
 export type Usage = { inputTokens: number; outputTokens: number };
 
-export function estimateCostUsd(model: string, usage: Usage): number | null {
-  const card = PRICE_TABLE.models[model]?.find((tier) => usage.inputTokens <= tier.maxPromptTokens);
+export type PriceTable = { asOf: string; models: Record<string, { maxPromptTokens: number; inputPerMTok: number; outputPerMTok: number }[]> };
+
+export function estimateCostUsd(model: string, usage: Usage, prices: PriceTable = PRICE_TABLE): number | null {
+  const card = prices.models[model]?.find((tier) => usage.inputTokens <= tier.maxPromptTokens);
   if (!card) return null;
   return (usage.inputTokens * card.inputPerMTok + usage.outputTokens * card.outputPerMTok) / 1_000_000;
 }
@@ -38,11 +40,11 @@ export class BudgetError extends Error {
 }
 
 /** Wraps a provider so no call starts unless its worst-case cost fits in the remaining budget. */
-export function withBudget(provider: AnalysisProvider, ledger: SpendLedger, budgetUsd: number): AnalysisProvider {
+export function withBudget(provider: AnalysisProvider, ledger: SpendLedger, budgetUsd: number, prices: PriceTable = PRICE_TABLE): AnalysisProvider {
   return {
     model: provider.model,
     async analyze(req: AnalysisRequest): Promise<AnalysisResult> {
-      const worstCase = estimateCostUsd(provider.model, WORST_CASE);
+      const worstCase = estimateCostUsd(provider.model, WORST_CASE, prices);
       if (worstCase === null) {
         throw new BudgetError('price_unknown', `No dated price for ${provider.model}; the spend guard refuses to call it.`);
       }
@@ -55,7 +57,7 @@ export function withBudget(provider: AnalysisProvider, ledger: SpendLedger, budg
           model: provider.model,
           inputTokens: usage.inputTokens,
           outputTokens: usage.outputTokens,
-          costUsd: estimateCostUsd(provider.model, usage) ?? worstCase,
+          costUsd: estimateCostUsd(provider.model, usage, prices) ?? worstCase,
           at: new Date().toISOString(),
         });
       let result: AnalysisResult;

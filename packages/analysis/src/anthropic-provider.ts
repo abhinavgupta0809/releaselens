@@ -8,9 +8,9 @@ const TIMEOUT_MS = 45_000;
 export class AnthropicProvider implements AnalysisProvider {
   private readonly client: Anthropic;
 
-  constructor(apiKey: string, readonly model: string, opts: { baseURL?: string } = {}) {
+  constructor(apiKey: string, readonly model: string, private readonly opts: { baseURL?: string; timeoutMs?: number; effort?: 'low' | 'medium' | 'high' } = {}) {
     // One retry: the SDK retries only transient failures (408/409/429/5xx, connection errors).
-    this.client = new Anthropic({ apiKey, baseURL: opts.baseURL, timeout: TIMEOUT_MS, maxRetries: 1 });
+    this.client = new Anthropic({ apiKey, baseURL: opts.baseURL, timeout: opts.timeoutMs ?? TIMEOUT_MS, maxRetries: 1 });
   }
 
   async analyze(req: AnalysisRequest): Promise<AnalysisResult> {
@@ -29,7 +29,10 @@ export class AnthropicProvider implements AnalysisProvider {
         max_tokens: 16_000,
         system: req.system,
         messages: [{ role: 'user', content }],
-        output_config: { format: zodOutputFormat(req.codeContext ? AnalysisResponseSchema : AnalysisResponseNoCauseSchema) },
+        output_config: {
+          ...(this.opts.effort ? { effort: this.opts.effort } : {}),
+          format: zodOutputFormat(req.codeContext ? AnalysisResponseSchema : AnalysisResponseNoCauseSchema),
+        },
       },
       { signal: req.signal },
       );
@@ -53,6 +56,6 @@ export class AnthropicProvider implements AnalysisProvider {
     } catch {
       // Keep the unparseable text as raw output; the validator rejects it.
     }
-    return { raw, usage };
+    return { raw, usage, servedModel: response.model };
   }
 }

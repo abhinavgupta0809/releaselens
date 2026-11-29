@@ -63,14 +63,14 @@ const runDirs = (runsDir: string) =>
  * Freezes every finding in the runs under `runsDir` (optionally only `runIds`)
  * into `setDir`. Refuses an existing set: a frozen set is never rewritten.
  */
-export function freezeFindings(runsDir: string, setDir: string, runIds?: string[]): { caseId: string; dir: string }[] {
+export function freezeFindings(runsDir: string, setDir: string, runIds?: string[], keep: (run: Run, finding: Finding) => boolean = () => true): { caseId: string; dir: string }[] {
   if (existsSync(setDir)) throw new Error(`${setDir} already exists; freeze into a new set instead of rewriting a frozen one.`);
   const frozen: { caseId: string; dir: string }[] = [];
   const used = new Set<string>();
   for (const runDir of runDirs(runsDir)) {
     const run = loadRun(runDir);
     if (runIds && !runIds.includes(run.id)) continue;
-    for (const finding of run.findings) {
+    for (const finding of run.findings.filter((f) => keep(run, f))) {
       const { bundle } = contextOf(run, finding);
       let caseId = `${buildIdOf(run)}-${finding.profileId}-${finding.stepId}`;
       for (let n = 2; used.has(caseId); n += 1) caseId = `${buildIdOf(run)}-${finding.profileId}-${finding.stepId}-${n}`;

@@ -13,6 +13,8 @@ export type AnalysisRequest = {
 export type AnalysisResult = {
   raw: unknown;
   usage: { inputTokens: number; outputTokens: number } | null;
+  /** The model the provider says answered; evals check it is the one they asked for. */
+  servedModel?: string;
 };
 
 export interface AnalysisProvider {

@@ -1,0 +1,227 @@
+[
+  {
+    "build": "cand-08",
+    "app": "shop",
+    "role": "easy",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "observed_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "New look; Place order hidden at max-width 480px",
+    "expectedFinding": {
+      "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-09",
+    "app": "shop",
+    "role": "hidden",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "observed_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "Place order is a div with a button role and no tab stop",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-10",
+    "app": "shop",
+    "role": "harmless",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "New look only",
+    "expectedFinding": {},
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-11",
+    "app": "shop",
+    "role": "extra",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "observed_regression"
+    },
+    "description": "Place order also submits on pointerdown",
+    "expectedFinding": {
+      "pointer_cancel": {
+        "category": "accessibility_change",
+        "impact": "degraded"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-12",
+    "app": "clinic",
+    "role": "easy",
+    "expectedByProfile": {
+      "standard": "observed_regression",
+      "small_screen": "observed_regression",
+      "keyboard": "observed_regression",
+      "pointer_cancel": "observed_regression"
+    },
+    "description": "New look; Confirm booking stays disabled",
+    "expectedFinding": {
+      "standard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "pointer_cancel": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-13",
+    "app": "clinic",
+    "role": "hidden",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "observed_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "Time slots take focus but have no key handling",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-14",
+    "app": "clinic",
+    "role": "harmless",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "New look only",
+    "expectedFinding": {},
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-15",
+    "app": "clinic",
+    "role": "extra",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "observed_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "Confirm booking hidden at max-width 480px",
+    "expectedFinding": {
+      "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-16",
+    "app": "event",
+    "role": "easy",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "observed_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "New look; Reserve my seat hidden at max-width 480px",
+    "expectedFinding": {
+      "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-17",
+    "app": "event",
+    "role": "hidden",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "observed_regression"
+    },
+    "description": "Reserve my seat also submits on pointerdown",
+    "expectedFinding": {
+      "pointer_cancel": {
+        "category": "accessibility_change",
+        "impact": "degraded"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-18",
+    "app": "event",
+    "role": "harmless",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "New look only",
+    "expectedFinding": {},
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-19",
+    "app": "event",
+    "role": "extra",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "observed_regression",
+      "pointer_cancel": "no_detected_regression"
+    },
+    "description": "Reserve my seat is a div with a button role and no tab stop",
+    "expectedFinding": {
+      "keyboard": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  }
+]

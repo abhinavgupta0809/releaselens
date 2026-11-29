@@ -1,0 +1,3234 @@
+{
+  "schemaVersion": 1,
+  "id": "run_mx2cp7vq_e3f4d2",
+  "projectId": "demo",
+  "source": "live",
+  "status": "completed",
+  "stage": "finished",
+  "progress": {
+    "completedExecutions": 8,
+    "totalExecutions": 8
+  },
+  "createdAt": "2026-11-29T21:28:11.558Z",
+  "updatedAt": "2026-11-29T21:28:30.563Z",
+  "request": {
+    "candidateBuild": "cand-19",
+    "flowId": "signup-v1",
+    "profiles": [
+      "standard",
+      "small_screen",
+      "keyboard",
+      "pointer_cancel"
+    ],
+    "flowHash": "60899a186bb3e70e1d5d89bc4162888831c128f9c2fd5861d99935370e575661"
+  },
+  "pairs": [
+    {
+      "profileId": "standard",
+      "verification": "verified",
+      "label": "Standard pointer · 1280×960 viewport · 100% zoom",
+      "baseline": {
+        "id": "att_5099cae3-ddf4-4f7a-9d56-e2fc02bd7000",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58798",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:11.559Z",
+        "finishedAt": "2026-11-29T21:28:12.187Z",
+        "fixtureSessionId": "d6530116-12ad-4b9f-8fa3-321b5b5ae88e",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:11.681Z",
+            "durationMs": 34,
+            "url": "http://127.0.0.1:58798/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_e2546e4a-040f-4618-a48d-b6c0fd9b397d"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:11.715Z",
+            "durationMs": 95,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_979ba69c-b2c2-4863-98bf-fe70ad97e537",
+              "art_748af549-c3bd-40e7-a15f-1e3f899d959a"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:11.810Z",
+            "durationMs": 84,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ba3e7433-27e4-4d54-892a-aab22e7cadd8"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:11.894Z",
+            "durationMs": 50,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ffacf5d7-2eca-406f-81ab-7f8b7b35ceae"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:11.944Z",
+            "durationMs": 90,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f34c51af-6bd8-4126-b7ea-7a36c2a720ef",
+              "art_836e8e6c-f7be-4c02-8ded-605ff6832d4e"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.034Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_85d511a4-86e1-432c-a5d0-ea2a10937706"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.066Z",
+            "durationMs": 87,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_73384e5f-7084-4da6-aba5-4b7314b14187",
+              "art_a6b28863-c5c7-40fc-ac0d-026bbab20766"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.153Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a43aab97-f575-48d9-9e38-df89e8281d8a"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_d07929c4-efcc-480d-bcca-5b74db64305d",
+        "side": "candidate",
+        "buildId": "cand-19",
+        "origin": "http://127.0.0.1:58799",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:12.187Z",
+        "finishedAt": "2026-11-29T21:28:12.718Z",
+        "fixtureSessionId": "e2345eae-5997-4694-a6e3-d87dc749f73d",
+        "observedBuildBefore": "cand-19",
+        "observedBuildAfter": "cand-19",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.218Z",
+            "durationMs": 31,
+            "url": "http://127.0.0.1:58799/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c43d8efb-fe85-4b5c-b514-f53bd1ad13bf"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.249Z",
+            "durationMs": 87,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f3cadb40-1ccb-4277-a8f6-259b7b084e92",
+              "art_0ff015da-a11e-469f-a5b9-3bffea5e74fe"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.336Z",
+            "durationMs": 85,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_42c7c42e-88a6-45bc-b85f-01cac5f4a22c"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.421Z",
+            "durationMs": 49,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_3e14e30a-5e42-45b5-abc1-9132c20dc092"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.470Z",
+            "durationMs": 92,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_94566b18-2ca6-4886-a19c-14c9b610d421",
+              "art_4cc2f948-b74a-4c83-ae2b-7fed39b77ed9"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.562Z",
+            "durationMs": 31,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_23fe085e-4921-42c5-a6ed-1de8f24eaaab"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.593Z",
+            "durationMs": 91,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d9d0aa64-3a02-475e-ba7b-820d13aba757",
+              "art_94a6fdb2-5fcc-494e-89e3-e3d123633b4c"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.684Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_28a0aa62-2a8d-43de-8616-24e4e1da8347"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "small_screen",
+      "verification": "emulated_reflow",
+      "label": "Small screen · 390×844 CSS-px viewport · 100% zoom (not a real phone, not browser zoom)",
+      "baseline": {
+        "id": "att_2112ecb3-84b2-4123-a656-7b7d92b2ce07",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58798",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:12.718Z",
+        "finishedAt": "2026-11-29T21:28:13.194Z",
+        "fixtureSessionId": "1ce95378-ce88-4659-82bf-b67d6632b73e",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "outerWidth": 390,
+          "outerHeight": 844,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 390,
+          "screenshotHeight": 844,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.748Z",
+            "durationMs": 28,
+            "url": "http://127.0.0.1:58798/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_d7adbd6e-9347-419e-93f1-04a84360d4f4"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.776Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ee07cecc-a3a1-4ec1-bf25-b024555d3c81",
+              "art_cc06fcb1-b269-4dfd-b788-933b129e0a08"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.864Z",
+            "durationMs": 73,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_69c95a79-a576-415b-8873-6da706f10c10"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.937Z",
+            "durationMs": 45,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_70789c34-ee6b-46fb-b178-ac22692d1797"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:12.982Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_a4bf3908-d5b1-4dc7-bc20-37e8b322102b",
+              "art_aa9717f1-eb3f-4522-b56a-5f6cadbbe388"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.070Z",
+            "durationMs": 18,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_726a8b7c-1bb4-49f8-b497-11bc12d03b7a"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.088Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_9a709fc5-8dc4-45dc-8e9c-517a17fadd62",
+              "art_7f6f66f9-dfc5-46f7-9c92-ea6dbd3bd283"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.176Z",
+            "durationMs": 17,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0fda9f59-36e9-4658-83d3-59e6136c0c36"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_cc23293d-a9d9-4c08-8129-8078421a05a9",
+        "side": "candidate",
+        "buildId": "cand-19",
+        "origin": "http://127.0.0.1:58799",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:13.195Z",
+        "finishedAt": "2026-11-29T21:28:13.702Z",
+        "fixtureSessionId": "d3a988d1-7095-43d2-a241-080e3b53ee30",
+        "observedBuildBefore": "cand-19",
+        "observedBuildAfter": "cand-19",
+        "measurements": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "outerWidth": 390,
+          "outerHeight": 844,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 390,
+          "screenshotHeight": 844,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.225Z",
+            "durationMs": 28,
+            "url": "http://127.0.0.1:58799/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_eaf3b04a-c131-444d-94bd-7c9c73370350"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.253Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_2f9b2316-b303-47c0-974b-70cabcf47085",
+              "art_58ed0ebd-499b-4649-9f0a-f3f445c8f022"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.341Z",
+            "durationMs": 86,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c2ed0d4e-18c4-4ec7-8fae-2eda0442d185"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.427Z",
+            "durationMs": 49,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b2d348fc-0f11-4335-acba-5e29c078cf42"
+            ],
+            "targetSize": {
+              "width": 350,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.476Z",
+            "durationMs": 89,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_3dd94228-ce08-44ba-96e8-5b2922cab2d1",
+              "art_b44fe85b-31cc-4b40-ada3-6be0286d5470"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.565Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_da20ae44-e41e-46c8-913b-c3e02188e738"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.597Z",
+            "durationMs": 88,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0082e77b-a9a7-4bbf-8da9-defad5d6d096",
+              "art_85d1b594-5a6b-4738-b1f5-f5b0b5a5d9f6"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.685Z",
+            "durationMs": 15,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_8dc3ef5e-0789-45e2-b16b-200da5469fde"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "keyboard",
+      "verification": "verified",
+      "label": "Keyboard only · Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test)",
+      "baseline": {
+        "id": "att_1a45a232-9ca3-45ad-8e57-9ccf52f75bd5",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58798",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:13.702Z",
+        "finishedAt": "2026-11-29T21:28:14.047Z",
+        "fixtureSessionId": "70dbb03f-1b0d-4b7b-80bf-31776faa2984",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.734Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58798/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ac12f872-a350-4b94-8c27-78730d7f98f3"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.767Z",
+            "durationMs": 67,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_1b6f7b72-e77f-45e1-a3d1-a1b473f4cda2",
+              "art_8d6ccfa6-f81a-484a-a253-bfc0eca0b7a6"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Get a seat",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.834Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b6133b38-17f2-45bc-88dd-c466cb870be9"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Full name",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.867Z",
+            "durationMs": 18,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_b0ee0f65-06af-4193-9f14-dc20733b65d7"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Email",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.885Z",
+            "durationMs": 57,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_83883e87-25ed-4bb9-9383-b832b30bd0a5",
+              "art_c1d77b6f-1ef5-4a7e-8a17-bbc657fc2bde"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Continue",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.942Z",
+            "durationMs": 15,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_34144ec6-653c-47e1-a04a-5fab4bfbffc3"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:13.957Z",
+            "durationMs": 72,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_2e96e654-9982-4a52-9379-4ee98829f4dc",
+              "art_7e0f1ca7-d2ab-4338-afba-429fecb8051a"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Reserve my seat",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.029Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_7b9e4c02-9ed9-4d08-87ae-8cf02183715c"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_018e2a82-78c3-43d2-b4aa-de1204c938c2",
+        "side": "candidate",
+        "buildId": "cand-19",
+        "origin": "http://127.0.0.1:58799",
+        "status": "finished",
+        "outcome": "blocked",
+        "startedAt": "2026-11-29T21:28:14.048Z",
+        "finishedAt": "2026-11-29T21:28:14.376Z",
+        "fixtureSessionId": "b6a6b8d3-519a-4988-8e46-3096250461b6",
+        "observedBuildBefore": "cand-19",
+        "observedBuildAfter": "cand-19",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.078Z",
+            "durationMs": 31,
+            "url": "http://127.0.0.1:58799/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_99cd0ca2-2c95-4d3c-8187-327eb1d43a3e"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.109Z",
+            "durationMs": 76,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f7afdcbf-677f-41bd-8f5f-08eafc91898c",
+              "art_8508a80b-6662-4f80-80c8-fbfe5759f949"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Get a seat",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.185Z",
+            "durationMs": 32,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_c3c3e601-2300-4b1f-a0d3-58706b262e22"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Full name",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.217Z",
+            "durationMs": 35,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0c0b8c1b-f574-4770-abab-cf91d410f549"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "textbox",
+                  "name": "Email",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.252Z",
+            "durationMs": 57,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_dd604a8d-7498-48cc-a422-ebc21654555b",
+              "art_7626b074-7c6b-4a7b-adb4-629881f33ae0"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "button",
+                  "name": "Continue",
+                  "hasFocus": true,
+                  "isTarget": true
+                }
+              ],
+              "reachedTarget": true,
+              "stoppedBy": "reached",
+              "activationKey": "Enter",
+              "activationEffect": "navigation"
+            },
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.309Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_e8b0e55d-d03c-4e60-876c-318637629b14"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "failed",
+            "startedAt": "2026-11-29T21:28:14.325Z",
+            "durationMs": 49,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": {
+              "reason": "not_keyboard_reachable",
+              "message": "Found 1 visible, enabled button \"Reserve my seat\", but it never received focus from Tab; focus returned to its first stop after 3 presses, so the whole tab order was seen."
+            },
+            "targetFacts": {
+              "matchCount": 1,
+              "hiddenMatchCount": 0,
+              "visible": true,
+              "enabled": true,
+              "boundingBox": {
+                "x": 280,
+                "y": 292.09375,
+                "width": 157.3125,
+                "height": 42
+              }
+            },
+            "artifactIds": [
+              "art_7cfc17fb-d817-4844-8232-7d79dc7e117d",
+              "art_b2a65924-1be0-463e-93ec-4f1cffc7c325"
+            ],
+            "keyboard": {
+              "direction": "forward",
+              "maxPresses": 80,
+              "focusSequence": [
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": null,
+                  "name": null,
+                  "hasFocus": false,
+                  "isTarget": false
+                },
+                {
+                  "key": "Tab",
+                  "role": "link",
+                  "name": "Riverside Talks",
+                  "hasFocus": true,
+                  "isTarget": false
+                }
+              ],
+              "reachedTarget": false,
+              "stoppedBy": "cycle",
+              "activationKey": null,
+              "activationEffect": null
+            },
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "not_executed",
+            "startedAt": null,
+            "durationMs": null,
+            "url": null,
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": []
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "observed_regression",
+      "comparisonNote": null
+    },
+    {
+      "profileId": "pointer_cancel",
+      "verification": "verified",
+      "label": "Pointer slip-off · press, slide off and release before each click · 1280×960 viewport · 100% zoom (WCAG 2.5.2 check)",
+      "baseline": {
+        "id": "att_d5b7ff04-1368-43a4-a489-51b943cfae43",
+        "side": "baseline",
+        "buildId": "baseline",
+        "origin": "http://127.0.0.1:58798",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:14.377Z",
+        "finishedAt": "2026-11-29T21:28:22.434Z",
+        "fixtureSessionId": "ed07543a-8ece-46be-9692-9b5146c9fdc4",
+        "observedBuildBefore": "baseline",
+        "observedBuildAfter": "baseline",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.407Z",
+            "durationMs": 30,
+            "url": "http://127.0.0.1:58798/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_4a85258d-0668-430b-8501-af8b4a49e33d"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:14.437Z",
+            "durationMs": 2559,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_5754e648-1b17-442c-8949-e18a9fcfa760",
+              "art_2910eb42-1dad-4e55-af5c-51a3e6c723e7"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 351.88,
+                "y": 221.09
+              },
+              "releasedAt": {
+                "x": 446.77,
+                "y": 221.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:16.996Z",
+            "durationMs": 95,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_31295d47-99f8-4978-b561-da46a282494b"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:17.091Z",
+            "durationMs": 47,
+            "url": "http://127.0.0.1:58798/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_3b675a01-501b-47aa-b36a-eecd7a3f31c5"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:17.138Z",
+            "durationMs": 2640,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_de8a1c84-268f-4367-9c76-a57fdf0d3e4b",
+              "art_90c78fc5-f109-4e93-b9da-be9ffafec739"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 735.85,
+                "y": 265.09
+              },
+              "releasedAt": {
+                "x": 827.52,
+                "y": 265.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:19.778Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58798/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f7df60db-cc0d-4c8d-8b72-c1d1ee19736b"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:19.811Z",
+            "durationMs": 2605,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_be73fcda-2b15-4835-807c-5f455028d9c3",
+              "art_05d64f00-1dce-46c3-b567-b011c5f53999"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 358.66,
+                "y": 313.09
+              },
+              "releasedAt": {
+                "x": 477.31,
+                "y": 313.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.416Z",
+            "durationMs": 16,
+            "url": "http://127.0.0.1:58798/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_cb968803-5b9f-40ed-99e4-fc7b1253034b"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "candidate": {
+        "id": "att_f35039b8-4d79-4cee-a233-2876826f0147",
+        "side": "candidate",
+        "buildId": "cand-19",
+        "origin": "http://127.0.0.1:58799",
+        "status": "finished",
+        "outcome": "completed",
+        "startedAt": "2026-11-29T21:28:22.434Z",
+        "finishedAt": "2026-11-29T21:28:30.559Z",
+        "fixtureSessionId": "ed20fad3-0e56-4ec1-9bf5-cacdd89c3d8a",
+        "observedBuildBefore": "cand-19",
+        "observedBuildAfter": "cand-19",
+        "measurements": {
+          "innerWidth": 1280,
+          "innerHeight": 960,
+          "outerWidth": 1280,
+          "outerHeight": 960,
+          "devicePixelRatio": 1,
+          "visualViewportScale": 1,
+          "screenshotWidth": 1280,
+          "screenshotHeight": 960,
+          "browserVersion": "156.0.8078.4"
+        },
+        "steps": [
+          {
+            "stepId": "open",
+            "stepType": "navigate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.465Z",
+            "durationMs": 33,
+            "url": "http://127.0.0.1:58799/event",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_dbfbdc74-bc4d-469e-8b33-22b332091055"
+            ]
+          },
+          {
+            "stepId": "ticket",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:22.498Z",
+            "durationMs": 2583,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_0902a542-8b25-4dc0-abaa-9f6f613ac9bc",
+              "art_385546f9-f046-48a9-9a15-092b90c3f58d"
+            ],
+            "targetSize": {
+              "width": 109.77,
+              "height": 44,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 351.88,
+                "y": 221.09
+              },
+              "releasedAt": {
+                "x": 446.77,
+                "y": 221.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "name",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:25.081Z",
+            "durationMs": 82,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_80b7c09d-a542-4899-8bc7-e7d2d37086d3"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "email",
+            "stepType": "enterText",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:25.163Z",
+            "durationMs": 47,
+            "url": "http://127.0.0.1:58799/event/register",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_eb86b881-f47e-4f39-a689-a6a9d80b7c57"
+            ],
+            "targetSize": {
+              "width": 400,
+              "height": 46,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            }
+          },
+          {
+            "stepId": "review",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:25.210Z",
+            "durationMs": 2661,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_ebf35eb6-1a4e-4908-92c2-68707a8e8bbf",
+              "art_c365f3f7-50d9-4b3a-ae74-4b64788ccd99"
+            ],
+            "targetSize": {
+              "width": 103.33,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 735.85,
+                "y": 265.09
+              },
+              "releasedAt": {
+                "x": 827.52,
+                "y": 265.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "review-state",
+            "stepType": "checkpoint",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:27.871Z",
+            "durationMs": 31,
+            "url": "http://127.0.0.1:58799/event/review",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_f01a29a0-82e2-483d-8b98-ed4def5d7afe"
+            ],
+            "accessibilityTree": {
+              "snapshot": "- banner:\n  - link \"Riverside Talks\":\n    - /url: /event\n  - text: 12 March\n- main:\n  - heading \"Check your seat\" [level=1]\n  - list:\n    - listitem: Riverside Talks, 12 March\n    - listitem: One seat, free\n  - paragraph: \"For: [typed value], [typed value]\"\n  - button \"Reserve my seat\"",
+              "truncated": false
+            }
+          },
+          {
+            "stepId": "submit",
+            "stepType": "activate",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:27.902Z",
+            "durationMs": 2637,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_bf2aa258-799e-4742-b56c-c7e3064b7e34",
+              "art_9947cae7-3d01-4aa9-93c7-b1e59e68afa8"
+            ],
+            "targetSize": {
+              "width": 157.31,
+              "height": 42,
+              "minimumCssPx": 24,
+              "belowMinimum": false,
+              "spacing": null,
+              "exceptionsNotEvaluated": [
+                "inline",
+                "user_agent_control",
+                "equivalent",
+                "essential"
+              ]
+            },
+            "pointerCancellation": {
+              "pressedAt": {
+                "x": 358.66,
+                "y": 313.09
+              },
+              "releasedAt": {
+                "x": 477.31,
+                "y": 313.09
+              },
+              "effect": "none"
+            }
+          },
+          {
+            "stepId": "success",
+            "stepType": "assertVisible",
+            "status": "passed",
+            "startedAt": "2026-11-29T21:28:30.539Z",
+            "durationMs": 18,
+            "url": "http://127.0.0.1:58799/event/done",
+            "failure": null,
+            "targetFacts": null,
+            "artifactIds": [
+              "art_8d437614-d652-4b17-a072-fa095fc095f8"
+            ]
+          }
+        ],
+        "error": null,
+        "blockedOrigins": []
+      },
+      "comparison": "no_detected_regression",
+      "comparisonNote": null
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "art_e2546e4a-040f-4618-a48d-b6c0fd9b397d",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.714Z"
+    },
+    {
+      "id": "art_979ba69c-b2c2-4863-98bf-fe70ad97e537",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.731Z"
+    },
+    {
+      "id": "art_748af549-c3bd-40e7-a15f-1e3f899d959a",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.809Z"
+    },
+    {
+      "id": "art_ba3e7433-27e4-4d54-892a-aab22e7cadd8",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.894Z"
+    },
+    {
+      "id": "art_ffacf5d7-2eca-406f-81ab-7f8b7b35ceae",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "email",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.944Z"
+    },
+    {
+      "id": "art_f34c51af-6bd8-4126-b7ea-7a36c2a720ef",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:11.960Z"
+    },
+    {
+      "id": "art_836e8e6c-f7be-4c02-8ded-605ff6832d4e",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.033Z"
+    },
+    {
+      "id": "art_85d511a4-86e1-432c-a5d0-ea2a10937706",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.065Z"
+    },
+    {
+      "id": "art_73384e5f-7084-4da6-aba5-4b7314b14187",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.082Z"
+    },
+    {
+      "id": "art_a6b28863-c5c7-40fc-ac0d-026bbab20766",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.152Z"
+    },
+    {
+      "id": "art_a43aab97-f575-48d9-9e38-df89e8281d8a",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.185Z"
+    },
+    {
+      "id": "art_c43d8efb-fe85-4b5c-b514-f53bd1ad13bf",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.248Z"
+    },
+    {
+      "id": "art_f3cadb40-1ccb-4277-a8f6-259b7b084e92",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.263Z"
+    },
+    {
+      "id": "art_0ff015da-a11e-469f-a5b9-3bffea5e74fe",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.336Z"
+    },
+    {
+      "id": "art_42c7c42e-88a6-45bc-b85f-01cac5f4a22c",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.421Z"
+    },
+    {
+      "id": "art_3e14e30a-5e42-45b5-abc1-9132c20dc092",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "email",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.470Z"
+    },
+    {
+      "id": "art_94566b18-2ca6-4886-a19c-14c9b610d421",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.486Z"
+    },
+    {
+      "id": "art_4cc2f948-b74a-4c83-ae2b-7fed39b77ed9",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.562Z"
+    },
+    {
+      "id": "art_23fe085e-4921-42c5-a6ed-1de8f24eaaab",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.592Z"
+    },
+    {
+      "id": "art_d9d0aa64-3a02-475e-ba7b-820d13aba757",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.610Z"
+    },
+    {
+      "id": "art_94a6fdb2-5fcc-494e-89e3-e3d123633b4c",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.683Z"
+    },
+    {
+      "id": "art_28a0aa62-2a8d-43de-8616-24e4e1da8347",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "standard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.716Z"
+    },
+    {
+      "id": "art_d7adbd6e-9347-419e-93f1-04a84360d4f4",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "f4ea1531e7ec0d47e59eab7fdfa2d03478c0d4cdbe50e09fd6b1bb274b6666ec",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.775Z"
+    },
+    {
+      "id": "art_ee07cecc-a3a1-4ec1-bf25-b024555d3c81",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "f4ea1531e7ec0d47e59eab7fdfa2d03478c0d4cdbe50e09fd6b1bb274b6666ec",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.791Z"
+    },
+    {
+      "id": "art_cc06fcb1-b269-4dfd-b788-933b129e0a08",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "c8583d564423f055680ed57a3d34088573f76594079d291c21d8b0c977f6fbe5",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.864Z"
+    },
+    {
+      "id": "art_69c95a79-a576-415b-8873-6da706f10c10",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "8b81c773e68977d39315a2817a031064c1d50f015ce64017c2b0492dd9978d23",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.937Z"
+    },
+    {
+      "id": "art_70789c34-ee6b-46fb-b178-ac22692d1797",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "email",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "d56e84fc8bfaac5de1dc2070fad9a4c8953a61c8bd46aafd521ca37a7504b599",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.981Z"
+    },
+    {
+      "id": "art_a4bf3908-d5b1-4dc7-bc20-37e8b322102b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "d56e84fc8bfaac5de1dc2070fad9a4c8953a61c8bd46aafd521ca37a7504b599",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:12.998Z"
+    },
+    {
+      "id": "art_aa9717f1-eb3f-4522-b56a-5f6cadbbe388",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.070Z"
+    },
+    {
+      "id": "art_726a8b7c-1bb4-49f8-b497-11bc12d03b7a",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.088Z"
+    },
+    {
+      "id": "art_9a709fc5-8dc4-45dc-8e9c-517a17fadd62",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.104Z"
+    },
+    {
+      "id": "art_7f6f66f9-dfc5-46f7-9c92-ea6dbd3bd283",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "eee4734189efc9629c2d15d6cbc95e4d7160d3e3e32cb2a0701ff4b3ef57c120",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.175Z"
+    },
+    {
+      "id": "art_0fda9f59-36e9-4658-83d3-59e6136c0c36",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "eee4734189efc9629c2d15d6cbc95e4d7160d3e3e32cb2a0701ff4b3ef57c120",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.192Z"
+    },
+    {
+      "id": "art_eaf3b04a-c131-444d-94bd-7c9c73370350",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "f4ea1531e7ec0d47e59eab7fdfa2d03478c0d4cdbe50e09fd6b1bb274b6666ec",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.251Z"
+    },
+    {
+      "id": "art_2f9b2316-b303-47c0-974b-70cabcf47085",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "f4ea1531e7ec0d47e59eab7fdfa2d03478c0d4cdbe50e09fd6b1bb274b6666ec",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.267Z"
+    },
+    {
+      "id": "art_58ed0ebd-499b-4649-9f0a-f3f445c8f022",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "c8583d564423f055680ed57a3d34088573f76594079d291c21d8b0c977f6fbe5",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.341Z"
+    },
+    {
+      "id": "art_c2ed0d4e-18c4-4ec7-8fae-2eda0442d185",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "8b81c773e68977d39315a2817a031064c1d50f015ce64017c2b0492dd9978d23",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.427Z"
+    },
+    {
+      "id": "art_b2d348fc-0f11-4335-acba-5e29c078cf42",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "email",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "d56e84fc8bfaac5de1dc2070fad9a4c8953a61c8bd46aafd521ca37a7504b599",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.475Z"
+    },
+    {
+      "id": "art_3dd94228-ce08-44ba-96e8-5b2922cab2d1",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "d56e84fc8bfaac5de1dc2070fad9a4c8953a61c8bd46aafd521ca37a7504b599",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.492Z"
+    },
+    {
+      "id": "art_b44fe85b-31cc-4b40-ada3-6be0286d5470",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.564Z"
+    },
+    {
+      "id": "art_da20ae44-e41e-46c8-913b-c3e02188e738",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.597Z"
+    },
+    {
+      "id": "art_0082e77b-a9a7-4bbf-8da9-defad5d6d096",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "before",
+      "sha256": "ebc1c4a402f75ed6a06f2af5745529903687cb3d983bf0aab498c24804a96970",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.614Z"
+    },
+    {
+      "id": "art_85d1b594-5a6b-4738-b1f5-f5b0b5a5d9f6",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "eee4734189efc9629c2d15d6cbc95e4d7160d3e3e32cb2a0701ff4b3ef57c120",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.685Z"
+    },
+    {
+      "id": "art_8dc3ef5e-0789-45e2-b16b-200da5469fde",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "small_screen",
+      "stage": "after",
+      "sha256": "eee4734189efc9629c2d15d6cbc95e4d7160d3e3e32cb2a0701ff4b3ef57c120",
+      "width": 390,
+      "height": 844,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.700Z"
+    },
+    {
+      "id": "art_ac12f872-a350-4b94-8c27-78730d7f98f3",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.766Z"
+    },
+    {
+      "id": "art_1b6f7b72-e77f-45e1-a3d1-a1b473f4cda2",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.783Z"
+    },
+    {
+      "id": "art_8d6ccfa6-f81a-484a-a253-bfc0eca0b7a6",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.833Z"
+    },
+    {
+      "id": "art_b6133b38-17f2-45bc-88dd-c466cb870be9",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.866Z"
+    },
+    {
+      "id": "art_b0ee0f65-06af-4193-9f14-dc20733b65d7",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "email",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.885Z"
+    },
+    {
+      "id": "art_83883e87-25ed-4bb9-9383-b832b30bd0a5",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.900Z"
+    },
+    {
+      "id": "art_c1d77b6f-1ef5-4a7e-8a17-bbc657fc2bde",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.942Z"
+    },
+    {
+      "id": "art_34144ec6-653c-47e1-a04a-5fab4bfbffc3",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.956Z"
+    },
+    {
+      "id": "art_2e96e654-9982-4a52-9379-4ee98829f4dc",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:13.973Z"
+    },
+    {
+      "id": "art_7e0f1ca7-d2ab-4338-afba-429fecb8051a",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.028Z"
+    },
+    {
+      "id": "art_7b9e4c02-9ed9-4d08-87ae-8cf02183715c",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.045Z"
+    },
+    {
+      "id": "art_99cd0ca2-2c95-4d3c-8187-327eb1d43a3e",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.108Z"
+    },
+    {
+      "id": "art_f7afdcbf-677f-41bd-8f5f-08eafc91898c",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.126Z"
+    },
+    {
+      "id": "art_8508a80b-6662-4f80-80c8-fbfe5759f949",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.185Z"
+    },
+    {
+      "id": "art_c3c3e601-2300-4b1f-a0d3-58706b262e22",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.217Z"
+    },
+    {
+      "id": "art_0c0b8c1b-f574-4770-abab-cf91d410f549",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "email",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.251Z"
+    },
+    {
+      "id": "art_dd604a8d-7498-48cc-a422-ebc21654555b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.268Z"
+    },
+    {
+      "id": "art_7626b074-7c6b-4a7b-adb4-629881f33ae0",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.308Z"
+    },
+    {
+      "id": "art_e8b0e55d-d03c-4e60-876c-318637629b14",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "keyboard",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.325Z"
+    },
+    {
+      "id": "art_7cfc17fb-d817-4844-8232-7d79dc7e117d",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.341Z"
+    },
+    {
+      "id": "art_b2a65924-1be0-463e-93ec-4f1cffc7c325",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "keyboard",
+      "stage": "failure",
+      "sha256": "f359ea7347b15c113ba86a3da4c6cdcb7fd0df3249c7715860b58afe5d6a4ba7",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.374Z"
+    },
+    {
+      "id": "art_4a85258d-0668-430b-8501-af8b4a49e33d",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "open",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.436Z"
+    },
+    {
+      "id": "art_5754e648-1b17-442c-8949-e18a9fcfa760",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:14.453Z"
+    },
+    {
+      "id": "art_2910eb42-1dad-4e55-af5c-51a3e6c723e7",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "ticket",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:16.995Z"
+    },
+    {
+      "id": "art_31295d47-99f8-4978-b561-da46a282494b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "name",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.090Z"
+    },
+    {
+      "id": "art_3b675a01-501b-47aa-b36a-eecd7a3f31c5",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "email",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.138Z"
+    },
+    {
+      "id": "art_de8a1c84-268f-4367-9c76-a57fdf0d3e4b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:17.154Z"
+    },
+    {
+      "id": "art_90c78fc5-f109-4e93-b9da-be9ffafec739",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:19.778Z"
+    },
+    {
+      "id": "art_f7df60db-cc0d-4c8d-8b72-c1d1ee19736b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "review-state",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:19.810Z"
+    },
+    {
+      "id": "art_be73fcda-2b15-4835-807c-5f455028d9c3",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:19.829Z"
+    },
+    {
+      "id": "art_05d64f00-1dce-46c3-b567-b011c5f53999",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.416Z"
+    },
+    {
+      "id": "art_cb968803-5b9f-40ed-99e4-fc7b1253034b",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "baseline",
+      "stepId": "success",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.431Z"
+    },
+    {
+      "id": "art_dbfbdc74-bc4d-469e-8b33-22b332091055",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "open",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.496Z"
+    },
+    {
+      "id": "art_0902a542-8b25-4dc0-abaa-9f6f613ac9bc",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "8d85eb75695e2beb8225133f3df95d436f638515197d7f66bd77f84faa40c005",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:22.512Z"
+    },
+    {
+      "id": "art_385546f9-f046-48a9-9a15-092b90c3f58d",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "ticket",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "01132ebde57d7c0e567c8f7ef832c3ecc7dc9c38ff8c012670e2508dde68ea96",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.080Z"
+    },
+    {
+      "id": "art_80b7c09d-a542-4899-8bc7-e7d2d37086d3",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "name",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "ada55875c655d979e5e29619a26bc8955bea2091e9e169e49a7ead7392cf86e3",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.162Z"
+    },
+    {
+      "id": "art_eb86b881-f47e-4f39-a689-a6a9d80b7c57",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "email",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.210Z"
+    },
+    {
+      "id": "art_ebf35eb6-1a4e-4908-92c2-68707a8e8bbf",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "cc1eadd3b35c0756519c2f8969b8e5f558bb34b92815d5b80a9ac91c67201b75",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:25.226Z"
+    },
+    {
+      "id": "art_c365f3f7-50d9-4b3a-ae74-4b64788ccd99",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.870Z"
+    },
+    {
+      "id": "art_f01a29a0-82e2-483d-8b98-ed4def5d7afe",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "review-state",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.902Z"
+    },
+    {
+      "id": "art_bf2aa258-799e-4742-b56c-c7e3064b7e34",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "before",
+      "sha256": "4c5d231db0e5ef5650328395fe2f910cbf234ca0dc1fdac880b2c7b3ee67a411",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:27.918Z"
+    },
+    {
+      "id": "art_9947cae7-3d01-4aa9-93c7-b1e59e68afa8",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "submit",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:30.539Z"
+    },
+    {
+      "id": "art_8d437614-d652-4b17-a072-fa095fc095f8",
+      "runId": "run_mx2cp7vq_e3f4d2",
+      "kind": "screenshot",
+      "side": "candidate",
+      "stepId": "success",
+      "profileId": "pointer_cancel",
+      "stage": "after",
+      "sha256": "afd79c59ed438e248ca4d95ec6ce737b8495375ac95512226122228356a01126",
+      "width": 1280,
+      "height": 960,
+      "contentType": "image/png",
+      "createdAt": "2026-11-29T21:28:30.557Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd_d6d5043b-8620-4155-8d8a-85a0d33390bd",
+      "profileId": "keyboard",
+      "stepId": "submit",
+      "comparison": "observed_regression",
+      "evidenceIds": [
+        "obs:att_018e2a82-78c3-43d2-b4aa-de1204c938c2:submit",
+        "obs:att_1a45a232-9ca3-45ad-8e57-9ccf52f75bd5:submit",
+        "obs:att_1a45a232-9ca3-45ad-8e57-9ccf52f75bd5:success",
+        "obs:att_018e2a82-78c3-43d2-b4aa-de1204c938c2:success",
+        "art_7cfc17fb-d817-4844-8232-7d79dc7e117d",
+        "art_b2a65924-1be0-463e-93ec-4f1cffc7c325",
+        "art_2e96e654-9982-4a52-9379-4ee98829f4dc",
+        "art_7e0f1ca7-d2ab-4338-afba-429fecb8051a"
+      ],
+      "explanation": {
+        "provenance": "deterministic",
+        "status": "unavailable",
+        "summary": "Under Keyboard only · Tab to reach, Enter/Space to activate · 1280×960 viewport · 100% zoom (not a screen-reader test), the candidate did not complete step \"submit\": Found 1 visible, enabled button \"Reserve my seat\", but it never received focus from Tab; focus returned to its first stop after 3 presses, so the whole tab order was seen. [obs:att_018e2a82-78c3-43d2-b4aa-de1204c938c2:submit] The baseline completed the same step [obs:att_1a45a232-9ca3-45ad-8e57-9ccf52f75bd5:submit] and passed its final check \"success\" [obs:att_1a45a232-9ca3-45ad-8e57-9ccf52f75bd5:success]. Candidate steps after \"submit\" were not executed, so they are neither passed nor failed [obs:att_018e2a82-78c3-43d2-b4aa-de1204c938c2:success]. Candidate screenshots for this step [art_7cfc17fb-d817-4844-8232-7d79dc7e117d, art_b2a65924-1be0-463e-93ec-4f1cffc7c325]. Baseline screenshots for the same step [art_2e96e654-9982-4a52-9379-4ee98829f4dc, art_7e0f1ca7-d2ab-4338-afba-429fecb8051a].",
+        "analysis": null,
+        "model": null,
+        "promptVersion": null,
+        "unavailableReason": "not_configured",
+        "validationErrors": [],
+        "createdAt": "2026-11-29T21:28:30.562Z"
+      }
+    }
+  ],
+  "error": null
+}
