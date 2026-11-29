@@ -47,6 +47,7 @@ body { background: #fff7ed; }
 main { max-width: 560px; text-align: center; }
 input { margin: 0 auto; display: block; }
 .summary { border: 2px solid #fdba74; border-radius: 24px; }
+.summary ul { list-style: none; padding: 0; }
 button, .place-order, .link-button { background: #c2410c; border-color: #c2410c; border-radius: 999px; padding: 14px 32px; }`,
 };
 

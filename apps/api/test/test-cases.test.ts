@@ -40,7 +40,7 @@ describe('FileTestCaseRepository', () => {
     const repo = new FileTestCaseRepository(tmp(), builtins);
     const list = await repo.list();
     expect(list.map((t) => [t.id, t.source, t.latestVersion])).toEqual([
-      ['checkout', 'builtin', 1], ['testsmith-add-to-cart', 'builtin', 1],
+      ['booking', 'builtin', 1], ['checkout', 'builtin', 1], ['signup', 'builtin', 1], ['testsmith-add-to-cart', 'builtin', 1],
     ]);
     const checkout = await repo.getVersion('checkout', 1);
     expect(checkout?.flow).toEqual(flow);
@@ -200,7 +200,7 @@ describe('test case routes', () => {
     expect(old).toEqual(v1);
 
     const list = (await app.inject({ url: '/api/v1/test-cases' })).json<{ testCases: TestCaseSummary[] }>().testCases;
-    expect(list.map((t) => t.id)).toEqual([v1.testCaseId, 'checkout', 'testsmith-add-to-cart']);
+    expect(list.map((t) => t.id)).toEqual([v1.testCaseId, 'booking', 'checkout', 'signup', 'testsmith-add-to-cart']);
 
     expect((await app.inject({ url: '/api/v1/test-cases/missing' })).statusCode).toBe(404);
     expect((await app.inject({ url: `/api/v1/test-cases/${v1.testCaseId}/versions/9` })).statusCode).toBe(404);
@@ -228,7 +228,7 @@ describe('test case routes', () => {
     }
     const noBase = await app.inject({ method: 'POST', url: '/api/v1/test-cases/checkout/versions', payload: { draft } });
     expect(noBase.statusCode).toBe(400);
-    expect((await app.inject({ url: '/api/v1/test-cases' })).json<{ testCases: TestCaseSummary[] }>().testCases).toHaveLength(2);
+    expect((await app.inject({ url: '/api/v1/test-cases' })).json<{ testCases: TestCaseSummary[] }>().testCases).toHaveLength(4);
   });
 
   test('built-ins are read-only over HTTP', async () => {
