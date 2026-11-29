@@ -92,7 +92,7 @@ describe('FailureCard', () => {
 });
 
 describe('RunReport page order and decision', () => {
-  test('verdict, matrix, failure card, then the release decision; no "safe" wording', async () => {
+  test('verdict, failure card, the release decision, then every step; no "safe" wording', async () => {
     const run = recorded(REFLOW);
     const view = { run, reviews: [] };
     globalThis.fetch = (async () => new Response(JSON.stringify(view), { status: 200 })) as typeof fetch;
@@ -100,8 +100,12 @@ describe('RunReport page order and decision', () => {
     await screen.findByText(/checks failed on the new version/);
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings.slice(0, 4)).toEqual([
-      '1 of 3 checks failed on the new version · 1 not supported', 'Results by step', 'What went wrong', 'Your release decision',
+      '1 of 3 checks failed on the new version · 1 not supported', 'What went wrong', 'Your release decision', 'Other checks',
     ]);
+    expect(headings).toContain('Results by step');
+    expect(screen.getByText('People on a small screen can’t finish “Complete checkout” on the next release.')).toBeTruthy();
+    const who = screen.getByRole('list', { name: 'Who is affected' });
+    expect(within(who).getByText('Very narrow screen')).toBeTruthy();
     const reflow = screen.getByRole('region', { name: /Reflow emulation/ });
     expect(within(reflow).getByText('Observed regression', { exact: true })).toBeTruthy();
     expect(within(reflow).getByText('Emulation — not native browser zoom')).toBeTruthy();

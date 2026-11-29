@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { AccessibilityTreeChanges } from '../components/AccessibilityTreeChanges';
 import { CheckSummaryCard, FailureCard } from '../components/CheckCard';
+import { CheckTag } from '../components/CheckTag';
 import { ResultsMatrix } from '../components/ResultsMatrix';
 import { ReviewPanel } from '../components/ReviewPanel';
 import { VerdictHeader } from '../components/VerdictHeader';
-import { buildLabel, candidateLabel, formatTime, isActive, profileShort, testCaseName } from '../labels';
+import { buildLabel, candidateLabel, formatTime, isActive, plainHeadline, PROFILE_PLAIN, profileName, profileShort, testCaseName } from '../labels';
 
 const POLL_MS = 1_000;
 
@@ -28,7 +29,7 @@ function RunDetails({ run }: { run: Run }) {
           <>
             <dt>Old (baseline)</dt><dd>{buildLabel('baseline')} (local demo store)</dd>
             <dt>New (candidate)</dt><dd>{buildLabel(run.request.candidateBuild)} (local demo store)</dd>
-            <dt>Test case</dt><dd>checkout-v1 · version {run.request.flowHash.slice(0, 12)}</dd>
+            <dt>Test case</dt><dd>{run.request.flowId} · version {run.request.flowHash.slice(0, 12)}</dd>
           </>
         )}
         <dt>Run</dt><dd>{run.id} · started {formatTime(run.createdAt)}</dd>
@@ -103,10 +104,21 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         <h1>{testCaseName(run)}</h1>
         <p className="report-subject">
           Old: <strong>{buildLabel('baseline')}</strong> <span aria-hidden="true">→</span> New: <strong>{candidateLabel(run)}</strong>
-          {' · '}{run.pairs.map((p) => profileShort(p.label)).join(', ')} · started {formatTime(run.createdAt)}
+          {' · '}{run.pairs.map((p) => profileName(p)).join(', ')} · started {formatTime(run.createdAt)}
         </p>
       </header>
       {error && <p className="error" role="alert">Connection problem: {error}. Retrying.</p>}
+
+      {plainHeadline(run) && <p className="plain-headline">{plainHeadline(run)}</p>}
+      <ul className="who" aria-label="Who is affected">
+        {run.pairs.map((p) => (
+          <li key={p.profileId} className={`who-tile who-${checkState(p, active)}`}>
+            <span className="who-name">{profileName(p)}</span>
+            {PROFILE_PLAIN[p.profileId] && <span className="who-hint">{PROFILE_PLAIN[p.profileId]!.hint}</span>}
+            <CheckTag state={checkState(p, active)} />
+          </li>
+        ))}
+      </ul>
 
       <VerdictHeader run={run} />
       {active && run.status !== 'cancelling' && (
@@ -115,8 +127,6 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         </button>
       )}
 
-      <ResultsMatrix run={run} />
-
       {needsAttention.length > 0 && (
         <section className="report-section" aria-labelledby="failures-title">
           <h2 id="failures-title">What went wrong</h2>
@@ -124,8 +134,6 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
           {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} />)}
         </section>
       )}
-
-      <AccessibilityTreeChanges run={run} />
 
       {run.findings.length > 0 && (
         <section className="report-section decision" aria-labelledby="decision-title">
@@ -138,7 +146,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
                 key={`${finding.id}-${review?.revision ?? 0}`}
                 finding={finding}
                 review={review}
-                title={pair ? `For ${profileShort(pair.label)}` : undefined}
+                title={pair ? `For “${profileName(pair)}” (${profileShort(pair.label)})` : undefined}
               />
             );
           })}
@@ -148,10 +156,12 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
       {others.length > 0 && (
         <section className="report-section" aria-labelledby="others-title">
           <h2 id="others-title">{needsAttention.length > 0 ? 'Other checks' : 'Checks'}</h2>
-          {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} />)}
+          {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} open={needsAttention.length === 0 && pair === others[0]} />)}
         </section>
       )}
 
+      <AccessibilityTreeChanges run={run} />
+      <ResultsMatrix run={run} />
       <RunDetails run={run} />
     </div>
   );

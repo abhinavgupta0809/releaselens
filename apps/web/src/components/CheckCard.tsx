@@ -1,11 +1,12 @@
 import { checkState, type PlainEnglishFailure, profilePhrase, translatePair } from '@releaselens/analysis/plain-english';
 import type { ProfilePair, Run } from '@releaselens/contracts';
 import { useMemo } from 'react';
-import { COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, flowStepsById, isActive, runFlow } from '../labels';
+import { COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, flowStepsById, isActive, profileName, runFlow } from '../labels';
 import { CheckTag } from './CheckTag';
 import { EvidencePair } from './EvidencePair';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ObservationPanel } from './ObservationPanel';
+import { Replay } from './Replay';
 import { StepTimeline } from './StepTimeline';
 
 export const verificationText = (pair: ProfilePair) =>
@@ -22,6 +23,22 @@ function RuleLine({ pair }: { pair: ProfilePair }) {
       )}
       <span className="tag">{verificationText(pair)}</span>
     </p>
+  );
+}
+
+/** Controls under the 24px WCAG 2.5.8 minimum on the new version. A measurement, never a pass or fail. */
+function SmallTargets({ pair }: { pair: ProfilePair }) {
+  const small = (pair.candidate?.steps ?? []).filter((s) => s.targetSize?.belowMinimum);
+  if (small.length === 0) return null;
+  return (
+    <ul className="small-targets" aria-label="Small controls measured">
+      {small.map((s) => (
+        <li key={s.stepId}>
+          Step “{s.stepId}”: the control is {Math.round(s.targetSize!.width)}×{Math.round(s.targetSize!.height)} px, under the 24×24 px minimum (WCAG 2.5.8)
+          {s.targetSize!.spacing === 'clear' ? ', though it has enough space around it' : ''}. Small controls are harder to hit with shaky hands. Measured only; it doesn’t change the result.
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -89,18 +106,25 @@ export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
     <section className={`check-card card-${state}`} aria-labelledby={headingId}>
       <header className="card-head">
         <CheckTag state={state} />
-        <h3 id={headingId}>{pair.label}</h3>
+        <h3 id={headingId}><span className="visually-hidden">{pair.label}: </span>{profileName(pair)}</h3>
       </header>
-      <RuleLine pair={pair} />
+      <p className="technical-label">{pair.label}</p>
       {t && <p className="card-headline">{t.headline}</p>}
-      {t?.evidenceNote && <p className="evidence-note">{t.evidenceNote}</p>}
-      {t && (
-        <div className="impact">
-          <h4>What this means for users</h4>
-          <p>{t.userImpact}</p>
+      {pair.baseline && pair.candidate && <Replay run={run} pair={pair} />}
+      <div className="saw-and-ai">
+        <div className="saw">
+          <h4>What the browser saw</h4>
+          <RuleLine pair={pair} />
+          {t?.evidenceNote && <p className="evidence-note">{t.evidenceNote}</p>}
+          <SmallTargets pair={pair} />
+          {t && (
+            <div className="impact">
+              <h4>What this means for users</h4>
+              <p>{t.userImpact}</p>
+            </div>
+          )}
         </div>
-      )}
-      {t?.stepId && (pair.baseline || pair.candidate) && <EvidencePair run={run} pair={pair} stepId={t.stepId} />}
+        <div className="ai">
       {finding ? (
         <ExplanationPanel explanation={finding.explanation} evidenceLabels={labels} />
       ) : (
@@ -108,13 +132,21 @@ export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
           <p className="note">No explanation for this check. Explanations are prepared only when the comparison records a failure on the new version (a new problem, or one that was already broken).</p>
         )
       )}
+        </div>
+      </div>
+      {t?.stepId && (pair.baseline || pair.candidate) && (
+        <details className="more-shots">
+          <summary>All screenshots for this step</summary>
+          <EvidencePair run={run} pair={pair} stepId={t.stepId} />
+        </details>
+      )}
       {state !== 'not_supported' && <ForEngineers run={run} pair={pair} t={t} />}
     </section>
   );
 }
 
 /** A check that passed or could not be supported: compact, with screenshots on request. */
-export function CheckSummaryCard({ run, pair }: { run: Run; pair: ProfilePair }) {
+export function CheckSummaryCard({ run, pair, open = false }: { run: Run; pair: ProfilePair; open?: boolean }) {
   const active = isActive(run);
   const state = checkState(pair, active);
   const headingId = `pair-${pair.profileId}`;
@@ -124,7 +156,7 @@ export function CheckSummaryCard({ run, pair }: { run: Run; pair: ProfilePair })
     <section className={`check-card check-compact card-${state}`} aria-labelledby={headingId}>
       <header className="card-head">
         <CheckTag state={state} />
-        <h3 id={headingId}>{pair.label}</h3>
+        <h3 id={headingId}><span className="visually-hidden">{pair.label}: </span>{profileName(pair)}</h3>
       </header>
       <RuleLine pair={pair} />
       {state === 'passed' && pair.candidate && (
@@ -141,9 +173,10 @@ export function CheckSummaryCard({ run, pair }: { run: Run; pair: ProfilePair })
         </>
       )}
       {state === 'passed' && finalStep && (
-        <details className="engineers">
-          <summary>Screenshots and step timelines</summary>
+        <details className="engineers" open={open}>
+          <summary>Replay, screenshots and step timelines</summary>
           <div className="engineers-body">
+            <Replay run={run} pair={pair} />
             <EvidencePair run={run} pair={pair} stepId={finalStep} />
             <div className="timelines">
               {pair.baseline && <StepTimeline attempt={pair.baseline} />}

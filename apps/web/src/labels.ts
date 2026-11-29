@@ -1,9 +1,11 @@
 import type { AnyFailureReason, CheckState } from '@releaselens/analysis/plain-english';
 import {
-  type CaptureStage, type ComparisonStatus, type Flow, FlowSchema, type ReviewAction, type ReviewDisposition,
-  type Run, type RunStage, type RunStatus, type Step, type TaskOutcome,
+  type CaptureStage, type ComparisonStatus, type Flow, FlowSchema, type ProfileId, type ProfilePair, type ReviewAction, type ReviewDisposition,
+  type Run, type RunStage, type RunStatus, SCENARIOS, type Step, type TaskOutcome,
 } from '@releaselens/contracts';
-import demoFlowJson from '../../../fixtures/flows/checkout-v1.json';
+import bookingFlowJson from '../../../fixtures/flows/booking-v1.json';
+import checkoutFlowJson from '../../../fixtures/flows/checkout-v1.json';
+import signupFlowJson from '../../../fixtures/flows/signup-v1.json';
 
 export const COMPARISON_LABEL: Record<ComparisonStatus, string> = {
   observed_regression: 'Observed regression',
@@ -42,7 +44,7 @@ export const RUN_STATUS_LABEL: Record<RunStatus, string> = {
 
 export const STAGE_LABEL: Record<RunStage, string> = {
   queued: 'waiting for the runner',
-  executing: 'running the checkout in real browsers',
+  executing: 'running the task in real browsers',
   comparing: 'comparing outcomes',
   analyzing: 'preparing the explanation',
   finished: 'finished',
@@ -69,8 +71,29 @@ export const ACTIONS: { value: ReviewAction; label: string; hint: string }[] = [
   { value: 'investigate', label: 'Investigate', hint: 'Find out more before deciding.' },
 ];
 
+/** "Shop · Next release A" for the demo scenario builds (decision 0012), null for any other build. */
+const scenarioBuildLabel = (id: string): string | null => {
+  for (const s of SCENARIOS) {
+    const build = s.builds.find((b) => b.id === id);
+    if (build) return `${s.name} · ${build.label}`;
+  }
+  return null;
+};
+
+// What a viewer who has never heard of a pointer profile sees. The full
+// technical label always stays next to it or one click away.
+export const PROFILE_PLAIN: Partial<Record<ProfileId, { name: string; hint: string }>> = {
+  standard: { name: 'Clicking', hint: 'A mouse on a laptop-sized screen' },
+  small_screen: { name: 'Small screen', hint: 'A phone-sized window' },
+  keyboard: { name: 'No mouse', hint: 'Only Tab and Enter' },
+  pointer_cancel: { name: 'Finger or mouse slips off', hint: 'Matters for people whose hands shake' },
+  reflow320: { name: 'Very narrow screen', hint: '320px wide' },
+  zoom400: { name: '400% browser zoom', hint: 'Not supported yet' },
+};
+export const profileName = (p: Pick<ProfilePair, 'profileId' | 'label'>) => PROFILE_PLAIN[p.profileId]?.name ?? profileShort(p.label);
+
 export const buildLabel = (id: string) =>
-  id === 'baseline' ? 'Baseline build' : id === 'custom' ? 'Candidate' : `Candidate build ${id.replace('cand-', '')}`;
+  id === 'baseline' ? 'Baseline build' : id === 'custom' ? 'Candidate' : scenarioBuildLabel(id) ?? `Candidate build ${id.replace('cand-', '')}`;
 
 export const candidateLabel = (run: Run) =>
   run.request.target === 'custom' ? 'Candidate' : buildLabel(run.request.candidateBuild);
@@ -146,15 +169,15 @@ export const FAILURE_SHORT: Record<AnyFailureReason, string> = {
   pointer_not_cancellable: 'acted on press',
 };
 
-// The demo flow is fixed (flowId 'checkout-v1'); its definition gives element
-// names for demo runs. Custom runs carry their own flow in the request.
-const DEMO_FLOW: Flow | null = (() => {
-  const parsed = FlowSchema.safeParse(demoFlowJson);
-  return parsed.success ? parsed.data : null;
-})();
+// The prepared demo flows give element names for demo runs. Custom runs carry
+// their own flow in the request.
+const DEMO_FLOWS = new Map<string, Flow>([checkoutFlowJson, bookingFlowJson, signupFlowJson].flatMap((json) => {
+  const parsed = FlowSchema.safeParse(json);
+  return parsed.success ? [[parsed.data.id, parsed.data] as const] : [];
+}));
 
 export const runFlow = (run: Run): Flow | null =>
-  run.request.target === 'custom' ? run.request.flow : run.request.flowId === DEMO_FLOW?.id ? DEMO_FLOW : null;
+  run.request.target === 'custom' ? run.request.flow : DEMO_FLOWS.get(run.request.flowId) ?? null;
 
 export const testCaseName = (run: Run) => runFlow(run)?.name ?? (run.request.target === 'custom' ? run.request.flow.id : run.request.flowId);
 
@@ -172,3 +195,21 @@ export function stepOrder(run: Run): string[] {
 
 /** A short profile name for table headers: the part of the label before the first "·" or "—". */
 export const profileShort = (label: string) => label.split(/\s[·—]\s/)[0]!.trim();
+
+/** One sentence a newcomer understands, from the recorded comparison only. Null when nothing new failed. */
+export function plainHeadline(run: Run): string | null {
+  const broken = run.pairs.filter((p) => p.comparison === 'observed_regression').map((p) => p.profileId);
+  if (broken.length === 0) return null;
+  const task = runFlow(run)?.name;
+  const finish = task ? `finish “${task}”` : 'finish the task';
+  if (broken.includes('standard')) return `People can’t ${finish} on the next release, even with a mouse.`;
+  const who = [
+    broken.some((p) => p === 'small_screen' || p === 'reflow320') && 'on a small screen',
+    broken.includes('keyboard') && 'without a mouse',
+  ].filter(Boolean).join(' or ');
+  const parts = [
+    who && `People ${who} can’t ${finish} on the next release.`,
+    broken.includes('pointer_cancel') && 'A press made by mistake can’t be cancelled on the next release.',
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(' ') : 'A check that worked on the live version failed on the next release.';
+}

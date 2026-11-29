@@ -82,16 +82,19 @@ describe('HTTP API', () => {
   test('options list opaque candidate builds and honest profile labels', async () => {
     const { app } = makeApp();
     const body = (await app.inject('/api/v1/options')).json();
-    expect(body.builds).toEqual([
-      { id: 'cand-01', label: 'Candidate build 01' },
-      { id: 'cand-02', label: 'Candidate build 02' },
-      { id: 'cand-03', label: 'Candidate build 03' },
-      { id: 'cand-04', label: 'Candidate build 04' },
-      { id: 'cand-05', label: 'Candidate build 05' },
-      { id: 'cand-06', label: 'Candidate build 06' },
-      { id: 'cand-07', label: 'Candidate build 07' },
-    ]);
+    // Every label is a number only: nothing says what a build changed.
+    expect(body.builds).toEqual(Array.from({ length: 19 }, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return { id: `cand-${n}`, label: `Candidate build ${n}` };
+    }));
     expect(body.profiles.find((p: { id: string }) => p.id === 'zoom400').verification).toBe('unsupported');
+  });
+
+  test('a build only runs with its own app’s flow', async () => {
+    const { app } = makeApp();
+    const res = await post(app, runsUrl, { candidateBuild: 'cand-12', flowId: 'checkout-v1', profiles: ['standard'] });
+    expect(res.statusCode).toBe(400);
+    expect(res.json().error.code).toBe('build_flow_mismatch');
   });
 
   test('rejects invalid run requests with a typed error', async () => {

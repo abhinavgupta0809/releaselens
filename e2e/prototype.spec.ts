@@ -4,6 +4,7 @@ import { expect, type Page, test } from '@playwright/test';
 
 async function startRun(page: Page, build: string, profiles: RegExp[]) {
   await page.goto('/');
+  await page.getByRole('radio', { name: 'Earlier test builds' }).check();
   await page.getByLabel('Candidate build').selectOption({ label: build });
   for (const box of await page.getByRole('checkbox').all()) await box.uncheck();
   for (const name of profiles) await page.getByRole('checkbox', { name }).check();
@@ -126,5 +127,52 @@ test.describe('your app (custom target, decision 0004)', () => {
     await page.getByLabel('Flow (JSON)').fill('{ "steps": [ { "type": "runScript" } ] }');
     await expect(page.getByRole('list', { name: 'Flow problems' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Run comparison' })).toBeDisabled();
+  });
+});
+
+test.describe('demo apps (decision 0012)', () => {
+  async function startDemo(page: Page, release: string) {
+    await page.goto('/');
+    await page.getByRole('radio', { name: release, exact: true }).check();
+    await page.getByRole('button', { name: 'Run comparison' }).click();
+    await expect(page).toHaveURL(/\/runs\/run_/);
+  }
+
+  test('shop: the missing button is the headline, the replay stops on it, and the decision survives a refresh', async ({ page }) => {
+    await startDemo(page, 'Shop: Next release A');
+    await expect(page.getByText('People on a small screen can’t finish “Complete checkout” on the next release.')).toBeVisible({ timeout: 150_000 });
+    const card = page.getByRole('region', { name: /Small screen/ });
+    await expect(card.getByText('Stuck here')).toBeVisible();
+    await expect(card.getByText('The control is not visible on this screen')).toBeVisible();
+    await card.getByRole('button', { name: 'Start over' }).click();
+    await expect(card.getByText('Step 1 of 10')).toBeVisible();
+    await card.getByRole('button', { name: 'Play' }).click();
+    await expect(card.getByText('Stuck here')).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('radio', { name: 'Confirmed regression' }).check();
+    await page.getByRole('radio', { name: 'Fix before release' }).check();
+    await page.getByRole('button', { name: 'Save review' }).click();
+    await expect(page.getByText(/Saved revision 1/)).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole('radio', { name: 'Confirmed regression' })).toBeChecked();
+    await expect(page.getByText(/safe/i)).toHaveCount(0);
+  });
+
+  test('clinic: a time slot the keyboard cannot use stops people without a mouse', async ({ page }) => {
+    await startDemo(page, 'Clinic: Next release B');
+    await expect(page.getByText('People without a mouse can’t finish “Book a visit” on the next release.')).toBeVisible({ timeout: 150_000 });
+  });
+
+  test('event: a slipped press still submits, and the replay shows the two outcomes side by side', async ({ page }) => {
+    await startDemo(page, 'Event: Next release B');
+    await expect(page.getByText('A press made by mistake can’t be cancelled on the next release.')).toBeVisible({ timeout: 150_000 });
+    await page.getByRole('button', { name: 'Back' }).first().click();
+    await expect(page.getByText('Let go outside the button: nothing happened')).toBeVisible();
+    await expect(page.getByText('Let go outside the button: it went through anyway')).toBeVisible();
+  });
+
+  test('a full redesign that breaks nothing raises no alarm', async ({ page }) => {
+    await startDemo(page, 'Shop: Next release C');
+    await expect(page.getByText('No regression detected in 4 completed comparisons')).toBeVisible({ timeout: 150_000 });
+    await expect(page.getByText(/safe/i)).toHaveCount(0);
   });
 });

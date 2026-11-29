@@ -1,13 +1,16 @@
 import {
-  type CandidateBuildId, type CreateRunInput, type Flow, FlowSchema, type OptionsView, type ProfileId, type Run, type TestCaseSummary,
-  type TestCaseVersion,
+  type CandidateBuildId, type CreateRunInput, EARLIER_BUILDS, type Flow, flowIdOfBuild, FlowSchema, type OptionsView, type ProfileId, type Run, SCENARIOS,
+  type TestCaseSummary, type TestCaseVersion,
 } from '@releaselens/contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
-import { formatTime, RUN_STATUS_LABEL, runSubject } from '../labels';
+import { formatTime, PROFILE_PLAIN, RUN_STATUS_LABEL, runSubject } from '../labels';
 import { testCaseApi } from '../test-cases/api';
 
-type Target = 'demo' | 'custom';
+type Target = 'demo' | 'earlier' | 'custom';
+
+/** The four checks people recognise; the rest are under "More checks". */
+const MAIN_PROFILES: ProfileId[] = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'];
 
 // A starting point for "Your app": the step types and target kinds the runner supports.
 const EXAMPLE_FLOW = `{
@@ -56,12 +59,13 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
   const [testCaseVersion, setTestCaseVersion] = useState<TestCaseVersion | null>(null);
   const [testCaseError, setTestCaseError] = useState<string | null>(null);
   const [build, setBuild] = useState<CandidateBuildId>('cand-02');
+  const [release, setRelease] = useState<CandidateBuildId>('cand-08');
   const [baselineUrl, setBaselineUrl] = useState('');
   const [candidateUrl, setCandidateUrl] = useState('');
   const [baselineAlsoAllow, setBaselineAlsoAllow] = useState('');
   const [candidateAlsoAllow, setCandidateAlsoAllow] = useState('');
   const [flowText, setFlowText] = useState(EXAMPLE_FLOW);
-  const [profiles, setProfiles] = useState<ProfileId[]>(['standard']);
+  const [profiles, setProfiles] = useState<ProfileId[]>(linked ? ['standard'] : MAIN_PROFILES);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -89,17 +93,24 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
   const flow = testCaseId ? testCaseVersion?.flow ?? null : pasted.flow;
   const problems = testCaseId ? [] : pasted.problems;
 
+  // Only the demo apps start with every check ticked: a run on your own app really submits its forms, once per check.
+  const chooseTarget = (next: Target) => {
+    setTarget(next);
+    setProfiles(next === 'demo' ? MAIN_PROFILES : ['standard']);
+  };
+
   const toggle = (id: ProfileId) =>
     setProfiles((current) => (current.includes(id) ? current.filter((p) => p !== id) : [...current, id]));
 
-  const ready = profiles.length > 0 && (target === 'demo' || (flow !== null && baselineUrl.trim() !== '' && candidateUrl.trim() !== ''));
+  const ready = profiles.length > 0 && (target !== 'custom' || (flow !== null && baselineUrl.trim() !== '' && candidateUrl.trim() !== ''));
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setSubmitting(true);
     setError(null);
-    const input: CreateRunInput = target === 'demo'
-      ? { candidateBuild: build, flowId: 'checkout-v1', profiles }
+    const chosen = target === 'demo' ? release : build;
+    const input: CreateRunInput = target !== 'custom'
+      ? { candidateBuild: chosen, flowId: flowIdOfBuild(chosen), profiles }
       : {
         target: 'custom',
         baselineUrl: baselineUrl.trim(),
@@ -122,32 +133,61 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
 
   return (
     <>
-      <h1>New comparison</h1>
+      <h1>Can everyone still do it on the next release?</h1>
       <p className="lede">
-        Runs one task in real Chromium against a baseline and a candidate, then compares what happened. Use the local demo store, or
-        point it at two running versions of your own app.
+        Pick an app and its next release. ReleaseLens does the same task on both versions in a real browser, the way different people would,
+        and shows you where they part ways.
       </p>
       {error && <p className="error" role="alert">{error}</p>}
       {options && (
         <form className="new-run" onSubmit={submit}>
-          <fieldset>
+          <fieldset className="target-choice">
             <legend>What to test</legend>
             <label className="profile-option">
-              <input type="radio" name="target" checked={target === 'demo'} onChange={() => setTarget('demo')} />
-              Demo store (prepared checkout task)
+              <input type="radio" name="target" checked={target === 'demo'} onChange={() => chooseTarget('demo')} />
+              Demo apps
             </label>
             <label className="profile-option">
-              <input type="radio" name="target" checked={target === 'custom'} onChange={() => setTarget('custom')} />
+              <input type="radio" name="target" checked={target === 'earlier'} onChange={() => chooseTarget('earlier')} />
+              Earlier test builds
+            </label>
+            <label className="profile-option">
+              <input type="radio" name="target" checked={target === 'custom'} onChange={() => chooseTarget('custom')} />
               Your app (two URLs and a flow)
             </label>
           </fieldset>
 
           {target === 'demo' ? (
+            <div className="scenarios">
+              {SCENARIOS.map((s) => {
+                const picked = s.builds.find((b) => b.id === release);
+                const shown = picked ?? s.builds[0]!;
+                return (
+                  <fieldset key={s.id} className={`scenario${picked ? ' scenario-picked' : ''}`}>
+                    <legend>{s.name}: {s.task}</legend>
+                    <div className="thumbs">
+                      <figure><img src={`/thumbs/${s.id}-today.png`} alt={`${s.name}, live today: first page`} width={320} height={240} /><figcaption>Live today</figcaption></figure>
+                      <span className="thumb-arrow" aria-hidden="true">→</span>
+                      <figure><img src={`/thumbs/${shown.id}.png`} alt={`${s.name}, ${shown.label.toLowerCase()}: first page`} width={320} height={240} /><figcaption>{shown.label}</figcaption></figure>
+                    </div>
+                    <div className="releases">
+                      {s.builds.map((b) => (
+                        <label key={b.id} className="release-option">
+                          <input type="radio" name="release" checked={release === b.id} onChange={() => setRelease(b.id)} aria-label={`${s.name}: ${b.label}`} />
+                          {b.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                );
+              })}
+            </div>
+          ) : target === 'earlier' ? (
             <>
               <label>
                 Candidate build
                 <select value={build} onChange={(e) => setBuild(e.target.value as CandidateBuildId)}>
-                  {options.builds.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+                  {options.builds.filter((b) => EARLIER_BUILDS.includes(b.id)).map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
                 </select>
               </label>
               <p className="note">Baseline: the baseline build of the demo store. Flow: checkout-v1.</p>
@@ -220,11 +260,12 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
           )}
 
           <fieldset>
-            <legend>Profiles to execute</legend>
-            {options.profiles.map((p) => (
+            <legend>Check it the way these people would (up to 4)</legend>
+            {[...MAIN_PROFILES.flatMap((id) => options.profiles.filter((p) => p.id === id)), ...options.profiles.filter((p) => !MAIN_PROFILES.includes(p.id))].map((p) => (
               <label key={p.id} className="profile-option">
-                <input type="checkbox" checked={profiles.includes(p.id)} onChange={() => toggle(p.id)} />
-                {p.label}
+                <input type="checkbox" checked={profiles.includes(p.id)} onChange={() => toggle(p.id)} disabled={!profiles.includes(p.id) && profiles.length >= 4} />
+                {PROFILE_PLAIN[p.id] && <><strong>{PROFILE_PLAIN[p.id]!.name}</strong> <span className="profile-hint">{PROFILE_PLAIN[p.id]!.hint}</span></>}
+                <span className="profile-technical">{p.label}</span>
                 {p.verification === 'unsupported' && <span className="tag">will be recorded as unsupported</span>}
               </label>
             ))}
