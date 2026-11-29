@@ -146,3 +146,25 @@ test('the fixture analysis has no claim flags, and lintClaims reports each class
   const raw = response([analysis({ summary: 'Safe to release. Safe to ship.', uncertainties: ['Safe.'] })]);
   expect(lintClaims(raw, bundle)).toEqual(['claim: release_verdict in summary', 'claim: release_verdict in uncertainties']);
 });
+
+describe('claim lint: abbreviations are not sentence ends (decision 0012 §12)', () => {
+  const unsure = (text: string) => claimErrors(response([analysis({ uncertainties: [text] })]));
+  // Real outputs withheld on 2026-11-29: the cause is named AND said to be unknown, which decision 0008 allows.
+  test.each([
+    'Without a DOM snapshot, it is unknown how the button is hidden (e.g. display:none, zero size, off-screen, or covered).',
+    'No DOM snapshot, CSS, or trace is available, so why the button is hidden (e.g. display/visibility rule, off-screen positioning, collapsed container) is unknown.',
+    'No DOM snapshot or CSS is available, so why the button is hidden (e.g. display:none, zero size, off-screen) is not established.',
+    'It is unknown why the button is hidden (i.e. display:none or a media query).',
+  ])('accepts: %s', (text) => {
+    expect(unsure(text)).toEqual([]);
+  });
+
+  test('a real sentence end still separates claims: an unframed cause in the next sentence is rejected', () => {
+    expect(unsure('The cause is unknown. The CSS hides the button.')).toEqual(['claim: code_cause in uncertainties']);
+    expect(unsure('The button may be hidden, e.g. by CSS.')).toEqual(['claim: code_cause in uncertainties']);
+  });
+
+  test('a release verdict after an abbreviation is still rejected', () => {
+    expect(claimErrors(response([analysis({ summary: 'Other steps work, e.g. the cart. This is safe to ship.' })]))).toContain('claim: release_verdict in summary');
+  });
+});

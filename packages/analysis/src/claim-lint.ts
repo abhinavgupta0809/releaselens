@@ -62,7 +62,9 @@ const PASS_WORD = /\b(?:passed|succeeded|completed|worked|was successful)\b/i;
 const BASELINE_WORD = /\b(?:baseline|old version|previous version|original version)\b/i;
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const sentences = (text: string) => text.split(/(?<=[.!?])\s+/).filter(Boolean);
+// "e.g." and "i.e." never end a sentence. Splitting there put the cause in a fragment without the word "unknown"
+// that decision 0008 allows, so honest limits were withheld (decision 0012 §12).
+const sentences = (text: string) => text.split(/(?<=[.!?])(?<!\b(?:e\.g|i\.e)\.)\s+/i).filter(Boolean);
 
 function fieldsOf(response: AnalysisResponse): Field[] {
   const fields: Field[] = [];
