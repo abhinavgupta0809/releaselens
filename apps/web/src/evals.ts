@@ -13,7 +13,8 @@ export type ModelResult = {
   score: {
     tries: { caseId: string; repeat: number; status: string; why: string[]; pass: Record<string, boolean> }[];
     cases: number; incompleteCases: string[];
-    rules: { primary: Rule; lenient_impact: Rule; ignore_length: Rule };
+    rules: { primary: Rule; lenient_impact: Rule; ignore_length: Rule; post_hoc_uncertainty: Rule };
+    withheld: number; withheldByUncertaintyRuleOnly: number;
     meanCostUsd: number | null; p50Ms: number | null; over60s: number;
   } | null;
 };
@@ -26,7 +27,7 @@ export type EvalSummary = {
   };
   models: { source: string; set: string; tries: number; cases: { id: string; app: string; label: string; profile: string }[]; results: ModelResult[] };
   judge: null | {
-    model: string; controls: number; controlsFailed: number; humanLabels: number; humanAgreement: number | null; validated: boolean;
+    model: string; controls: number; controlsFailed: number; humanLabels: number; humanAgreement: number | null; validated: boolean; withheldJudged?: number; withheldSupported?: number;
     byModel: { model: string; answers: number; supported: number; claims: number; contradicted: number; notVerifiable: number }[];
   };
   previousHaiku: { source: string; date: string; cases: number; tries: number; passAt3: number; passHat3: number };

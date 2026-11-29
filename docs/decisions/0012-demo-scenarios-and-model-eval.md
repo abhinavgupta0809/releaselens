@@ -147,3 +147,9 @@ Contract tests for old manifests; store tests for every build; runner tests for 
 ## 11. Left to the builder
 
 Visual styling, exact copy, component names, SVG art, dependency versions (pinned, verified), and the summary.json shape.
+
+## 12. Added after reading the results (2026-11-29)
+
+Opus scored below Haiku on the primary rule, which usually means a grader problem, so every failed try was read. All 12 withheld Opus answers were rejected by one checker rule, `code_cause in uncertainties`: they name possible causes ("e.g. display:none") while saying the cause is not known. Three of Haiku's rejections are the same. This is one reader's view (Claude Code), not yet a second person's.
+
+The checker, prompt, labels and primary rule were not changed. `post_hoc_uncertainty` reports what pass^k would be if that single rule were off. It was chosen after seeing the outputs, so it is always labelled after the fact and is not a score. Whether to relax the rule is a product decision for its own change, checked on new cases.

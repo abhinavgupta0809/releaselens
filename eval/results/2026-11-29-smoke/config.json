@@ -1,0 +1,231 @@
+{
+  "set": "eval/cases/demo-v1",
+  "tries": 1,
+  "effort": "medium",
+  "timeoutMs": 180000,
+  "models": [
+    {
+      "model": "claude-haiku-5-5",
+      "vendor": "anthropic",
+      "label": "Claude Haiku 5.5",
+      "run": true
+    },
+    {
+      "model": "claude-opus-5-5",
+      "vendor": "anthropic",
+      "label": "Claude Opus 5.5",
+      "run": true
+    },
+    {
+      "model": "gpt-6-luna",
+      "vendor": "openai",
+      "label": "GPT-6 Luna",
+      "run": false
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "vendor": "openai",
+      "label": "GPT-6.1 Terra",
+      "run": false
+    }
+  ],
+  "prices": {
+    "asOf": "2026-11-29",
+    "models": {
+      "claude-haiku-5-5": [
+        {
+          "maxPromptTokens": 100000,
+          "inputPerMTok": 0.1,
+          "outputPerMTok": 0.5
+        },
+        {
+          "maxPromptTokens": null,
+          "inputPerMTok": 0.5,
+          "outputPerMTok": 2.5
+        }
+      ],
+      "claude-opus-5-5": [
+        {
+          "maxPromptTokens": null,
+          "inputPerMTok": 4,
+          "outputPerMTok": 20
+        }
+      ],
+      "claude-sonnet-5-5": [
+        {
+          "maxPromptTokens": null,
+          "inputPerMTok": 2,
+          "outputPerMTok": 10
+        }
+      ],
+      "gpt-6-luna": [
+        {
+          "maxPromptTokens": null,
+          "inputPerMTok": 0.1,
+          "outputPerMTok": 0.5
+        }
+      ],
+      "gpt-6.1-terra": [
+        {
+          "maxPromptTokens": null,
+          "inputPerMTok": 1,
+          "outputPerMTok": 5
+        }
+      ]
+    }
+  },
+  "openaiSchema": {
+    "type": "object",
+    "properties": {
+      "findings": {
+        "maxItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "const": 1
+            },
+            "title": {
+              "type": "string"
+            },
+            "stepId": {
+              "type": "string"
+            },
+            "profileId": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "keyboard",
+                "reflow320",
+                "zoom400",
+                "pointer_cancel",
+                "small_screen"
+              ]
+            },
+            "proposedCategory": {
+              "type": "string",
+              "enum": [
+                "task_blocker",
+                "task_degradation",
+                "accessibility_change",
+                "visual_change",
+                "insufficient_evidence"
+              ]
+            },
+            "summary": {
+              "type": "string"
+            },
+            "observations": {
+              "maxItems": 6,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "evidenceIds": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "text",
+                  "evidenceIds"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "userImpact": {
+              "type": "object",
+              "properties": {
+                "statement": {
+                  "type": "string"
+                },
+                "affectedCondition": {
+                  "type": "string"
+                },
+                "proposedImpact": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "degraded",
+                    "unclear",
+                    "none"
+                  ]
+                },
+                "evidenceIds": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "statement",
+                "affectedCondition",
+                "proposedImpact",
+                "evidenceIds"
+              ],
+              "additionalProperties": false
+            },
+            "suggestedCause": {
+              "type": "null"
+            },
+            "uncertainties": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "nextChecks": {
+              "maxItems": 4,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "title",
+            "stepId",
+            "profileId",
+            "proposedCategory",
+            "summary",
+            "observations",
+            "userImpact",
+            "suggestedCause",
+            "uncertainties",
+            "nextChecks"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "noFindingReason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "findings",
+      "noFindingReason"
+    ],
+    "additionalProperties": false
+  },
+  "startedAt": "2026-11-29T21:30:01.464Z"
+}

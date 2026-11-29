@@ -121,6 +121,12 @@ function ModelRow({ m, s }: { m: ModelResult; s: EvalSummary }) {
           <ul>{shown.why.map((w) => <li key={w}>{w}</li>)}</ul>
         </div>
       )}
+      {m.score.withheldByUncertaintyRuleOnly > 0 && (
+        <p className="strict-note">
+          Our checker withheld {m.score.withheld} answers, {m.score.withheldByUncertaintyRuleOnly} of them only for naming a possible code cause while listing what it <em>doesn’t</em> know.
+          {' '}Without that rule, right all {k} times would be {pct(m.score.rules.post_hoc_uncertainty!.passHat[k]!.mean)}. Worked out after seeing the results, so it’s a lead to follow, not a score.
+        </p>
+      )}
       <p className="note">
         pass^{k} 95% interval over cases: {pct(rule.passHat[k]!.low)}–{pct(rule.passHat[k]!.high)} ({m.score.cases} cases).
         {' '}Accepting “blocked” on the two slip-off cases: {pct(m.score.rules.lenient_impact!.passHat[k]!.mean)}. Ignoring the too-many-observations rule: {pct(m.score.rules.ignore_length!.passHat[k]!.mean)}.
@@ -156,6 +162,7 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
                 <li key={m.model}>{m.model}: {m.supported} of {m.answers} answers supported; {m.contradicted} of {m.claims} claims contradicted, {m.notVerifiable} not verifiable.</li>
               ))}
             </ul>
+            {(j.withheldJudged ?? 0) > 0 && <p>Of {j.withheldJudged} answers our checker withheld, the judge called {j.withheldSupported} supported by the evidence.</p>}
             <p className="note">The judge is a Claude model and some contestants are too, so it may favour them. It never decides pass or fail above.</p>
           </>
         )}

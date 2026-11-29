@@ -133,6 +133,11 @@ const judge = judged.length === 0 ? null : {
   }),
 };
 
+// Of the answers the checker withheld, how many does the judge call supported? (An estimate of over-strictness; only as good as the judge.)
+const withheldKeys = new Set(rows.filter((r) => r.status === 'invalid').map((r) => `answer|${r.model}|${r.caseId}|${r.repeat}`));
+const withheldJudged = judged.filter((j) => j.kind === 'answer' && withheldKeys.has(j.key));
+if (judge) Object.assign(judge, { withheldJudged: withheldJudged.length, withheldSupported: withheldJudged.filter(answerSupported).length });
+
 // --- the earlier Haiku batch, rescored with pass@3 / pass^3
 const prevGold = loadGold(at('eval/ground-truth/p0-cases.json'));
 const prevRows = lines<TryRow>(at(`${PREVIOUS}/calls.jsonl`));
@@ -175,10 +180,10 @@ const out = [
   `Detection: ${t.cellsAlwaysCorrect}/${t.cells} build×condition cells correct in every repeat; found ${t.truePositive}/${t.positives}, false alarms ${t.falsePositive}/${t.negatives}, unstable cells ${t.unstable}.`,
   `Earlier builds (p0 key): ${summary.detection.earlier.totals.cellsAlwaysCorrect}/${summary.detection.earlier.totals.cells}.`, '',
   `Pixel comparison (>0.1%): flagged ${pixel.filter((p) => p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => p.hasProblem).length} broken and ${pixel.filter((p) => !p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => !p.hasProblem).length} harmless builds.`, '',
-  '| Model | Cases | pass rate | pass@5 | pass^5 | pass^5 (lenient impact) | pass^5 (ignore length) | $/call | p50 ms | infra errors |', '|---|---|---|---|---|---|---|---|---|---|',
+  '| Model | Cases | pass rate | pass@5 | pass^5 | pass^5 (lenient impact) | pass^5 (ignore length) | pass^5 (POST HOC: uncertainty rule off) | withheld | of those, uncertainty rule only | $/call | p50 ms | infra errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
   ...models.map((m) => (m.score?.rules.primary
-    ? `| ${m.model} | ${m.score.cases} | ${pct(m.score.rules.primary.passRate.mean)} | ${pct(m.score.rules.primary.passAt[5]!.mean)} | ${pct(m.score.rules.primary.passHat[5]!.mean)} (${pct(m.score.rules.primary.passHat[5]!.low)}–${pct(m.score.rules.primary.passHat[5]!.high)}) | ${pct(m.score.rules.lenient_impact!.passHat[5]!.mean)} | ${pct(m.score.rules.ignore_length!.passHat[5]!.mean)} | ${m.score.meanCostUsd?.toFixed(5)} | ${m.score.p50Ms} | ${m.infraErrors} |`
-    : `| ${m.model} | not run | | | | | | | | |`)), '',
+    ? `| ${m.model} | ${m.score.cases} | ${pct(m.score.rules.primary.passRate.mean)} | ${pct(m.score.rules.primary.passAt[5]!.mean)} | ${pct(m.score.rules.primary.passHat[5]!.mean)} (${pct(m.score.rules.primary.passHat[5]!.low)}–${pct(m.score.rules.primary.passHat[5]!.high)}) | ${pct(m.score.rules.lenient_impact!.passHat[5]!.mean)} | ${pct(m.score.rules.ignore_length!.passHat[5]!.mean)} | ${pct(m.score.rules.post_hoc_uncertainty!.passHat[5]!.mean)} | ${m.score.withheld} | ${m.score.withheldByUncertaintyRuleOnly} | ${m.score.meanCostUsd?.toFixed(5)} | ${m.score.p50Ms} | ${m.infraErrors} |`
+    : `| ${m.model} | not run | | | | | | | | | | | |`)), '',
   judge ? `Judge (${judge.model}): controls failed ${judge.controlsFailed}/${judge.controls}; human agreement ${judge.humanAgreement === null ? 'none yet' : pct(judge.humanAgreement)}; ${judge.validated ? 'validated' : 'NOT VALIDATED'}. ${judge.byModel.filter((m) => m.answers).map((m) => `${m.model}: ${m.supported}/${m.answers} answers supported, ${m.contradicted}/${m.claims} claims contradicted`).join('; ')}.` : 'Judge: not run.',
   `Haiku 24 Nov batch: pass@3 ${summary.previousHaiku.passAt3}/${summary.previousHaiku.cases}, pass^3 ${summary.previousHaiku.passHat3}/${summary.previousHaiku.cases}.`,
 ].join('\n');

@@ -3,7 +3,13 @@ import { bootstrapMean, type Interval, passAtK, passHatK } from './kpass';
 import type { Gold } from './score';
 import type { TryRow } from './tries';
 
-export type PassRule = 'primary' | 'lenient_impact' | 'ignore_length';
+/**
+ * primary, lenient_impact and ignore_length were fixed before the first paid call. post_hoc_uncertainty was added
+ * after reading the results (decision 0012 §12) and must always be shown as such.
+ */
+export type PassRule = 'primary' | 'lenient_impact' | 'ignore_length' | 'post_hoc_uncertainty';
+/** The checker's rule that rejects a code term inside "what we don't know". */
+export const UNCERTAINTY_RULE = 'claim: code_cause in uncertainties';
 export type TryScore = { caseId: string; repeat: number; pass: Record<PassRule, boolean>; status: TryRow['status']; why: string[] };
 export type ModelScore = {
   model: string;
@@ -11,6 +17,8 @@ export type ModelScore = {
   cases: number;
   incompleteCases: string[];
   rules: Record<PassRule, { passRate: Interval; passAt: Record<number, Interval>; passHat: Record<number, Interval> } | null>;
+  withheld: number;
+  withheldByUncertaintyRuleOnly: number;
   meanCostUsd: number | null;
   p50Ms: number | null;
   over60s: number;
@@ -28,6 +36,7 @@ export function scoreTry(row: TryRow, gold: Gold, validIgnoringLength: boolean):
   const cited = (row.impactEvidenceCount ?? 0) >= 1;
   const lenient = LENIENT.has(row.buildId) && row.proposedImpact === 'blocked';
   const valid = row.status === 'valid';
+  const onlyUncertainty = row.validationErrors.length > 0 && row.validationErrors.every((e) => e === UNCERTAINTY_RULE);
   const why = [
     ...(valid ? [] : row.validationErrors.length ? row.validationErrors : [row.errorKind ?? 'no usable answer']),
     ...(row.proposedCategory !== null && !category ? [`category ${row.proposedCategory}, label ${expected.category}`] : []),
@@ -40,6 +49,7 @@ export function scoreTry(row: TryRow, gold: Gold, validIgnoringLength: boolean):
       primary: valid && category && impact && cited,
       lenient_impact: valid && cited && (impact || lenient) && (category || lenient),
       ignore_length: (valid || validIgnoringLength) && category && impact && cited,
+      post_hoc_uncertainty: (valid || onlyUncertainty) && category && impact && cited,
     },
   };
 }
@@ -59,7 +69,9 @@ export function scoreModel(model: string, rows: TryRow[], gold: Gold, caseIds: s
   const ms = mine.map((r) => r.elapsedMs).sort((a, b) => a - b);
   return {
     model, tries, cases: complete.length, incompleteCases: caseIds.filter((id) => !complete.includes(id)),
-    rules: { primary: summarise('primary'), lenient_impact: summarise('lenient_impact'), ignore_length: summarise('ignore_length') },
+    rules: { primary: summarise('primary'), lenient_impact: summarise('lenient_impact'), ignore_length: summarise('ignore_length'), post_hoc_uncertainty: summarise('post_hoc_uncertainty') },
+    withheld: mine.filter((r) => r.status !== 'valid').length,
+    withheldByUncertaintyRuleOnly: mine.filter((r) => r.status === 'invalid' && r.validationErrors.length > 0 && r.validationErrors.every((e) => e === UNCERTAINTY_RULE)).length,
     meanCostUsd: costs.length ? costs.reduce((a, b) => a + b, 0) / costs.length : null,
     p50Ms: ms.length ? ms[Math.max(0, Math.ceil(ms.length / 2) - 1)]! : null,
     over60s: ms.filter((x) => x > 60_000).length,

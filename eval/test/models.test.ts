@@ -94,12 +94,18 @@ describe('scoring', () => {
   });
   test('null baseline: an empty answer passes under no rule', () => {
     const empty = scoreTry(row({ status: 'invalid', proposedCategory: null, proposedImpact: null, impactEvidenceCount: null }), gold, false);
-    expect(Object.values(empty.pass)).toEqual([false, false, false]);
+    expect(Object.values(empty.pass)).toEqual([false, false, false, false]);
   });
   test('lenient impact applies only to the two slip-off builds', () => {
     const slip = { buildId: 'cand-11', profileId: 'pointer_cancel' as const, proposedCategory: 'task_blocker', proposedImpact: 'blocked' };
-    expect(scoreTry(row(slip), gold, false).pass).toEqual({ primary: false, lenient_impact: true, ignore_length: false });
+    expect(scoreTry(row(slip), gold, false).pass).toEqual({ primary: false, lenient_impact: true, ignore_length: false, post_hoc_uncertainty: false });
     expect(scoreTry(row({ proposedImpact: 'unclear' }), gold, false).pass.lenient_impact).toBe(false);
+  });
+  test('the post-hoc rule forgives only the uncertainty rule, never another rejection or a wrong label', () => {
+    const r = (errors: string[], over: Partial<TryRow> = {}) => scoreTry(row({ status: 'invalid', validationErrors: errors, ...over }), gold, false).pass;
+    expect(r(['claim: code_cause in uncertainties'])).toMatchObject({ primary: false, post_hoc_uncertainty: true });
+    expect(r(['claim: code_cause in uncertainties', 'claim: code_cause in summary']).post_hoc_uncertainty).toBe(false);
+    expect(r(['claim: code_cause in uncertainties'], { proposedImpact: 'unclear' }).post_hoc_uncertainty).toBe(false);
   });
   test('a case with a missing try is incomplete and left out of every mean', () => {
     const rows = [1, 2, 3, 4, 5].map((repeat) => row({ repeat, status: repeat === 1 ? 'invalid' : 'valid' })).concat([row({ caseId: 'b', repeat: 1 })]);
