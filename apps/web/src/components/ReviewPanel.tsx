@@ -1,5 +1,6 @@
 import type { Finding, Review, ReviewAction, ReviewDisposition, ReviewInput } from '@releaselens/contracts';
 import { useState } from 'react';
+import { Icon } from './Icon';
 import { api } from '../api';
 import { ACTIONS, DISPOSITIONS, formatTime } from '../labels';
 
@@ -72,7 +73,7 @@ export function ReviewPanel({ finding, review, save = api.saveReview, title }: {
       <div role="status" aria-live="polite">
         {saved && (
           <>
-            <p className="saved"><span aria-hidden="true">✓ </span>Saved revision {saved.revision} at {formatTime(saved.createdAt)}</p>
+            <p className="saved"><Icon name="check" size={16} /> Saved revision {saved.revision} at {formatTime(saved.createdAt)}</p>
             {saved.note && <p className="saved-note">{saved.note}</p>}
           </>
         )}

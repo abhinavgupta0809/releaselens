@@ -1,24 +1,25 @@
 import { checkState, describeStepPlainly, isUnsupportedStep, type AnyFailureReason } from '@releaselens/analysis/plain-english';
 import type { ExecutionAttempt, ProfilePair, Run } from '@releaselens/contracts';
 import { FAILURE_SHORT, flowStepsById, isActive, profileShort, stepOrder } from '../labels';
+import { Icon, type IconName } from './Icon';
 import { CheckTag } from './CheckTag';
 
-type Cell = { icon: string; text: string; kind: 'passed' | 'failed' | 'not-run' | 'unsupported' };
+type Cell = { icon: IconName; text: string; kind: 'passed' | 'failed' | 'not-run' | 'unsupported' };
 
 function cellFor(attempt: ExecutionAttempt | null, stepId: string): Cell {
   const step = attempt?.steps.find((s) => s.stepId === stepId);
-  if (isUnsupportedStep(step)) return { icon: '–', text: 'Not supported', kind: 'unsupported' };
+  if (isUnsupportedStep(step)) return { icon: 'minus', text: 'Not supported', kind: 'unsupported' };
   if (!step || step.status === 'not_executed') {
-    return { icon: '–', text: step?.failure?.reason === 'cancelled' ? 'Not run (cancelled)' : 'Not run', kind: 'not-run' };
+    return { icon: 'minus', text: step?.failure?.reason === 'cancelled' ? 'Not run (cancelled)' : 'Not run', kind: 'not-run' };
   }
-  if (step.status === 'passed') return { icon: '✓', text: 'Passed', kind: 'passed' };
-  return { icon: '✕', text: `Failed${step.failure ? `: ${FAILURE_SHORT[step.failure.reason as AnyFailureReason]}` : ''}`, kind: 'failed' };
+  if (step.status === 'passed') return { icon: 'check', text: 'Passed', kind: 'passed' };
+  return { icon: 'cross', text: `Failed${step.failure ? `: ${FAILURE_SHORT[step.failure.reason as AnyFailureReason]}` : ''}`, kind: 'failed' };
 }
 
 function StepCell({ cell, side, stepId, profileId }: { cell: Cell; side: 'old' | 'new'; stepId: string; profileId: string }) {
   return (
     <td className={`cell cell-${cell.kind}`} data-testid={`cell-${profileId}-${side}-${stepId}`}>
-      <span className="cell-icon" aria-hidden="true">{cell.icon}</span> {cell.text}
+      <span className="cell-icon"><Icon name={cell.icon} size={14} /></span> {cell.text}
     </td>
   );
 }
@@ -72,7 +73,7 @@ export function ResultsMatrix({ run }: { run: Run }) {
                     unsupported(p) ? (
                       i === 0 ? (
                         <td key={p.profileId} colSpan={2} rowSpan={steps.length} className="cell cell-unsupported">
-                          <span className="cell-icon" aria-hidden="true">–</span> Not supported: not run on either version
+                          <span className="cell-icon"><Icon name="minus" size={14} /></span> Not supported: not run on either version
                         </td>
                       ) : null
                     ) : (

@@ -17,7 +17,7 @@ const cases = [
 ];
 
 async function run(page: Page, c: (typeof cases)[number]): Promise<string> {
-  await page.goto('http://127.0.0.1:3000/');
+  await page.goto('http://127.0.0.1:3000/advanced');
   await page.getByRole('radio', { name: 'Earlier test builds' }).check();
   await page.getByLabel('Candidate build').selectOption({ label: c.build });
   for (const box of await page.getByRole('checkbox').all()) await box.uncheck();

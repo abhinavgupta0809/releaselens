@@ -3,6 +3,7 @@ import {
   type CaptureStage, type ComparisonStatus, type Flow, FlowSchema, type ProfileId, type ProfilePair, type ReviewAction, type ReviewDisposition,
   type Run, type RunStage, type RunStatus, SCENARIOS, type Step, type TaskOutcome,
 } from '@releaselens/contracts';
+import type { IconName } from './components/Icon';
 import bookingFlowJson from '../../../fixtures/flows/booking-v1.json';
 import checkoutFlowJson from '../../../fixtures/flows/checkout-v1.json';
 import signupFlowJson from '../../../fixtures/flows/signup-v1.json';
@@ -93,7 +94,7 @@ export const PROFILE_PLAIN: Partial<Record<ProfileId, { name: string; hint: stri
 export const profileName = (p: Pick<ProfilePair, 'profileId' | 'label'>) => PROFILE_PLAIN[p.profileId]?.name ?? profileShort(p.label);
 
 export const buildLabel = (id: string) =>
-  id === 'baseline' ? 'Baseline build' : id === 'custom' ? 'Candidate' : scenarioBuildLabel(id) ?? `Candidate build ${id.replace('cand-', '')}`;
+  id === 'baseline' ? 'Live today' : id === 'custom' ? 'Candidate' : scenarioBuildLabel(id) ?? `Candidate build ${id.replace('cand-', '')}`;
 
 export const candidateLabel = (run: Run) =>
   run.request.target === 'custom' ? 'Candidate' : buildLabel(run.request.candidateBuild);
@@ -143,14 +144,14 @@ export function evidenceAnchor(id: string): string {
 // PM-facing labels (results view). State is always text plus an icon shape,
 // never colour alone. There is deliberately no "ready to release" state.
 
-export const CHECK_TAG: Record<CheckState, { icon: string; label: string }> = {
-  passed: { icon: '✓', label: 'Passed' },
-  new_problem: { icon: '✕', label: 'Failed: new problem' },
-  already_broken: { icon: '⊘', label: 'Failed on both (already broken)' },
-  needs_look: { icon: '?', label: 'Needs a look' },
-  couldnt_run: { icon: '!', label: "Couldn't run" },
-  not_supported: { icon: '–', label: 'Not supported' },
-  running: { icon: '…', label: 'Running' },
+export const CHECK_TAG: Record<CheckState, { icon: IconName; label: string }> = {
+  passed: { icon: 'check', label: 'Passed' },
+  new_problem: { icon: 'cross', label: 'Failed: new problem' },
+  already_broken: { icon: 'cross', label: 'Failed on both (already broken)' },
+  needs_look: { icon: 'question', label: 'Needs a look' },
+  couldnt_run: { icon: 'alert', label: "Couldn't run" },
+  not_supported: { icon: 'minus', label: 'Not supported' },
+  running: { icon: 'dots', label: 'Running' },
 };
 
 export const FAILURE_SHORT: Record<AnyFailureReason, string> = {
@@ -201,7 +202,9 @@ export function plainHeadline(run: Run): string | null {
   const broken = run.pairs.filter((p) => p.comparison === 'observed_regression').map((p) => p.profileId);
   if (broken.length === 0) return null;
   const task = runFlow(run)?.name;
-  const finish = task ? `finish “${task}”` : 'finish the task';
+  const build = run.request.target === 'custom' ? null : run.request.candidateBuild;
+  const scenario = SCENARIOS.find((s) => s.builds.some((b) => b.id === build));
+  const finish = scenario ? scenario.task.charAt(0).toLowerCase() + scenario.task.slice(1) : task ? `finish “${task}”` : 'finish the task';
   if (broken.includes('standard')) return `People can’t ${finish} on the next release, even with a mouse.`;
   const who = [
     broken.some((p) => p === 'small_screen' || p === 'reflow320') && 'on a small screen',

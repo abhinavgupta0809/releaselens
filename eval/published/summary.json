@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-29T21:50:33.305Z",
- "commit": "0760097",
+ "generatedAt": "2026-11-29T22:13:45.791Z",
+ "commit": "b990e7a",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
   "source": "eval/results/2026-11-29-detection",
@@ -897,6 +897,749 @@
   ],
   "results": [
    {
+    "rescored": {
+     "model": "claude-haiku-5-5",
+     "tries": [
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: assistive_tech in userImpact"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "profileId standard does not match the tested profile pointer_cancel."
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "schema: findings: Too big: expected array to have <=1 items"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      }
+     ],
+     "cases": 9,
+     "incompleteCases": [],
+     "rules": {
+      "primary": {
+       "passRate": {
+        "mean": 0.7555555555555555,
+        "low": 0.5555555555555557,
+        "high": 0.9333333333333331
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.5444444444444445,
+         "low": 0.26666666666666666,
+         "high": 0.8222222222222223
+        },
+        "5": {
+         "mean": 0.4444444444444444,
+         "low": 0.1111111111111111,
+         "high": 0.7777777777777778
+        }
+       }
+      },
+      "lenient_impact": {
+       "passRate": {
+        "mean": 0.8666666666666667,
+        "low": 0.7555555555555554,
+        "high": 0.9555555555555555
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8666666666666667,
+         "low": 0.7555555555555554,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8666666666666667,
+         "low": 0.7555555555555554,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.6666666666666666,
+         "low": 0.4,
+         "high": 0.8999999999999999
+        },
+        "5": {
+         "mean": 0.5555555555555556,
+         "low": 0.2222222222222222,
+         "high": 0.8888888888888888
+        }
+       }
+      },
+      "ignore_length": {
+       "passRate": {
+        "mean": 0.7555555555555555,
+        "low": 0.5555555555555557,
+        "high": 0.9333333333333331
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.5444444444444445,
+         "low": 0.26666666666666666,
+         "high": 0.8222222222222223
+        },
+        "5": {
+         "mean": 0.4444444444444444,
+         "low": 0.1111111111111111,
+         "high": 0.7777777777777778
+        }
+       }
+      },
+      "post_hoc_uncertainty": {
+       "passRate": {
+        "mean": 0.8222222222222223,
+        "low": 0.6222222222222222,
+        "high": 1
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8222222222222223,
+         "low": 0.6222222222222222,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8222222222222223,
+         "low": 0.6222222222222222,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.7111111111111111,
+         "low": 0.4222222222222222,
+         "high": 1
+        },
+        "5": {
+         "mean": 0.6666666666666666,
+         "low": 0.3333333333333333,
+         "high": 1
+        }
+       }
+      }
+     },
+     "withheld": 6,
+     "withheldByUncertaintyRuleOnly": 3,
+     "meanCostUsd": 0.0016182222222222227,
+     "p50Ms": 8948,
+     "over60s": 0
+    },
     "model": "claude-haiku-5-5",
     "vendor": "anthropic",
     "label": "Claude Haiku 5.5",
@@ -1647,6 +2390,744 @@
     }
    },
    {
+    "rescored": {
+     "model": "claude-opus-5-5",
+     "tries": [
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties",
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 4,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      }
+     ],
+     "cases": 9,
+     "incompleteCases": [],
+     "rules": {
+      "primary": {
+       "passRate": {
+        "mean": 0.8,
+        "low": 0.6,
+        "high": 0.9555555555555555
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.6777777777777777,
+         "low": 0.35555555555555557,
+         "high": 0.8999999999999999
+        },
+        "5": {
+         "mean": 0.6666666666666666,
+         "low": 0.3333333333333333,
+         "high": 0.8888888888888888
+        }
+       }
+      },
+      "lenient_impact": {
+       "passRate": {
+        "mean": 0.8,
+        "low": 0.6,
+        "high": 0.9555555555555555
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.6777777777777777,
+         "low": 0.35555555555555557,
+         "high": 0.8999999999999999
+        },
+        "5": {
+         "mean": 0.6666666666666666,
+         "low": 0.3333333333333333,
+         "high": 0.8888888888888888
+        }
+       }
+      },
+      "ignore_length": {
+       "passRate": {
+        "mean": 0.8,
+        "low": 0.6,
+        "high": 0.9555555555555555
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8,
+         "low": 0.6,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.6777777777777777,
+         "low": 0.35555555555555557,
+         "high": 0.8999999999999999
+        },
+        "5": {
+         "mean": 0.6666666666666666,
+         "low": 0.3333333333333333,
+         "high": 0.8888888888888888
+        }
+       }
+      },
+      "post_hoc_uncertainty": {
+       "passRate": {
+        "mean": 0.9777777777777779,
+        "low": 0.9333333333333331,
+        "high": 1
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.9777777777777779,
+         "low": 0.9333333333333331,
+         "high": 1
+        },
+        "3": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.9777777777777779,
+         "low": 0.9333333333333331,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.9333333333333333,
+         "low": 0.8,
+         "high": 1
+        },
+        "5": {
+         "mean": 0.8888888888888888,
+         "low": 0.6666666666666666,
+         "high": 1
+        }
+       }
+      }
+     },
+     "withheld": 9,
+     "withheldByUncertaintyRuleOnly": 9,
+     "meanCostUsd": 0.05359155555555556,
+     "p50Ms": 9447,
+     "over60s": 0
+    },
     "model": "claude-opus-5-5",
     "vendor": "anthropic",
     "label": "Claude Opus 5.5",
@@ -2398,6 +3879,7 @@
     }
    },
    {
+    "rescored": null,
     "model": "gpt-6-luna",
     "vendor": "openai",
     "label": "GPT-6 Luna",
@@ -2406,6 +3888,7 @@
     "score": null
    },
    {
+    "rescored": null,
     "model": "gpt-6.1-terra",
     "vendor": "openai",
     "label": "GPT-6.1 Terra",
@@ -2468,6 +3951,10 @@
   "tries": 3,
   "passAt3": 5,
   "passHat3": 1
+ },
+ "checker": {
+  "measuredWith": "before the “e.g.” fix",
+  "note": "Scores were measured on 2026-11-29 before a bug in our checker was fixed (it ended sentences at “e.g.”). The app now uses the fixed checker."
  },
  "pilot": null
 }

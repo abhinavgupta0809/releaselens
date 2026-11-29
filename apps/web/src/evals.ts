@@ -17,8 +17,10 @@ export type ModelResult = {
     withheld: number; withheldByUncertaintyRuleOnly: number;
     meanCostUsd: number | null; p50Ms: number | null; over60s: number;
   } | null;
+  rescored?: ModelResult['score'];
 };
 export type EvalSummary = {
+  checker?: { measuredWith: string; note: string };
   generatedAt: string; commit: string; labelStatus: string;
   detection: { source: string; profiles: string[]; grid: GridRow[]; totals: Totals; earlier: { grid: GridRow[]; totals: Totals } };
   pixel: {

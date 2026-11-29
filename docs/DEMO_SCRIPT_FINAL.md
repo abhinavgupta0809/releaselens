@@ -15,14 +15,15 @@ Open http://127.0.0.1:3000. **Run Shop A, Shop B and Shop C once beforehand** (a
 
 ## Script
 
-1. **The question (20 s).** Start page. "We redesigned our shop. It looks better. Can everyone still buy?" Pick *Shop: Next release A*, **Run comparison**.
-2. **What broke (60 s).** Report for Shop A: read the headline, point at the red tile, then the two screens: the old one has Place order, the new one doesn't. Press **Start over** and **Play**.
-3. **What you can't see (60 s).** Shop B: the two screens look the same. The Tab trail shows "never reached the control".
-4. **The AI, and its limits (60 s).** "What the browser saw" is fact. The AI explanation says where it came from and links to evidence. If it was withheld, say why: our checker decides what a user may see, and it can be too strict.
-5. **You decide (30 s).** Save *Confirmed regression* + *Fix before release*, reload, it's still there.
-6. **No crying wolf (20 s).** Shop C: a full redesign, nothing flagged.
-7. **Shaky hands (30 s, optional).** Event B: press by mistake, slide off, let go. Live today: nothing happened. Next release: it went through. "This is a browser check, not a study with people who have tremors."
-8. **Evals (90 s).** Evals tab. Grid: 36 of 36 caught, 0 of 108 false alarms. Screenshots: 5 of 9, and all 3 harmless redesigns flagged. Models: right at least once 100%, right every time 44% (Haiku) and 33% (Opus). Click a hollow dot. Then the surprise: Opus lost because of *our checker*, so we left the score alone and reported the other number as after-the-fact.
+1. **The question (30 s).** Start page. "AI can tell you what changed in the HTML, CSS and API. These two redesigns differ by one line of CSS. One locks people out." Point at the two screens.
+2. **Try both versions (60 s).** Walk through the shop example. Buy a bag on *Live today*, then on *Next release A*. Switch to **Phone size** and do it again: no Place order button. Scroll to old flow / new flow.
+3. **Code difference (30 s).** Four releases, by lines changed. "Guess which one stops someone." Open the actual changes if asked.
+4. **Test it like people (60 s).** Four people; **Run the test**; watch who is trying what. (Run it beforehand too; about 40 to 50 seconds.)
+5. **Result (60 s).** "People on a small screen can't buy a bag." Code difference beside regression test. Replay.
+6. **The AI and you (45 s).** Browser facts beside the AI explanation with its source; then save a decision and reload.
+7. **What you can't see (30 s).** Release B: the two screens look the same, Tab never reaches the button. Optional: Event B for shaky hands.
+8. **No crying wolf (15 s).** Release C: full redesign, nothing flagged.
+9. **How well it works (90 s).** 36 of 36 caught, 0 of 108 false alarms; screenshots flag all 3 harmless redesigns; right every time: Haiku 4 of 9, Opus 3 of 9. Then: our own checker was too strict. We fixed its "e.g." bug, left the scores as measured, and show the rescored number beside them (Opus 6 of 9).
 
 ## Say plainly
 

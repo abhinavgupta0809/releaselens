@@ -1,0 +1,1186 @@
+{
+ "capturedAt": "2026-11-29T22:07:34.551Z",
+ "sizes": {
+  "laptop": {
+   "width": 1000,
+   "height": 640
+  },
+  "phone": {
+   "width": 390,
+   "height": 700
+  }
+ },
+ "versions": {
+  "shop-live": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Pick a product",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "cart",
+     "label": "Check the cart",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your address",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the order",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Order placed",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ]
+  },
+  "cand-08": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Pick a product",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "cart",
+     "label": "Check the cart",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your address",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the order",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Order placed",
+     "reached": {
+      "laptop": true,
+      "phone": false
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 8,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #eef4ef; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #14532d; color: #fff; border: 0; padding: 20px 32px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header a { color: #fff; }"
+      },
+      {
+       "kind": "added",
+       "text": "h1 { font-size: 2rem; letter-spacing: -0.02em; }"
+      },
+      {
+       "kind": "added",
+       "text": ".product, .summary { border: 0; border-radius: 20px; box-shadow: 0 6px 24px rgb(20 60 30 / 0.12); padding: 22px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".product svg { background: #d8e8db; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order { background: #166534; border-color: #166534; border-radius: 999px; padding: 12px 26px; }"
+      },
+      {
+       "kind": "added",
+       "text": "@media (max-width: 480px) { .place-order { display: none; } }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /products → 200",
+      "POST /cart/items → 303",
+      "GET /products → 200",
+      "GET /cart → 200",
+      "GET /checkout → 200",
+      "POST /checkout/review → 303",
+      "GET /review → 200",
+      "POST /orders → 303",
+      "GET /confirmation → 200"
+     ]
+    }
+   }
+  },
+  "cand-09": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Pick a product",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "cart",
+     "label": "Check the cart",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your address",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the order",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Order placed",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 1,
+     "removed": 1,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"place-order\">Place order</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<div role=\"button\" class=\"place-order\" onclick=\"this.closest('form').submit()\">Place order</div>"
+      }
+     ]
+    },
+    "css": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /products → 200",
+      "POST /cart/items → 303",
+      "GET /products → 200",
+      "GET /cart → 200",
+      "GET /checkout → 200",
+      "POST /checkout/review → 303",
+      "GET /review → 200",
+      "POST /orders → 303",
+      "GET /confirmation → 200"
+     ]
+    }
+   }
+  },
+  "cand-10": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Pick a product",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "cart",
+     "label": "Check the cart",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your address",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the order",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Order placed",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 7,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #eef4ef; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #14532d; color: #fff; border: 0; padding: 20px 32px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header a { color: #fff; }"
+      },
+      {
+       "kind": "added",
+       "text": "h1 { font-size: 2rem; letter-spacing: -0.02em; }"
+      },
+      {
+       "kind": "added",
+       "text": ".product, .summary { border: 0; border-radius: 20px; box-shadow: 0 6px 24px rgb(20 60 30 / 0.12); padding: 22px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".product svg { background: #d8e8db; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order { background: #166534; border-color: #166534; border-radius: 999px; padding: 12px 26px; }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /products → 200",
+      "POST /cart/items → 303",
+      "GET /products → 200",
+      "GET /cart → 200",
+      "GET /checkout → 200",
+      "POST /checkout/review → 303",
+      "GET /review → 200",
+      "POST /orders → 303",
+      "GET /confirmation → 200"
+     ]
+    }
+   }
+  },
+  "cand-11": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Pick a product",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "cart",
+     "label": "Check the cart",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your address",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the order",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Order placed",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 1,
+     "removed": 1,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"place-order\">Place order</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<button type=\"submit\" class=\"place-order\" onpointerdown=\"if(!this.dataset.sent){this.dataset.sent='1';this.form.requestSubmit()}\" onclick=\"if(this.dataset.sent)event.preventDefault()\">Place order</button>"
+      }
+     ]
+    },
+    "css": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /products → 200",
+      "POST /cart/items → 303",
+      "GET /products → 200",
+      "GET /cart → 200",
+      "GET /checkout → 200",
+      "POST /checkout/review → 303",
+      "GET /review → 200",
+      "POST /orders → 303",
+      "GET /confirmation → 200"
+     ]
+    }
+   }
+  },
+  "clinic-live": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Choose a doctor",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "times",
+     "label": "Pick a time",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the booking",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Visit booked",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ]
+  },
+  "cand-12": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Choose a doctor",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "times",
+     "label": "Pick a time",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the booking",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Visit booked",
+     "reached": {
+      "laptop": false,
+      "phone": false
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 1,
+     "removed": 1,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"place-order\">Confirm booking</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<button type=\"submit\" class=\"place-order\" disabled=\"\">Confirm booking</button>"
+      }
+     ]
+    },
+    "css": {
+     "added": 5,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #f3effa; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #4c1d95; color: #fff; border: 0; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header a { color: #fff; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary { border: 0; border-left: 6px solid #7c3aed; border-radius: 4px; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order, .slot { background: #6d28d9; border-color: #6d28d9; border-radius: 4px; }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 7,
+     "changed": 0,
+     "list": [
+      "GET /clinic → 200",
+      "POST /clinic/doctor → 303",
+      "GET /clinic/times → 200",
+      "POST /clinic/slot → 303",
+      "GET /clinic/details → 200",
+      "POST /clinic/details → 303",
+      "GET /clinic/review → 200"
+     ]
+    }
+   }
+  },
+  "cand-13": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Choose a doctor",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "times",
+     "label": "Pick a time",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the booking",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Visit booked",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 3,
+     "removed": 3,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"slot\">9:00 AM</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<div role=\"button\" tabindex=\"0\" class=\"slot\" onclick=\"this.closest('form').submit()\">9:00 AM</div>"
+      },
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"slot\">10:30 AM</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<div role=\"button\" tabindex=\"0\" class=\"slot\" onclick=\"this.closest('form').submit()\">10:30 AM</div>"
+      },
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"slot\">2:15 PM</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<div role=\"button\" tabindex=\"0\" class=\"slot\" onclick=\"this.closest('form').submit()\">2:15 PM</div>"
+      }
+     ]
+    },
+    "css": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /clinic → 200",
+      "POST /clinic/doctor → 303",
+      "GET /clinic/times → 200",
+      "POST /clinic/slot → 303",
+      "GET /clinic/details → 200",
+      "POST /clinic/details → 303",
+      "GET /clinic/review → 200",
+      "POST /clinic/book → 303",
+      "GET /clinic/done → 200"
+     ]
+    }
+   }
+  },
+  "cand-14": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Choose a doctor",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "times",
+     "label": "Pick a time",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the booking",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Visit booked",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 5,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #f3effa; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #4c1d95; color: #fff; border: 0; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header a { color: #fff; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary { border: 0; border-left: 6px solid #7c3aed; border-radius: 4px; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order, .slot { background: #6d28d9; border-color: #6d28d9; border-radius: 4px; }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /clinic → 200",
+      "POST /clinic/doctor → 303",
+      "GET /clinic/times → 200",
+      "POST /clinic/slot → 303",
+      "GET /clinic/details → 200",
+      "POST /clinic/details → 303",
+      "GET /clinic/review → 200",
+      "POST /clinic/book → 303",
+      "GET /clinic/done → 200"
+     ]
+    }
+   }
+  },
+  "cand-15": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "Choose a doctor",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "times",
+     "label": "Pick a time",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Review the booking",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Visit booked",
+     "reached": {
+      "laptop": true,
+      "phone": false
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 1,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "@media (max-width: 480px) { .place-order { display: none; } }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 9,
+     "changed": 0,
+     "list": [
+      "GET /clinic → 200",
+      "POST /clinic/doctor → 303",
+      "GET /clinic/times → 200",
+      "POST /clinic/slot → 303",
+      "GET /clinic/details → 200",
+      "POST /clinic/details → 303",
+      "GET /clinic/review → 200",
+      "POST /clinic/book → 303",
+      "GET /clinic/done → 200"
+     ]
+    }
+   }
+  },
+  "event-live": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "See the event",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Check your seat",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Seat reserved",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ]
+  },
+  "cand-16": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "See the event",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Check your seat",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Seat reserved",
+     "reached": {
+      "laptop": true,
+      "phone": false
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 8,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #fff7ed; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #7c2d12; color: #fff; border: 0; justify-content: center; }"
+      },
+      {
+       "kind": "added",
+       "text": "main { max-width: 560px; text-align: center; }"
+      },
+      {
+       "kind": "added",
+       "text": "input { margin: 0 auto; display: block; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary { border: 2px solid #fdba74; border-radius: 24px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary ul { list-style: none; padding: 0; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order, .link-button { background: #c2410c; border-color: #c2410c; border-radius: 999px; padding: 14px 32px; }"
+      },
+      {
+       "kind": "added",
+       "text": "@media (max-width: 480px) { .place-order { display: none; } }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 6,
+     "changed": 0,
+     "list": [
+      "GET /event → 200",
+      "GET /event/register → 200",
+      "POST /event/details → 303",
+      "GET /event/review → 200",
+      "POST /event/reserve → 303",
+      "GET /event/done → 200"
+     ]
+    }
+   }
+  },
+  "cand-17": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "See the event",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Check your seat",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Seat reserved",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 1,
+     "removed": 1,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<button type=\"submit\" class=\"place-order\" onpointerdown=\"if(!this.dataset.sent){this.dataset.sent='1';this.form.requestSubmit()}\" onclick=\"if(this.dataset.sent)event.preventDefault()\">Reserve my seat</button>"
+      }
+     ]
+    },
+    "css": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "api": {
+     "calls": 6,
+     "changed": 0,
+     "list": [
+      "GET /event → 200",
+      "GET /event/register → 200",
+      "POST /event/details → 303",
+      "GET /event/review → 200",
+      "POST /event/reserve → 303",
+      "GET /event/done → 200"
+     ]
+    }
+   }
+  },
+  "cand-18": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "See the event",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Check your seat",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Seat reserved",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "css": {
+     "added": 7,
+     "removed": 0,
+     "lines": [
+      {
+       "kind": "added",
+       "text": "body { background: #fff7ed; }"
+      },
+      {
+       "kind": "added",
+       "text": ".site-header { background: #7c2d12; color: #fff; border: 0; justify-content: center; }"
+      },
+      {
+       "kind": "added",
+       "text": "main { max-width: 560px; text-align: center; }"
+      },
+      {
+       "kind": "added",
+       "text": "input { margin: 0 auto; display: block; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary { border: 2px solid #fdba74; border-radius: 24px; }"
+      },
+      {
+       "kind": "added",
+       "text": ".summary ul { list-style: none; padding: 0; }"
+      },
+      {
+       "kind": "added",
+       "text": "button, .place-order, .link-button { background: #c2410c; border-color: #c2410c; border-radius: 999px; padding: 14px 32px; }"
+      }
+     ]
+    },
+    "api": {
+     "calls": 6,
+     "changed": 0,
+     "list": [
+      "GET /event → 200",
+      "GET /event/register → 200",
+      "POST /event/details → 303",
+      "GET /event/review → 200",
+      "POST /event/reserve → 303",
+      "GET /event/done → 200"
+     ]
+    }
+   }
+  },
+  "cand-19": {
+   "screens": [
+    {
+     "id": "start",
+     "label": "See the event",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "details",
+     "label": "Enter your details",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "review",
+     "label": "Check your seat",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    },
+    {
+     "id": "done",
+     "label": "Seat reserved",
+     "reached": {
+      "laptop": true,
+      "phone": true
+     }
+    }
+   ],
+   "code": {
+    "html": {
+     "added": 1,
+     "removed": 1,
+     "lines": [
+      {
+       "kind": "removed",
+       "text": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>"
+      },
+      {
+       "kind": "added",
+       "text": "<div role=\"button\" class=\"place-order\" onclick=\"this.closest('form').submit()\">Reserve my seat</div>"
+      }
+     ]
+    },
+    "css": {
+     "added": 0,
+     "removed": 0,
+     "lines": []
+    },
+    "api": {
+     "calls": 6,
+     "changed": 0,
+     "list": [
+      "GET /event → 200",
+      "GET /event/register → 200",
+      "POST /event/details → 303",
+      "GET /event/review → 200",
+      "POST /event/reserve → 303",
+      "GET /event/done → 200"
+     ]
+    }
+   }
+  }
+ }
+}

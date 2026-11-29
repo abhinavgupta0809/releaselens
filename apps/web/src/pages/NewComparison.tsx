@@ -1,5 +1,5 @@
 import {
-  type CandidateBuildId, type CreateRunInput, EARLIER_BUILDS, type Flow, flowIdOfBuild, FlowSchema, type OptionsView, type ProfileId, type Run, SCENARIOS,
+  type CandidateBuildId, type CreateRunInput, EARLIER_BUILDS, type Flow, flowIdOfBuild, FlowSchema, type OptionsView, type ProfileId, type Run,
   type TestCaseSummary, type TestCaseVersion,
 } from '@releaselens/contracts';
 import { useEffect, useMemo, useState } from 'react';
@@ -7,7 +7,7 @@ import { api } from '../api';
 import { formatTime, PROFILE_PLAIN, RUN_STATUS_LABEL, runSubject } from '../labels';
 import { testCaseApi } from '../test-cases/api';
 
-type Target = 'demo' | 'earlier' | 'custom';
+type Target = 'earlier' | 'custom';
 
 /** The four checks people recognise; the rest are under "More checks". */
 const MAIN_PROFILES: ProfileId[] = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'];
@@ -52,20 +52,19 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
   }, [search]);
   const [options, setOptions] = useState<OptionsView | null>(null);
   const [runs, setRuns] = useState<Run[]>([]);
-  const [target, setTarget] = useState<Target>(linked ? 'custom' : 'demo');
+  const [target, setTarget] = useState<Target>('custom');
   const [testCases, setTestCases] = useState<TestCaseSummary[]>([]);
   // '' means the engineer pastes flow JSON; otherwise a saved or built-in test case id.
   const [testCaseId, setTestCaseId] = useState(linked?.id ?? '');
   const [testCaseVersion, setTestCaseVersion] = useState<TestCaseVersion | null>(null);
   const [testCaseError, setTestCaseError] = useState<string | null>(null);
   const [build, setBuild] = useState<CandidateBuildId>('cand-02');
-  const [release, setRelease] = useState<CandidateBuildId>('cand-08');
   const [baselineUrl, setBaselineUrl] = useState('');
   const [candidateUrl, setCandidateUrl] = useState('');
   const [baselineAlsoAllow, setBaselineAlsoAllow] = useState('');
   const [candidateAlsoAllow, setCandidateAlsoAllow] = useState('');
   const [flowText, setFlowText] = useState(EXAMPLE_FLOW);
-  const [profiles, setProfiles] = useState<ProfileId[]>(linked ? ['standard'] : MAIN_PROFILES);
+  const [profiles, setProfiles] = useState<ProfileId[]>(['standard']);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -93,10 +92,10 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
   const flow = testCaseId ? testCaseVersion?.flow ?? null : pasted.flow;
   const problems = testCaseId ? [] : pasted.problems;
 
-  // Only the demo apps start with every check ticked: a run on your own app really submits its forms, once per check.
+  // One check to start with: a run on your own app really submits its forms, once per check.
   const chooseTarget = (next: Target) => {
     setTarget(next);
-    setProfiles(next === 'demo' ? MAIN_PROFILES : ['standard']);
+    setProfiles(['standard']);
   };
 
   const toggle = (id: ProfileId) =>
@@ -108,9 +107,8 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
     event.preventDefault();
     setSubmitting(true);
     setError(null);
-    const chosen = target === 'demo' ? release : build;
     const input: CreateRunInput = target !== 'custom'
-      ? { candidateBuild: chosen, flowId: flowIdOfBuild(chosen), profiles }
+      ? { candidateBuild: build, flowId: flowIdOfBuild(build), profiles }
       : {
         target: 'custom',
         baselineUrl: baselineUrl.trim(),
@@ -133,20 +131,16 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
 
   return (
     <>
-      <h1>Can everyone still do it on the next release?</h1>
+      <h1>Test your own app</h1>
       <p className="lede">
-        Pick an app and its next release. ReleaseLens does the same task on both versions in a real browser, the way different people would,
-        and shows you where they part ways.
+        Give it the address of the version people use today and of the one you’re about to ship, and a task. ReleaseLens does the task on both and shows
+        where they part ways. The early demo builds are here too.
       </p>
       {error && <p className="error" role="alert">{error}</p>}
       {options && (
         <form className="new-run" onSubmit={submit}>
           <fieldset className="target-choice">
             <legend>What to test</legend>
-            <label className="profile-option">
-              <input type="radio" name="target" checked={target === 'demo'} onChange={() => chooseTarget('demo')} />
-              Demo apps
-            </label>
             <label className="profile-option">
               <input type="radio" name="target" checked={target === 'earlier'} onChange={() => chooseTarget('earlier')} />
               Earlier test builds
@@ -157,32 +151,7 @@ export function NewComparison({ navigate, search = '' }: { navigate: (path: stri
             </label>
           </fieldset>
 
-          {target === 'demo' ? (
-            <div className="scenarios">
-              {SCENARIOS.map((s) => {
-                const picked = s.builds.find((b) => b.id === release);
-                const shown = picked ?? s.builds[0]!;
-                return (
-                  <fieldset key={s.id} className={`scenario${picked ? ' scenario-picked' : ''}`}>
-                    <legend>{s.name}: {s.task}</legend>
-                    <div className="thumbs">
-                      <figure><img src={`/thumbs/${s.id}-today.png`} alt={`${s.name}, live today: first page`} width={320} height={240} /><figcaption>Live today</figcaption></figure>
-                      <span className="thumb-arrow" aria-hidden="true">→</span>
-                      <figure><img src={`/thumbs/${shown.id}.png`} alt={`${s.name}, ${shown.label.toLowerCase()}: first page`} width={320} height={240} /><figcaption>{shown.label}</figcaption></figure>
-                    </div>
-                    <div className="releases">
-                      {s.builds.map((b) => (
-                        <label key={b.id} className="release-option">
-                          <input type="radio" name="release" checked={release === b.id} onChange={() => setRelease(b.id)} aria-label={`${s.name}: ${b.label}`} />
-                          {b.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                );
-              })}
-            </div>
-          ) : target === 'earlier' ? (
+          {target === 'earlier' ? (
             <>
               <label>
                 Candidate build

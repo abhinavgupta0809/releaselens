@@ -4,11 +4,17 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { AccessibilityTreeChanges } from '../components/AccessibilityTreeChanges';
 import { CheckSummaryCard, FailureCard } from '../components/CheckCard';
+import { CodeVersusPeople } from '../components/CodeVersusPeople';
+import { RunProgress } from '../components/RunProgress';
+import { Stepper } from '../components/Stepper';
+import { VersionLabel } from '../components/VersionLabel';
 import { CheckTag } from '../components/CheckTag';
 import { ResultsMatrix } from '../components/ResultsMatrix';
 import { ReviewPanel } from '../components/ReviewPanel';
 import { VerdictHeader } from '../components/VerdictHeader';
 import { buildLabel, candidateLabel, formatTime, isActive, plainHeadline, PROFILE_PLAIN, profileName, profileShort, testCaseName } from '../labels';
+
+import { findRelease } from '../prototypes';
 
 const POLL_MS = 1_000;
 
@@ -87,30 +93,48 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
 
   if (!view) return <p role="status">{error ?? 'Loading run…'}</p>;
   const { run } = view;
+  const release = run.request.target === 'custom' ? null : findRelease(run.request.candidateBuild);
   const active = isActive(run);
   const needsAttention = run.pairs.filter((p) => !['passed', 'not_supported', 'running'].includes(checkState(p, active)));
   const others = run.pairs.filter((p) => !needsAttention.includes(p));
   const link = (path: string) => (e: React.MouseEvent) => { e.preventDefault(); navigate(path); };
+
+  const detail = (
+    <>
+      <AccessibilityTreeChanges run={run} />
+      <ResultsMatrix run={run} />
+      <RunDetails run={run} />
+    </>
+  );
 
   return (
     <div className="report">
       <nav className="crumbs" aria-label="Breadcrumb">
         <a href="/runs" onClick={link('/runs')}>All runs</a>
         <span aria-hidden="true"> / </span>
-        <a href="/" onClick={link('/')}>New comparison</a>
+        <a href="/" onClick={link('/')}>Start</a>
       </nav>
       <header className="report-head">
-        <p className="eyebrow">Comparison report</p>
-        <h1>{testCaseName(run)}</h1>
+        <h1>{release ? `${release.scenario.name}: ${release.scenario.task.charAt(0).toLowerCase()}${release.scenario.task.slice(1)}` : testCaseName(run)}</h1>
         <p className="report-subject">
-          Old: <strong>{buildLabel('baseline')}</strong> <span aria-hidden="true">→</span> New: <strong>{candidateLabel(run)}</strong>
-          {' · '}{run.pairs.map((p) => profileName(p)).join(', ')} · started {formatTime(run.createdAt)}
+          <VersionLabel side="old" /> <span>compared with</span> <VersionLabel side="new" name={release?.build.label ?? candidateLabel(run)} />
+          <span>started {formatTime(run.createdAt)}</span>
         </p>
       </header>
+      {release && (
+        <Stepper
+          current={active ? 'test' : 'decide'}
+          done={active ? ['look', 'code'] : ['look', 'code', 'test']}
+          hrefs={{ look: `/compare/${release.build.id}`, code: `/compare/${release.build.id}?step=code`, test: `/compare/${release.build.id}?step=test` }}
+          navigate={navigate}
+        />
+      )}
       {error && <p className="error" role="alert">Connection problem: {error}. Retrying.</p>}
 
       {plainHeadline(run) && <p className="plain-headline">{plainHeadline(run)}</p>}
-      <ul className="who" aria-label="Who is affected">
+      {active && <RunProgress run={run} onCancel={() => api.cancelRun(run.id).catch((e: Error) => setError(e.message))} />}
+      {release && !active && <CodeVersusPeople run={run} buildId={release.build.id} />}
+      {!active && !release && <ul className="who" aria-label="Who is affected">
         {run.pairs.map((p) => (
           <li key={p.profileId} className={`who-tile who-${checkState(p, active)}`}>
             <span className="who-name">{profileName(p)}</span>
@@ -118,16 +142,11 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
             <CheckTag state={checkState(p, active)} />
           </li>
         ))}
-      </ul>
+      </ul>}
 
-      <VerdictHeader run={run} />
-      {active && run.status !== 'cancelling' && (
-        <button type="button" className="secondary" onClick={() => api.cancelRun(run.id).catch((e: Error) => setError(e.message))}>
-          Cancel run
-        </button>
-      )}
+      {!active && !release && <VerdictHeader run={run} />}
 
-      {needsAttention.length > 0 && (
+      {!active && needsAttention.length > 0 && (
         <section className="report-section" aria-labelledby="failures-title">
           <h2 id="failures-title">What went wrong</h2>
           <p className="section-lede">Each card says what the test saw in plain words. Raw errors are kept, unchanged, under “For engineers”.</p>
@@ -136,8 +155,9 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
       )}
 
       {run.findings.length > 0 && (
-        <section className="report-section decision" aria-labelledby="decision-title">
+        <section className="report-section decision" id="decide" aria-labelledby="decision-title">
           <h2 id="decision-title">Your release decision</h2>
+          <p className="section-lede">The test reports what it saw. Whether to ship is your call.</p>
           {run.findings.map((finding) => {
             const pair = run.pairs.find((p) => p.profileId === finding.profileId);
             const review = view.reviews.find((r) => r.findingId === finding.id) ?? null;
@@ -153,16 +173,22 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         </section>
       )}
 
-      {others.length > 0 && (
+      {!active && release && <VerdictHeader run={run} />}
+
+      {!active && others.length > 0 && (
         <section className="report-section" aria-labelledby="others-title">
           <h2 id="others-title">{needsAttention.length > 0 ? 'Other checks' : 'Checks'}</h2>
           {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} open={needsAttention.length === 0 && pair === others[0]} />)}
         </section>
       )}
 
-      <AccessibilityTreeChanges run={run} />
-      <ResultsMatrix run={run} />
-      <RunDetails run={run} />
+      {!active && release && (
+        <details className="fold more-detail">
+          <summary>More detail: every step, assistive technology, run details</summary>
+          {detail}
+        </details>
+      )}
+      {!active && !release && detail}
     </div>
   );
 }

@@ -1,0 +1,128 @@
+// What the web app shows about each demo release before any test runs (decision 0013), captured from the real apps:
+//   apps/web/public/flows/*.jpg          every screen of the old and new flow, laptop and phone size
+//   apps/web/src/generated/prototypes.json   which screens were reached, and the real HTML, CSS and API differences
+// A screen is captured only if a mouse user got there; otherwise it is recorded as not reached. No labels are read.
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { type BuildId, SCENARIOS, type ScenarioId } from '@releaselens/contracts';
+import { buildStoreServer } from '@releaselens/demo-store';
+import { chromium, type Page } from 'playwright';
+import { lineDiff } from './lib/line-diff';
+
+const root = resolve(import.meta.dirname, '..');
+const shots = resolve(root, 'apps/web/public/flows');
+rmSync(shots, { recursive: true, force: true });
+mkdirSync(shots, { recursive: true });
+mkdirSync(resolve(root, 'apps/web/src/generated'), { recursive: true });
+
+const SIZES = { laptop: { width: 1000, height: 640 }, phone: { width: 390, height: 700 } } as const;
+type Size = keyof typeof SIZES;
+type Screen = { id: string; label: string; act: (p: Page) => Promise<void> };
+const click = (role: 'button' | 'link', name: string) => async (p: Page) => {
+  const before = p.url();
+  await p.getByRole(role, { name, exact: true }).click({ timeout: 1_500 });
+  await p.waitForLoadState('load');
+  if (p.url() === before && !before.endsWith('/products')) throw new Error(`${name} did nothing`);
+};
+const fill = (values: Record<string, string>, button: string) => async (p: Page) => {
+  for (const [label, value] of Object.entries(values)) await p.getByLabel(label, { exact: true }).fill(value);
+  await click('button', button)(p);
+};
+const FLOWS: Record<ScenarioId, { start: string; first: string; screens: Screen[] }> = {
+  shop: { start: '/products', first: 'Pick a product', screens: [
+    { id: 'cart', label: 'Check the cart', act: async (p) => { await click('button', 'Add Canvas Bag to cart')(p); await click('link', 'View cart')(p); } },
+    { id: 'details', label: 'Enter your address', act: click('button', 'Checkout') },
+    { id: 'review', label: 'Review the order', act: fill({ 'Full name': 'Ada Testperson', Address: '1 Synthetic Way' }, 'Review order') },
+    { id: 'done', label: 'Order placed', act: click('button', 'Place order') },
+  ] },
+  clinic: { start: '/clinic', first: 'Choose a doctor', screens: [
+    { id: 'times', label: 'Pick a time', act: click('button', 'Choose Dr. Rivera') },
+    { id: 'details', label: 'Enter your details', act: click('button', '10:30 AM') },
+    { id: 'review', label: 'Review the booking', act: fill({ 'Full name': 'Ada Testperson', Phone: '555-0100' }, 'Review booking') },
+    { id: 'done', label: 'Visit booked', act: click('button', 'Confirm booking') },
+  ] },
+  event: { start: '/event', first: 'See the event', screens: [
+    { id: 'details', label: 'Enter your details', act: click('link', 'Get a seat') },
+    { id: 'review', label: 'Check your seat', act: fill({ 'Full name': 'Ada Testperson', Email: 'ada@example.test' }, 'Continue') },
+    { id: 'done', label: 'Seat reserved', act: click('button', 'Reserve my seat') },
+  ] },
+};
+
+const browser = await chromium.launch();
+type Captured = { screens: { id: string; label: string; reached: Record<Size, boolean> }[]; html: string[]; css: string[]; api: string[] };
+
+async function capture(build: BuildId, app: ScenarioId, name: string): Promise<Captured> {
+  const flow = FLOWS[app];
+  const screens = [{ id: 'start', label: flow.first }, ...flow.screens].map((s) => ({ id: s.id, label: s.label, reached: { laptop: false, phone: false } }));
+  let html: string[] = [];
+  let css: string[] = [];
+  const api: string[] = [];
+  for (const size of Object.keys(SIZES) as Size[]) {
+    const store = buildStoreServer(build === 'baseline' ? { role: 'baseline', initialBuild: build } : { role: 'candidate', initialBuild: build });
+    const origin = await store.listen({ host: '127.0.0.1', port: 0 });
+    const page = await browser.newPage({ viewport: SIZES[size] });
+    if (size === 'laptop') {
+      page.on('response', (r) => {
+        if (r.url().startsWith(origin)) api.push(`${r.request().method()} ${new URL(r.url()).pathname} → ${r.status()}`);
+      });
+    }
+    const shoot = async (id: string) => {
+      await page.screenshot({ path: resolve(shots, `${name}-${size}-${id}.jpg`), type: 'jpeg', quality: 72 });
+      screens.find((s) => s.id === id)!.reached[size] = true;
+      if (size !== 'laptop') return;
+      const source = await page.content();
+      const style = /<style>([\s\S]*?)<\/style>/.exec(source)?.[1] ?? '';
+      css = style.split('\n').map((l) => l.trim()).filter(Boolean);
+      html = html.concat(`<!-- ${id} -->`, source.replace(/<style>[\s\S]*?<\/style>/, '').replace(/></g, '>\n<').split('\n').map((l) => l.trim()).filter(Boolean));
+    };
+    await page.goto(origin + flow.start);
+    await shoot('start');
+    for (const s of flow.screens) {
+      try {
+        await s.act(page);
+      } catch {
+        break; // nobody with a mouse gets further on this version at this size
+      }
+      await shoot(s.id);
+    }
+    await page.close();
+    await store.close();
+  }
+  return { screens, html, css, api };
+}
+
+const out: Record<string, unknown> = {};
+for (const s of SCENARIOS) {
+  const live = await capture('baseline', s.id, `${s.id}-live`);
+  out[`${s.id}-live`] = { screens: live.screens };
+  for (const b of s.builds) {
+    const next = await capture(b.id, s.id, b.id);
+    // Compare only screens both versions reached, so a blocked flow isn't reported as deleted code.
+    const shared = new Set(next.screens.filter((x) => x.reached.laptop).map((x) => x.id));
+    const keep = (lines: string[]) => {
+      let on = true;
+      return lines.filter((l) => {
+        const m = /^<!-- (\w+) -->$/.exec(l);
+        if (m) on = shared.has(m[1]!);
+        return on;
+      });
+    };
+    const diff = (a: string[], c: string[]) => {
+      const lines = lineDiff(a, c);
+      const changed = lines.filter((l) => l.kind !== 'same');
+      return { added: changed.filter((l) => l.kind === 'added').length, removed: changed.filter((l) => l.kind === 'removed').length, lines: changed };
+    };
+    const calls = Math.min(live.api.length, next.api.length);
+    out[b.id] = {
+      screens: next.screens,
+      code: {
+        html: diff(keep(live.html), keep(next.html)),
+        css: diff(live.css, next.css),
+        api: { calls, changed: live.api.slice(0, calls).filter((c, i) => c !== next.api[i]).length, list: next.api.slice(0, calls) },
+      },
+    };
+  }
+}
+await browser.close();
+writeFileSync(resolve(root, 'apps/web/src/generated/prototypes.json'), `${JSON.stringify({ capturedAt: new Date().toISOString(), sizes: SIZES, versions: out }, null, 1)}\n`);
+for (const [k, v] of Object.entries(out) as [string, any][]) if (v.code) console.log(k, 'html', `+${v.code.html.added}-${v.code.html.removed}`, 'css', `+${v.code.css.added}-${v.code.css.removed}`, 'api', `${v.code.api.changed}/${v.code.api.calls}`, v.screens.map((s: any) => `${s.id}:${+s.reached.laptop}${+s.reached.phone}`).join(' '));

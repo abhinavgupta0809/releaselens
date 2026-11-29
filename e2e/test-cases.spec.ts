@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 // P2-01: a PM writes and saves a test case without code, then runs the saved version.
 // NOT YET RUN: written on feat/test-cases while the shared e2e ports were in use by other work.
 test('a copied built-in is edited, saved as a new version, and that version runs against old vs new', async ({ page, request }) => {
-  await request.put('http://127.0.0.1:4101/__fixture/build', { data: { build: 'cand-02' } });
+  await request.put('http://127.0.0.1:4301/__fixture/build', { data: { build: 'cand-02' } });
   await page.goto('/test-cases');
   await page.getByRole('link', { name: 'Complete checkout', exact: true }).click();
   await page.getByRole('button', { name: 'Copy to edit' }).click();
@@ -17,8 +17,8 @@ test('a copied built-in is edited, saved as a new version, and that version runs
 
   await page.getByRole('button', { name: 'Run against old vs new' }).click();
   await expect(page.getByText(/version 2: 10 steps/)).toBeVisible();
-  await page.getByLabel(/Baseline URL/).fill('http://127.0.0.1:4100');
-  await page.getByLabel(/Candidate URL/).fill('http://127.0.0.1:4101');
+  await page.getByLabel(/Baseline URL/).fill('http://127.0.0.1:4300');
+  await page.getByLabel(/Candidate URL/).fill('http://127.0.0.1:4301');
   await page.getByRole('button', { name: 'Run comparison' }).click();
   await expect(page).toHaveURL(/\/runs\/run_/);
   await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });

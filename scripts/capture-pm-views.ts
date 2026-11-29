@@ -17,7 +17,7 @@ async function settle(page: Page) {
 }
 
 async function runReport(page: Page, build: string, profiles: RegExp[], file: string) {
-  await page.goto(`${base}/`);
+  await page.goto(`${base}/advanced`);
   await page.getByRole('radio', { name: 'Earlier test builds' }).check();
   await page.getByLabel('Candidate build').selectOption({ label: build });
   for (const box of await page.getByRole('checkbox').all()) await box.uncheck();

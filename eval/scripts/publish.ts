@@ -102,12 +102,27 @@ const caseIds = [...set.keys()];
 const rows = lines<TryRow>(at(`${MODELS}/tries.jsonl`));
 const infra = lines<InfraRow>(at(`${MODELS}/errors.jsonl`));
 const recordOf = (r: TryRow) => JSON.parse(readFileSync(at(`${MODELS}/records/${r.model}__${r.caseId}__${r.repeat}.json`), 'utf8')) as ModelCallRecord;
+// Only answers rejected for length are reconsidered here, so fixing another checker rule can't move this number.
 const validTrimmed = (r: TryRow) => {
+  if (!r.validationErrors.some((e) => /observations: Too big/.test(e))) return false;
   const c = set.get(r.caseId)!;
   const record = recordOf(r);
   return validateAnalysis(resolveAliases(trimToLimits(record.raw), record.evidenceAliases ?? {}), { bundle: c.bundle, stepId: c.finding.stepId, profileId: c.pair.profileId }).ok;
 };
+// The same saved answers under today's checker (the "e.g." fix came after the scores were measured). No model is called.
+const validNow = (r: TryRow) => {
+  const c = set.get(r.caseId)!;
+  const record = recordOf(r);
+  if (record.error !== null) return { ok: false, errors: [record.error] };
+  const v = validateAnalysis(resolveAliases(record.raw, record.evidenceAliases ?? {}), { bundle: c.bundle, stepId: c.finding.stepId, profileId: c.pair.profileId });
+  return v.ok ? { ok: true, errors: [] as string[] } : { ok: false, errors: v.errors };
+};
+const rescoredRows = rows.map((r) => {
+  const now = validNow(r);
+  return { ...r, status: now.ok ? ('valid' as const) : r.status === 'error' ? r.status : ('invalid' as const), validationErrors: now.errors };
+});
 const models = CONTESTANTS.map((m) => ({
+  rescored: rows.some((r) => r.model === m.model) ? scoreModel(m.model, rescoredRows, gold, caseIds, TRIES, () => false) : null,
   ...m, ran: rows.some((r) => r.model === m.model), infraErrors: infra.filter((e) => e.model === m.model).length,
   score: rows.some((r) => r.model === m.model) ? scoreModel(m.model, rows, gold, caseIds, TRIES, validTrimmed) : null,
 }));
@@ -169,6 +184,10 @@ const summary = {
     source: PREVIOUS, date: '2026-11-24', cases: prev.length, tries: 3,
     passAt3: prev.filter((c) => passAtK(c.n, c.pass, 3) === 1).length, passHat3: prev.filter((c) => passHatK(c.n, c.pass, 3) === 1).length,
   },
+  checker: {
+    measuredWith: 'before the \u201ce.g.\u201d fix',
+    note: 'Scores were measured on 2026-11-29 before a bug in our checker was fixed (it ended sentences at \u201ce.g.\u201d). The app now uses the fixed checker.',
+  },
   pilot: null,
 };
 mkdirSync(at('eval/published'), { recursive: true });
@@ -178,14 +197,15 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 const t = summary.detection.totals;
 const out = [
   `# Evaluation summary (generated ${summary.generatedAt}, commit ${summary.commit})`, '',
+  `**Checker:** ${summary.checker.note} The "rescored" column applies the fixed checker to the same saved answers.`, '',
   `Labels: ${summary.labelStatus}. Development set on apps we built; not a held-out result.`, '',
   `Detection: ${t.cellsAlwaysCorrect}/${t.cells} build×condition cells correct in every repeat; found ${t.truePositive}/${t.positives}, false alarms ${t.falsePositive}/${t.negatives}, unstable cells ${t.unstable}.`,
   `Earlier builds (p0 key): ${summary.detection.earlier.totals.cellsAlwaysCorrect}/${summary.detection.earlier.totals.cells}.`, '',
   `Pixel comparison (>0.1%): flagged ${pixel.filter((p) => p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => p.hasProblem).length} broken and ${pixel.filter((p) => !p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => !p.hasProblem).length} harmless builds.`, '',
-  '| Model | Cases | pass rate | pass@5 | pass^5 | pass^5 (lenient impact) | pass^5 (ignore length) | pass^5 (POST HOC: uncertainty rule off) | withheld | of those, uncertainty rule only | $/call | p50 ms | infra errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|',
+  '| Model | Cases | pass rate | pass@5 | pass^5 | pass^5 (lenient impact) | pass^5 (ignore length) | pass^5 (POST HOC: uncertainty rule off) | withheld | of those, uncertainty rule only | RESCORED with fixed checker: pass^5 / withheld | $/call | p50 ms | infra errors |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
   ...models.map((m) => (m.score?.rules.primary
-    ? `| ${m.model} | ${m.score.cases} | ${pct(m.score.rules.primary.passRate.mean)} | ${pct(m.score.rules.primary.passAt[5]!.mean)} | ${pct(m.score.rules.primary.passHat[5]!.mean)} (${pct(m.score.rules.primary.passHat[5]!.low)}–${pct(m.score.rules.primary.passHat[5]!.high)}) | ${pct(m.score.rules.lenient_impact!.passHat[5]!.mean)} | ${pct(m.score.rules.ignore_length!.passHat[5]!.mean)} | ${pct(m.score.rules.post_hoc_uncertainty!.passHat[5]!.mean)} | ${m.score.withheld} | ${m.score.withheldByUncertaintyRuleOnly} | ${m.score.meanCostUsd?.toFixed(5)} | ${m.score.p50Ms} | ${m.infraErrors} |`
-    : `| ${m.model} | not run | | | | | | | | | | | |`)), '',
+    ? `| ${m.model} | ${m.score.cases} | ${pct(m.score.rules.primary.passRate.mean)} | ${pct(m.score.rules.primary.passAt[5]!.mean)} | ${pct(m.score.rules.primary.passHat[5]!.mean)} (${pct(m.score.rules.primary.passHat[5]!.low)}–${pct(m.score.rules.primary.passHat[5]!.high)}) | ${pct(m.score.rules.lenient_impact!.passHat[5]!.mean)} | ${pct(m.score.rules.ignore_length!.passHat[5]!.mean)} | ${pct(m.score.rules.post_hoc_uncertainty!.passHat[5]!.mean)} | ${m.score.withheld} | ${m.score.withheldByUncertaintyRuleOnly} | ${pct(m.rescored!.rules.primary!.passHat[5]!.mean)} / ${m.rescored!.withheld} | ${m.score.meanCostUsd?.toFixed(5)} | ${m.score.p50Ms} | ${m.infraErrors} |`
+    : `| ${m.model} | not run | | | | | | | | | | | | |`)), '',
   judge ? `Judge (${judge.model}): controls failed ${judge.controlsFailed}/${judge.controls}; human agreement ${judge.humanAgreement === null ? 'none yet' : pct(judge.humanAgreement)}; ${judge.validated ? 'validated' : 'NOT VALIDATED'}. ${judge.byModel.filter((m) => m.answers).map((m) => `${m.model}: ${m.supported}/${m.answers} answers supported, ${m.contradicted}/${m.claims} claims contradicted`).join('; ')}.` : 'Judge: not run.',
   `Haiku 24 Nov batch: pass@3 ${summary.previousHaiku.passAt3}/${summary.previousHaiku.cases}, pass^3 ${summary.previousHaiku.passHat3}/${summary.previousHaiku.cases}.`,
 ].join('\n');

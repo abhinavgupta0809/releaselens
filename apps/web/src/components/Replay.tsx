@@ -1,6 +1,8 @@
 import type { ProfilePair, Run } from '@releaselens/contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { artifactUrl } from '../api';
+import { Icon } from './Icon';
+import { VersionLabel } from './VersionLabel';
 import { buildReplay, type Mark, type ReplayCell, type TabStop } from '../replay';
 
 const FRAME_MS = 1_500;
@@ -39,10 +41,10 @@ function Side({ name, cell, stopped, flags, share, description }: {
   return (
     <figure className={`replay-side${stuck ? ' replay-stuck' : ''}`}>
       <figcaption>
-        <span className="replay-name">{name}</span>
+        <VersionLabel side={name === 'Live today' ? 'old' : 'new'} name={name} />
         {stopped && (stuck
-          ? <span className="replay-flag replay-flag-bad"><span aria-hidden="true">✕ </span>{flags.bad}</span>
-          : cell.status === 'passed' && <span className="replay-flag replay-flag-ok"><span aria-hidden="true">✓ </span>{flags.ok}</span>)}
+          ? <span className="replay-flag replay-flag-bad"><Icon name="cross" size={15} />{flags.bad}</span>
+          : cell.status === 'passed' && <span className="replay-flag replay-flag-ok"><Icon name="check" size={15} />{flags.ok}</span>)}
       </figcaption>
       {cell.artifactId ? (
         <div className="replay-shot" style={{ aspectRatio: `${cell.width} / ${cell.height * share}`, maxWidth: cell.width < 1_000 ? `calc(min(62vh, 620px) * ${cell.width / cell.height})` : undefined }}>
@@ -64,7 +66,7 @@ function Tabs({ name, stops }: { name: string; stops: TabStop[] }) {
     <div>
       <h5>{name}: where Tab went</h5>
       <ol className="tab-trail">
-        {stops.map((s, i) => <li key={i} className={s.isTarget ? 'tab-hit' : undefined}>{s.label}{s.isTarget && <span aria-hidden="true"> ✓</span>}</li>)}
+        {stops.map((s, i) => <li key={i} className={s.isTarget ? 'tab-hit' : undefined}>{s.label}{s.isTarget && <> <Icon name="check" size={14} /></>}</li>)}
         {!stops.some((s) => s.isTarget) && <li className="tab-miss">never reached the control</li>}
       </ol>
     </div>
@@ -115,7 +117,7 @@ export function Replay({ run, pair }: { run: Run; pair: ProfilePair }) {
         <Side name="Next release" cell={frame.candidate} stopped={atStop} flags={flags} share={share} description={frame.title} />
       </div>
       <div className="replay-controls">
-        <button type="button" onClick={() => (playing ? setPlaying(false) : play())}>{playing ? 'Pause' : 'Play'}</button>
+        <button type="button" onClick={() => (playing ? setPlaying(false) : play())}><Icon name={playing ? 'pause' : 'play'} size={16} /> {playing ? 'Pause' : 'Play'}</button>
         <button type="button" className="secondary" onClick={() => move(0)}>Start over</button>
         <button type="button" className="secondary" onClick={() => move(index - 1)} disabled={index === 0}>Back</button>
         <button type="button" className="secondary" onClick={() => move(index + 1)} disabled={index >= last}>Next</button>

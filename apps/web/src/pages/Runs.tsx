@@ -2,13 +2,14 @@ import { countChecks } from '@releaselens/analysis/plain-english';
 import type { Run } from '@releaselens/contracts';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { Icon, type IconName } from '../components/Icon';
 import { CheckTag } from '../components/CheckTag';
 import { candidateLabel, formatTime, isActive, RUN_STATUS_LABEL, runSubject, testCaseName } from '../labels';
 
-function Count({ tone, icon, label, n }: { tone: string; icon: string; label: string; n: number }) {
+function Count({ tone, icon, label, n }: { tone: string; icon: IconName; label: string; n: number }) {
   return (
     <>
-      <span className={`check-tag check-${tone}`}><span className="check-icon" aria-hidden="true">{icon}</span>{label}</span> {n}
+      <span className={`check-tag check-${tone}`}><span className="check-icon"><Icon name={icon} size={14} /></span>{label}</span> {n}
     </>
   );
 }
@@ -19,9 +20,9 @@ function RunCounts({ run }: { run: Run }) {
   const inconclusive = c.needs_look + c.couldnt_run;
   return (
     <ul className="run-counts" aria-label={`${c.passed} passed, ${c.failedOnNew} failed, ${inconclusive} inconclusive, ${c.not_supported} not supported`}>
-      <li><Count tone="passed" icon="✓" label="Passed" n={c.passed} /></li>
-      <li><Count tone="new_problem" icon="✕" label="Failed" n={c.failedOnNew} /></li>
-      {inconclusive > 0 && <li><Count tone="needs_look" icon="?" label="Inconclusive" n={inconclusive} /></li>}
+      <li><Count tone="passed" icon="check" label="Passed" n={c.passed} /></li>
+      <li><Count tone="new_problem" icon="cross" label="Failed" n={c.failedOnNew} /></li>
+      {inconclusive > 0 && <li><Count tone="needs_look" icon="question" label="Inconclusive" n={inconclusive} /></li>}
       {c.not_supported > 0 && <li><CheckTag state="not_supported" /> {c.not_supported}</li>}
       {c.running > 0 && <li><CheckTag state="running" /> {c.running}</li>}
     </ul>
@@ -39,7 +40,7 @@ export function Runs({ navigate }: { navigate: (path: string) => void }) {
   return (
     <div className="runs-page">
       <header className="report-head">
-        <h1>Runs</h1>
+        <h1>Past results</h1>
         <p className="section-lede">Every comparison, newest first. “Failed” counts checks that failed on the new version, new or already broken.</p>
       </header>
       {error && <p className="error" role="alert">Could not load runs: {error}</p>}

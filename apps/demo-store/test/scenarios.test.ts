@@ -137,3 +137,35 @@ describe('planted changes (decision 0012)', () => {
     for (const app of ['shop', 'clinic', 'event'] as const) expect(await finalPage('baseline', app)).not.toMatch(/https?:\/\/(?!www\.w3\.org\/2000\/svg)/);
   });
 });
+
+describe('previews (decision 0013)', () => {
+  const preview = (build: BuildId) => buildStoreServer({ role: build === 'baseline' ? 'baseline' : 'candidate', initialBuild: build, preview: { cookieName: `rl_preview_${build}` } });
+
+  test('each instance uses its own cookie, so the old and new previews keep separate carts in one browser', async () => {
+    const jar: Record<string, string> = {};
+    const use = async (s: FastifyInstance, method: 'GET' | 'POST', url: string, payload?: object) => {
+      const res = await s.inject({ method, url, payload, headers: { cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') } });
+      const set = res.headers['set-cookie'];
+      if (set) { const [k, v] = String(set).split(';')[0]!.split('='); jar[k!] = v!; }
+      return res;
+    };
+    const oldApp = preview('baseline');
+    const newApp = preview('cand-08');
+    await use(oldApp, 'POST', '/cart/items', { productId: 'canvas-bag' });
+    await use(newApp, 'GET', '/cart');
+    expect((await use(oldApp, 'GET', '/cart')).body).toContain('Canvas Bag');
+    expect((await use(newApp, 'GET', '/cart')).body).toContain('Your cart is empty');
+  });
+
+  test('a preview cannot be switched to another build, restarts with a fresh session, and only redirects locally', async () => {
+    const s = preview('cand-08');
+    expect((await s.inject({ method: 'PUT', url: '/__fixture/build', payload: { build: 'cand-09' } })).statusCode).toBe(409);
+    const restart = await s.inject({ url: '/__preview/restart?to=/products' });
+    expect([restart.statusCode, restart.headers.location]).toEqual([302, '/products']);
+    for (const to of ['//evil.test', 'https://evil.test', '/\\evil.test']) expect((await s.inject({ url: `/__preview/restart?to=${encodeURIComponent(to)}` })).statusCode).toBe(400);
+  });
+
+  test('the stores under test have no restart route', async () => {
+    expect((await open('cand-08').inject({ url: '/__preview/restart?to=/products' })).statusCode).toBe(404);
+  });
+});

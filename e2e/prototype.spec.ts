@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { expect, type Page, test } from '@playwright/test';
 
 async function startRun(page: Page, build: string, profiles: RegExp[]) {
-  await page.goto('/');
+  await page.goto('/advanced');
   await page.getByRole('radio', { name: 'Earlier test builds' }).check();
   await page.getByLabel('Candidate build').selectOption({ label: build });
   for (const box of await page.getByRole('checkbox').all()) await box.uncheck();
@@ -96,9 +96,9 @@ test.describe('your app (custom target, decision 0004)', () => {
   const checkoutFlow = readFileSync(resolve(import.meta.dirname, '../fixtures/flows/checkout-v1.json'), 'utf8');
 
   async function startCustomRun(page: Page, candidateUrl: string) {
-    await page.goto('/');
+    await page.goto('/advanced');
     await page.getByRole('radio', { name: /Your app/ }).check();
-    await page.getByLabel(/Baseline URL/).fill('http://127.0.0.1:4100');
+    await page.getByLabel(/Baseline URL/).fill('http://127.0.0.1:4300');
     await page.getByLabel(/Candidate URL/).fill(candidateUrl);
     await page.getByLabel('Flow (JSON)').fill(checkoutFlow);
     await expect(page.getByText(/Flow “Complete checkout”: 10 steps/)).toBeVisible();
@@ -106,11 +106,11 @@ test.describe('your app (custom target, decision 0004)', () => {
   }
 
   test('two URLs and a flow produce a real comparison report', async ({ page, request }) => {
-    await request.put('http://127.0.0.1:4101/__fixture/build', { data: { build: 'cand-02' } });
-    await startCustomRun(page, 'http://127.0.0.1:4101');
+    await request.put('http://127.0.0.1:4301/__fixture/build', { data: { build: 'cand-02' } });
+    await startCustomRun(page, 'http://127.0.0.1:4301');
     await expect(page).toHaveURL(/\/runs\/run_/);
     await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });
-    await expect(page.getByText('http://127.0.0.1:4101', { exact: true })).toBeVisible();
+    await expect(page.getByText('http://127.0.0.1:4301', { exact: true })).toBeVisible();
     await expect(page.getByText(/app’s own data is not reset/)).toBeVisible();
     await expectImagesLoaded(page);
   });
@@ -118,11 +118,11 @@ test.describe('your app (custom target, decision 0004)', () => {
   test('a public host that is not allowlisted is refused with a reason', async ({ page }) => {
     await startCustomRun(page, 'https://example.com');
     await expect(page.getByRole('alert')).toContainText('RL_ALLOWED_TARGET_HOSTS');
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/advanced$/);
   });
 
   test('an invalid flow cannot be submitted', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/advanced');
     await page.getByRole('radio', { name: /Your app/ }).check();
     await page.getByLabel('Flow (JSON)').fill('{ "steps": [ { "type": "runScript" } ] }');
     await expect(page.getByRole('list', { name: 'Flow problems' })).toBeVisible();
@@ -133,14 +133,16 @@ test.describe('your app (custom target, decision 0004)', () => {
 test.describe('demo apps (decision 0012)', () => {
   async function startDemo(page: Page, release: string) {
     await page.goto('/');
-    await page.getByRole('radio', { name: release, exact: true }).check();
-    await page.getByRole('button', { name: 'Run comparison' }).click();
+    await page.getByRole('link', { name: release, exact: true }).click();
+    await page.getByRole('link', { name: /Next: see the code difference/ }).click();
+    await page.getByRole('link', { name: /Next: test it like people/ }).click();
+    await page.getByRole('button', { name: 'Run the test' }).click();
     await expect(page).toHaveURL(/\/runs\/run_/);
   }
 
   test('shop: the missing button is the headline, the replay stops on it, and the decision survives a refresh', async ({ page }) => {
     await startDemo(page, 'Shop: Next release A');
-    await expect(page.getByText('People on a small screen can’t finish “Complete checkout” on the next release.')).toBeVisible({ timeout: 150_000 });
+    await expect(page.getByText('People on a small screen can’t buy a bag on the next release.')).toBeVisible({ timeout: 150_000 });
     const card = page.getByRole('region', { name: /Small screen/ });
     await expect(card.getByText('Stuck here')).toBeVisible();
     await expect(card.getByText('The control is not visible on this screen')).toBeVisible();
@@ -159,7 +161,7 @@ test.describe('demo apps (decision 0012)', () => {
 
   test('clinic: a time slot the keyboard cannot use stops people without a mouse', async ({ page }) => {
     await startDemo(page, 'Clinic: Next release B');
-    await expect(page.getByText('People without a mouse can’t finish “Book a visit” on the next release.')).toBeVisible({ timeout: 150_000 });
+    await expect(page.getByText('People without a mouse can’t book a visit on the next release.')).toBeVisible({ timeout: 150_000 });
   });
 
   test('event: a slipped press still submits, and the replay shows the two outcomes side by side', async ({ page }) => {
@@ -173,5 +175,52 @@ test.describe('demo apps (decision 0012)', () => {
     await startDemo(page, 'Shop: Next release C');
     await expect(page.getByText('No regression detected in 4 completed comparisons')).toBeVisible({ timeout: 150_000 });
     await expect(page.getByText(/safe/i)).toHaveCount(0);
+  });
+});
+
+test.describe('the walk-through (decision 0013)', () => {
+  test('both versions are really usable: a visitor can buy on the old one and not on the new one at phone size', async ({ page }) => {
+    await page.goto('/compare/cand-08');
+    await page.getByRole('button', { name: 'Phone size' }).click();
+    for (const [title, buys] of [['Live today: use it yourself', true], ['Next release A: use it yourself', false]] as const) {
+      const app = page.frameLocator(`iframe[title="${title}"]`);
+      await app.getByRole('button', { name: 'Add Canvas Bag to cart' }).click();
+      await app.getByRole('link', { name: 'View cart' }).click();
+      await app.getByRole('button', { name: 'Checkout' }).click();
+      await app.getByLabel('Full name').fill('Ada');
+      await app.getByLabel('Address').fill('1 Way');
+      await app.getByRole('button', { name: 'Review order' }).click();
+      await expect(app.getByRole('heading', { name: 'Review your order' })).toBeVisible();
+      if (buys) {
+        await app.getByRole('button', { name: 'Place order' }).click();
+        await expect(app.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
+      } else {
+        await expect(app.getByRole('button', { name: 'Place order' })).toBeHidden();
+      }
+    }
+    // Start over empties only that version's cart.
+    await page.getByRole('region', { name: 'Live today, usable' }).getByRole('button', { name: 'Start over' }).click();
+    await expect(page.frameLocator('iframe[title="Live today: use it yourself"]').getByText('(0 in cart)')).toBeVisible();
+    await expect(page.frameLocator('iframe[title="Next release A: use it yourself"]').getByRole('heading', { name: 'Review your order' })).toBeVisible();
+  });
+
+  test('old flow and new flow are shown screen by screen, and an unreached screen is never a picture', async ({ page }) => {
+    await page.goto('/compare/cand-12');
+    await expect(page.getByRole('list', { name: 'Old flow' }).getByRole('img')).toHaveCount(5);
+    const next = page.getByRole('list', { name: 'New flow' });
+    await expect(next.getByRole('img')).toHaveCount(4);
+    await expect(next.getByText('Couldn’t get here')).toBeVisible();
+  });
+
+  test('the start page leads to a result in four named steps, with a way back at each', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: /Walk through the shop example/ }).click();
+    await expect(page.getByRole('navigation', { name: 'Steps' }).getByText('Try both versions')).toBeVisible();
+    await page.getByRole('link', { name: /Next: see the code difference/ }).click();
+    await expect(page.getByText('The difference doesn’t say').first()).toBeVisible();
+    await page.getByRole('link', { name: 'Back', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Use both versions yourself' })).toBeVisible();
+    await page.goto('/compare/nope');
+    await expect(page.getByRole('link', { name: /Choose an app/ })).toBeVisible();
   });
 });

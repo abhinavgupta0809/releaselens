@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type EvalSummary, type GridRow, type ModelResult, publishedSummary } from '../evals';
+import { Icon, type IconName } from '../components/Icon';
 import { formatTime, PROFILE_PLAIN } from '../labels';
 import type { ProfileId } from '@releaselens/contracts';
 
@@ -7,11 +8,11 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 const profile = (id: string) => PROFILE_PLAIN[id as ProfileId]?.name ?? id;
 const ROLE: Record<string, string> = { easy: 'broken, easy to see', hidden: 'broken, hidden', extra: 'broken, hidden', harmless: 'harmless change' };
 
-function cellState(c: GridRow['cells'][number]): { icon: string; text: string; kind: string } {
-  if (c.runs === 0) return { icon: '–', text: 'Not run', kind: 'none' };
-  if (c.correct === c.runs) return c.expected ? { icon: '✓', text: 'Caught', kind: 'hit' } : { icon: '·', text: 'Quiet', kind: 'quiet' };
-  if (c.correct > 0) return { icon: '~', text: `Right in ${c.correct} of ${c.runs}`, kind: 'mixed' };
-  return c.expected ? { icon: '✕', text: 'Missed', kind: 'miss' } : { icon: '!', text: 'False alarm', kind: 'miss' };
+function cellState(c: GridRow['cells'][number]): { icon: IconName; text: string; kind: string } {
+  if (c.runs === 0) return { icon: 'minus', text: 'Not run', kind: 'none' };
+  if (c.correct === c.runs) return c.expected ? { icon: 'check', text: 'Caught', kind: 'hit' } : { icon: 'minus', text: 'Quiet', kind: 'quiet' };
+  if (c.correct > 0) return { icon: 'alert', text: `Right in ${c.correct} of ${c.runs}`, kind: 'mixed' };
+  return c.expected ? { icon: 'cross', text: 'Missed', kind: 'miss' } : { icon: 'alert', text: 'False alarm', kind: 'miss' };
 }
 
 function DetectionPanel({ s }: { s: EvalSummary }) {
@@ -33,7 +34,7 @@ function DetectionPanel({ s }: { s: EvalSummary }) {
                 <th scope="row">{g.app} · {g.label}<span className="eval-role">{ROLE[g.role ?? ''] ?? ''}: {g.description}</span></th>
                 {g.cells.map((c) => {
                   const st = cellState(c);
-                  return <td key={c.profile} className={`ev-${st.kind}`}><span aria-hidden="true" className="ev-icon">{st.icon}</span>{st.text}</td>;
+                  return <td key={c.profile} className={`ev-${st.kind}`}><span className="ev-icon"><Icon name={st.icon} size={14} /></span>{st.text}</td>;
                 })}
               </tr>
             ))}
@@ -64,7 +65,7 @@ function PixelPanel({ s }: { s: EvalSummary }) {
             <ul className="chips">
               {s.pixel.builds.map((b) => {
                 const good = f(b) === b.hasProblem;
-                return <li key={b.build} className={good ? 'chip-good' : 'chip-bad'}><span aria-hidden="true">{good ? '✓ ' : '✕ '}</span>{b.app} {b.label.replace('Next release ', '')}: {f(b) ? 'flagged' : 'not flagged'}</li>;
+                return <li key={b.build} className={good ? 'chip-good' : 'chip-bad'}><Icon name={good ? 'check' : 'cross'} size={13} /> {b.app} {b.label.replace('Next release ', '')}: {f(b) ? 'flagged' : 'not flagged'}</li>;
               })}
             </ul>
           </div>
@@ -123,6 +124,12 @@ function ModelRow({ m, s }: { m: ModelResult; s: EvalSummary }) {
           <ul>{shown.why.map((w) => <li key={w}>{w}</li>)}</ul>
         </div>
       )}
+      {m.rescored?.rules.primary && (
+        <p className="strict-note">
+          Same saved answers under the fixed checker: {m.rescored.withheld} withheld instead of {m.score.withheld}, right all {k} times {pct(m.rescored.rules.primary.passHat[k]!.mean)}.
+          {' '}The numbers above were measured before the fix.
+        </p>
+      )}
       {m.score.withheldByUncertaintyRuleOnly > 0 && (
         <p className="strict-note">
           Our checker withheld {m.score.withheld} answers, {m.score.withheldByUncertaintyRuleOnly} of them only for naming a possible code cause while listing what it <em>doesn’t</em> know.
@@ -149,6 +156,7 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
         Each model explained {s.models.cases.length} failures, {s.models.tries} separate times each. A dot is one answer: filled means our checker accepted it, its category and impact match our label, and it cites evidence.
         Select a hollow dot to see what went wrong. People see one answer, so <strong>right every time (pass^k)</strong> matters more than <strong>right at least once (pass@k)</strong>.
       </p>
+      {s.checker && <p className="banner">Measured {s.checker.measuredWith}. {s.checker.note}</p>}
       {s.models.results.map((m) => <ModelRow key={m.model} m={m} s={s} />)}
       <div className="judge">
         <h3>A second opinion: LLM judge</h3>
@@ -187,7 +195,6 @@ export function Evals({ summary = publishedSummary }: { summary?: EvalSummary | 
   return (
     <div className="evals">
       <header className="report-head">
-        <p className="eyebrow">Evaluation</p>
         <h1>How do we know it works?</h1>
         {summary && <p className="report-subject">Published {formatTime(summary.generatedAt)} from saved results at commit {summary.commit}. Saved measurements, not live.</p>}
       </header>

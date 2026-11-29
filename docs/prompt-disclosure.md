@@ -86,3 +86,7 @@ Built with Claude Code (model: Claude Opus 5.5) on branch `feat/demo-scenarios`,
 8. "Once you have written the build doc, you know the goal. Keep iterating until you reach it"
 
 The assistant wrote the design (decision 0012), the three apps, replay, Evals page, evaluation code, tests and these documents; a subagent reviewed the design and one read OpenAI's documentation. The explanation prompt is unchanged (`finding-analysis/v4`). **New prompt:** `prompts/claim-judge/v1/system.txt`, written by the assistant, used only by the evaluation judge. Paid calls: 92 explanation calls (Haiku 5.5, Opus 5.5) and 99 judge calls (Sonnet 5.5), plus one live Haiku run in the app.
+9. "yes, fix the e.g. bug and mark the scores."
+10. "Also it's not very UX-friendly. First of all I can't see the prototypes you have built, and we would need to show that this is the old flow and this is the new flow. Right now most AIs can do is tell the difference between API, HTML, and CSS differences but now we can do a regression test as well. All of that should be visible and it's also not very intuitive. If a new person looks at it, they are not going to understand a thing. Redesign the frontend for how to show it, including being able to show the before-and-after prototypes, and follow the Nielsen heuristics to make it more user-friendly."
+
+From 9 and 10 the assistant fixed the claim checker's sentence splitting and built the walk-through redesign (decision 0013). No model prompt changed and no paid call was made.

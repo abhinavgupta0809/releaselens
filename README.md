@@ -46,7 +46,7 @@ Here's what we said we'd do, and what we actually did.
 
 ## The three demo apps
 
-Each app has a *Live today* version and four *Next release* versions. The page never says which are broken.
+Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: try both versions (they really run, side by side, with the old and new flow screen by screen), see the code difference, test it like people, decide.
 
 | App | Next release A | B | C | D |
 |---|---|---|---|---|
@@ -63,7 +63,7 @@ All of it is on the **Evals** page and in [`eval/results/2026-11-29-demo-v1/summ
 - **Catching planted problems (no AI):** 36 of 36 broken checks caught and 0 of 108 false alarms, over 12 versions × 4 conditions × 3 repeats.
 - **Against a basic screenshot comparison:** it flagged 5 of 9 broken versions (one of them only because an order number differed) and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
 - **AI explanations, 9 cases × 5 tries:** Claude Haiku 5.5 was right at least once on 9 of 9 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 9, and 3.
-- **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku.
+- **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku. The bug was fixed later that day. The scores above are as measured before the fix; under the fixed checker the same saved answers give Opus 6 of 9 and Haiku 4 of 9.
 - **LLM judge:** Claude Sonnet 5.5 failed all 9 deliberately bad answers, but nobody has compared it with human labels yet, so we treat it as a hint.
 
 Limits: one person wrote the labels, the apps and bugs are ours, nine cases can't rank close models, and GPT models were not run. Design and its changes: [`docs/decisions/0012-demo-scenarios-and-model-eval.md`](docs/decisions/0012-demo-scenarios-and-model-eval.md).
@@ -125,7 +125,7 @@ You'll need Node 24 (24.15 or newer) and pnpm (`npm install -g pnpm`). We develo
 ```bash
 pnpm install
 pnpm e2e:install       # once: Playwright's bundled Chromium
-pnpm dev:prototype     # web :3000, API :3001, baseline store :4100, candidate store :4101 (loopback only)
+pnpm dev:prototype     # web :3000, API :3001, stores :4100/:4101, previews :4200 and :4208-4219 (loopback only)
 pnpm demo:reset        # clear fixture sessions; add --delete-runs to remove local run data
 pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
 pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests
