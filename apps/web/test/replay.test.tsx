@@ -99,11 +99,23 @@ describe('Replay', () => {
     expect(screen.getByText(/Replay of real screenshots, slowed down/)).toBeTruthy();
     expect(screen.getByRole('status').textContent).toMatch(/Step 9 of 10/);
     expect(screen.getByText('Stuck here')).toBeTruthy();
+    // It opens on the two "before" screens, then Next shows what each did.
+    expect(screen.getAllByRole('img').map((i) => stageOf(run, i.getAttribute('src')!.split('/').at(-2)!))).toEqual(['before', 'before']);
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getAllByRole('img').map((i) => stageOf(run, i.getAttribute('src')!.split('/').at(-2)!))).toEqual(['after', 'failure']);
     fireEvent.click(screen.getByRole('button', { name: 'Start over' }));
     expect(screen.getByRole('status').textContent).toMatch(/Step 1 of 10/);
     expect(screen.queryByText('Stuck here')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('status').textContent).toMatch(/Step 2 of 10/);
+  });
+
+  test('a slipped press that went through is not called stuck', () => {
+    const run = SLIP();
+    render(<Replay run={run} pair={pairOf(run, 'pointer_cancel')} />);
+    expect(screen.getByText('Went through')).toBeTruthy();
+    expect(screen.getByText('Cancelled')).toBeTruthy();
+    expect(screen.queryByText('Stuck here')).toBeNull();
   });
 
   test('a frame without a screenshot says so', () => {

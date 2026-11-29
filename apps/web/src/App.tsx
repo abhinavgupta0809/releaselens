@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Evals } from './pages/Evals';
 import { NewComparison } from './pages/NewComparison';
 import { RunReport } from './pages/RunReport';
 import { Runs } from './pages/Runs';
@@ -29,6 +30,7 @@ export function App() {
 
   const page = runId ? <RunReport runId={runId} navigate={navigate} />
     : pathname === '/runs' ? <Runs navigate={navigate} />
+      : pathname === '/evals' ? <Evals />
       : pathname === '/test-cases' ? <TestCases navigate={navigate} />
         : pathname === '/test-cases/new' ? <TestCaseEditor key={path} navigate={navigate} search={search} />
           : testCaseId ? <TestCaseEditor key={testCaseId} navigate={navigate} id={testCaseId} search={search} />
@@ -42,6 +44,7 @@ export function App() {
           <a href="/" onClick={go('/')} aria-current={current(pathname === '/')}>New comparison</a>
           <a href="/test-cases" onClick={go('/test-cases')} aria-current={current(pathname.startsWith('/test-cases'))}>Test cases</a>
           <a href="/runs" onClick={go('/runs')} aria-current={current(pathname.startsWith('/runs'))}>Runs</a>
+          <a href="/evals" onClick={go('/evals')} aria-current={current(pathname === '/evals')}>Evals</a>
         </nav>
         <span className="scope">Local prototype · single user · demo fixtures only</span>
       </header>

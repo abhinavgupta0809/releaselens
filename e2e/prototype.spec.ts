@@ -165,7 +165,6 @@ test.describe('demo apps (decision 0012)', () => {
   test('event: a slipped press still submits, and the replay shows the two outcomes side by side', async ({ page }) => {
     await startDemo(page, 'Event: Next release B');
     await expect(page.getByText('A press made by mistake can’t be cancelled on the next release.')).toBeVisible({ timeout: 150_000 });
-    await page.getByRole('button', { name: 'Back' }).first().click();
     await expect(page.getByText('Let go outside the button: nothing happened')).toBeVisible();
     await expect(page.getByText('Let go outside the button: it went through anyway')).toBeVisible();
   });

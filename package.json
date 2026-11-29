@@ -22,7 +22,11 @@
     "demo:capture-pm": "tsx scripts/capture-pm-views.ts",
     "eval:replay-validation": "tsx eval/scripts/run.ts --mode replay",
     "eval:run": "tsx eval/scripts/run.ts",
-    "eval:freeze": "tsx eval/scripts/freeze.ts"
+    "eval:freeze": "tsx eval/scripts/freeze.ts",
+    "eval:detect": "tsx eval/scripts/detect.ts",
+    "eval:models": "tsx eval/scripts/models.ts",
+    "eval:judge": "tsx eval/scripts/judge.ts",
+    "eval:publish": "tsx eval/scripts/publish.ts"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "0.135.0",

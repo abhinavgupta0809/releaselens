@@ -1,0 +1,186 @@
+// Builds eval/published/summary.json, the only evaluation file the web app reads (decision 0012 §5).
+// Every number is recomputed here from saved results; nothing is typed in by hand.
+//
+//   pnpm tsx eval/scripts/publish.ts
+import { execSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { type ModelCallRecord, resolveAliases, validateAnalysis } from '@releaselens/analysis';
+import { SCENARIOS } from '@releaselens/contracts';
+import { REPO_ROOT } from '../../apps/api/src/config';
+import { loadFrozenSet, loadRun } from './lib/cases';
+import { answerSupported, type JudgeRow, trimToLimits } from './lib/judge-claims';
+import { passAtK, passHatK } from './lib/kpass';
+import { CONTESTANTS, JUDGE_MODEL } from './lib/models';
+import { scoreModel } from './lib/model-score';
+import { pairMaxDiff } from './lib/pixel';
+import { loadGold } from './lib/score';
+import type { InfraRow, TryRow } from './lib/tries';
+
+const at = (p: string) => resolve(REPO_ROOT, p);
+const lines = <T>(p: string): T[] => (existsSync(p) ? readFileSync(p, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as T) : []);
+const json = (p: string) => JSON.parse(readFileSync(at(p), 'utf8'));
+type Truth = { build: string; app?: string; role?: string; expectedByProfile: Record<string, string>; description: string; labelStatus: string };
+type CellRow = { runId: string; build: string; repeat: number; cells: Record<string, { comparison: string; step: string | null; reason: string | null }> };
+
+const PROFILES = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'];
+const DETECTION = 'eval/results/2026-11-29-detection';
+const MODELS = 'eval/results/2026-11-29-demo-v1';
+const SET = 'eval/cases/demo-v1';
+const PREVIOUS = 'eval/results/2026-11-24-live-dev-v2-v4';
+const TRIES = 5;
+
+// --- detection: copy the raw cells out of the scratch run directories once, then score from the copy
+const DIRS = ['.eval-data/demo-shop', '.eval-data/demo-clinic', '.eval-data/demo-event'];
+mkdirSync(at(DETECTION), { recursive: true });
+if (DIRS.every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
+  writeFileSync(at(`${DETECTION}/cells.jsonl`), DIRS.map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
+  writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/earlier/cells.jsonl'), 'utf8'));
+  const pixels = DIRS.flatMap((d) => lines<CellRow>(at(`${d}/cells.jsonl`)).filter((r) => r.repeat === 1).map((r) => {
+    const runDir = at(`${d}/runs/${r.runId}`);
+    const run = loadRun(runDir);
+    const diffs = run.pairs.filter((p) => ['standard', 'small_screen'].includes(p.profileId)).map((p) => ({ profile: p.profileId, ...pairMaxDiff(run, p, runDir) }));
+    return { build: r.build, runId: r.runId, diffs };
+  }));
+  writeFileSync(at(`${DETECTION}/pixels.json`), `${JSON.stringify(pixels, null, 2)}\n`);
+}
+
+const truth = json('eval/ground-truth/p1-scenarios.json') as Truth[];
+const cells = lines<CellRow>(at(`${DETECTION}/cells.jsonl`));
+const releaseLabel = (build: string) => {
+  for (const s of SCENARIOS) {
+    const b = s.builds.find((x) => x.id === build);
+    if (b) return { app: s.name, label: b.label };
+  }
+  return { app: 'Shop', label: build };
+};
+const gridFor = (truths: Truth[], rows: CellRow[], profilesOf: (t: Truth) => string[]) => truths.map((t) => {
+  const mine = rows.filter((r) => r.build === t.build);
+  return {
+    build: t.build, ...releaseLabel(t.build), role: t.role ?? null, description: t.description,
+    cells: profilesOf(t).map((p) => {
+      const seen = mine.map((r) => r.cells[p]?.comparison).filter((x): x is string => x !== undefined && x !== null);
+      const expected = t.expectedByProfile[p] === 'observed_regression';
+      const flagged = seen.filter((x) => x === 'observed_regression').length;
+      return { profile: p, expected, runs: seen.length, flagged, correct: seen.filter((x) => (x === 'observed_regression') === expected && x !== 'inconclusive').length };
+    }),
+  };
+});
+const totals = (grid: ReturnType<typeof gridFor>) => {
+  const all = grid.flatMap((g) => g.cells).filter((c) => c.runs > 0);
+  const sum = (xs: typeof all, f: (c: (typeof all)[number]) => number) => xs.reduce((n, c) => n + f(c), 0);
+  return {
+    cells: all.length, cellsAlwaysCorrect: all.filter((c) => c.correct === c.runs).length, runs: sum(all, (c) => c.runs),
+    truePositive: sum(all.filter((c) => c.expected), (c) => c.flagged), positives: sum(all.filter((c) => c.expected), (c) => c.runs),
+    falsePositive: sum(all.filter((c) => !c.expected), (c) => c.flagged), negatives: sum(all.filter((c) => !c.expected), (c) => c.runs),
+    unstable: all.filter((c) => c.flagged !== 0 && c.flagged !== c.runs).length,
+  };
+};
+const grid = gridFor(truth, cells, () => PROFILES);
+const earlierTruth = json('eval/ground-truth/p0-cases.json') as Truth[];
+const earlierRows = lines<CellRow>(at(`${DETECTION}/cells-earlier.jsonl`));
+const earlier = gridFor(earlierTruth, earlierRows, (t) => Object.keys(t.expectedByProfile));
+
+// --- pixel baseline
+type Pixel = { build: string; diffs: { profile: string; max: number; frames: number }[] };
+const pixels = existsSync(at(`${DETECTION}/pixels.json`)) ? (json(`${DETECTION}/pixels.json`) as Pixel[]) : [];
+const pixel = pixels.map((p) => {
+  const t = truth.find((x) => x.build === p.build)!;
+  const max = Math.max(...p.diffs.map((d) => d.max));
+  const detected = grid.find((g) => g.build === p.build)!.cells.some((c) => c.flagged === c.runs && c.runs > 0);
+  return {
+    build: p.build, ...releaseLabel(p.build), role: t.role ?? null, hasProblem: Object.values(t.expectedByProfile).includes('observed_regression'),
+    maxDiff: max, flagged: { '0': max > 0, '0.001': max > 0.001, '0.01': max > 0.01 }, releaselensFlagged: detected,
+  };
+});
+
+// --- models
+const gold = loadGold(at('eval/ground-truth/p1-scenarios.json'));
+const set = new Map(loadFrozenSet(at(SET)).map((c) => [c.caseId, c]));
+const caseIds = [...set.keys()];
+const rows = lines<TryRow>(at(`${MODELS}/tries.jsonl`));
+const infra = lines<InfraRow>(at(`${MODELS}/errors.jsonl`));
+const recordOf = (r: TryRow) => JSON.parse(readFileSync(at(`${MODELS}/records/${r.model}__${r.caseId}__${r.repeat}.json`), 'utf8')) as ModelCallRecord;
+const validTrimmed = (r: TryRow) => {
+  const c = set.get(r.caseId)!;
+  const record = recordOf(r);
+  return validateAnalysis(resolveAliases(trimToLimits(record.raw), record.evidenceAliases ?? {}), { bundle: c.bundle, stepId: c.finding.stepId, profileId: c.pair.profileId }).ok;
+};
+const models = CONTESTANTS.map((m) => ({
+  ...m, ran: rows.some((r) => r.model === m.model), infraErrors: infra.filter((e) => e.model === m.model).length,
+  score: rows.some((r) => r.model === m.model) ? scoreModel(m.model, rows, gold, caseIds, TRIES, validTrimmed) : null,
+}));
+
+// --- judge
+const judged = lines<JudgeRow>(at(`${MODELS}/judge.jsonl`));
+const controls = judged.filter((j) => j.kind !== 'answer');
+const controlsFailed = controls.filter((j) => !answerSupported(j)).length;
+type HumanRow = { key: string; rater: string; supported: boolean };
+const human = lines<HumanRow>(at(`${MODELS}/human-labels.jsonl`));
+const judgeOf = new Map(judged.filter((j) => j.kind === 'answer').map((j) => [j.key, answerSupported(j)]));
+const compared = human.filter((h) => judgeOf.has(h.key));
+const agreement = compared.length ? compared.filter((h) => judgeOf.get(h.key) === h.supported).length / compared.length : null;
+const judge = judged.length === 0 ? null : {
+  model: JUDGE_MODEL, controls: controls.length, controlsFailed, humanLabels: compared.length, humanAgreement: agreement,
+  validated: controls.length > 0 && controlsFailed === controls.length && agreement !== null && agreement >= 0.8,
+  byModel: CONTESTANTS.map((m) => {
+    const mine = judged.filter((j) => j.kind === 'answer' && j.model === m.model);
+    const claims = mine.flatMap((j) => j.claims);
+    return {
+      model: m.model, answers: mine.length, supported: mine.filter(answerSupported).length, claims: claims.length,
+      contradicted: claims.filter((c) => c.verdict === 'contradicted').length, notVerifiable: claims.filter((c) => c.verdict === 'not_verifiable').length,
+    };
+  }),
+};
+
+// --- the earlier Haiku batch, rescored with pass@3 / pass^3
+const prevGold = loadGold(at('eval/ground-truth/p0-cases.json'));
+const prevRows = lines<TryRow>(at(`${PREVIOUS}/calls.jsonl`));
+const prevCases = [...new Set(prevRows.map((r) => r.caseId))];
+const prev = prevCases.map((id) => {
+  const mine = prevRows.filter((r) => r.caseId === id);
+  const good = mine.filter((r) => {
+    const e = prevGold.expected.get(`${r.buildId}:${r.profileId}`);
+    return r.status === 'valid' && e && r.proposedCategory === e.category && r.proposedImpact === e.impact;
+  }).length;
+  return { caseId: id, n: mine.length, pass: good };
+});
+
+const summary = {
+  generatedAt: new Date().toISOString(),
+  commit: execSync('git rev-parse --short HEAD', { cwd: REPO_ROOT }).toString().trim(),
+  labelStatus: gold.labelStatus,
+  detection: { source: DETECTION, profiles: PROFILES, grid, totals: totals(grid), earlier: { grid: earlier, totals: totals(earlier) } },
+  pixel: { source: `${DETECTION}/pixels.json`, threshold: 0.001, builds: pixel },
+  models: {
+    source: MODELS, set: SET, tries: TRIES,
+    cases: caseIds.map((id) => ({ id, ...releaseLabel(set.get(id)!.run.request.target === 'custom' ? '' : (set.get(id)!.run.request as { candidateBuild: string }).candidateBuild), profile: set.get(id)!.pair.profileId })),
+    results: models,
+  },
+  judge,
+  previousHaiku: {
+    source: PREVIOUS, date: '2026-11-24', cases: prev.length, tries: 3,
+    passAt3: prev.filter((c) => passAtK(c.n, c.pass, 3) === 1).length, passHat3: prev.filter((c) => passHatK(c.n, c.pass, 3) === 1).length,
+  },
+  pilot: null,
+};
+mkdirSync(at('eval/published'), { recursive: true });
+writeFileSync(join(at('eval/published'), 'summary.json'), `${JSON.stringify(summary, null, 1)}\n`);
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const t = summary.detection.totals;
+const out = [
+  `# Evaluation summary (generated ${summary.generatedAt}, commit ${summary.commit})`, '',
+  `Labels: ${summary.labelStatus}. Development set on apps we built; not a held-out result.`, '',
+  `Detection: ${t.cellsAlwaysCorrect}/${t.cells} build×condition cells correct in every repeat; found ${t.truePositive}/${t.positives}, false alarms ${t.falsePositive}/${t.negatives}, unstable cells ${t.unstable}.`,
+  `Earlier builds (p0 key): ${summary.detection.earlier.totals.cellsAlwaysCorrect}/${summary.detection.earlier.totals.cells}.`, '',
+  `Pixel comparison (>0.1%): flagged ${pixel.filter((p) => p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => p.hasProblem).length} broken and ${pixel.filter((p) => !p.hasProblem && p.flagged['0.001']).length}/${pixel.filter((p) => !p.hasProblem).length} harmless builds.`, '',
+  '| Model | Cases | pass rate | pass@5 | pass^5 | pass^5 (lenient impact) | pass^5 (ignore length) | $/call | p50 ms | infra errors |', '|---|---|---|---|---|---|---|---|---|---|',
+  ...models.map((m) => (m.score?.rules.primary
+    ? `| ${m.model} | ${m.score.cases} | ${pct(m.score.rules.primary.passRate.mean)} | ${pct(m.score.rules.primary.passAt[5]!.mean)} | ${pct(m.score.rules.primary.passHat[5]!.mean)} (${pct(m.score.rules.primary.passHat[5]!.low)}–${pct(m.score.rules.primary.passHat[5]!.high)}) | ${pct(m.score.rules.lenient_impact!.passHat[5]!.mean)} | ${pct(m.score.rules.ignore_length!.passHat[5]!.mean)} | ${m.score.meanCostUsd?.toFixed(5)} | ${m.score.p50Ms} | ${m.infraErrors} |`
+    : `| ${m.model} | not run | | | | | | | | |`)), '',
+  judge ? `Judge (${judge.model}): controls failed ${judge.controlsFailed}/${judge.controls}; human agreement ${judge.humanAgreement === null ? 'none yet' : pct(judge.humanAgreement)}; ${judge.validated ? 'validated' : 'NOT VALIDATED'}. ${judge.byModel.filter((m) => m.answers).map((m) => `${m.model}: ${m.supported}/${m.answers} answers supported, ${m.contradicted}/${m.claims} claims contradicted`).join('; ')}.` : 'Judge: not run.',
+  `Haiku 24 Nov batch: pass@3 ${summary.previousHaiku.passAt3}/${summary.previousHaiku.cases}, pass^3 ${summary.previousHaiku.passHat3}/${summary.previousHaiku.cases}.`,
+].join('\n');
+if (existsSync(at(MODELS))) writeFileSync(at(`${MODELS}/summary.md`), `${out}\n`);
+console.log(out);

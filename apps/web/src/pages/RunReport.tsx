@@ -146,7 +146,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
                 key={`${finding.id}-${review?.revision ?? 0}`}
                 finding={finding}
                 review={review}
-                title={pair ? `For “${profileName(pair)}” (${profileShort(pair.label)})` : undefined}
+                title={pair ? `For “${profileName(pair)}”${profileName(pair) === profileShort(pair.label) ? '' : ` (${profileShort(pair.label)})`}` : undefined}
               />
             );
           })}

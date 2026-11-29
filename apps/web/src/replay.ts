@@ -87,9 +87,9 @@ export function buildReplay(run: Run, pair: ProfilePair): ReplayData {
       });
     } else {
       const hasBefore = [b, c].some((s) => run.artifacts.some((a) => a.stage === 'before' && s.artifactIds.includes(a.id)));
-      if (hasBefore) frames.push({ ...base, baseline: cell(baseline, 'baseline', b, ['before']), candidate: cell(candidate, 'candidate', c, ['before']) });
       const box = (s: StepObservation): Mark | null => (s.targetFacts?.boundingBox ? { kind: 'box', ...s.targetFacts.boundingBox } : null);
       const gone = (s: StepObservation) => (s.failure?.reason === 'target_hidden' ? 'The control is not visible on this screen' : null);
+      if (hasBefore) frames.push({ ...base, baseline: cell(baseline, 'baseline', b, ['before'], gone(b)), candidate: cell(candidate, 'candidate', c, ['before'], gone(c)) });
       frames.push({
         ...base,
         baseline: cell(baseline, 'baseline', b, b.status === 'failed' ? ['failure'] : ['after', 'before'], gone(b), box(b)),
