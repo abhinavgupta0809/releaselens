@@ -7,7 +7,8 @@ export type Size = 'laptop' | 'phone';
 export type Screen = { id: string; label: string; reached: Record<Size, boolean> };
 export type LineDiff = { added: number; removed: number; lines: { kind: 'added' | 'removed'; text: string }[] };
 export type CodeDiff = { html: LineDiff; css: LineDiff; api: { calls: number; changed: number; list: string[] } };
-type Version = { screens: Screen[]; code?: CodeDiff };
+export type Box = { x: number; y: number; width: number; height: number };
+type Version = { screens: Screen[]; lastControl: Record<Size, Box | null>; code?: CodeDiff };
 
 const versions = data.versions as unknown as Record<string, Version>;
 export const capturedAt = data.capturedAt;
@@ -15,6 +16,9 @@ export const SIZES = data.sizes as Record<Size, { width: number; height: number 
 
 export const liveScreens = (s: Scenario): Screen[] => versions[`${s.id}-live`]?.screens ?? [];
 export const nextScreens = (id: CandidateBuildId): Screen[] => versions[id]?.screens ?? [];
+/** Where the flow's last button is on the review screen, or null when it can't be seen there. */
+export const lastControl = (id: CandidateBuildId | Scenario, size: Size): Box | null =>
+  versions[typeof id === 'string' ? id : `${id.id}-live`]?.lastControl[size] ?? null;
 export const codeDiff = (id: CandidateBuildId): CodeDiff | null => versions[id]?.code ?? null;
 export const liveShot = (s: Scenario, size: Size, screen: string) => `/flows/${s.id}-live-${size}-${screen}.jpg`;
 export const nextShot = (id: CandidateBuildId, size: Size, screen: string) => `/flows/${id}-${size}-${screen}.jpg`;

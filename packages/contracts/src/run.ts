@@ -99,6 +99,8 @@ export const StepObservationSchema = z.object({
   keyboard: KeyboardEvidenceSchema.optional(),
   // Absent on manifests written before decision 0007 and on steps without an acted-on target.
   targetSize: TargetSizeSchema.optional(),
+  // Where the control was when the step was about to use it (decision 0014). For drawing only: it decides nothing and isn't sent to a model.
+  targetBox: z.object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() }).optional(),
   // Absent on manifests written before decision 0009 and outside the pointer-cancellation profile.
   pointerCancellation: PointerCancellationSchema.optional(),
   // Absent on manifests written before decision 0010 and on steps other than checkpoints.
@@ -262,6 +264,8 @@ export const RunSchema = z.object({
   request: z.union([CustomRunRequestSchema, DemoRunRequestSchema]),
   pairs: z.array(ProfilePairSchema),
   artifacts: z.array(ArtifactRefSchema),
+  // The latest real screenshot while the run executes (decision 0014); null once it stops. Absent on older manifests.
+  live: z.object({ profileId: ProfileIdSchema, side: SideSchema, stepId: z.string(), artifactId: z.string(), width: z.number(), height: z.number() }).nullable().optional(),
   findings: z.array(FindingSchema),
   error: ErrorInfo.nullable(),
 });

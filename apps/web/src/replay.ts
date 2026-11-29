@@ -1,11 +1,11 @@
 // Turns one executed pair into side-by-side frames. Pure: it only arranges
 // stored screenshots and recorded facts, and never invents or borrows a frame.
 import { describeStepPlainly } from '@releaselens/analysis/plain-english';
-import type { CaptureStage, ExecutionAttempt, ProfilePair, Run, Side, StepObservation } from '@releaselens/contracts';
+import type { CaptureStage, ExecutionAttempt, ProfilePair, Run, Side, Step, StepObservation } from '@releaselens/contracts';
 import { flowStepsById } from './labels';
 
 export type Mark =
-  | { kind: 'box'; x: number; y: number; width: number; height: number }
+  | { kind: 'box'; x: number; y: number; width: number; height: number; tone: 'tap' | 'ghost' | 'stop'; label: string }
   | { kind: 'path'; from: { x: number; y: number }; to: { x: number; y: number } };
 
 export type ReplayCell = {
@@ -40,6 +40,19 @@ const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const stops = (s: StepObservation | undefined): TabStop[] =>
   (s?.keyboard?.focusSequence ?? []).map((f) => ({ label: f.name || (f.hasFocus ? f.role ?? '(unnamed)' : '(nothing)'), isTarget: f.isTarget }));
 
+/** What the test did at a control, in the words of the person it stands for. */
+const actionWord = (profileId: string, step: Step | undefined) =>
+  step?.type === 'enterText' ? 'Types here'
+    : profileId === 'keyboard' ? 'Tab here, then Enter'
+      : profileId === 'small_screen' || profileId === 'reflow320' ? 'Taps here' : 'Clicks here';
+
+const STOP_LABEL: Partial<Record<string, string>> = {
+  target_disabled: 'Switched off: can’t be pressed',
+  not_keyboard_reachable: 'Tab never gets here',
+  not_keyboard_activatable: 'Enter does nothing here',
+  target_hidden: 'Missing here',
+};
+
 export function buildReplay(run: Run, pair: ProfilePair): ReplayData {
   const { baseline, candidate } = pair;
   if (!baseline || !candidate) return { frames: [], stop: null, tabStops: null };
@@ -64,7 +77,15 @@ export function buildReplay(run: Run, pair: ProfilePair): ReplayData {
       title: capitalise(describeStepPlainly(b.stepType, flowSteps[b.stepId], c.failure ? c : b)),
     };
     if (b.status === 'passed' && c.status === 'passed') {
-      frames.push({ ...base, baseline: cell(baseline, 'baseline', b, ['after']), candidate: cell(candidate, 'candidate', c, ['after']) });
+      // With a recorded position, show the moment of the action; its result is the next frame. Older runs show the result only.
+      const acts = (attempt: ExecutionAttempt, side: Side, step: StepObservation) => {
+        const shot = step.stepType === 'activate' ? 'before' : 'after';
+        const has = step.targetBox && run.artifacts.some((a) => a.stage === shot && step.artifactIds.includes(a.id));
+        return has
+          ? cell(attempt, side, step, [shot], null, { kind: 'box', ...step.targetBox!, tone: 'tap', label: actionWord(pair.profileId, flowSteps[step.stepId]) })
+          : cell(attempt, side, step, ['after']);
+      };
+      frames.push({ ...base, baseline: acts(baseline, 'baseline', b), candidate: acts(candidate, 'candidate', c) });
       continue;
     }
 
@@ -87,9 +108,16 @@ export function buildReplay(run: Run, pair: ProfilePair): ReplayData {
       });
     } else {
       const hasBefore = [b, c].some((s) => run.artifacts.some((a) => a.stage === 'before' && s.artifactIds.includes(a.id)));
-      const box = (s: StepObservation): Mark | null => (s.targetFacts?.boundingBox ? { kind: 'box', ...s.targetFacts.boundingBox } : null);
+      const problem = (s: StepObservation) => (s.failure ? STOP_LABEL[s.failure.reason] ?? 'Stopped here' : null);
+      const box = (s: StepObservation): Mark | null => (s.targetFacts?.boundingBox ? { kind: 'box', ...s.targetFacts.boundingBox, tone: 'stop', label: problem(s) ?? 'Stopped here' } : null);
+      // Before the step: where it was used, what stopped it, or (when it can't be seen) where the other version has it.
+      const before = (s: StepObservation, other: StepObservation): Mark | null => {
+        if (s.status === 'passed') return s.targetBox ? { kind: 'box', ...s.targetBox, tone: 'tap', label: actionWord(pair.profileId, flowSteps[s.stepId]) } : null;
+        if (s.failure?.reason === 'target_hidden' && other.targetBox) return { kind: 'box', ...other.targetBox, tone: 'ghost', label: 'It’s here on the other version. Missing here.' };
+        return s.targetBox ? { kind: 'box', ...s.targetBox, tone: 'stop', label: problem(s) ?? 'Stopped here' } : null;
+      };
       const gone = (s: StepObservation) => (s.failure?.reason === 'target_hidden' ? 'The control is not visible on this screen' : null);
-      if (hasBefore) frames.push({ ...base, baseline: cell(baseline, 'baseline', b, ['before'], gone(b)), candidate: cell(candidate, 'candidate', c, ['before'], gone(c)) });
+      if (hasBefore) frames.push({ ...base, baseline: cell(baseline, 'baseline', b, ['before'], gone(b), before(b, c)), candidate: cell(candidate, 'candidate', c, ['before'], gone(c), before(c, b)) });
       frames.push({
         ...base,
         baseline: cell(baseline, 'baseline', b, b.status === 'failed' ? ['failure'] : ['after', 'before'], gone(b), box(b)),

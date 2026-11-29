@@ -1,6 +1,7 @@
 import type { CandidateBuildId, Scenario } from '@releaselens/contracts';
 import { capturedAt, liveScreens, liveShot, nextScreens, nextShot, type Screen, type Size, SIZES } from '../prototypes';
 import { formatTime } from '../labels';
+import { Device } from './Device';
 import { VersionLabel } from './VersionLabel';
 
 function Row({ side, name, screens, shot, size }: { side: 'old' | 'new'; name: string; screens: Screen[]; shot: (id: string) => string; size: Size }) {
@@ -11,6 +12,7 @@ function Row({ side, name, screens, shot, size }: { side: 'old' | 'new'; name: s
       <ol className={`flow flow-${size}`} aria-label={side === 'old' ? 'Old flow' : 'New flow'}>
         {screens.map((s, i) => (
           <li key={s.id}>
+            <Device kind={size} tone={!s.reached[size] && i === stuckAt ? 'bad' : undefined}>
             {s.reached[size] ? (
               <img src={shot(s.id)} width={SIZES[size].width} height={SIZES[size].height} loading="lazy" alt={`${name}, screen ${i + 1}: ${s.label}`} />
             ) : (
@@ -19,6 +21,7 @@ function Row({ side, name, screens, shot, size }: { side: 'old' | 'new'; name: s
                 {i === stuckAt && <span>Clicking stopped at “{screens[i - 1]?.label}”</span>}
               </div>
             )}
+            </Device>
             <span className="flow-label"><b>{i + 1}</b> {s.label}</span>
           </li>
         ))}

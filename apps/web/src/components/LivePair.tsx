@@ -1,6 +1,7 @@
 import type { CandidateBuildId, Scenario } from '@releaselens/contracts';
 import { useEffect, useRef, useState } from 'react';
 import { previewOrigin, type Size, SIZES } from '../prototypes';
+import { Device } from './Device';
 import { Icon } from './Icon';
 import { VersionLabel } from './VersionLabel';
 
@@ -45,7 +46,7 @@ function LiveFrame({ side, name, origin, startPath, size }: { side: 'old' | 'new
         <VersionLabel side={side} name={name} />
         <button type="button" className="quiet" onClick={() => setRound((r) => r + 1)}><Icon name="restart" size={16} /> Start over</button>
       </header>
-      <div className={`device device-${size}`}>
+      <Device kind={size}>
         <div ref={fit} className="device-measure" style={{ width: size === 'phone' ? `min(${width}px, 100%)` : '100%', maxWidth: '100%' }}>
         {health === 'down' ? (
           <div className="device-empty" role="alert">
@@ -66,7 +67,7 @@ function LiveFrame({ side, name, origin, startPath, size }: { side: 'old' | 'new
           </div>
         )}
         </div>
-      </div>
+      </Device>
     </section>
   );
 }

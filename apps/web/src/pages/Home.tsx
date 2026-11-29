@@ -1,12 +1,27 @@
 import { SCENARIOS } from '@releaselens/contracts';
+import { Device, Marks, type ScreenMark } from '../components/Device';
 import { Icon } from '../components/Icon';
 import { VersionLabel } from '../components/VersionLabel';
-import { callsChanged, codeDiff, linesChanged, liveShot, nextScreens, nextShot } from '../prototypes';
+import { callsChanged, codeDiff, lastControl, linesChanged, liveShot, nextScreens, nextShot, SIZES } from '../prototypes';
 
 const SHOP = SCENARIOS[0]!;
 
+function Phone({ src, alt, marks, tone }: { src: string; alt: string; marks: ScreenMark[]; tone?: 'bad' | 'ok' }) {
+  const { width, height } = SIZES.phone;
+  return (
+    <Device kind="phone" tone={tone}>
+      <div className="replay-full"><img src={src} width={width} height={height} alt={alt} /><Marks marks={marks} width={width} height={height} /></div>
+    </Device>
+  );
+}
+
 /** The whole idea in one example: two redesigns a code review can hardly tell apart. */
 function TwoRedesigns() {
+  const today = lastControl(SHOP, 'phone');
+  const markFor = (id: 'cand-08' | 'cand-10'): ScreenMark[] => {
+    const box = lastControl(id, 'phone');
+    return box ? [{ tone: 'tap', box, label: 'Tap to order' }] : today ? [{ tone: 'ghost', box: today, label: 'The button is here today. Now it’s gone.' }] : [];
+  };
   const shown = [{ id: 'cand-08', label: 'Next release A' }, { id: 'cand-10', label: 'Next release C' }] as const;
   return (
     <section className="proof" aria-labelledby="proof-title">
@@ -14,7 +29,7 @@ function TwoRedesigns() {
       <div className="proof-screens">
         <figure>
           <VersionLabel side="old" />
-          <img src={liveShot(SHOP, 'phone', 'review')} width={390} height={700} alt="Live today, reviewing an order: there is a Place order button" />
+          <Phone src={liveShot(SHOP, 'phone', 'review')} alt="Live today, reviewing an order: there is a Place order button" marks={today ? [{ tone: 'tap', box: today, label: 'Tap to order' }] : []} />
           <figcaption><b>Today</b><span>You can place the order.</span></figcaption>
         </figure>
         {shown.map((r) => {
@@ -23,7 +38,7 @@ function TwoRedesigns() {
           return (
             <figure key={r.id}>
               <VersionLabel side="new" name={r.label} />
-              <img src={nextShot(r.id, 'phone', 'review')} width={390} height={700} alt={`${r.label}, reviewing an order: ${broken ? 'there is no Place order button' : 'there is a Place order button'}`} />
+              <Phone src={nextShot(r.id, 'phone', 'review')} tone={broken ? 'bad' : 'ok'} marks={markFor(r.id)} alt={`${r.label}, reviewing an order: ${broken ? 'there is no Place order button' : 'there is a Place order button'}`} />
               <figcaption>
                 <b>Code difference</b><span>CSS {linesChanged(d.css)}, HTML {linesChanged(d.html)}, API {callsChanged(d.api)}</span>
                 <b>For a person</b><span className={broken ? 'bad' : 'good'}><Icon name={broken ? 'cross' : 'check'} size={17} /> {broken ? 'Can’t place the order' : 'Can still place the order'}</span>

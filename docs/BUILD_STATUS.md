@@ -4,6 +4,19 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-29 (second session) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decisions 0013 (walk-through redesign) and 0014 (simulators, watching the test, trust panel), plus the claim checker's "e.g." fix. Branch `feat/demo-scenarios`.
+
+What runs end to end now: start page → try both versions (live, simulated phone or laptop, old flow and new flow) → code difference → test it like people (watch real screens) → result with the problem marked on the screen, how it was tested, how far to trust it → saved decision.
+
+Changed contracts (additive): optional `StepObservation.targetBox`, optional `Run.live`. Preview instances on 4200 and 4208–4219. Ports movable by environment variable; end-to-end tests use 3100/3101/4300/4301/4400.
+
+Known limitations: published AI scores were measured before the "e.g." fix and say so; rescored on the same saved answers, pass^5 is Opus 6/9 and Haiku 4/9. Live Haiku answers are still sometimes withheld (for example over the 500-character summary limit). Everything listed in the previous entry about the pilot, labels and GPT models still holds. The Nielsen table in 0013 is our own assessment.
+
+Next smallest task: the pilot, on the clinic or event app (the start page gives away Shop A and C).
+
+---
+
 Date / contributor: 2026-11-29 / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: decision 0012 (demo scenarios, replay, Evals page, model comparison). Branch `feat/demo-scenarios` off `main` (200224f), in a separate worktree folder `releaselens-demo`. `main` and the original folder are unchanged.
 

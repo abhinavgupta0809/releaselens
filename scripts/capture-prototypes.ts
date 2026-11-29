@@ -49,11 +49,14 @@ const FLOWS: Record<ScenarioId, { start: string; first: string; screens: Screen[
 };
 
 const browser = await chromium.launch();
-type Captured = { screens: { id: string; label: string; reached: Record<Size, boolean> }[]; html: string[]; css: string[]; api: string[] };
+type Box = { x: number; y: number; width: number; height: number } | null;
+const LAST: Record<ScenarioId, string> = { shop: 'Place order', clinic: 'Confirm booking', event: 'Reserve my seat' };
+type Captured = { lastControl: Record<Size, Box>; screens: { id: string; label: string; reached: Record<Size, boolean> }[]; html: string[]; css: string[]; api: string[] };
 
 async function capture(build: BuildId, app: ScenarioId, name: string): Promise<Captured> {
   const flow = FLOWS[app];
   const screens = [{ id: 'start', label: flow.first }, ...flow.screens].map((s) => ({ id: s.id, label: s.label, reached: { laptop: false, phone: false } }));
+  const lastControl: Record<Size, Box> = { laptop: null, phone: null };
   let html: string[] = [];
   let css: string[] = [];
   const api: string[] = [];
@@ -69,6 +72,7 @@ async function capture(build: BuildId, app: ScenarioId, name: string): Promise<C
     const shoot = async (id: string) => {
       await page.screenshot({ path: resolve(shots, `${name}-${size}-${id}.jpg`), type: 'jpeg', quality: 72 });
       screens.find((s) => s.id === id)!.reached[size] = true;
+      if (id === 'review') lastControl[size] = await page.getByRole('button', { name: LAST[app], exact: true }).boundingBox({ timeout: 500 }).catch(() => null);
       if (size !== 'laptop') return;
       const source = await page.content();
       const style = /<style>([\s\S]*?)<\/style>/.exec(source)?.[1] ?? '';
@@ -88,13 +92,13 @@ async function capture(build: BuildId, app: ScenarioId, name: string): Promise<C
     await page.close();
     await store.close();
   }
-  return { screens, html, css, api };
+  return { screens, lastControl, html, css, api };
 }
 
 const out: Record<string, unknown> = {};
 for (const s of SCENARIOS) {
   const live = await capture('baseline', s.id, `${s.id}-live`);
-  out[`${s.id}-live`] = { screens: live.screens };
+  out[`${s.id}-live`] = { screens: live.screens, lastControl: live.lastControl };
   for (const b of s.builds) {
     const next = await capture(b.id, s.id, b.id);
     // Compare only screens both versions reached, so a blocked flow isn't reported as deleted code.
@@ -115,6 +119,7 @@ for (const s of SCENARIOS) {
     const calls = Math.min(live.api.length, next.api.length);
     out[b.id] = {
       screens: next.screens,
+      lastControl: next.lastControl,
       code: {
         html: diff(keep(live.html), keep(next.html)),
         css: diff(live.css, next.css),

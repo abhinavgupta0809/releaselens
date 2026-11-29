@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { COMPARISON_LABEL, COMPARISON_NOTE, evidenceLabels, flowStepsById, isActive, profileName, runFlow } from '../labels';
 import { CheckTag } from './CheckTag';
 import { EvidencePair } from './EvidencePair';
+import { HowTested, TrackRecord } from './HowTested';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ObservationPanel } from './ObservationPanel';
 import { Replay } from './Replay';
@@ -93,7 +94,7 @@ function ForEngineers({ run, pair, t }: { run: Run; pair: ProfilePair; t: PlainE
  * old vs new screenshots, the explanation with its provenance, and the raw
  * records folded away for engineers.
  */
-export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
+export function FailureCard({ run, pair, navigate }: { run: Run; pair: ProfilePair; navigate?: (path: string) => void }) {
   const labels = useMemo(() => evidenceLabels(run), [run]);
   const flow = runFlow(run);
   const active = isActive(run);
@@ -134,6 +135,12 @@ export function FailureCard({ run, pair }: { run: Run; pair: ProfilePair }) {
       )}
         </div>
       </div>
+      {state !== 'not_supported' && pair.baseline && pair.candidate && (
+        <div className="trust">
+          <HowTested run={run} pair={pair} finding={finding} />
+          <TrackRecord run={run} pair={pair} finding={finding} navigate={navigate} />
+        </div>
+      )}
       {t?.stepId && (pair.baseline || pair.candidate) && (
         <details className="more-shots">
           <summary>All screenshots for this step</summary>

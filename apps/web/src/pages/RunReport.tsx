@@ -17,6 +17,8 @@ import { buildLabel, candidateLabel, formatTime, isActive, plainHeadline, PROFIL
 import { findRelease } from '../prototypes';
 
 const POLL_MS = 1_000;
+/** While real frames are arriving, so the test can be watched. */
+const LIVE_POLL_MS = 300;
 
 const alsoAllowed = (origins: string[]) => (origins.length ? ` (also allowed: ${origins.join(', ')})` : '');
 
@@ -62,7 +64,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         if (stopped) return;
         setView(next);
         setError(null);
-        if (isActive(next.run)) timer = setTimeout(load, POLL_MS);
+        if (isActive(next.run)) timer = setTimeout(load, next.run.live ? LIVE_POLL_MS : POLL_MS);
       } catch (e) {
         if (stopped) return;
         setError(e instanceof Error ? e.message : 'Could not load the run.');
@@ -150,7 +152,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         <section className="report-section" aria-labelledby="failures-title">
           <h2 id="failures-title">What went wrong</h2>
           <p className="section-lede">Each card says what the test saw in plain words. Raw errors are kept, unchanged, under “For engineers”.</p>
-          {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} />)}
+          {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} navigate={navigate} />)}
         </section>
       )}
 

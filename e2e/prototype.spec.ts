@@ -142,10 +142,15 @@ test.describe('demo apps (decision 0012)', () => {
 
   test('shop: the missing button is the headline, the replay stops on it, and the decision survives a refresh', async ({ page }) => {
     await startDemo(page, 'Shop: Next release A');
+    await expect(page.getByRole('img', { name: /latest screen the test saw/ }).first()).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText('People on a small screen can’t buy a bag on the next release.')).toBeVisible({ timeout: 150_000 });
     const card = page.getByRole('region', { name: /Small screen/ });
     await expect(card.getByText('Stuck here')).toBeVisible();
     await expect(card.getByText('The control is not visible on this screen')).toBeVisible();
+    await expect(card.getByText('Taps here')).toBeVisible();
+    await expect(card.getByText('It’s here on the other version. Missing here.')).toBeVisible();
+    await expect(card.getByRole('region', { name: 'How this was tested' }).getByText(/A real browser tried both/)).toBeVisible();
+    await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('12 of 12')).toBeVisible();
     await card.getByRole('button', { name: 'Start over' }).click();
     await expect(card.getByText('Step 1 of 10')).toBeVisible();
     await card.getByRole('button', { name: 'Play' }).click();

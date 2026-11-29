@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-11-29T22:07:34.551Z",
+ "capturedAt": "2026-11-29T22:24:26.121Z",
  "sizes": {
   "laptop": {
    "width": 1000,
@@ -53,7 +53,21 @@
       "phone": true
      }
     }
-   ]
+   ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    }
+   }
   },
   "cand-08": {
    "screens": [
@@ -98,6 +112,15 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 336.78125,
+     "width": 136.578125,
+     "height": 46
+    },
+    "phone": null
+   },
    "code": {
     "html": {
      "added": 0,
@@ -202,6 +225,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 1,
@@ -282,6 +319,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 336.78125,
+     "width": 136.578125,
+     "height": 46
+    },
+    "phone": {
+     "x": 20,
+     "y": 336.78125,
+     "width": 136.578125,
+     "height": 46
+    }
+   },
    "code": {
     "html": {
      "added": 0,
@@ -382,6 +433,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 308.09375,
+     "width": 120.578125,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 1,
@@ -461,7 +526,21 @@
       "phone": true
      }
     }
-   ]
+   ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 158.4375,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 292.09375,
+     "width": 158.4375,
+     "height": 42
+    }
+   }
   },
   "cand-12": {
    "screens": [
@@ -506,6 +585,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 289.09375,
+     "width": 158.4375,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 289.09375,
+     "width": 158.4375,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 1,
@@ -605,6 +698,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 158.4375,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 292.09375,
+     "width": 158.4375,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 3,
@@ -701,6 +808,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 289.09375,
+     "width": 158.4375,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 289.09375,
+     "width": 158.4375,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 0,
@@ -793,6 +914,15 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 158.4375,
+     "height": 42
+    },
+    "phone": null
+   },
    "code": {
     "html": {
      "added": 0,
@@ -860,7 +990,21 @@
       "phone": true
      }
     }
-   ]
+   ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    }
+   }
   },
   "cand-16": {
    "screens": [
@@ -897,6 +1041,15 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 407.34375,
+     "y": 293.09375,
+     "width": 185.3125,
+     "height": 50
+    },
+    "phone": null
+   },
    "code": {
     "html": {
      "added": 0,
@@ -990,6 +1143,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 1,
@@ -1059,6 +1226,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 407.34375,
+     "y": 293.09375,
+     "width": 185.3125,
+     "height": 50
+    },
+    "phone": {
+     "x": 102.34375,
+     "y": 293.09375,
+     "width": 185.3125,
+     "height": 50
+    }
+   },
    "code": {
     "html": {
      "added": 0,
@@ -1148,6 +1329,20 @@
      }
     }
    ],
+   "lastControl": {
+    "laptop": {
+     "x": 140,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    },
+    "phone": {
+     "x": 20,
+     "y": 292.09375,
+     "width": 157.3125,
+     "height": 42
+    }
+   },
    "code": {
     "html": {
      "added": 1,

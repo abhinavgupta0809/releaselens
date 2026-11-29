@@ -210,6 +210,7 @@ async function runStep(
   const actOn = async (target: Target, act: () => Promise<void>) => {
     try {
       await locatorFor(page, target).waitFor({ state: 'visible' });
+      obs.targetBox = (await locatorFor(page, target).boundingBox({ timeout: 1_000 }).catch(() => null)) ?? undefined; // for drawing only
       obs.targetSize = await measureTargetSize(page, locatorFor(page, target)); // evidence only (SC 2.5.8)
       await act();
     } catch (err) {
@@ -240,6 +241,7 @@ async function runStep(
       const reason = classifyTargetFailure(facts, 'action');
       throw new StepFailure(reason, targetMessage(reason, target, facts, t.actionMs), facts);
     }
+    obs.targetBox = (await loc.boundingBox({ timeout: 1_000 }).catch(() => null)) ?? undefined; // for drawing only
     obs.targetSize = await measureTargetSize(page, loc); // evidence only (SC 2.5.8)
     const what = describeTarget(target);
     const unsupported = await act('check');

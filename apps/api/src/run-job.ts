@@ -140,6 +140,8 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
           capture: async ({ stepId, stage, png }) => {
             const ref = await artifacts.put({ runId, side, stepId, profileId: pair.profileId, stage, png });
             refs.push(ref);
+            // Not awaited: showing progress must not slow the browser being observed.
+            void repo.update(runId, (r) => ({ ...r, live: { profileId: pair.profileId, side, stepId, artifactId: ref.id, width: ref.width, height: ref.height } })).catch(() => undefined);
             return ref.id;
           },
         });
@@ -177,7 +179,7 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
       }
 
       if (signal.aborted) {
-        await repo.update(runId, (r) => ({ ...r, status: 'cancelled', stage: 'finished' }));
+        await repo.update(runId, (r) => ({ ...r, status: 'cancelled', stage: 'finished', live: null }));
         return;
       }
 
@@ -201,7 +203,7 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
           }
           return { ...p, comparison, comparisonNote: note };
         });
-        return { ...r, stage: 'comparing', pairs, findings };
+        return { ...r, stage: 'comparing', live: null, pairs, findings };
       });
 
       run = await repo.update(runId, (r) => ({ ...r, stage: 'analyzing' }));
@@ -253,6 +255,7 @@ export function createRunJob(deps: RunJobDeps): JobHandler {
         ...r,
         status: 'failed',
         stage: 'finished',
+        live: null,
         error: { code: 'job_error', message: err instanceof Error ? err.message : String(err) },
       }));
     } finally {

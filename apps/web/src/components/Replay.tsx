@@ -1,24 +1,19 @@
 import type { ProfilePair, Run } from '@releaselens/contracts';
 import { useEffect, useMemo, useState } from 'react';
 import { artifactUrl } from '../api';
+import { Device, deviceFor, Marks } from './Device';
 import { Icon } from './Icon';
 import { VersionLabel } from './VersionLabel';
 import { buildReplay, type Mark, type ReplayCell, type TabStop } from '../replay';
 
 const FRAME_MS = 1_500;
 
-function MarkLayer({ mark, width, height }: { mark: Mark; width: number; height: number }) {
+function PathMark({ mark, width, height }: { mark: Extract<Mark, { kind: 'path' }>; width: number; height: number }) {
   return (
     <svg className="replay-marks" viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
-      {mark.kind === 'box' ? (
-        <rect x={mark.x - 6} y={mark.y - 6} width={mark.width + 12} height={mark.height + 12} rx="8" />
-      ) : (
-        <>
-          <line x1={mark.from.x} y1={mark.from.y} x2={mark.to.x} y2={mark.to.y} />
-          <circle className="mark-press" cx={mark.from.x} cy={mark.from.y} r="11" />
-          <circle className="mark-release" cx={mark.to.x} cy={mark.to.y} r="11" />
-        </>
-      )}
+      <line x1={mark.from.x} y1={mark.from.y} x2={mark.to.x} y2={mark.to.y} />
+      <circle className="mark-press" cx={mark.from.x} cy={mark.from.y} r="11" />
+      <circle className="mark-release" cx={mark.to.x} cy={mark.to.y} r="11" />
     </svg>
   );
 }
@@ -47,12 +42,15 @@ function Side({ name, cell, stopped, flags, share, description }: {
           : cell.status === 'passed' && <span className="replay-flag replay-flag-ok"><Icon name="check" size={15} />{flags.ok}</span>)}
       </figcaption>
       {cell.artifactId ? (
-        <div className="replay-shot" style={{ aspectRatio: `${cell.width} / ${cell.height * share}`, maxWidth: cell.width < 1_000 ? `calc(min(62vh, 620px) * ${cell.width / cell.height})` : undefined }}>
-          <div className="replay-full" style={{ aspectRatio: `${cell.width} / ${cell.height}` }}>
-          <img src={artifactUrl(cell.artifactId)} width={cell.width} height={cell.height} alt={`${name}: ${description}`} />
-          {cell.mark && <MarkLayer mark={cell.mark} width={cell.width} height={cell.height} />}
+        <Device kind={deviceFor(cell.width)} tone={stopped ? (stuck ? 'bad' : 'ok') : undefined}>
+          <div className="replay-shot" style={{ aspectRatio: `${cell.width} / ${cell.height * share}` }}>
+            <div className="replay-full" style={{ aspectRatio: `${cell.width} / ${cell.height}` }}>
+              <img src={artifactUrl(cell.artifactId)} width={cell.width} height={cell.height} alt={`${name}: ${description}`} />
+              {cell.mark?.kind === 'path' && <PathMark mark={cell.mark} width={cell.width} height={cell.height} />}
+              {cell.mark?.kind === 'box' && <Marks marks={[{ tone: cell.mark.tone, box: cell.mark, label: cell.mark.label }]} width={cell.width} height={cell.height} />}
+            </div>
           </div>
-        </div>
+        </Device>
       ) : (
         <p className="replay-empty">No screenshot recorded for this step.</p>
       )}

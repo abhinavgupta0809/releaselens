@@ -3,7 +3,7 @@ import { CitedText, EvidenceLinks } from './EvidenceText';
 
 const REASON: Record<string, string> = {
   provider_error: 'The model request failed or timed out.',
-  invalid_model_output: 'The model output failed validation against the supplied evidence, so it is not shown.',
+  invalid_model_output: 'The AI wrote an answer, but it broke one of our rules, so it is not shown. See “How this was tested” for which one.',
   explainer_error: 'The explanation step failed.',
   budget_exhausted: 'The configured AI spend budget is used up.',
   pending: 'The explanation has not been produced yet.',
@@ -37,9 +37,10 @@ export function ExplanationPanel({ explanation: e, evidenceLabels }: { explanati
         <h4 className="provenance">AI explanation unavailable</h4>
         <p>{REASON[e.unavailableReason ?? ''] ?? e.unavailableReason}</p>
         {e.validationErrors.length > 0 && (
-          <ul className="validation-errors">
-            {e.validationErrors.map((err) => <li key={err}>{err}</li>)}
-          </ul>
+          <details className="fold">
+            <summary>The checker’s exact reason</summary>
+            <ul className="validation-errors">{e.validationErrors.map((err) => <li key={err}>{err}</li>)}</ul>
+          </details>
         )}
         <p className="note">The screenshots, step results and observation above are unaffected.</p>
       </section>
@@ -56,6 +57,8 @@ export function ExplanationPanel({ explanation: e, evidenceLabels }: { explanati
         <>
           <p className="ai-title">{a.title}</p>
           <p>{a.summary}</p>
+          <details className="fold">
+          <summary>The evidence it cites, its doubts and what to check next</summary>
           <h5>Observed</h5>
           <ul>
             {a.observations.map((o) => (
@@ -78,6 +81,7 @@ export function ExplanationPanel({ explanation: e, evidenceLabels }: { explanati
               <ul>{a.nextChecks.map((c) => <li key={c}>{c}</li>)}</ul>
             </>
           )}
+          </details>
         </>
       ) : (
         e.summary && <p>{e.summary}</p>
