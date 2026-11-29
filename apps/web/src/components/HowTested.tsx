@@ -42,7 +42,7 @@ export function HowTested({ run, pair, finding }: { run: Run; pair: ProfilePair;
 const Bar = ({ n, d, label, bad }: { n: number; d: number; label: string; bad?: boolean }) => (
   <div className="bar-row">
     <span className="bar-label">{label}</span>
-    <span className={`bar${bad ? ' bar-bad' : ''}`} role="img" aria-label={`${n} of ${d}`}><span style={{ width: `${d ? (n / d) * 100 : 0}%` }} /></span>
+    <span className={`bar${bad ? ' bar-bad' : ''}`} aria-hidden="true"><span style={{ width: `${d ? (n / d) * 100 : 0}%` }} /></span>
     <span className="bar-value">{n} of {d}</span>
   </div>
 );
