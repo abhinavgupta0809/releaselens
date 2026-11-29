@@ -23,11 +23,11 @@ export type EvalSummary = {
   detection: { source: string; profiles: string[]; grid: GridRow[]; totals: Totals; earlier: { grid: GridRow[]; totals: Totals } };
   pixel: {
     source: string; threshold: number;
-    builds: { build: string; app: string; label: string; role: string | null; hasProblem: boolean; maxDiff: number; flagged: Record<string, boolean>; releaselensFlagged: boolean }[];
+    builds: { build: string; app: string; label: string; role: string | null; hasProblem: boolean; maxDiff: number; where?: string | null; flagged: Record<string, boolean>; releaselensFlagged: boolean }[];
   };
   models: { source: string; set: string; tries: number; cases: { id: string; app: string; label: string; profile: string }[]; results: ModelResult[] };
   judge: null | {
-    model: string; controls: number; controlsFailed: number; humanLabels: number; humanAgreement: number | null; validated: boolean; withheldJudged?: number; withheldSupported?: number;
+    model: string; controls: number; controlsFailed: number; humanLabels: number; humanAgreement: number | null; validated: boolean; withheldJudged?: number; withheldSupported?: number; contradictedTotal?: number; contradictedSlipOff?: number;
     byModel: { model: string; answers: number; supported: number; claims: number; contradicted: number; notVerifiable: number }[];
   };
   previousHaiku: { source: string; date: string; cases: number; tries: number; passAt3: number; passHat3: number };

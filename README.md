@@ -1,11 +1,12 @@
 # ReleaseLens
 
+A small change to a web app can look fine and still stop someone from finishing what they came to do. ReleaseLens is our attempt to catch that before it ships.
 
-ReleaseLens is our attempt to catch that before it ships.
-
-You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, with a press that slides off the button, and on a narrow 320px screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
+You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, with a press that slides off the button, and on a small screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
 
 **Demo video:** TODO: add the unlisted YouTube link.
+
+**Prompts we used:** the model prompts are in [`prompts/`](prompts/), and the prompts we gave our coding assistant are in [`docs/prompt-disclosure.md`](docs/prompt-disclosure.md).
 
 ## Why we built this
 
@@ -31,19 +32,45 @@ This is a human-AI interaction class, and this is the part we cared about most. 
 
 Here's what we said we'd do, and what we actually did.
 
-- **400% zoom** was part of our minimum goal. The easy ways to fake it in Playwright (CSS zoom, a narrow window, a higher device scale) aren't what a low-vision person's browser actually does, and we didn't want to claim something we hadn't really tested. We got real browser zoom working in a side experiment , but it isn't wired into the app yet. So the app runs a **320px reflow** check and calls it exactly that. Ask for 400% and it says "not run", never "passed".
+- **400% zoom** was part of our minimum goal. The easy ways to fake it in Playwright (CSS zoom, a narrow window, a higher device scale) aren't what a low-vision person's browser actually does, and we didn't want to claim something we hadn't really tested. We got real browser zoom working in a side experiment, but it isn't wired into the app yet. So the app runs **small-screen** checks (390×844 and 320×240) and calls them exactly that. Ask for 400% and it says "not run", never "passed".
 - **"Point to the cause in the code"** was a reach goal. The model doesn't see code changes yet, and in our first live runs it guessed a code cause anyway, twice. The validator caught both. Now the AI isn't allowed to name a code cause unless it has been shown the code.
 - **Things we added that weren't in the plan:**
   - keyboard-only runs that really press Tab, Enter and Space, with no forced clicks;
   - a pointer slip-off check (WCAG 2.5.2);
   - a report section on what each version tells assistive technology;
   - a test-case editor, so PMs can write tests without code;
-  - a mode for testing your own app from two URLs.
+  - a mode for testing your own app from two URLs;
+  - three demo apps (shop, clinic, event) with a before and after version, and a side-by-side replay of what the browser did;
+  - an Evals page: what we caught, what comparing screenshots would have caught, and how often each AI model is right every time.
 
 
-## The bugs we planted
+## The three demo apps
 
-To find out whether it actually works, we built a small demo store and seven "new versions" of it. Each has one change we made on purpose:
+Each app has a *Live today* version and four *Next release* versions. The page never says which are broken.
+
+| App | Next release A | B | C | D |
+|---|---|---|---|---|
+| Shop: buy a bag | New look; Place order gone on a small screen | Looks the same; Tab can't reach Place order | New look, nothing broken | Looks the same; Place order fires on press |
+| Clinic: book a visit | New look; Confirm booking stays disabled | Looks the same; Enter does nothing on a time slot | New look, nothing broken | Looks the same; Confirm booking gone on a small screen |
+| Event: reserve a seat | New look; Reserve my seat gone on a small screen | Looks the same; Reserve my seat fires on press | New look, nothing broken | Looks the same; Tab can't reach Reserve my seat |
+
+"Looks the same" means no visual redesign (Clinic D does lose its button on a small screen).
+
+## What the evaluation found (29 Nov 2026)
+
+All of it is on the **Evals** page and in [`eval/results/2026-11-29-demo-v1/summary.md`](eval/results/2026-11-29-demo-v1/summary.md).
+
+- **Catching planted problems (no AI):** 36 of 36 broken checks caught and 0 of 108 false alarms, over 12 versions × 4 conditions × 3 repeats.
+- **Against a basic screenshot comparison:** it flagged 5 of 9 broken versions (one of them only because an order number differed) and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
+- **AI explanations, 9 cases × 5 tries:** Claude Haiku 5.5 was right at least once on 9 of 9 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 9, and 3.
+- **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku.
+- **LLM judge:** Claude Sonnet 5.5 failed all 9 deliberately bad answers, but nobody has compared it with human labels yet, so we treat it as a hint.
+
+Limits: one person wrote the labels, the apps and bugs are ours, nine cases can't rank close models, and GPT models were not run. Design and its changes: [`docs/decisions/0012-demo-scenarios-and-model-eval.md`](docs/decisions/0012-demo-scenarios-and-model-eval.md).
+
+## The earlier test builds
+
+To find out whether it actually works, we first built a small demo store and seven "new versions" of it. They are under **Earlier test builds** on the start page. Each has one change we made on purpose:
 
 | Build | What we changed | Who it affects |
 |---|---|---|
@@ -57,7 +84,7 @@ To find out whether it actually works, we built a small demo store and seven "ne
 
 ## Where it's at (28 Nov 2026)
 
-Everything below is on `main`.
+This section describes `main`. The three demo apps, replay and Evals page are on the branch `feat/demo-scenarios`.
 
 **What works, start to finish:**
 
@@ -78,7 +105,7 @@ People without engineering time can write test cases from plain steps.
 
 - `pnpm typecheck`: clean.
 - `pnpm test:e2e`: 12 of 12 passed.
-- `pnpm test`: 287 passed, but three web test files couldn't start on Node 23.3 (see "Try it"). The team's last run, on Node 25.8.2, had 319 passing.
+- `pnpm test`: 287 passed, but three web test files couldn't start on Node 23.3 (see "To use"). The team's last run, on Node 25.8.2, had 319 passing.
 - All 7 planted builds got the right result under every condition the answer key covers (15 of 15).
 
 **The AI explanations (24 Nov):**
@@ -103,6 +130,7 @@ pnpm demo:reset        # clear fixture sessions; add --delete-runs to remove loc
 pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
 pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests
 pnpm typecheck
+pnpm eval:publish      # rebuild the Evals page's numbers from saved results (no model calls)
 ```
 
 Then open http://127.0.0.1:3000.
@@ -123,7 +151,7 @@ On the home page choose **Your app**. Enter the baseline and candidate origins (
 - If the page loads things from another origin (an API host, a CDN), add it under "Other origins". Anything not allowed is blocked and listed in the report.
 - Values the flow types in (`"valueRef": "fixture.email"`) come from `fixtures/data/<fixtureRef>.local.json`, which git ignores. Use a test account, never real customer data.
 - Your app's own data isn't reset between runs.
-- Keyboard-only results on public sites can be false alarms (see "Things that still bug us"). Check a keyboard failure by hand before acting on it.
+- Keyboard-only results on public sites can be false alarms. Check a keyboard failure by hand before acting on it.
 
 Worked example, using a public practice site that has a deliberately buggy version:
 
@@ -155,11 +183,13 @@ You should see an observed regression at step `added`: the buggy version never s
 | [Zod](https://zod.dev) | 4.6.7 | MIT | Shared contracts and validation |
 | [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript) | 0.135.0 | MIT | Model calls for live explanations |
 | [Vitest](https://vitest.dev), [Testing Library](https://testing-library.com), [jsdom](https://github.com/jsdom/jsdom) | 5.0.5, 16.3.3, 30.1.3 | MIT | Unit and component tests |
+| [OpenAI SDK](https://github.com/openai/openai-node) | 7.65.0 | Apache-2.0 | Evals only: GPT models (not run yet) |
+| [pixelmatch](https://github.com/mapbox/pixelmatch), [pngjs](https://github.com/pngjs/pngjs) | 8.0.0, 7.0.0 | ISC, MIT | Screenshot-comparison baseline in the evals |
 | [TypeScript](https://www.typescriptlang.org), [tsx](https://tsx.is) | 7.0.2, 4.23.15 | Apache-2.0, MIT | Language and script runner |
 
 ### Services and data
 
-- **Anthropic API, Claude Haiku 5.5 (`claude-haiku-5-5`):** live explanations of findings.
+- **Anthropic API, Claude Haiku 5.5 (`claude-haiku-5-5`):** live explanations of findings. Evals also used Claude Opus 5.5 (explanations) and Claude Sonnet 5.5 (judge).
 - **[Practice Software Testing](https://practicesoftwaretesting.com) by Testsmith:** a public practice store with a deliberately buggy version. We use it as an example target; none of its code is in this repo.
 - **[WCAG 2.2](https://www.w3.org/TR/WCAG22/) (W3C):** the success criteria named in reports and decisions.
 - All customer data in the demo store and fixtures is made up.

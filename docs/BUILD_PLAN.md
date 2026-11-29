@@ -27,7 +27,7 @@ Version 1.1 · 20 October 2026 · Five people · Eight weeks · First prototype:
 17. Risks, scope cuts, and future additions
 18. Source references
 
-Read `CLAUDE.md` and this document before implementation. `START_HERE_PROMPT.md` is the initial Claude handoff. `EVALUATION_PLAN.md` specifies study procedures. `BACKLOG.md` provides assignable tasks and acceptance gates. `PROTOTYPE_OCT22.md` is the immediate 48-hour build specification and takes precedence on first-phase scope. `README.md` explains how to use the package.
+Read this document before implementation. (`CLAUDE.md` and `START_HERE_PROMPT.md` are Claude Code session files kept on each person's machine since PR #12, not in the repository.) `EVALUATION_PLAN.md` specifies study procedures. `BACKLOG.md` provides assignable tasks and acceptance gates. `PROTOTYPE_OCT22.md` is the immediate 48-hour build specification and takes precedence on first-phase scope. `README.md` explains how to use the package.
 
 ## 1. Product definition and refinements
 

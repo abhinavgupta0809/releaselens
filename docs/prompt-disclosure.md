@@ -71,3 +71,18 @@ Pointer cancellation (decision 0009) was built on branch `feat/pointer-cancellat
 **Model prompt changed:** `prompts/finding-analysis/v4/` = v3 plus three lines stating the output limits (6 observations, 4 uncertainties, 4 next checks; title 120, summary 500, other text 600 characters). v1–v3 are unchanged.
 
 Accessibility-tree diff (decision 0010) was built on branch `feat/a11y-tree-diff` from answer 10. No model prompt changed, and the tree isn't sent to the model.
+
+## Development prompts (demo scenarios and model comparison, 2026-11-29)
+
+Built with Claude Code (model: Claude Opus 5.5) on branch `feat/demo-scenarios`, off `main`. Abhinav's prompts that shaped the work, verbatim, in order (questions answered only in chat are omitted):
+
+1. "Let's focus on what we can show in the demo and how the frontend would look. It has to be a working prototype and a demo video. The demo video will come later but how would the working frontend look?"
+2. The course brief and final-presentation rubric, pasted.
+3. "Two things: 1. Evals should play a very strong part in it. 2. Whatever we show it should be visually understandable. If I'm saying, \"Okay, mouse testing,\" nobody is going to understand it. But if we build a small prototype of a before-launch and after-launch, in which we can show our project working on it, that is what we are aiming for."
+4. "Yeah I don't mind spending the money. I have a lot of Claude Code credits. What I want is two things, if possible: - Three different examples of before and after, testing three different scenarios, evaluated in a technical way so we use pass@K, pass-power-K, or something like that (LLM as a judge or whatever). - If possible maybe evaluate the differences between two or three Claude models, like Haiku, Opus, and maybe ChatGPT, Luna, and Terra (cheap models of ChatGPT because I don't have credits there). Something around that"
+5. "yes, go with this plan and write the design. Also I remember asking about whether, if somebody has jitters or accessibility issues, that is still implemented if their hand shakes or something"
+6. "I am okay to stay up all night. Let's finish this, all of it, today"
+7. "Whatever you do don't do it on the main. Do it on a branch. Keep the original project preserved"
+8. "Once you have written the build doc, you know the goal. Keep iterating until you reach it"
+
+The assistant wrote the design (decision 0012), the three apps, replay, Evals page, evaluation code, tests and these documents; a subagent reviewed the design and one read OpenAI's documentation. The explanation prompt is unchanged (`finding-analysis/v4`). **New prompt:** `prompts/claim-judge/v1/system.txt`, written by the assistant, used only by the evaluation judge. Paid calls: 92 explanation calls (Haiku 5.5, Opus 5.5) and 99 judge calls (Sonnet 5.5), plus one live Haiku run in the app.

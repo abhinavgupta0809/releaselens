@@ -41,7 +41,7 @@ describe('Evals page', () => {
   test('a missed problem reads Missed, and a correct quiet cell does not read as a catch', () => {
     render(<Evals summary={summary()} />);
     expect(screen.getByText('Missed')).toBeTruthy();
-    expect(screen.getByText('Quiet, as it should be')).toBeTruthy();
+    expect(screen.getByText('Quiet')).toBeTruthy();
     expect(screen.queryByText('Caught')).toBeNull();
   });
 

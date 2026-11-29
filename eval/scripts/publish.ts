@@ -82,15 +82,16 @@ const earlierRows = lines<CellRow>(at(`${DETECTION}/cells-earlier.jsonl`));
 const earlier = gridFor(earlierTruth, earlierRows, (t) => Object.keys(t.expectedByProfile));
 
 // --- pixel baseline
-type Pixel = { build: string; diffs: { profile: string; max: number; frames: number }[] };
+type Pixel = { build: string; diffs: { profile: string; max: number; frames: number; where: string | null }[] };
 const pixels = existsSync(at(`${DETECTION}/pixels.json`)) ? (json(`${DETECTION}/pixels.json`) as Pixel[]) : [];
 const pixel = pixels.map((p) => {
   const t = truth.find((x) => x.build === p.build)!;
   const max = Math.max(...p.diffs.map((d) => d.max));
+  const where = p.diffs.find((d) => d.max === max)?.where ?? null;
   const detected = grid.find((g) => g.build === p.build)!.cells.some((c) => c.flagged === c.runs && c.runs > 0);
   return {
     build: p.build, ...releaseLabel(p.build), role: t.role ?? null, hasProblem: Object.values(t.expectedByProfile).includes('observed_regression'),
-    maxDiff: max, flagged: { '0': max > 0, '0.001': max > 0.001, '0.01': max > 0.01 }, releaselensFlagged: detected,
+    maxDiff: max, where, flagged: { '0': max > 0, '0.001': max > 0.001, '0.01': max > 0.01 }, releaselensFlagged: detected,
   };
 });
 
@@ -136,7 +137,8 @@ const judge = judged.length === 0 ? null : {
 // Of the answers the checker withheld, how many does the judge call supported? (An estimate of over-strictness; only as good as the judge.)
 const withheldKeys = new Set(rows.filter((r) => r.status === 'invalid').map((r) => `answer|${r.model}|${r.caseId}|${r.repeat}`));
 const withheldJudged = judged.filter((j) => j.kind === 'answer' && withheldKeys.has(j.key));
-if (judge) Object.assign(judge, { withheldJudged: withheldJudged.length, withheldSupported: withheldJudged.filter(answerSupported).length });
+const contradictedProfiles = judged.filter((j) => j.kind === 'answer').flatMap((j) => j.claims.filter((c) => c.verdict === 'contradicted').map(() => set.get(j.caseId)!.pair.profileId));
+if (judge) Object.assign(judge, { contradictedTotal: contradictedProfiles.length, contradictedSlipOff: contradictedProfiles.filter((p) => p === 'pointer_cancel').length, withheldJudged: withheldJudged.length, withheldSupported: withheldJudged.filter(answerSupported).length });
 
 // --- the earlier Haiku batch, rescored with pass@3 / pass^3
 const prevGold = loadGold(at('eval/ground-truth/p0-cases.json'));

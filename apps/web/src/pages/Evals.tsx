@@ -9,7 +9,7 @@ const ROLE: Record<string, string> = { easy: 'broken, easy to see', hidden: 'bro
 
 function cellState(c: GridRow['cells'][number]): { icon: string; text: string; kind: string } {
   if (c.runs === 0) return { icon: '–', text: 'Not run', kind: 'none' };
-  if (c.correct === c.runs) return c.expected ? { icon: '✓', text: 'Caught', kind: 'hit' } : { icon: '·', text: 'Quiet, as it should be', kind: 'quiet' };
+  if (c.correct === c.runs) return c.expected ? { icon: '✓', text: 'Caught', kind: 'hit' } : { icon: '·', text: 'Quiet', kind: 'quiet' };
   if (c.correct > 0) return { icon: '~', text: `Right in ${c.correct} of ${c.runs}`, kind: 'mixed' };
   return c.expected ? { icon: '✕', text: 'Missed', kind: 'miss' } : { icon: '!', text: 'False alarm', kind: 'miss' };
 }
@@ -21,7 +21,7 @@ function DetectionPanel({ s }: { s: EvalSummary }) {
       <h2 id="ev-detect">1. Did it catch the problems we planted?</h2>
       <p className="eval-big">{t.truePositive} of {t.positives} <span>broken checks caught</span> · {t.falsePositive} of {t.negatives} <span>false alarms</span></p>
       <p className="note">
-        12 versions × {s.detection.profiles.length} conditions, each run {s.detection.grid[0]?.cells[0]?.runs ?? 0} times in real Chromium, with no AI.
+        12 versions × {s.detection.profiles.length} conditions, each run {s.detection.grid[0]?.cells[0]?.runs ?? 0} times in real Chromium, with no AI. “Quiet” means nothing was wrong there and nothing was flagged.
         {t.unstable === 0 ? ' Every repeat gave the same answer.' : ` ${t.unstable} cells changed between repeats.`} The seven earlier test builds: {s.detection.earlier.totals.cellsAlwaysCorrect} of {s.detection.earlier.totals.cells} cells right every time.
       </p>
       <div className="matrix-scroll" role="region" aria-label="Detection grid, scrolls sideways" tabIndex={0}>
@@ -49,6 +49,8 @@ function PixelPanel({ s }: { s: EvalSummary }) {
   const broken = s.pixel.builds.filter((b) => b.hasProblem);
   const harmless = s.pixel.builds.filter((b) => !b.hasProblem);
   const count = (xs: typeof broken, f: (b: (typeof broken)[number]) => boolean) => xs.filter(f).length;
+  // Builds with no visual change whose largest difference is on the page after submitting: the order number.
+  const noise = broken.filter((b) => b.flagged[key] && b.role === 'extra' && /^(submit\/after|success)/.test(b.where ?? ''));
   if (s.pixel.builds.length === 0) return null;
   return (
     <section className="eval-panel" aria-labelledby="ev-pixel">
@@ -70,7 +72,7 @@ function PixelPanel({ s }: { s: EvalSummary }) {
       </div>
       <p className="note">
         A basic pixel comparison of the same screenshots (more than {s.pixel.threshold * 100}% of pixels different), not a commercial tool. We chose which versions change visually, so this
-        illustrates the difference; it doesn’t estimate real-world rates. At 0% it flags {count(s.pixel.builds, (b) => !!b.flagged['0'])} of {s.pixel.builds.length}, at 1% {count(s.pixel.builds, (b) => !!b.flagged['0.01'])}.
+        illustrates the difference; it doesn’t estimate real-world rates.{noise.length > 0 && ` ${noise.map((b) => `${b.app} ${b.label.replace('Next release ', '')}`).join(', ')} was flagged only because the simulated order number differs on the confirmation page, not because of the bug.`} At 0% it flags {count(s.pixel.builds, (b) => !!b.flagged['0'])} of {s.pixel.builds.length}, at 1% {count(s.pixel.builds, (b) => !!b.flagged['0.01'])}.
       </p>
     </section>
   );
@@ -162,6 +164,12 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
                 <li key={m.model}>{m.model}: {m.supported} of {m.answers} answers supported; {m.contradicted} of {m.claims} claims contradicted, {m.notVerifiable} not verifiable.</li>
               ))}
             </ul>
+            {(j.contradictedTotal ?? 0) > 0 && (
+              <p>
+                {j.contradictedSlipOff} of the {j.contradictedTotal} contradicted claims are on slip-off cases. Our evidence there never says that a normal click followed the cancelled press, so the judge may be
+                reading the old version’s success as a contradiction. A person needs to check these.
+              </p>
+            )}
             {(j.withheldJudged ?? 0) > 0 && <p>Of {j.withheldJudged} answers our checker withheld, the judge called {j.withheldSupported} supported by the evidence.</p>}
             <p className="note">The judge is a Claude model and some contestants are too, so it may favour them. It never decides pass or fail above.</p>
           </>

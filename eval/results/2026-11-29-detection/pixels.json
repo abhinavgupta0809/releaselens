@@ -1,0 +1,218 @@
+[
+  {
+    "build": "cand-08",
+    "runId": "run_mx2cnv68_a62603",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.10129557291666667,
+        "frames": 15,
+        "where": "add/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2243528982865476,
+        "frames": 13,
+        "where": "add/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-09",
+    "runId": "run_mx2copf0_d64f0b",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.0005330403645833333,
+        "frames": 15,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.0006531777858792076,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-10",
+    "runId": "run_mx2cpd4e_51b1f7",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.10129557291666667,
+        "frames": 15,
+        "where": "add/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2243528982865476,
+        "frames": 15,
+        "where": "add/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-11",
+    "runId": "run_mx2cq0w1_ed1043",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.0016259765625,
+        "frames": 15,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.0007352047636407826,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-12",
+    "runId": "run_mx2cnv5y_8b5de4",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.06528076171875,
+        "frames": 11,
+        "where": "doctor/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.09769413051403572,
+        "frames": 11,
+        "where": "doctor/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-13",
+    "runId": "run_mx2cp3c8_1087c8",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 13,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0,
+        "frames": 13,
+        "where": null
+      }
+    ]
+  },
+  {
+    "build": "cand-14",
+    "runId": "run_mx2cpsxm_42ad82",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.06528076171875,
+        "frames": 13,
+        "where": "doctor/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.09769413051403572,
+        "frames": 13,
+        "where": "doctor/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-15",
+    "runId": "run_mx2cqcfk_eba710",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 13,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.017647952363592175,
+        "frames": 11,
+        "where": "review/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-16",
+    "runId": "run_mx2cnv67_2e4517",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.07201253255208333,
+        "frames": 11,
+        "where": "review/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.10848827318021631,
+        "frames": 9,
+        "where": "email/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-17",
+    "runId": "run_mx2cogdz_e8ca4e",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      }
+    ]
+  },
+  {
+    "build": "cand-18",
+    "runId": "run_mx2cot57_e4e4fe",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.07201253255208333,
+        "frames": 11,
+        "where": "review/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.11074249605055292,
+        "frames": 11,
+        "where": "review/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-19",
+    "runId": "run_mx2cp7vq_e3f4d2",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      }
+    ]
+  }
+]

@@ -4,6 +4,27 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-29 / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decision 0012 (demo scenarios, replay, Evals page, model comparison). Branch `feat/demo-scenarios` off `main` (200224f), in a separate worktree folder `releaselens-demo`. `main` and the original folder are unchanged.
+
+What runs end to end now: start page with three before/after apps (shop, clinic, event; four releases each) → real Playwright runs under Clicking, Small screen, No mouse and Slips off → report with a plain headline, who is affected, side-by-side replay of real step screenshots, browser facts beside the explanation → saved decision. `/evals` shows published, saved results.
+
+Changed contracts (additive; `schemaVersion` stays 1): `ProfileIdSchema` + `small_screen`; `BuildIdSchema` + `cand-08`…`cand-19`; `DemoFlowIdSchema` (checkout-v1, booking-v1, signup-v1); `SCENARIOS`; API 400 `build_flow_mismatch`. `AnalysisResult.servedModel` optional. The shop's base look changed, so screenshots from before today look different; frozen sets dev-v1/dev-v2 and recorded runs are untouched.
+
+Commands and actual outcomes (2026-11-29, darwin/arm64, Node 25.8.2):
+- `pnpm typecheck` → clean. `pnpm test` → 435 passed, then 6 more added and passing in `eval/test/answer-key-isolation.test.ts`. `RL_DISABLE_DOTENV=1 pnpm test:e2e` → 16 passed.
+- Detection: 48/48 cells right in all 3 repeats (36/36 caught, 0/108 false alarms); earlier builds 15/15.
+- Models on `eval/cases/demo-v1` (9 cases × 5): Haiku 5.5 pass@5 9/9, pass^5 4/9; Opus 5.5 pass@5 9/9, pass^5 3/9. No infrastructure errors. Judge: 9/9 bad answers failed, not validated by people. Estimated eval spend $4.47 of $15.
+- One live app run (Shop A): Haiku's answer was withheld by the checker (`code_cause in uncertainties`), shown as "AI explanation unavailable".
+
+Known limitations: GPT models not run (no key). One-author labels. Pilot not run. No human labels for the judge. `claim-lint.ts` splits sentences after "e.g." (3 wrongly withheld answers) and its list of "unknown" phrasings is narrow (decision 0012 §12). Slip-off evidence never says a normal click follows the cancelled press. Native 400% zoom still a spike.
+
+Evidence paths: `eval/results/2026-11-29-demo-v1/`, `eval/results/2026-11-29-detection/`, `eval/published/summary.json`.
+
+Next smallest task: run the pilot; two people label answers with `.eval-data/label-sheet.html` (rebuild with `eval/scripts/label-sheet.ts`); add `OPENAI_API_KEY` and rerun `pnpm eval:models` (it resumes).
+
+---
+
 Date / contributor: 2026-11-24 (second session, accessibility-tree diff) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: handoff task 3, first half: accessibility-tree diff as evidence (WCAG 4.1.2, 1.3.1). Decision `0010-accessibility-tree-diff.md`. Branch `feat/a11y-tree-diff` off `feat/eval-v4-prompt` (PR #9). axe is deferred to its own decision.
 

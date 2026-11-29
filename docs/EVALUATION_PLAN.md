@@ -208,7 +208,7 @@ R09 is in the **held-out** split, but cand-05 is now a demo and development buil
 | EV-05 | D + A | Annotation round on all current findings, accepted and rejected (9.4) | Two independent ratings saved before reconciling |
 | EV-06 | A + D | Two PM formative sessions with the 9.5 tasks | Findings logged with the design changes they caused |
 
-Order for the 4 Dec presentation (date not yet confirmed in Canvas): EV-02 → EV-01 → EV-03 → a small live run on cand-02..05 → EV-05 → EV-06. EV-04 and the full held-out run come after the corpus (P2-07).
+Order for the final presentation (30 Nov–3 Dec; the 4 Dec date is the slide deliverable): EV-02 → EV-01 → EV-03 → a small live run on cand-02..05 → EV-05 → EV-06. EV-04 and the full held-out run come after the corpus (P2-07).
 
 **Estimate:** decision 0003 recorded about $0.0114 for 5 live calls, about $0.0023 per call. A small run is about 4 findings × 3 repeats × 2 prompt versions ≈ 24 calls ≈ $0.06. A full held-out run of roughly 30 findings × 3 repeats ≈ 90 calls ≈ $0.21. The spend guard reserves a worst case of $0.018 per call (100K input × $0.10/MTok + 16K output × $0.50/MTok), so 90 calls reserve at most $1.62 of the $10 budget. These are estimates. Live batches use `claude-haiku-5-5` only, and each batch needs Abhinav's approval before it runs.
 

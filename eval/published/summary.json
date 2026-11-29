@@ -1,0 +1,2473 @@
+{
+ "generatedAt": "2026-11-29T21:50:33.305Z",
+ "commit": "0760097",
+ "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
+ "detection": {
+  "source": "eval/results/2026-11-29-detection",
+  "profiles": [
+   "standard",
+   "small_screen",
+   "keyboard",
+   "pointer_cancel"
+  ],
+  "grid": [
+   {
+    "build": "cand-08",
+    "app": "Shop",
+    "label": "Next release A",
+    "role": "easy",
+    "description": "New look; Place order hidden at max-width 480px",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-09",
+    "app": "Shop",
+    "label": "Next release B",
+    "role": "hidden",
+    "description": "Place order is a div with a button role and no tab stop",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-10",
+    "app": "Shop",
+    "label": "Next release C",
+    "role": "harmless",
+    "description": "New look only",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-11",
+    "app": "Shop",
+    "label": "Next release D",
+    "role": "extra",
+    "description": "Place order also submits on pointerdown",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-12",
+    "app": "Clinic",
+    "label": "Next release A",
+    "role": "easy",
+    "description": "New look; Confirm booking stays disabled",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-13",
+    "app": "Clinic",
+    "label": "Next release B",
+    "role": "hidden",
+    "description": "Time slots take focus but have no key handling",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-14",
+    "app": "Clinic",
+    "label": "Next release C",
+    "role": "harmless",
+    "description": "New look only",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-15",
+    "app": "Clinic",
+    "label": "Next release D",
+    "role": "extra",
+    "description": "Confirm booking hidden at max-width 480px",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-16",
+    "app": "Event",
+    "label": "Next release A",
+    "role": "easy",
+    "description": "New look; Reserve my seat hidden at max-width 480px",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-17",
+    "app": "Event",
+    "label": "Next release B",
+    "role": "hidden",
+    "description": "Reserve my seat also submits on pointerdown",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-18",
+    "app": "Event",
+    "label": "Next release C",
+    "role": "harmless",
+    "description": "New look only",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-19",
+    "app": "Event",
+    "label": "Next release D",
+    "role": "extra",
+    "description": "Reserve my seat is a div with a button role and no tab stop",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   }
+  ],
+  "totals": {
+   "cells": 48,
+   "cellsAlwaysCorrect": 48,
+   "runs": 144,
+   "truePositive": 36,
+   "positives": 36,
+   "falsePositive": 0,
+   "negatives": 108,
+   "unstable": 0
+  },
+  "earlier": {
+   "grid": [
+    {
+     "build": "cand-01",
+     "app": "Shop",
+     "label": "cand-01",
+     "role": null,
+     "description": "Benign control: noninteractive spacing and decorative border changes only",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "reflow320",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-02",
+     "app": "Shop",
+     "label": "cand-02",
+     "role": null,
+     "description": "Functional regression: Place order is incorrectly disabled whenever the cart has an item",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      },
+      {
+       "profile": "reflow320",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-03",
+     "app": "Shop",
+     "label": "cand-03",
+     "role": null,
+     "description": "Reflow regression: a max-width 480px media query sets the Place order button to display none",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "reflow320",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-04",
+     "app": "Shop",
+     "label": "cand-04",
+     "role": null,
+     "description": "Keyboard regression (R07 class): Place order becomes a div with a button role and a click handler but no tab stop, so Tab never reaches it",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "keyboard",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-05",
+     "app": "Shop",
+     "label": "cand-05",
+     "role": null,
+     "description": "Keyboard regression (R09 class): Place order becomes a focusable div with a click handler but no key handler, so Enter does nothing",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "keyboard",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-06",
+     "app": "Shop",
+     "label": "cand-06",
+     "role": null,
+     "description": "Pointer-cancellation regression (WCAG 2.5.2): Place order also submits on pointerdown, so a press that slides off before release still places the order",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "keyboard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "pointer_cancel",
+       "expected": true,
+       "runs": 3,
+       "flagged": 3,
+       "correct": 3
+      }
+     ]
+    },
+    {
+     "build": "cand-07",
+     "app": "Shop",
+     "label": "cand-07",
+     "role": null,
+     "description": "Accessibility-tree change with no task impact (R10/1.3.1 class): the header Demo Store link text is aria-hidden so the link has no name, and order lines render as divs instead of a list",
+     "cells": [
+      {
+       "profile": "standard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      },
+      {
+       "profile": "keyboard",
+       "expected": false,
+       "runs": 3,
+       "flagged": 0,
+       "correct": 3
+      }
+     ]
+    }
+   ],
+   "totals": {
+    "cells": 15,
+    "cellsAlwaysCorrect": 15,
+    "runs": 45,
+    "truePositive": 18,
+    "positives": 18,
+    "falsePositive": 0,
+    "negatives": 27,
+    "unstable": 0
+   }
+  }
+ },
+ "pixel": {
+  "source": "eval/results/2026-11-29-detection/pixels.json",
+  "threshold": 0.001,
+  "builds": [
+   {
+    "build": "cand-08",
+    "app": "Shop",
+    "label": "Next release A",
+    "role": "easy",
+    "hasProblem": true,
+    "maxDiff": 0.2243528982865476,
+    "where": "add/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-09",
+    "app": "Shop",
+    "label": "Next release B",
+    "role": "hidden",
+    "hasProblem": true,
+    "maxDiff": 0.0006531777858792076,
+    "where": "submit/after",
+    "flagged": {
+     "0": true,
+     "0.001": false,
+     "0.01": false
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-10",
+    "app": "Shop",
+    "label": "Next release C",
+    "role": "harmless",
+    "hasProblem": false,
+    "maxDiff": 0.2243528982865476,
+    "where": "add/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": false
+   },
+   {
+    "build": "cand-11",
+    "app": "Shop",
+    "label": "Next release D",
+    "role": "extra",
+    "hasProblem": true,
+    "maxDiff": 0.0016259765625,
+    "where": "submit/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": false
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-12",
+    "app": "Clinic",
+    "label": "Next release A",
+    "role": "easy",
+    "hasProblem": true,
+    "maxDiff": 0.09769413051403572,
+    "where": "doctor/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-13",
+    "app": "Clinic",
+    "label": "Next release B",
+    "role": "hidden",
+    "hasProblem": true,
+    "maxDiff": 0,
+    "where": null,
+    "flagged": {
+     "0": false,
+     "0.001": false,
+     "0.01": false
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-14",
+    "app": "Clinic",
+    "label": "Next release C",
+    "role": "harmless",
+    "hasProblem": false,
+    "maxDiff": 0.09769413051403572,
+    "where": "doctor/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": false
+   },
+   {
+    "build": "cand-15",
+    "app": "Clinic",
+    "label": "Next release D",
+    "role": "extra",
+    "hasProblem": true,
+    "maxDiff": 0.017647952363592175,
+    "where": "review/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-16",
+    "app": "Event",
+    "label": "Next release A",
+    "role": "easy",
+    "hasProblem": true,
+    "maxDiff": 0.10848827318021631,
+    "where": "email/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-17",
+    "app": "Event",
+    "label": "Next release B",
+    "role": "hidden",
+    "hasProblem": true,
+    "maxDiff": 0,
+    "where": null,
+    "flagged": {
+     "0": false,
+     "0.001": false,
+     "0.01": false
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-18",
+    "app": "Event",
+    "label": "Next release C",
+    "role": "harmless",
+    "hasProblem": false,
+    "maxDiff": 0.11074249605055292,
+    "where": "review/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": false
+   },
+   {
+    "build": "cand-19",
+    "app": "Event",
+    "label": "Next release D",
+    "role": "extra",
+    "hasProblem": true,
+    "maxDiff": 0,
+    "where": null,
+    "flagged": {
+     "0": false,
+     "0.001": false,
+     "0.01": false
+    },
+    "releaselensFlagged": true
+   }
+  ]
+ },
+ "models": {
+  "source": "eval/results/2026-11-29-demo-v1",
+  "set": "eval/cases/demo-v1",
+  "tries": 5,
+  "cases": [
+   {
+    "id": "cand-08-small_screen-submit",
+    "app": "Shop",
+    "label": "Next release A",
+    "profile": "small_screen"
+   },
+   {
+    "id": "cand-09-keyboard-submit",
+    "app": "Shop",
+    "label": "Next release B",
+    "profile": "keyboard"
+   },
+   {
+    "id": "cand-11-pointer_cancel-submit",
+    "app": "Shop",
+    "label": "Next release D",
+    "profile": "pointer_cancel"
+   },
+   {
+    "id": "cand-12-standard-submit",
+    "app": "Clinic",
+    "label": "Next release A",
+    "profile": "standard"
+   },
+   {
+    "id": "cand-13-keyboard-slot",
+    "app": "Clinic",
+    "label": "Next release B",
+    "profile": "keyboard"
+   },
+   {
+    "id": "cand-15-small_screen-submit",
+    "app": "Clinic",
+    "label": "Next release D",
+    "profile": "small_screen"
+   },
+   {
+    "id": "cand-16-small_screen-submit",
+    "app": "Event",
+    "label": "Next release A",
+    "profile": "small_screen"
+   },
+   {
+    "id": "cand-17-pointer_cancel-submit",
+    "app": "Event",
+    "label": "Next release B",
+    "profile": "pointer_cancel"
+   },
+   {
+    "id": "cand-19-keyboard-submit",
+    "app": "Event",
+    "label": "Next release D",
+    "profile": "keyboard"
+   }
+  ],
+  "results": [
+   {
+    "model": "claude-haiku-5-5",
+    "vendor": "anthropic",
+    "label": "Claude Haiku 5.5",
+    "ran": true,
+    "infraErrors": 0,
+    "score": {
+     "model": "claude-haiku-5-5",
+     "tries": [
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: assistive_tech in userImpact"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "profileId standard does not match the tested profile pointer_cancel."
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "schema: findings: Too big: expected array to have <=1 items"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      }
+     ],
+     "cases": 9,
+     "incompleteCases": [],
+     "rules": {
+      "primary": {
+       "passRate": {
+        "mean": 0.7555555555555555,
+        "low": 0.5555555555555557,
+        "high": 0.9333333333333331
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.5444444444444445,
+         "low": 0.26666666666666666,
+         "high": 0.8222222222222223
+        },
+        "5": {
+         "mean": 0.4444444444444444,
+         "low": 0.1111111111111111,
+         "high": 0.7777777777777778
+        }
+       }
+      },
+      "lenient_impact": {
+       "passRate": {
+        "mean": 0.8666666666666667,
+        "low": 0.7555555555555554,
+        "high": 0.9555555555555555
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8666666666666667,
+         "low": 0.7555555555555554,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8666666666666667,
+         "low": 0.7555555555555554,
+         "high": 0.9555555555555555
+        },
+        "3": {
+         "mean": 0.6666666666666666,
+         "low": 0.4,
+         "high": 0.8999999999999999
+        },
+        "5": {
+         "mean": 0.5555555555555556,
+         "low": 0.2222222222222222,
+         "high": 0.8888888888888888
+        }
+       }
+      },
+      "ignore_length": {
+       "passRate": {
+        "mean": 0.7555555555555555,
+        "low": 0.5555555555555557,
+        "high": 0.9333333333333331
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7555555555555555,
+         "low": 0.5555555555555557,
+         "high": 0.9333333333333331
+        },
+        "3": {
+         "mean": 0.5444444444444445,
+         "low": 0.26666666666666666,
+         "high": 0.8222222222222223
+        },
+        "5": {
+         "mean": 0.4444444444444444,
+         "low": 0.1111111111111111,
+         "high": 0.7777777777777778
+        }
+       }
+      },
+      "post_hoc_uncertainty": {
+       "passRate": {
+        "mean": 0.8222222222222223,
+        "low": 0.6222222222222222,
+        "high": 1
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.8222222222222223,
+         "low": 0.6222222222222222,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.8222222222222223,
+         "low": 0.6222222222222222,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.7111111111111111,
+         "low": 0.4222222222222222,
+         "high": 1
+        },
+        "5": {
+         "mean": 0.6666666666666666,
+         "low": 0.3333333333333333,
+         "high": 1
+        }
+       }
+      }
+     },
+     "withheld": 6,
+     "withheldByUncertaintyRuleOnly": 3,
+     "meanCostUsd": 0.0016182222222222227,
+     "p50Ms": 8948,
+     "over60s": 0
+    }
+   },
+   {
+    "model": "claude-opus-5-5",
+    "vendor": "anthropic",
+    "label": "Claude Opus 5.5",
+    "ran": true,
+    "infraErrors": 0,
+    "score": {
+     "model": "claude-opus-5-5",
+     "tries": [
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-08-small_screen-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-09-keyboard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties",
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-15-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-small_screen-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 4,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-19-keyboard-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      }
+     ],
+     "cases": 9,
+     "incompleteCases": [],
+     "rules": {
+      "primary": {
+       "passRate": {
+        "mean": 0.7333333333333333,
+        "low": 0.5555555555555556,
+        "high": 0.8888888888888888
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.47777777777777775,
+         "low": 0.2222222222222222,
+         "high": 0.7333333333333334
+        },
+        "5": {
+         "mean": 0.3333333333333333,
+         "low": 0,
+         "high": 0.6666666666666666
+        }
+       }
+      },
+      "lenient_impact": {
+       "passRate": {
+        "mean": 0.7333333333333333,
+        "low": 0.5555555555555556,
+        "high": 0.8888888888888888
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.47777777777777775,
+         "low": 0.2222222222222222,
+         "high": 0.7333333333333334
+        },
+        "5": {
+         "mean": 0.3333333333333333,
+         "low": 0,
+         "high": 0.6666666666666666
+        }
+       }
+      },
+      "ignore_length": {
+       "passRate": {
+        "mean": 0.7333333333333333,
+        "low": 0.5555555555555556,
+        "high": 0.8888888888888888
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.9444444444444444,
+         "low": 0.8555555555555555,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.7333333333333333,
+         "low": 0.5555555555555556,
+         "high": 0.8888888888888888
+        },
+        "3": {
+         "mean": 0.47777777777777775,
+         "low": 0.2222222222222222,
+         "high": 0.7333333333333334
+        },
+        "5": {
+         "mean": 0.3333333333333333,
+         "low": 0,
+         "high": 0.6666666666666666
+        }
+       }
+      },
+      "post_hoc_uncertainty": {
+       "passRate": {
+        "mean": 0.9777777777777779,
+        "low": 0.9333333333333331,
+        "high": 1
+       },
+       "passAt": {
+        "1": {
+         "mean": 0.9777777777777779,
+         "low": 0.9333333333333331,
+         "high": 1
+        },
+        "3": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        },
+        "5": {
+         "mean": 1,
+         "low": 1,
+         "high": 1
+        }
+       },
+       "passHat": {
+        "1": {
+         "mean": 0.9777777777777779,
+         "low": 0.9333333333333331,
+         "high": 1
+        },
+        "3": {
+         "mean": 0.9333333333333333,
+         "low": 0.8,
+         "high": 1
+        },
+        "5": {
+         "mean": 0.8888888888888888,
+         "low": 0.6666666666666666,
+         "high": 1
+        }
+       }
+      }
+     },
+     "withheld": 12,
+     "withheldByUncertaintyRuleOnly": 12,
+     "meanCostUsd": 0.05359155555555556,
+     "p50Ms": 9447,
+     "over60s": 0
+    }
+   },
+   {
+    "model": "gpt-6-luna",
+    "vendor": "openai",
+    "label": "GPT-6 Luna",
+    "ran": false,
+    "infraErrors": 0,
+    "score": null
+   },
+   {
+    "model": "gpt-6.1-terra",
+    "vendor": "openai",
+    "label": "GPT-6.1 Terra",
+    "ran": false,
+    "infraErrors": 0,
+    "score": null
+   }
+  ]
+ },
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "controls": 9,
+  "controlsFailed": 9,
+  "humanLabels": 0,
+  "humanAgreement": null,
+  "validated": false,
+  "byModel": [
+   {
+    "model": "claude-haiku-5-5",
+    "answers": 45,
+    "supported": 35,
+    "claims": 372,
+    "contradicted": 3,
+    "notVerifiable": 9
+   },
+   {
+    "model": "claude-opus-5-5",
+    "answers": 45,
+    "supported": 30,
+    "claims": 370,
+    "contradicted": 8,
+    "notVerifiable": 17
+   },
+   {
+    "model": "gpt-6-luna",
+    "answers": 0,
+    "supported": 0,
+    "claims": 0,
+    "contradicted": 0,
+    "notVerifiable": 0
+   },
+   {
+    "model": "gpt-6.1-terra",
+    "answers": 0,
+    "supported": 0,
+    "claims": 0,
+    "contradicted": 0,
+    "notVerifiable": 0
+   }
+  ],
+  "contradictedTotal": 11,
+  "contradictedSlipOff": 11,
+  "withheldJudged": 18,
+  "withheldSupported": 12
+ },
+ "previousHaiku": {
+  "source": "eval/results/2026-11-24-live-dev-v2-v4",
+  "date": "2026-11-24",
+  "cases": 5,
+  "tries": 3,
+  "passAt3": 5,
+  "passHat3": 1
+ },
+ "pilot": null
+}

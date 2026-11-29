@@ -13,9 +13,10 @@ export function diffRatio(a: Buffer, b: Buffer): number {
 }
 
 /** The largest difference between matching screenshots: steps both sides passed, plus the failed step's "before" frame. */
-export function pairMaxDiff(run: Run, pair: ProfilePair, runDir: string): { max: number; frames: number } {
+export function pairMaxDiff(run: Run, pair: ProfilePair, runDir: string): { max: number; frames: number; where: string | null } {
   let max = 0;
   let frames = 0;
+  let where: string | null = null;
   for (const b of pair.baseline?.steps ?? []) {
     const c = pair.candidate?.steps.find((s) => s.stepId === b.stepId);
     if (!c || c.status === 'not_executed' || b.status === 'not_executed') continue;
@@ -26,8 +27,12 @@ export function pairMaxDiff(run: Run, pair: ProfilePair, runDir: string): { max:
       const read = (id: string) => readFileSync(join(runDir, 'artifacts', `${id}.png`));
       if (!existsSync(join(runDir, 'artifacts', `${l.id}.png`)) || !existsSync(join(runDir, 'artifacts', `${r.id}.png`))) continue;
       frames += 1;
-      max = Math.max(max, diffRatio(read(l.id), read(r.id)));
+      const d = diffRatio(read(l.id), read(r.id));
+      if (d > max) {
+        max = d;
+        where = `${b.stepId}/${stage}`;
+      }
     }
   }
-  return { max, frames };
+  return { max, frames, where };
 }
