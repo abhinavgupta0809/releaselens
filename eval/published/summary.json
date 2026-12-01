@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-11-29T22:13:45.791Z",
- "commit": "b990e7a",
+ "generatedAt": "2026-12-01T01:03:31.752Z",
+ "commit": "da5d3a6",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
-  "source": "eval/results/2026-11-29-detection",
+  "source": "eval/results/2026-11-30-detection",
   "profiles": [
    "standard",
    "small_screen",
@@ -650,7 +650,7 @@
   }
  },
  "pixel": {
-  "source": "eval/results/2026-11-29-detection/pixels.json",
+  "source": "eval/results/2026-11-30-detection/pixels.json",
   "threshold": 0.001,
   "builds": [
    {
@@ -659,8 +659,8 @@
     "label": "Next release A",
     "role": "easy",
     "hasProblem": true,
-    "maxDiff": 0.2243528982865476,
-    "where": "add/after",
+    "maxDiff": 0.67720458984375,
+    "where": "cart/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -674,12 +674,12 @@
     "label": "Next release B",
     "role": "hidden",
     "hasProblem": true,
-    "maxDiff": 0.0006531777858792076,
-    "where": "submit/after",
+    "maxDiff": 0.16344027220804472,
+    "where": "open/after",
     "flagged": {
      "0": true,
-     "0.001": false,
-     "0.01": false
+     "0.001": true,
+     "0.01": true
     },
     "releaselensFlagged": true
    },
@@ -689,8 +689,8 @@
     "label": "Next release C",
     "role": "harmless",
     "hasProblem": false,
-    "maxDiff": 0.2243528982865476,
-    "where": "add/after",
+    "maxDiff": 0.67720458984375,
+    "where": "cart/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -704,11 +704,11 @@
     "label": "Next release D",
     "role": "extra",
     "hasProblem": true,
-    "maxDiff": 0.0016259765625,
+    "maxDiff": 0.00015493984688297484,
     "where": "submit/after",
     "flagged": {
      "0": true,
-     "0.001": true,
+     "0.001": false,
      "0.01": false
     },
     "releaselensFlagged": true
@@ -719,8 +719,8 @@
     "label": "Next release A",
     "role": "easy",
     "hasProblem": true,
-    "maxDiff": 0.09769413051403572,
-    "where": "doctor/after",
+    "maxDiff": 0.2657765220561429,
+    "where": "open/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -734,12 +734,12 @@
     "label": "Next release B",
     "role": "hidden",
     "hasProblem": true,
-    "maxDiff": 0,
-    "where": null,
+    "maxDiff": 0.1434013853445133,
+    "where": "open/after",
     "flagged": {
-     "0": false,
-     "0.001": false,
-     "0.01": false
+     "0": true,
+     "0.001": true,
+     "0.01": true
     },
     "releaselensFlagged": true
    },
@@ -749,8 +749,8 @@
     "label": "Next release C",
     "role": "harmless",
     "hasProblem": false,
-    "maxDiff": 0.09769413051403572,
-    "where": "doctor/after",
+    "maxDiff": 0.2657765220561429,
+    "where": "open/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -764,7 +764,7 @@
     "label": "Next release D",
     "role": "extra",
     "hasProblem": true,
-    "maxDiff": 0.017647952363592175,
+    "maxDiff": 0.021983230040102077,
     "where": "review/after",
     "flagged": {
      "0": true,
@@ -779,8 +779,8 @@
     "label": "Next release A",
     "role": "easy",
     "hasProblem": true,
-    "maxDiff": 0.10848827318021631,
-    "where": "email/after",
+    "maxDiff": 0.9891764322916666,
+    "where": "submit/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -794,12 +794,12 @@
     "label": "Next release B",
     "role": "hidden",
     "hasProblem": true,
-    "maxDiff": 0,
-    "where": null,
+    "maxDiff": 0.21572183740430187,
+    "where": "open/after",
     "flagged": {
-     "0": false,
-     "0.001": false,
-     "0.01": false
+     "0": true,
+     "0.001": true,
+     "0.01": true
     },
     "releaselensFlagged": true
    },
@@ -809,8 +809,8 @@
     "label": "Next release C",
     "role": "harmless",
     "hasProblem": false,
-    "maxDiff": 0.11074249605055292,
-    "where": "review/after",
+    "maxDiff": 0.9891764322916666,
+    "where": "submit/after",
     "flagged": {
      "0": true,
      "0.001": true,

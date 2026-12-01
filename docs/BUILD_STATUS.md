@@ -4,6 +4,21 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-11-30 / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decision 0015 (designed demo apps, marked changes). Branch `feat/demo-scenarios`.
+
+What runs end to end now: start page with a slider → see what changed (journey with counts, numbered changes, slider, clickable) → code difference → test → decide.
+
+Changed contracts: none. Store pages gained a `look`; generated `prototypes.json` gained `looks`.
+
+Commands and actual outcomes (2026-11-30): see the commit message. Detection rerun 48/48 cells (36/36, 0/108), earlier 15/15; screenshot comparison now 7/9 and 3/3. No model calls.
+
+Known limitations: **a fresh clone does not start**: `fixtures/data/booking-standard-v1.json` and `signup-standard-v1.json` are ignored by the `data/` rule (40 tests fail there; found 2026-11-29, waiting for the owner's approval to add them). AI results describe the apps' earlier look. Pilot, labels and GPT models as before.
+
+Next smallest task: approve and fix the fresh clone, then the pilot.
+
+---
+
 Date / contributor: 2026-11-29 (second session) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: decisions 0013 (walk-through redesign) and 0014 (simulators, watching the test, trust panel), plus the claim checker's "e.g." fix. Branch `feat/demo-scenarios`.
 

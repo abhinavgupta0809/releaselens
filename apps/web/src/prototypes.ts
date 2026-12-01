@@ -8,7 +8,10 @@ export type Screen = { id: string; label: string; reached: Record<Size, boolean>
 export type LineDiff = { added: number; removed: number; lines: { kind: 'added' | 'removed'; text: string }[] };
 export type CodeDiff = { html: LineDiff; css: LineDiff; api: { calls: number; changed: number; list: string[] } };
 export type Box = { x: number; y: number; width: number; height: number };
-type Version = { screens: Screen[]; lastControl: Record<Size, Box | null>; code?: CodeDiff };
+export type Change = { kind: 'added' | 'removed' | 'changed'; what: string; details: { label: string; from?: string; to?: string; swatch?: boolean }[]; old: Box[]; next: Box[] };
+/** What looks different on one screen, and the share of pixels that differ. */
+export type Look = { changes: Change[]; pixels: number };
+type Version = { looks?: Record<string, Look>; screens: Screen[]; lastControl: Record<Size, Box | null>; code?: CodeDiff };
 
 const versions = data.versions as unknown as Record<string, Version>;
 export const capturedAt = data.capturedAt;
@@ -19,6 +22,18 @@ export const nextScreens = (id: CandidateBuildId): Screen[] => versions[id]?.scr
 /** Where the flow's last button is on the review screen, or null when it can't be seen there. */
 export const lastControl = (id: CandidateBuildId | Scenario, size: Size): Box | null =>
   versions[typeof id === 'string' ? id : `${id.id}-live`]?.lastControl[size] ?? null;
+/** Null when the new version never showed that screen. */
+export const lookOf = (id: CandidateBuildId, size: Size, screen: string): Look | null => versions[id]?.looks?.[`${size}/${screen}`] ?? null;
+/** "All 5 screens look different", "Looks identical", "1 of 5 screens looks different, on a phone" */
+export function lookSummary(id: CandidateBuildId): string {
+  const screens = nextScreens(id);
+  const differs = (size: Size) => screens.filter((s) => (lookOf(id, size, s.id)?.pixels ?? 0) > 0).length;
+  const compared = (size: Size) => screens.filter((s) => lookOf(id, size, s.id)).length;
+  const [laptop, phone] = [differs('laptop'), differs('phone')];
+  if (laptop + phone === 0) return 'Looks identical';
+  if (laptop === 0) return `${phone} of ${compared('phone')} screens ${phone === 1 ? 'looks' : 'look'} different, on a phone`;
+  return laptop === compared('laptop') ? `All ${laptop} screens look different` : `${laptop} of ${compared('laptop')} screens look different`;
+}
 export const codeDiff = (id: CandidateBuildId): CodeDiff | null => versions[id]?.code ?? null;
 export const liveShot = (s: Scenario, size: Size, screen: string) => `/flows/${s.id}-live-${size}-${screen}.jpg`;
 export const nextShot = (id: CandidateBuildId, size: Size, screen: string) => `/flows/${id}-${size}-${screen}.jpg`;

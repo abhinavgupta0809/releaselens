@@ -2,7 +2,7 @@ import { Icon } from './Icon';
 
 export type StepId = 'look' | 'code' | 'test' | 'decide';
 export const STEPS: { id: StepId; label: string }[] = [
-  { id: 'look', label: 'Try both versions' },
+  { id: 'look', label: 'See what changed' },
   { id: 'code', label: 'See the code difference' },
   { id: 'test', label: 'Test it like people' },
   { id: 'decide', label: 'Decide' },

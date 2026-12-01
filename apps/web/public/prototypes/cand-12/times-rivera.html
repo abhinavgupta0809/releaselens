@@ -6,42 +6,66 @@
 <title>Pick a time · Harbor Clinic</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2328; background: #f7f5f1; }
-.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 1px solid #e3ded5; }
-.brand { font-weight: 700; font-size: 1.1rem; color: inherit; text-decoration: none; }
-main { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
-h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 16px; }
-h2 { font-size: 1.05rem; margin: 0; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.product, .summary { background: #fff; border: 1px solid #e3ded5; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-.product svg { display: block; width: 100%; height: 120px; background: #efe9dd; border-radius: 6px; margin-bottom: 12px; }
-.price { margin: 2px 0 0; color: #57606a; }
-.summary ul { margin: 0 0 8px; padding-left: 20px; }
-.lede { color: #57606a; margin: 0 0 16px; }
-form { margin: 8px 0; }
-.slots { display: flex; flex-wrap: wrap; gap: 12px; }
-label { display: block; margin-top: 12px; font-weight: 600; }
-input { width: 100%; max-width: 400px; padding: 10px; font: inherit; border: 1px solid #8c959f; border-radius: 6px; }
-button, .place-order, .slot { display: inline-block; margin-top: 12px; padding: 10px 18px; font: inherit; line-height: 1.25; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; cursor: pointer; }
-button:disabled { background: #9ca3af; border-color: #9ca3af; cursor: not-allowed; }
-.link-button { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #1d4ed8; color: #fff; text-decoration: none; }
+body { margin: 0; min-height: 100vh; font: 16px/1.5 var(--font); color: var(--ink); background: var(--page); }
+.art { display: block; }
+.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+.strip { flex: 1 0 100%; margin: 0; text-align: center; font-weight: 600; font-size: 0.9rem; }
+.brand { color: inherit; text-decoration: none; }
+main { margin: 0 auto; }
+h1 { line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
+h2 { margin: 0; line-height: 1.25; }
+.lede { margin: -8px 0 24px; color: var(--soft); }
+.grid { display: grid; gap: 20px; }
+.blurb, .price { margin: 2px 0 0; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; align-items: center; gap: 14px; }
+.lines .art { width: 56px; height: 56px; flex: none; border-radius: 8px; background: var(--tint); padding: 6px; }
+.summary p { margin: 12px 0 0; }
+form { margin: 0; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+label:first-of-type { margin-top: 0; }
+input { width: 100%; padding: 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--field); }
+button, .place-order, .slot, .link-button { display: inline-block; padding: 12px 22px; font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; border-radius: var(--round); border: 1px solid var(--action); background: var(--action); color: var(--on-action); cursor: pointer; }
+.panel button { margin-top: 22px; }
+.finish { margin-top: 22px; }
+button:disabled { background: #a3a8ad; border-color: #a3a8ad; color: #fff; cursor: not-allowed; }
 :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-body { background: #f3effa; }
-.site-header { background: #4c1d95; color: #fff; border: 0; }
-.site-header a { color: #fff; }
-.summary { border: 0; border-left: 6px solid #7c3aed; border-radius: 4px; }
-button, .place-order, .slot { background: #6d28d9; border-color: #6d28d9; border-radius: 4px; }</style>
+.tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--action); margin-bottom: 16px; }
+.tick::before { content: ''; width: 22px; height: 12px; border: solid var(--on-action); border-width: 0 0 4px 4px; transform: translateY(-3px) rotate(-45deg); }
+.slots { display: flex; flex-wrap: wrap; gap: 12px; }
+.thanks a { color: var(--link, var(--action)); }
+:root { --font: "Avenir Next", "Segoe UI", system-ui, sans-serif; --ink: #241a35; --soft: #63567a; --page: #f7f4fb; --line: #ddd3ea; --line-strong: #8f80a8; --tint: #e9e0f5; --action: #54298c; --on-action: #fff; --round: 14px; --field: 12px; }
+.site-header { padding: 18px 40px; background: #2f1754; color: #fff; } .brand { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; } .open { padding: 5px 14px; border-radius: 999px; background: #c8f0c9; color: #14361a; font-weight: 700; font-size: 0.88rem; }
+main { max-width: 1040px; padding: 32px 32px 64px; } h1 { font-size: 2.1rem; letter-spacing: -0.02em; } h1 + .lede { font-size: 1.05rem; }
+.grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+.product { overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 10px 30px rgb(47 23 84 / 0.1); } .grid .face { width: 100%; height: 190px; background: var(--tint); } .about { padding: 22px 24px 24px; } .about h2 { font-size: 1.35rem; } .price { color: var(--soft); } .free { margin: 10px 0 0; font-weight: 600; color: #1d6b34; } .about button { width: 100%; margin-top: 16px; padding: 14px; }
+.columns { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: start; } .chosen { text-align: center; } .chosen .face { width: 120px; height: 120px; margin: 0 auto 14px; border-radius: 50%; }
+.summary, .panel { border-radius: 24px; padding: 28px; background: #fff; box-shadow: 0 10px 30px rgb(47 23 84 / 0.1); } .panel { max-width: 560px; } .panel button { width: 100%; padding: 15px; }
+.week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; list-style: none; padding: 0; margin: 12px 0 24px; } .week li { padding: 10px 4px; border-radius: 14px; background: #fff; text-align: center; color: var(--soft); } .week span, .week b { display: block; } .week b { font-size: 1.35rem; color: var(--ink); } .week [aria-current] { background: var(--action); color: #fff; } .week [aria-current] b { color: #fff; }
+.part { font-size: 1.02rem; margin: 18px 0 10px; } .slot { background: #fff; color: var(--action); border: 2px solid var(--action); padding: 14px 30px; font-size: 1.1rem; }
+.ticket { display: flex; gap: 28px; align-items: center; max-width: 640px; } .date { flex: none; width: 104px; margin: 0 !important; padding: 16px 0; border-radius: 20px; background: var(--action); color: #fff; text-align: center; } .date span, .date b { display: block; } .date b { font-size: 2.6rem; line-height: 1; } .lines { font-size: 1.15rem; font-weight: 600; } .lines .art { padding: 0; } .lines li + li { margin-top: 8px; }
+.finish { max-width: 640px; } .finish .place-order { width: 100%; padding: 17px; font-size: 1.08rem; }
+.thanks { max-width: 560px; margin: 40px auto; padding: 40px; border-radius: 28px; background: #fff; box-shadow: 0 10px 30px rgb(47 23 84 / 0.1); }
+@media (max-width: 640px) { .site-header { padding: 14px 18px; } main { padding: 20px 18px 40px; } h1 { font-size: 1.6rem; } .grid { grid-template-columns: 1fr; gap: 14px; } .product { display: flex; } .grid .face { width: 112px; height: auto; } .about { flex: 1; padding: 14px; } .columns { grid-template-columns: 1fr; gap: 18px; } .chosen { display: flex; gap: 14px; align-items: center; text-align: left; padding: 14px; } .chosen .face { width: 56px; height: 56px; margin: 0; } .chosen p { margin: 0; } .ticket { padding: 18px; gap: 16px; } .date { width: 76px; } .date b { font-size: 2rem; } .lines { font-size: 1rem; } .slot { padding: 12px 20px; } }
+.progress { display: flex; gap: 8px; list-style: none; margin: 0 0 28px; padding: 0; font-size: 0.9rem; font-weight: 600; color: var(--soft); }
+.progress li { display: flex; align-items: center; gap: 8px; flex: 1; padding-top: 10px; border-top: 4px solid var(--line); }
+.progress li span { font-variant-numeric: tabular-nums; }
+.progress .past, .progress [aria-current] { border-color: var(--action); color: var(--ink); }
+@media (max-width: 640px) { .progress { margin-bottom: 18px; font-size: 0.82rem; } }</style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="start.html">Harbor Clinic</a><span>Open today</span></header>
+<body class="on-times">
+<header class="site-header"><a class="brand" href="start.html">Harbor Clinic</a><span class="open">Open today</span></header>
 <main>
-<h1>Pick a time</h1>
-<p class="lede">Dr. Rivera, Tuesday</p>
-<div class="slots">
+<ol class="progress" aria-label="Booking steps"><li class="past"><span>1</span> Doctor</li><li aria-current="step"><span>2</span> Time</li><li><span>3</span> Details</li><li><span>4</span> Confirm</li></ol><div class="columns"><aside class="summary chosen" aria-label="Chosen doctor"><svg class="art face" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="120" fill="#2b6cb0" opacity=".18"/><path d="M16 120c2-30 22-42 44-42s42 12 44 42z" fill="#fff"/><path d="M48 78l12 20 12-20z" fill="#2b6cb0"/><path d="M52 66h16v18c-4 6-12 6-16 0z" fill="#c98f6b"/><ellipse cx="60" cy="50" rx="21" ry="24" fill="#c98f6b"/><path d="M37 52c-6-38 52-40 46 0-2-14-10-20-18-21-6 6-18 8-24 6-2 4-4 9-4 15z" fill="#2f1d16"/><path d="M37 48c-4 16-2 28 4 32M83 48c4 16 2 28-4 32" fill="none" stroke="#2f1d16" stroke-width="8" stroke-linecap="round"/><path d="M52 60c4 5 12 5 16 0" fill="none" stroke="#5b2f22" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="50" r="2.4" fill="#2b1b16"/><circle cx="68" cy="50" r="2.4" fill="#2b1b16"/></svg><h2>Dr. Rivera</h2><p class="price">General practice</p></aside>
+<div class="work"><h1>Pick a time</h1>
+<ol class="week" aria-label="This week"><li><span>Mon</span><b>11</b></li><li aria-current="date"><span>Tue</span><b>12</b></li><li><span>Wed</span><b>13</b></li><li><span>Thu</span><b>14</b></li><li><span>Fri</span><b>15</b></li></ol>
+<h2 class="part">Morning</h2><div class="slots">
 <form method="get" action="details-rivera-0900.html"><input type="hidden" name="slotId" value="0900"><button type="submit" class="slot">9:00 AM</button></form>
 <form method="get" action="details-rivera-1030.html"><input type="hidden" name="slotId" value="1030"><button type="submit" class="slot">10:30 AM</button></form>
-<form method="get" action="details-rivera-1415.html"><input type="hidden" name="slotId" value="1415"><button type="submit" class="slot">2:15 PM</button></form>
 </div>
+<h2 class="part">Afternoon</h2><div class="slots">
+<form method="get" action="details-rivera-1415.html"><input type="hidden" name="slotId" value="1415"><button type="submit" class="slot">2:15 PM</button></form>
+</div></div></div>
 </main>
 <script src="../prototype.js" data-version="cand-12" data-screen="times"></script>
 </body>

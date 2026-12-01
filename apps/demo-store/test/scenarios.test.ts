@@ -1,4 +1,4 @@
-import { type BuildId, type CandidateBuildId, SCENARIOS } from '@releaselens/contracts';
+import { type BuildId, SCENARIOS } from '@releaselens/contracts';
 import type { FastifyInstance } from 'fastify';
 import { describe, expect, test } from 'vitest';
 import { buildStoreServer } from '../src/server';
@@ -110,16 +110,27 @@ describe('planted changes (decision 0012)', () => {
     expect(await slots('baseline')).toMatch(/<button[^>]*>10:30 AM<\/button>/);
   });
 
-  test.each([['cand-10', 'shop'], ['cand-14', 'clinic'], ['cand-18', 'event']] as const)('%s changes only styling, visibly', async (build, app) => {
+  // What a visitor is asked for and can do: fields, buttons and where the forms go. A redesign may move all of it.
+  const asks = (html: string) => [...html.matchAll(/<(?:form|input|button)\b[^>]*>/g)].map((m) => m[0].replace(/ class="(?:panel|slot)"/, ''));
+
+  test.each([['cand-10', 'shop'], ['cand-14', 'clinic'], ['cand-18', 'event']] as const)('%s is a visible redesign that asks for exactly what today’s version asks for', async (build, app) => {
     const cand = await finalPage(build, app);
     const base = await finalPage('baseline', app);
-    expect(stripStyle(cand)).toBe(stripStyle(base));
+    expect(asks(cand)).toEqual(asks(base));
+    expect(stripStyle(cand)).not.toBe(stripStyle(base));
     expect(styleOf(cand)).not.toBe(styleOf(base));
   });
 
-  test('hidden and extra builds carry no new look: their styling matches the baseline except narrow-width hiding', async () => {
-    const same: [CandidateBuildId, 'shop' | 'clinic' | 'event'][] = [['cand-09', 'shop'], ['cand-11', 'shop'], ['cand-13', 'clinic'], ['cand-17', 'event'], ['cand-19', 'event']];
-    for (const [build, app] of same) expect(styleOf(await finalPage(build, app)), build).toBe(styleOf(await finalPage('baseline', app)));
+  test('a broken redesign differs from the harmless one only by its planted change', async () => {
+    for (const [broken, fine, app] of [['cand-08', 'cand-10', 'shop'], ['cand-16', 'cand-18', 'event']] as const) {
+      expect((await finalPage(broken, app)).replace(/\n@media \(max-width: 480px\)[^}]*}\s*}/, '')).toBe(await finalPage(fine, app));
+    }
+    expect((await finalPage('cand-12', 'clinic')).replace('class="place-order" disabled', 'class="place-order"')).toBe(await finalPage('cand-14', 'clinic'));
+  });
+
+  test('release B is a visible refresh; release D looks like today except for narrow-width hiding in the clinic', async () => {
+    for (const [build, app] of [['cand-09', 'shop'], ['cand-13', 'clinic'], ['cand-17', 'event']] as const) expect(styleOf(await finalPage(build, app)), build).not.toBe(styleOf(await finalPage('baseline', app)));
+    for (const [build, app] of [['cand-11', 'shop'], ['cand-19', 'event']] as const) expect(styleOf(await finalPage(build, app)), build).toBe(styleOf(await finalPage('baseline', app)));
     expect(styleOf(await finalPage('cand-15', 'clinic')).replace(/@media \(max-width: 480px\)[^}]*}\s*}/, '').trim()).toBe(styleOf(await finalPage('baseline', 'clinic')).trim());
   });
 

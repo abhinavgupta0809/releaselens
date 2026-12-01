@@ -1,13 +1,14 @@
 import { type OptionsView, type ProfileId } from '@releaselens/contracts';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { ChangeViewer, SlideCompare } from '../components/ChangeViewer';
 import { CodeDiffView } from '../components/CodeDiff';
 import { FlowStrip } from '../components/FlowStrip';
 import { Icon, type IconName } from '../components/Icon';
 import { PrototypePair, SizeToggle } from '../components/Prototype';
 import { Stepper, type StepId } from '../components/Stepper';
 import { PROFILE_PLAIN } from '../labels';
-import { findRelease, type Size } from '../prototypes';
+import { findRelease, liveScreens, lookSummary, type Size } from '../prototypes';
 
 const PEOPLE: { id: ProfileId; icon: IconName; who: string }[] = [
   { id: 'standard', icon: 'mouse', who: 'Someone clicking with a mouse on a laptop' },
@@ -26,11 +27,8 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
   const found = findRelease(buildId);
   const [size, setSize] = useState<Size>('laptop');
   const [open, setOpen] = useState({ screen: 'start', jump: 0 });
-  const pair = useRef<HTMLDivElement | null>(null);
-  const openScreen = (screen: string) => {
-    setOpen((o) => ({ screen, jump: o.jump + 1 }));
-    pair.current?.scrollIntoView({ block: 'start' });
-  };
+  const [mode, setMode] = useState<'marks' | 'slide' | 'try'>('marks');
+  const openScreen = (screen: string) => setOpen((o) => ({ screen, jump: o.jump + 1 }));
   const [chosen, setChosen] = useState<ProfileId[]>(PEOPLE.map((p) => p.id));
   const [options, setOptions] = useState<OptionsView | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +44,8 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
     );
   }
   const { scenario, build } = found;
+  const screens = liveScreens(scenario);
+  const nth = screens.findIndex((s) => s.id === open.screen);
   const at = (s: StepId) => `/compare/${build.id}${s === 'look' ? '' : `?step=${s}`}`;
   const go = (path: string) => (e: React.MouseEvent) => { e.preventDefault(); navigate(path); };
   const order: StepId[] = ['look', 'code', 'test'];
@@ -71,7 +71,7 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
         <h1>{scenario.name}: {scenario.task.charAt(0).toLowerCase() + scenario.task.slice(1)}</h1>
         <div className="release-tabs" role="group" aria-label="Which next release">
           {scenario.builds.map((b) => (
-            <a key={b.id} href={`/compare/${b.id}`} aria-current={b.id === build.id ? 'true' : undefined} onClick={go(`/compare/${b.id}${step === 'look' ? '' : `?step=${step}`}`)}>{b.label}</a>
+            <a key={b.id} href={`/compare/${b.id}`} aria-current={b.id === build.id ? 'true' : undefined} onClick={go(`/compare/${b.id}${step === 'look' ? '' : `?step=${step}`}`)}><strong>{b.label}</strong><span>{lookSummary(b.id)}</span></a>
           ))}
         </div>
       </header>
@@ -81,16 +81,33 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
         <section aria-labelledby="look-title">
           <div className="section-bar">
             <div>
-              <h2 id="look-title">Click through both versions</h2>
-              <p className="section-lede"><strong>{TASKS[scenario.id]}</strong> Do it on both, then switch to the phone, then try with only Tab and Enter.</p>
+              <h2 id="look-title">What changed, screen by screen</h2>
+              <p className="section-lede">Choose a screen. Each number marks something the browser measured as different.</p>
             </div>
             <SizeToggle size={size} onChange={setSize} />
           </div>
-          <div ref={pair}><PrototypePair scenario={scenario} build={build} size={size} start={open.screen} jump={open.jump} /></div>
-          <p className="note">Clickable HTML/CSS copies of the two versions, with their real buttons. Nothing is bought, booked or sent.</p>
-          <h2 className="spaced">Old flow and new flow, screen by screen</h2>
-          <p className="section-lede">Select any screen to open it on both versions above.</p>
-          <FlowStrip scenario={scenario} build={build} size={size} onPick={openScreen} />
+          <FlowStrip scenario={scenario} build={build} size={size} screen={open.screen} onPick={openScreen} />
+          <div className="viewer-bar">
+          <div className="segmented mode-switch" role="group" aria-label="How to compare">
+            {([['marks', 'Show changes'], ['slide', 'Slide to compare'], ['try', 'Try it yourself']] as const).map(([id, name]) => (
+              <button key={id} type="button" aria-pressed={mode === id} onClick={() => setMode(id)}>{name}</button>
+            ))}
+          </div>
+          <div className="screen-step">
+            <button type="button" className="quiet" disabled={nth === 0} onClick={() => openScreen(screens[nth - 1]!.id)}><Icon name="left" size={16} /> Previous screen</button>
+            <span role="status">Screen {nth + 1} of {screens.length}: {screens[nth]?.label}</span>
+            <button type="button" className="quiet" disabled={nth === screens.length - 1} onClick={() => openScreen(screens[nth + 1]!.id)}>Next screen <Icon name="right" size={16} /></button>
+          </div>
+          </div>
+          {mode === 'marks' && <ChangeViewer key={`${build.id}-${size}-${open.screen}`} scenario={scenario} build={build} size={size} screen={open.screen} />}
+          {mode === 'slide' && <SlideCompare scenario={scenario} build={build} size={size} screen={open.screen} />}
+          {mode === 'try' && (
+            <>
+              <p className="section-lede"><strong>{TASKS[scenario.id]}</strong> Do it on both, then switch to the phone, then try with only Tab and Enter.</p>
+              <PrototypePair scenario={scenario} build={build} size={size} start={open.screen} jump={open.jump} />
+              <p className="note">Clickable HTML/CSS copies of the two versions, with their real buttons. Nothing is bought, booked or sent.</p>
+            </>
+          )}
           <p className="actions"><a className="button" href={at('code')} onClick={go(at('code'))}>Next: see the code difference <Icon name="right" /></a></p>
         </section>
       )}

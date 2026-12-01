@@ -1,19 +1,20 @@
+import type { ScenarioId } from '@releaselens/contracts';
 import type { BuildConfig } from './builds';
-import { BASE_CSS } from './theme';
+import { themeCss } from './theme';
 
 export const escapeHtml = (value: string): string =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
-export function page(build: BuildConfig, o: { title: string; site: string; header: string; content: string }): string {
+export function page(build: BuildConfig, o: { app: ScenarioId; screen: string; title: string; site: string; header: string; content: string }): string {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(o.title)} · ${escapeHtml(o.site)}</title>
-<style>${BASE_CSS}${build.extraCss}</style>
+<style>${themeCss(o.app, build.look)}${build.extraCss}</style>
 </head>
-<body>
+<body class="on-${o.screen}">
 <header class="site-header">${o.header}</header>
 <main>
 ${o.content}
@@ -41,3 +42,7 @@ export function finalControl(build: BuildConfig, label: string, disabled: boolea
       return `<button type="submit" class="place-order"${off}>${label}</button>`;
   }
 }
+
+/** "You are here" for the redesigned apps. Words, not links. */
+export const progress = (label: string, steps: string[], now: number): string =>
+  `<ol class="progress" aria-label="${label}">${steps.map((s, i) => `<li${i === now ? ' aria-current="step"' : ''}${i < now ? ' class="past"' : ''}><span>${i + 1}</span> ${s}</li>`).join('')}</ol>`;

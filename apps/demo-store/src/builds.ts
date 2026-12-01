@@ -1,9 +1,12 @@
 import type { BuildId, ScenarioId } from '@releaselens/contracts';
-import { HIDE_FINAL_NARROW, NEW_LOOK } from './theme';
+import { HIDE_FINAL_NARROW } from './theme';
 
 // Store-internal build switches. The runner, API and model never see this
 // file; they only know opaque build IDs.
+/** Today's design, a small visible refresh of it, or a full redesign (new layout and new screens' structure). */
+export type Look = 'classic' | 'refresh' | 'redesign';
 export type BuildConfig = {
+  look: Look;
   extraCss: string;
   /** Renders the last control of the journey disabled (in the shop: when the cart has an item). */
   disableFinal: boolean;
@@ -26,8 +29,9 @@ export type BuildConfig = {
   treeOnlyChanges?: boolean;
 };
 
-const plain = (over: Partial<BuildConfig> = {}): BuildConfig => ({ extraCss: '', disableFinal: false, finalControl: 'button', ...over });
-const newLook = (app: ScenarioId, over: Partial<BuildConfig> = {}): BuildConfig => plain({ ...over, extraCss: NEW_LOOK[app] + (over.extraCss ?? '') });
+const plain = (over: Partial<BuildConfig> = {}): BuildConfig => ({ look: 'classic', extraCss: '', disableFinal: false, finalControl: 'button', ...over });
+const refresh = (over: Partial<BuildConfig> = {}): BuildConfig => plain({ ...over, look: 'refresh' });
+const redesign = (over: Partial<BuildConfig> = {}): BuildConfig => plain({ ...over, look: 'redesign' });
 
 export const BUILDS: Record<BuildId, BuildConfig> = {
   baseline: plain(),
@@ -43,18 +47,18 @@ h1 { letter-spacing: 0.02em; }`,
   'cand-05': plain({ finalControl: 'focusableNoKeys' }),
   'cand-06': plain({ finalControl: 'actsOnPress' }),
   'cand-07': plain({ extraCss: '\n.summary-lines > div { padding-left: 24px; }', treeOnlyChanges: true }),
-  // Decision 0012: the demo scenarios.
-  'cand-08': newLook('shop', { extraCss: HIDE_FINAL_NARROW }),
-  'cand-09': plain({ finalControl: 'pointerOnly' }),
-  'cand-10': newLook('shop'),
+  // Decision 0012: the demo scenarios. Looks: decision 0015.
+  'cand-08': redesign({ extraCss: HIDE_FINAL_NARROW }),
+  'cand-09': refresh({ finalControl: 'pointerOnly' }),
+  'cand-10': redesign(),
   'cand-11': plain({ finalControl: 'actsOnPress' }),
-  'cand-12': newLook('clinic', { disableFinal: true }),
-  'cand-13': plain({ slotsWithoutKeys: true }),
-  'cand-14': newLook('clinic'),
+  'cand-12': redesign({ disableFinal: true }),
+  'cand-13': refresh({ slotsWithoutKeys: true }),
+  'cand-14': redesign(),
   'cand-15': plain({ extraCss: HIDE_FINAL_NARROW }),
-  'cand-16': newLook('event', { extraCss: HIDE_FINAL_NARROW }),
-  'cand-17': plain({ finalControl: 'actsOnPress' }),
-  'cand-18': newLook('event'),
+  'cand-16': redesign({ extraCss: HIDE_FINAL_NARROW }),
+  'cand-17': refresh({ finalControl: 'actsOnPress' }),
+  'cand-18': redesign(),
   'cand-19': plain({ finalControl: 'pointerOnly' }),
 };
 

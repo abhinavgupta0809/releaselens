@@ -57,7 +57,7 @@ describe('accessibility tree at checkpoints', () => {
     const [b, c] = [await execute(origins.baseline, checkout, 'standard'), await execute(origins.candidate, checkout, 'standard')];
     expect(c).toMatchObject({ status: 'finished', outcome: 'completed' });
     const d = diffAccessibilityTree(tree(b).snapshot, tree(c).snapshot);
-    expect(d.nameLost).toEqual([{ role: 'link', name: 'Demo Store' }]);
+    expect(d.nameLost).toEqual([{ role: 'link', name: 'Marlow Goods' }]);
     expect(d.structureLost).toEqual(expect.arrayContaining(['list', 'listitem']));
     expect(d.roleChanged).toEqual([]);
   });

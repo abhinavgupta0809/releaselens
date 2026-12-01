@@ -106,7 +106,7 @@ describe('demo store', () => {
 
   test('cand-07 hides the brand link text from assistive technology and renders order lines as divs', async () => {
     const page = await reviewPage('cand-07');
-    expect(page).toContain('<a class="brand" href="/products"><span aria-hidden="true">Demo Store</span></a>');
+    expect(page).toContain('<a class="brand" href="/products"><span aria-hidden="true">Marlow Goods</span></a>');
     expect(page).toMatch(/<div class="summary-lines"><div>Canvas Bag × 1/);
     expect(page).not.toMatch(/<ul>/);
     expect(page).toMatch(/<button type="submit" class="place-order">Place order<\/button>/);

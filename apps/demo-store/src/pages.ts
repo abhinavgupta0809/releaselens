@@ -1,78 +1,89 @@
+import { PRODUCT_ART, SHELF_ART } from './art';
 import type { BuildConfig } from './builds';
-import { escapeHtml, finalControl, page } from './controls';
+import { escapeHtml, finalControl, page, progress } from './controls';
 import { cartLines, PRODUCTS, type Session } from './sessions';
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-
 const itemCount = (session: Session) => [...session.cart.values()].reduce((a, b) => a + b, 0);
+const total = (session: Session) => cartLines(session).reduce((sum, l) => sum + l.product.priceCents * l.quantity, 0);
+const STEPS = ['Cart', 'Address', 'Review'];
+const steps = (build: BuildConfig, now: number) => (build.look === 'redesign' ? progress('Checkout steps', STEPS, now) : '');
 
-const layout = (build: BuildConfig, session: Session, title: string, content: string): string =>
+const layout = (build: BuildConfig, session: Session, screen: string, title: string, content: string): string =>
   page(build, {
-    title,
-    site: 'Demo Store',
-    header: `<a class="brand" href="/products">${build.treeOnlyChanges ? '<span aria-hidden="true">Demo Store</span>' : 'Demo Store'}</a><nav><a href="/cart">View cart</a> <span>(${itemCount(session)} in cart)</span></nav>`,
+    app: 'shop', screen, title, site: 'Marlow Goods',
+    header: `${build.look === 'refresh' ? '<p class="strip">Free shipping on every order this week</p>' : ''}<a class="brand" href="/products">${build.treeOnlyChanges ? '<span aria-hidden="true">Marlow Goods</span>' : 'Marlow Goods'}</a><nav><a href="/cart">View cart</a> <span class="count">(${itemCount(session)} in cart)</span></nav>`,
     content,
   });
 
-const ART: Record<string, string> = {
-  'canvas-bag': '<svg viewBox="0 0 200 120" aria-hidden="true"><path d="M60 45h80l8 60H52z" fill="#b08968"/><path d="M78 45c0-34 44-34 44 0" fill="none" stroke="#7f5539" stroke-width="6"/></svg>',
-  'ceramic-mug': '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="66" y="30" width="60" height="68" rx="8" fill="#6d8a96"/><path d="M126 46c28 0 28 36 0 36" fill="none" stroke="#6d8a96" stroke-width="9"/></svg>',
-};
+const BLURB: Record<string, string> = { 'canvas-bag': 'Heavy cotton, leather tab', 'ceramic-mug': 'Stoneware, 350 ml' };
+const SOON = [{ art: 'blanket', name: 'Wool Blanket' }, { art: 'lamp', name: 'Desk Lamp' }];
 
 export function productsPage(build: BuildConfig, session: Session): string {
   const items = PRODUCTS.map(
-    (p) => `<article class="product">${ART[p.id] ?? ''}
-<h2>${p.name}</h2>
+    (p) => `<article class="product">${PRODUCT_ART[p.id] ?? ''}
+<div class="about"><h2>${p.name}</h2>
+<p class="blurb">${BLURB[p.id] ?? ''}</p>
 <p class="price">${money(p.priceCents)}</p>
-<form method="post" action="/cart/items"><input type="hidden" name="productId" value="${p.id}"><button type="submit" aria-label="Add ${p.name} to cart">Add to cart</button></form>
+<form method="post" action="/cart/items"><input type="hidden" name="productId" value="${p.id}"><button type="submit" aria-label="Add ${p.name} to cart">Add to cart</button></form></div>
 </article>`,
   ).join('\n');
-  return layout(build, session, 'Products', `<h1>Products</h1>\n<div class="grid">\n${items}\n</div>`);
+  const soon = SOON.map((p) => `<article class="product soon">${PRODUCT_ART[p.art]}<div class="about"><h2>${p.name}</h2><p class="blurb">Back in stock soon</p></div></article>`).join('\n');
+  const intro = build.look === 'redesign'
+    ? `<section class="hero" aria-label="New season"><div><h1>Carry less,<br>keep it longer.</h1><p class="lede">Bags and tableware made to be repaired, not replaced.</p></div>${SHELF_ART}</section>`
+    : '<h1>Products</h1>\n<p class="lede">Everyday things, made well.</p>';
+  return layout(build, session, 'start', 'Products', `${intro}\n<div class="grid">\n${items}\n${soon}\n</div>`);
 }
 
-function linesHtml(session: Session, asDivs = false): string {
-  const lines = cartLines(session);
-  const total = lines.reduce((sum, l) => sum + l.product.priceCents * l.quantity, 0);
-  const line = (l: (typeof lines)[number]) => `${l.product.name} × ${l.quantity} — ${money(l.product.priceCents * l.quantity)}`;
+function linesHtml(build: BuildConfig, session: Session, asDivs = false): string {
+  const line = (l: ReturnType<typeof cartLines>[number]) => `${l.product.name} × ${l.quantity} — ${money(l.product.priceCents * l.quantity)}`;
   const list = asDivs
-    ? `<div class="summary-lines">${lines.map((l) => `<div>${line(l)}</div>`).join('')}</div>`
-    : `<ul>${lines.map((l) => `<li>${line(l)}</li>`).join('')}</ul>`;
+    ? `<div class="summary-lines">${cartLines(session).map((l) => `<div>${line(l)}</div>`).join('')}</div>`
+    : `<ul class="lines">${cartLines(session).map((l) => `<li>${PRODUCT_ART[l.product.id] ?? ''}<span>${line(l)}</span></li>`).join('')}</ul>`;
   return `${list}
-<p>Total: <strong>${money(total)}</strong></p>`;
+<p class="total">Total: <strong>${money(total(session))}</strong></p>`;
 }
+
+/** The redesign keeps what you're buying beside every checkout screen. */
+const aside = (build: BuildConfig, session: Session) =>
+  build.look === 'redesign' ? `<aside class="summary order" aria-label="Order summary"><h2>Your order</h2>${linesHtml(build, session)}<p class="perk">Free shipping, 30-day returns</p></aside>` : '';
 
 export function cartPage(build: BuildConfig, session: Session): string {
   const body = session.cart.size === 0
     ? '<p>Your cart is empty.</p>'
-    : `<section class="summary">${linesHtml(session)}</section>
+    : `<section class="summary">${linesHtml(build, session)}</section>
 <form method="get" action="/checkout"><button type="submit">Checkout</button></form>`;
-  return layout(build, session, 'Your cart', `<h1>Your cart</h1>\n${body}`);
+  if (build.look === 'redesign') {
+    return layout(build, session, 'cart', 'Your cart', `<div class="behind" aria-hidden="true">${SHELF_ART}</div>\n<section class="drawer" aria-label="Cart">${steps(build, 0)}<h1>Your cart</h1>\n${body}</section>`);
+  }
+  return layout(build, session, 'cart', 'Your cart', `<h1>Your cart</h1>\n${body}`);
 }
 
 export function checkoutPage(build: BuildConfig, session: Session): string {
-  return layout(build, session, 'Shipping details', `<h1>Shipping details</h1>
-<form method="post" action="/checkout/review">
+  return layout(build, session, 'details', 'Shipping details', `${steps(build, 1)}<div class="columns"><div class="work"><h1>Shipping details</h1>
+<form class="panel" method="post" action="/checkout/review">
 <label for="fullName">Full name</label>
 <input id="fullName" name="fullName" autocomplete="name" required>
 <label for="address">Address</label>
 <input id="address" name="address" autocomplete="street-address" required>
 <button type="submit">Review order</button>
-</form>`);
+</form></div>${aside(build, session)}</div>`);
 }
 
 export function reviewPage(build: BuildConfig, session: Session): string {
   const shipping = session.shipping!;
   const disabled = build.disableFinal && session.cart.size > 0;
-  return layout(build, session, 'Review your order', `<h1>Review your order</h1>
+  const bar = build.look === 'redesign' ? `<p class="due">To pay <strong>${money(total(session))}</strong></p>` : '';
+  return layout(build, session, 'review', 'Review your order', `${steps(build, 2)}<h1>Review your order</h1>
 <section class="summary">
-${linesHtml(session, build.treeOnlyChanges)}
-<p>Ship to: ${escapeHtml(shipping.fullName)}, ${escapeHtml(shipping.address)}</p>
+${linesHtml(build, session, build.treeOnlyChanges)}
+<p class="ship">Ship to: ${escapeHtml(shipping.fullName)}, ${escapeHtml(shipping.address)}</p>
 </section>
-<form method="post" action="/orders">${finalControl(build, 'Place order', disabled)}</form>`);
+<div class="finish">${bar}<form method="post" action="/orders">${finalControl(build, 'Place order', disabled)}</form></div>`);
 }
 
 export function confirmationPage(build: BuildConfig, session: Session): string {
-  return layout(build, session, 'Order confirmed', `<h1>Order confirmed</h1>
+  return layout(build, session, 'done', 'Order confirmed', `<section class="thanks" aria-label="Receipt"><span class="tick" aria-hidden="true"></span><h1>Order confirmed</h1>
 <p>Order number ${escapeHtml(session.orderNumber ?? '')}. This is a simulated order; nothing was charged.</p>
-<p><a href="/products">Continue shopping</a></p>`);
+<p><a href="/products">Continue shopping</a></p></section>`);
 }

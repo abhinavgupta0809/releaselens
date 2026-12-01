@@ -24,18 +24,18 @@ type Truth = { build: string; app?: string; role?: string; expectedByProfile: Re
 type CellRow = { runId: string; build: string; repeat: number; cells: Record<string, { comparison: string; step: string | null; reason: string | null }> };
 
 const PROFILES = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'];
-const DETECTION = 'eval/results/2026-11-29-detection';
+const DETECTION = 'eval/results/2026-11-30-detection';
 const MODELS = 'eval/results/2026-11-29-demo-v1';
 const SET = 'eval/cases/demo-v1';
 const PREVIOUS = 'eval/results/2026-11-24-live-dev-v2-v4';
 const TRIES = 5;
 
 // --- detection: copy the raw cells out of the scratch run directories once, then score from the copy
-const DIRS = ['.eval-data/demo-shop', '.eval-data/demo-clinic', '.eval-data/demo-event'];
+const DIRS = ['.eval-data/v2-shop', '.eval-data/v2-clinic', '.eval-data/v2-event'];
 mkdirSync(at(DETECTION), { recursive: true });
 if (DIRS.every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
   writeFileSync(at(`${DETECTION}/cells.jsonl`), DIRS.map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
-  writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/earlier/cells.jsonl'), 'utf8'));
+  writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/v2-earlier/cells.jsonl'), 'utf8'));
   const pixels = DIRS.flatMap((d) => lines<CellRow>(at(`${d}/cells.jsonl`)).filter((r) => r.repeat === 1).map((r) => {
     const runDir = at(`${d}/runs/${r.runId}`);
     const run = loadRun(runDir);
@@ -209,5 +209,5 @@ const out = [
   judge ? `Judge (${judge.model}): controls failed ${judge.controlsFailed}/${judge.controls}; human agreement ${judge.humanAgreement === null ? 'none yet' : pct(judge.humanAgreement)}; ${judge.validated ? 'validated' : 'NOT VALIDATED'}. ${judge.byModel.filter((m) => m.answers).map((m) => `${m.model}: ${m.supported}/${m.answers} answers supported, ${m.contradicted}/${m.claims} claims contradicted`).join('; ')}.` : 'Judge: not run.',
   `Haiku 24 Nov batch: pass@3 ${summary.previousHaiku.passAt3}/${summary.previousHaiku.cases}, pass^3 ${summary.previousHaiku.passHat3}/${summary.previousHaiku.cases}.`,
 ].join('\n');
-if (existsSync(at(MODELS))) writeFileSync(at(`${MODELS}/summary.md`), `${out}\n`);
+if (existsSync(at(MODELS))) writeFileSync(at(`${DETECTION}/summary.md`), `${out}\n`);
 console.log(out);

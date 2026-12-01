@@ -1,8 +1,9 @@
 import { SCENARIOS } from '@releaselens/contracts';
+import { SlideCompare } from '../components/ChangeViewer';
 import type { ScreenMark } from '../components/Device';
 import { Prototype } from '../components/Prototype';
 import { Icon } from '../components/Icon';
-import { callsChanged, codeDiff, lastControl, linesChanged, nextScreens } from '../prototypes';
+import { callsChanged, codeDiff, lastControl, linesChanged, lookSummary, nextScreens } from '../prototypes';
 
 const SHOP = SCENARIOS[0]!;
 
@@ -45,6 +46,7 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
   return (
     <div className="home">
       <header className="hero">
+       <div className="hero-words">
         <h1>Your code review can’t see who gets stuck</h1>
         <p className="lede">
           AI can already tell you what changed in the HTML, CSS and API. ReleaseLens answers the next question: <strong>can everyone still finish what they came to do?</strong>{' '}
@@ -54,20 +56,22 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
           <a className="button" href="/compare/cand-08" onClick={go('/compare/cand-08')}>Walk through the shop example <Icon name="right" /></a>
           <a className="button secondary" href="/evals" onClick={go('/evals')}>See how well it works</a>
         </p>
+       </div>
+       <SlideCompare scenario={SHOP} build={SHOP.builds[0]!} size="laptop" screen="start" from={46} />
       </header>
 
       <TwoRedesigns />
 
       <section aria-labelledby="pick-title">
         <h2 id="pick-title">Three apps, old and new. Click around, then pick a release to test.</h2>
-        <p className="section-lede">Each has the version people use today and four possible next releases. Some are broken. Apart from the example above, we won’t say which.</p>
+        <p className="section-lede">Each has the version people use today and four possible next releases. Some stop people from finishing. Open one to see every change marked, then test it.</p>
         <ul className="apps">
           {SCENARIOS.map((s) => (
             <li key={s.id}>
               <div className="app-info">
                 <h3>{s.name}: {s.task.charAt(0).toLowerCase() + s.task.slice(1)}</h3>
                 <p className="release-links">
-                  {s.builds.map((b) => <a key={b.id} href={`/compare/${b.id}`} onClick={go(`/compare/${b.id}`)} aria-label={`${s.name}: ${b.label}`}>{b.label}</a>)}
+                  {s.builds.map((b) => <a key={b.id} href={`/compare/${b.id}`} onClick={go(`/compare/${b.id}`)} aria-label={`${s.name}: ${b.label}`}><strong>{b.label}</strong><span>{lookSummary(b.id)}</span></a>)}
                 </p>
               </div>
               <div className="live-pair">

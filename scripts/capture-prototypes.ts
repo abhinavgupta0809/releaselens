@@ -1,13 +1,15 @@
 // What the web app shows about each demo release before any test runs (decision 0013), captured from the real apps:
 //   apps/web/public/flows/*.jpg          every screen of the old and new flow, laptop and phone size
-//   apps/web/src/generated/prototypes.json   which screens were reached, and the real HTML, CSS and API differences
+//   apps/web/src/generated/prototypes.json   what looks different on each screen, which screens were reached, and the real HTML, CSS and API differences
 // A screen is captured only if a mouse user got there; otherwise it is recorded as not reached. No labels are read.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type BuildId, SCENARIOS, type ScenarioId } from '@releaselens/contracts';
 import { buildStoreServer } from '@releaselens/demo-store';
 import { chromium, type Page } from 'playwright';
+import { diffRatio } from '../eval/scripts/lib/pixel';
 import { lineDiff } from './lib/line-diff';
+import { type Change, type Item, readItems, screenChanges } from './lib/screen-changes';
 
 const root = resolve(import.meta.dirname, '..');
 const shots = resolve(root, 'apps/web/public/flows');
@@ -15,7 +17,7 @@ rmSync(shots, { recursive: true, force: true });
 mkdirSync(shots, { recursive: true });
 mkdirSync(resolve(root, 'apps/web/src/generated'), { recursive: true });
 
-const SIZES = { laptop: { width: 1000, height: 640 }, phone: { width: 390, height: 700 } } as const;
+const SIZES = { laptop: { width: 1200, height: 750 }, phone: { width: 390, height: 780 } } as const;
 type Size = keyof typeof SIZES;
 type Screen = { id: string; label: string; act: (p: Page) => Promise<void> };
 const click = (role: 'button' | 'link', name: string) => async (p: Page) => {
@@ -51,12 +53,14 @@ const FLOWS: Record<ScenarioId, { start: string; first: string; screens: Screen[
 const browser = await chromium.launch();
 type Box = { x: number; y: number; width: number; height: number } | null;
 const LAST: Record<ScenarioId, string> = { shop: 'Place order', clinic: 'Confirm booking', event: 'Reserve my seat' };
-type Captured = { lastControl: Record<Size, Box>; screens: { id: string; label: string; reached: Record<Size, boolean> }[]; html: string[]; css: string[]; api: string[] };
+type Captured = { lastControl: Record<Size, Box>; screens: { id: string; label: string; reached: Record<Size, boolean> }[]; items: Record<string, Item[]>; pngs: Record<string, Buffer>; html: string[]; css: string[]; api: string[] };
 
 async function capture(build: BuildId, app: ScenarioId, name: string): Promise<Captured> {
   const flow = FLOWS[app];
   const screens = [{ id: 'start', label: flow.first }, ...flow.screens].map((s) => ({ id: s.id, label: s.label, reached: { laptop: false, phone: false } }));
   const lastControl: Record<Size, Box> = { laptop: null, phone: null };
+  const items: Record<string, Item[]> = {};
+  const pngs: Record<string, Buffer> = {};
   let html: string[] = [];
   let css: string[] = [];
   const api: string[] = [];
@@ -70,7 +74,9 @@ async function capture(build: BuildId, app: ScenarioId, name: string): Promise<C
       });
     }
     const shoot = async (id: string) => {
-      await page.screenshot({ path: resolve(shots, `${name}-${size}-${id}.jpg`), type: 'jpeg', quality: 72 });
+      await page.screenshot({ path: resolve(shots, `${name}-${size}-${id}.jpg`), type: 'jpeg', quality: 82 });
+      pngs[`${size}/${id}`] = await page.screenshot();
+      items[`${size}/${id}`] = await page.evaluate<Item[]>(`(() => { const __name = (f) => f; return (${readItems.toString()})(); })()`); // tsx wraps functions in __name
       screens.find((s) => s.id === id)!.reached[size] = true;
       if (id === 'review') lastControl[size] = await page.getByRole('button', { name: LAST[app], exact: true }).boundingBox({ timeout: 500 }).catch(() => null);
       if (size !== 'laptop') return;
@@ -92,7 +98,7 @@ async function capture(build: BuildId, app: ScenarioId, name: string): Promise<C
     await page.close();
     await store.close();
   }
-  return { screens, lastControl, html, css, api };
+  return { screens, lastControl, items, pngs, html, css, api };
 }
 
 const out: Record<string, unknown> = {};
@@ -117,7 +123,13 @@ for (const s of SCENARIOS) {
       return { added: changed.filter((l) => l.kind === 'added').length, removed: changed.filter((l) => l.kind === 'removed').length, lines: changed };
     };
     const calls = Math.min(live.api.length, next.api.length);
+    // Screens only one version reached have nothing to compare.
+    const looks: Record<string, { changes: Change[]; pixels: number }> = {};
+    for (const key of Object.keys(next.items).filter((k) => live.items[k])) {
+      looks[key] = { changes: screenChanges(live.items[key]!, next.items[key]!, SIZES[key.split('/')[0] as Size]), pixels: diffRatio(live.pngs[key]!, next.pngs[key]!) };
+    }
     out[b.id] = {
+      looks,
       screens: next.screens,
       lastControl: next.lastControl,
       code: {
@@ -129,5 +141,5 @@ for (const s of SCENARIOS) {
   }
 }
 await browser.close();
-writeFileSync(resolve(root, 'apps/web/src/generated/prototypes.json'), `${JSON.stringify({ capturedAt: new Date().toISOString(), sizes: SIZES, versions: out }, null, 1)}\n`);
+writeFileSync(resolve(root, 'apps/web/src/generated/prototypes.json'), `${JSON.stringify({ capturedAt: new Date().toISOString(), sizes: SIZES, versions: out })}\n`);
 for (const [k, v] of Object.entries(out) as [string, any][]) if (v.code) console.log(k, 'html', `+${v.code.html.added}-${v.code.html.removed}`, 'css', `+${v.code.css.added}-${v.code.css.removed}`, 'api', `${v.code.api.changed}/${v.code.api.calls}`, v.screens.map((s: any) => `${s.id}:${+s.reached.laptop}${+s.reached.phone}`).join(' '));

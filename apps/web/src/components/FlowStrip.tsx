@@ -1,44 +1,41 @@
 import type { CandidateBuildId, Scenario } from '@releaselens/contracts';
-import { capturedAt, liveScreens, liveShot, nextScreens, nextShot, type Screen, type Size, SIZES } from '../prototypes';
+import { capturedAt, liveScreens, liveShot, lookOf, nextScreens, nextShot, type Size, SIZES } from '../prototypes';
 import { formatTime } from '../labels';
 import { Device } from './Device';
 import { VersionLabel } from './VersionLabel';
 
-function Row({ side, name, screens, shot, size, onPick }: { side: 'old' | 'new'; name: string; screens: Screen[]; shot: (id: string) => string; size: Size; onPick: (screen: string) => void }) {
-  const stuckAt = screens.findIndex((s) => !s.reached[size]);
+/** The whole journey: old above new, joined by how much changed on each screen. Choosing one opens it below. */
+export function FlowStrip({ scenario, build, size, screen, onPick }: {
+  scenario: Scenario; build: { id: CandidateBuildId; label: string }; size: Size; screen: string; onPick: (screen: string) => void;
+}) {
+  const next = nextScreens(build.id);
+  const stuckAt = next.findIndex((s) => !s.reached[size]);
+  const { width, height } = SIZES[size];
   return (
-    <div className="flow-row">
-      <p className="flow-name"><VersionLabel side={side} name={name} /> <span>{side === 'old' ? 'Old flow' : 'New flow'}</span></p>
-      <ol className={`flow flow-${size}`} aria-label={side === 'old' ? 'Old flow' : 'New flow'}>
-        {screens.map((s, i) => (
-          <li key={s.id}>
-            <Device kind={size} tone={!s.reached[size] && i === stuckAt ? 'bad' : undefined}>
-            {s.reached[size] ? (
-              <button type="button" className="flow-pick" onClick={() => onPick(s.id)} aria-label={`Open screen ${i + 1} on both: ${s.label}`}>
-                <img src={shot(s.id)} width={SIZES[size].width} height={SIZES[size].height} loading="lazy" alt={`${name}, screen ${i + 1}: ${s.label}`} />
+    <section className="flow-map" aria-label="Old flow and new flow">
+      <p className="flow-sides"><VersionLabel side="old" name="Live today" /> on top, <VersionLabel side="new" name={build.label} /> below</p>
+      <ol className={`flow flow-${size}`} aria-label="Screens, old above new">
+        {liveScreens(scenario).map((s, i) => {
+          const look = lookOf(build.id, size, s.id);
+          const n = look?.changes.length ?? 0;
+          const state = !look ? 'blocked' : n > 0 ? 'changed' : 'same';
+          const words = state === 'blocked' ? (i === stuckAt ? 'Couldn’t get here' : 'Not reached') : n > 0 ? `${n} ${n === 1 ? 'change' : 'changes'}` : look!.pixels === 0 ? 'Looks identical' : 'No change';
+          return (
+            <li key={s.id}>
+              <button type="button" className={`flow-pick flow-is-${state}`} aria-pressed={screen === s.id} aria-label={`Screen ${i + 1}, ${s.label}: ${words}`} onClick={() => onPick(s.id)}>
+                <span className="flow-label"><b>{i + 1}</b> {s.label}</span>
+                <Device kind={size}><img src={liveShot(scenario, size, s.id)} width={width} height={height} loading="lazy" alt="" /></Device>
+                <span className="flow-link">{words}</span>
+                <Device kind={size} tone={state === 'blocked' && i === stuckAt ? 'bad' : undefined}>
+                  {look ? <img src={nextShot(build.id, size, s.id)} width={width} height={height} loading="lazy" alt="" />
+                    : <span className="flow-blocked" style={{ aspectRatio: `${width} / ${height}` }}>{i === stuckAt ? `Stopped at “${next[i - 1]?.label}”` : ''}</span>}
+                </Device>
               </button>
-            ) : (
-              <div className="flow-blocked" style={{ aspectRatio: `${SIZES[size].width} / ${SIZES[size].height}` }}>
-                <strong>{i === stuckAt ? 'Couldn’t get here' : 'Not reached'}</strong>
-                {i === stuckAt && <span>Clicking stopped at “{screens[i - 1]?.label}”</span>}
-              </div>
-            )}
-            </Device>
-            <span className="flow-label"><b>{i + 1}</b> {s.label}</span>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ol>
-    </div>
-  );
-}
-
-/** Both flows as filmstrips, screen under screen. */
-export function FlowStrip({ scenario, build, size, onPick }: { scenario: Scenario; build: { id: CandidateBuildId; label: string }; size: Size; onPick: (screen: string) => void }) {
-  return (
-    <div className="flow-strips">
-      <Row side="old" name="Live today" screens={liveScreens(scenario)} shot={(id) => liveShot(scenario, size, id)} size={size} onPick={onPick} />
-      <Row side="new" name={build.label} screens={nextScreens(build.id)} shot={(id) => nextShot(build.id, size, id)} size={size} onPick={onPick} />
-      <p className="note">Pictures taken {formatTime(capturedAt)} by clicking through these same versions with a mouse. People who don’t use a mouse may do better or worse; step 3 finds out.</p>
-    </div>
+      <p className="note">Pictures taken {formatTime(capturedAt)} by clicking through both real versions with a mouse. Changes are measured in the browser, not guessed by AI. People who don’t use a mouse may get further or less far; step 3 finds out.</p>
+    </section>
   );
 }

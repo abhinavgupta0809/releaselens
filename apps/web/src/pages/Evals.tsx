@@ -156,6 +156,7 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
         Each model explained {s.models.cases.length} failures, {s.models.tries} separate times each. A dot is one answer: filled means our checker accepted it, its category and impact match our label, and it cites evidence.
         Select a hollow dot to see what went wrong. People see one answer, so <strong>right every time (pass^k)</strong> matters more than <strong>right at least once (pass@k)</strong>.
       </p>
+      {s.models.results.some((m) => m.ran) && <p className="banner">The AI answered about the demo apps as they looked on 29 November 2026, before their redesign. Parts 1 and 2 use today’s look.</p>}
       {s.checker && <p className="banner">Measured {s.checker.measuredWith}. {s.checker.note}</p>}
       {s.models.results.map((m) => <ModelRow key={m.model} m={m} s={s} />)}
       <div className="judge">

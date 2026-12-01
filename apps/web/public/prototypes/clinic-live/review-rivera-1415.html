@@ -6,36 +6,52 @@
 <title>Review your booking · Harbor Clinic</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2328; background: #f7f5f1; }
-.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; padding: 14px 24px; background: #fff; border-bottom: 1px solid #e3ded5; }
-.brand { font-weight: 700; font-size: 1.1rem; color: inherit; text-decoration: none; }
-main { max-width: 760px; margin: 0 auto; padding: 24px 20px; }
-h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 16px; }
-h2 { font-size: 1.05rem; margin: 0; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.product, .summary { background: #fff; border: 1px solid #e3ded5; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
-.product svg { display: block; width: 100%; height: 120px; background: #efe9dd; border-radius: 6px; margin-bottom: 12px; }
-.price { margin: 2px 0 0; color: #57606a; }
-.summary ul { margin: 0 0 8px; padding-left: 20px; }
-.lede { color: #57606a; margin: 0 0 16px; }
-form { margin: 8px 0; }
+body { margin: 0; min-height: 100vh; font: 16px/1.5 var(--font); color: var(--ink); background: var(--page); }
+.art { display: block; }
+.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+.strip { flex: 1 0 100%; margin: 0; text-align: center; font-weight: 600; font-size: 0.9rem; }
+.brand { color: inherit; text-decoration: none; }
+main { margin: 0 auto; }
+h1 { line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
+h2 { margin: 0; line-height: 1.25; }
+.lede { margin: -8px 0 24px; color: var(--soft); }
+.grid { display: grid; gap: 20px; }
+.blurb, .price { margin: 2px 0 0; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; align-items: center; gap: 14px; }
+.lines .art { width: 56px; height: 56px; flex: none; border-radius: 8px; background: var(--tint); padding: 6px; }
+.summary p { margin: 12px 0 0; }
+form { margin: 0; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+label:first-of-type { margin-top: 0; }
+input { width: 100%; padding: 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--field); }
+button, .place-order, .slot, .link-button { display: inline-block; padding: 12px 22px; font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; border-radius: var(--round); border: 1px solid var(--action); background: var(--action); color: var(--on-action); cursor: pointer; }
+.panel button { margin-top: 22px; }
+.finish { margin-top: 22px; }
+button:disabled { background: #a3a8ad; border-color: #a3a8ad; color: #fff; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--action); margin-bottom: 16px; }
+.tick::before { content: ''; width: 22px; height: 12px; border: solid var(--on-action); border-width: 0 0 4px 4px; transform: translateY(-3px) rotate(-45deg); }
 .slots { display: flex; flex-wrap: wrap; gap: 12px; }
-label { display: block; margin-top: 12px; font-weight: 600; }
-input { width: 100%; max-width: 400px; padding: 10px; font: inherit; border: 1px solid #8c959f; border-radius: 6px; }
-button, .place-order, .slot { display: inline-block; margin-top: 12px; padding: 10px 18px; font: inherit; line-height: 1.25; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; cursor: pointer; }
-button:disabled { background: #9ca3af; border-color: #9ca3af; cursor: not-allowed; }
-.link-button { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #1d4ed8; color: #fff; text-decoration: none; }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }</style>
+.thanks a { color: var(--link, var(--action)); }
+:root { --font: Verdana, "Segoe UI", sans-serif; --ink: #20303c; --soft: #576775; --page: #eef3f6; --line: #d2dde4; --line-strong: #93a5b1; --tint: #e4eef4; --action: #1f6aa5; --on-action: #fff; --round: 4px; --field: 4px; }
+body { font-size: 15px; }
+.site-header { padding: 16px 32px; background: #fff; border-bottom: 3px solid #1f6aa5; } .brand { font-weight: 700; font-size: 1.1rem; color: #1f6aa5; } .open { color: var(--soft); }
+main { max-width: 860px; padding: 32px 24px 56px; } h1 { font-size: 1.55rem; }
+.grid { grid-template-columns: 1fr; gap: 14px; max-width: 640px; }
+.product { display: flex; gap: 18px; align-items: center; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 6px; } .face { width: 72px; height: 72px; border-radius: 6px; } .about { flex: 1; display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; } .about h2 { font-size: 1.02rem; } .price { grid-row: 2; color: var(--soft); } .about form { grid-column: 2; grid-row: 1 / span 2; }
+.summary, .panel { max-width: 640px; padding: 20px 24px; background: #fff; border: 1px solid var(--line); border-radius: 6px; } .lines li + li { margin-top: 10px; } .lines .art { padding: 0; }
+@media (max-width: 640px) { .site-header { padding: 14px 18px; } main { padding: 22px 18px 40px; } .product { padding: 12px; gap: 12px; } .face { width: 56px; height: 56px; } }</style>
 </head>
-<body>
-<header class="site-header"><a class="brand" href="start.html">Harbor Clinic</a><span>Open today</span></header>
+<body class="on-review">
+<header class="site-header"><a class="brand" href="start.html">Harbor Clinic</a><span class="open">Open today</span></header>
 <main>
 <h1>Review your booking</h1>
-<section class="summary">
-<ul><li>Dr. Rivera</li><li>Tuesday, 2:15 PM</li></ul>
-<p>For: Ada Testperson, 555-0100</p>
+<section class="summary ticket">
+<div><ul class="lines"><li><svg class="art face" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="120" fill="#2b6cb0" opacity=".18"/><path d="M16 120c2-30 22-42 44-42s42 12 44 42z" fill="#fff"/><path d="M48 78l12 20 12-20z" fill="#2b6cb0"/><path d="M52 66h16v18c-4 6-12 6-16 0z" fill="#c98f6b"/><ellipse cx="60" cy="50" rx="21" ry="24" fill="#c98f6b"/><path d="M37 52c-6-38 52-40 46 0-2-14-10-20-18-21-6 6-18 8-24 6-2 4-4 9-4 15z" fill="#2f1d16"/><path d="M37 48c-4 16-2 28 4 32M83 48c4 16 2 28-4 32" fill="none" stroke="#2f1d16" stroke-width="8" stroke-linecap="round"/><path d="M52 60c4 5 12 5 16 0" fill="none" stroke="#5b2f22" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="50" r="2.4" fill="#2b1b16"/><circle cx="68" cy="50" r="2.4" fill="#2b1b16"/></svg><span>Dr. Rivera</span></li><li><span>Tuesday, 2:15 PM</span></li></ul>
+<p class="ship">For: Ada Testperson, 555-0100</p></div>
 </section>
-<form method="get" action="done.html"><button type="submit" class="place-order">Confirm booking</button></form>
+<div class="finish"><form method="get" action="done.html"><button type="submit" class="place-order">Confirm booking</button></form></div>
 </main>
 <script src="../prototype.js" data-version="clinic-live" data-screen="review"></script>
 </body>

@@ -85,7 +85,7 @@ test('accessibility tree: cand-07 passes every check, and the report shows what 
   await expect(page.getByText('No regression detected in 1 completed comparison')).toBeVisible({ timeout: 90_000 });
   const panel = page.getByRole('region', { name: 'What assistive technology is told' });
   await expect(panel.getByText(/what the new version tells assistive technology changed/)).toBeVisible();
-  await expect(panel.getByText(/The link "Demo Store" no longer has a name/)).toBeVisible();
+  await expect(panel.getByText(/The link "Marlow Goods" no longer has a name/)).toBeVisible();
   await expect(panel.getByText(/A list was removed/)).toBeVisible();
   await expect(panel.getByText(/not a screen-reader test/)).toBeVisible();
   await expect(page.getByText(/safe/i)).toHaveCount(0);
@@ -191,6 +191,7 @@ test.describe('the walk-through (decision 0013)', () => {
   test('both phones can be clicked through: a visitor can buy on the old one and not on the new one', async ({ page }) => {
     await page.goto('/compare/cand-08');
     await page.getByRole('button', { name: 'Phone' }).click();
+    await page.getByRole('button', { name: 'Try it yourself' }).click();
     for (const [name, buys] of [['Live today', true], ['Next release A', false]] as const) {
       const app = page.frameLocator(`iframe[title="${name}: click through it"]`);
       const where = page.getByRole('region', { name: `${name}, clickable` });
@@ -213,8 +214,8 @@ test.describe('the walk-through (decision 0013)', () => {
     }
     await page.getByRole('region', { name: 'Live today, clickable' }).getByRole('button', { name: 'Start over' }).click();
     await expect(page.frameLocator('iframe[title="Live today: click through it"]').getByText('(0 in cart)')).toBeVisible();
-    // Any picture in the flow opens that screen on both.
-    await page.getByRole('button', { name: 'Open screen 4 on both: Review the order' }).first().click();
+    // Any screen in the flow opens on both.
+    await page.getByRole('button', { name: /^Screen 4, Review the order/ }).click();
     for (const name of ['Live today', 'Next release A']) await expect(page.frameLocator(`iframe[title="${name}: click through it"]`).getByRole('heading', { name: 'Review your order' })).toBeVisible();
   });
 
@@ -222,7 +223,8 @@ test.describe('the walk-through (decision 0013)', () => {
     const frame = (p: Page, name: string) => p.frameLocator(`iframe[title="${name}: click through it"]`);
     // Shop B: Tab never lands on Place order; on the old version it does and Enter buys.
     await page.goto('/compare/cand-09');
-    await page.getByRole('button', { name: 'Open screen 4 on both: Review the order' }).first().click();
+    await page.getByRole('button', { name: 'Try it yourself' }).click();
+    await page.getByRole('button', { name: /^Screen 4, Review the order/ }).click();
     for (const [name, reaches] of [['Live today', true], ['Next release B', false]] as const) {
       await frame(page, name).getByRole('heading', { name: 'Review your order' }).click();
       await page.keyboard.press('Tab'); // Place order is the next thing after the heading
@@ -234,10 +236,12 @@ test.describe('the walk-through (decision 0013)', () => {
     }
     // Event B: pressing, sliding off and letting go submits on the new version only.
     await page.goto('/compare/cand-17');
-    await page.getByRole('button', { name: 'Open screen 3 on both: Check your seat' }).first().click();
+    await page.getByRole('button', { name: 'Try it yourself' }).click();
+    await page.getByRole('button', { name: /^Screen 3, Check your seat/ }).click();
     for (const [name, submits] of [['Live today', false], ['Next release B', true]] as const) {
       const button = frame(page, name).getByRole('button', { name: 'Reserve my seat' });
-      await button.scrollIntoViewIfNeeded();
+      await page.locator(`iframe[title="${name}: click through it"]`).scrollIntoViewIfNeeded(); // frames off screen don't animate
+      await button.scrollIntoViewIfNeeded({ timeout: 10_000 });
       const box = (await button.boundingBox())!;
       await page.mouse.move(box.x + 10, box.y + 10);
       await page.mouse.down();
@@ -249,7 +253,8 @@ test.describe('the walk-through (decision 0013)', () => {
     }
     // Clinic A: Confirm booking is off.
     await page.goto('/compare/cand-12');
-    await page.getByRole('button', { name: 'Open screen 4 on both: Review the booking' }).first().click();
+    await page.getByRole('button', { name: 'Try it yourself' }).click();
+    await page.getByRole('button', { name: /^Screen 4, Review the booking/ }).click();
     await expect(frame(page, 'Next release A').getByRole('button', { name: 'Confirm booking' })).toBeDisabled();
     await expect(frame(page, 'Live today').getByRole('button', { name: 'Confirm booking' })).toBeEnabled();
   });
@@ -286,22 +291,48 @@ test.describe('the walk-through (decision 0013)', () => {
     await expect(event.getByRole('heading', { name: 'Seat reserved' })).toBeVisible();
   });
 
-  test('old flow and new flow are shown screen by screen, and an unreached screen is never a picture', async ({ page }) => {
+  test('every change is numbered on both pictures and listed, and the missing button comes first', async ({ page }) => {
+    await page.goto('/compare/cand-08');
+    await page.getByRole('button', { name: 'Phone' }).click();
+    await page.getByRole('button', { name: /^Screen 4, Review the order: \d+ changes/ }).click();
+    const list = page.getByRole('region', { name: 'What changed on Review the order' });
+    await expect(list.getByRole('button').first()).toContainText('Gone “Place order” button');
+    await expect(page.locator('.pin-removed b')).toHaveText('1');
+    await page.getByRole('button', { name: 'Previous screen' }).click();
+    await expect(page.getByText('Screen 3 of 5: Enter your address')).toBeVisible();
+    await page.getByRole('button', { name: 'Next screen' }).click();
+    await list.getByRole('button').nth(1).click();
+    await expect(page.locator('.pin-on b').first()).toHaveText('2');
+    await page.getByRole('button', { name: 'Slide to compare' }).click();
+    const slider = page.getByRole('slider', { name: /Slide between/ });
+    await slider.focus();
+    await page.keyboard.press('End');
+    await expect(slider).toHaveValue('100');
+  });
+
+  test('a release that looks identical says so and still shows that the code changed', async ({ page }) => {
+    await page.goto('/compare/cand-11');
+    await expect(page.getByRole('button', { name: /Looks identical$/ })).toHaveCount(5);
+    await expect(page.getByText('Nothing. Every pixel is the same.')).toBeVisible();
+    await expect(page.getByText(/The code did change: HTML \+1 −1 lines/)).toBeVisible();
+  });
+
+  test('a screen nobody reached is never a picture', async ({ page }) => {
     await page.goto('/compare/cand-12');
-    await expect(page.getByRole('list', { name: 'Old flow' }).getByRole('img')).toHaveCount(5);
-    const next = page.getByRole('list', { name: 'New flow' });
-    await expect(next.getByRole('img')).toHaveCount(4);
-    await expect(next.getByText('Couldn’t get here')).toBeVisible();
+    const flow = page.getByRole('list', { name: 'Screens, old above new' });
+    await expect(flow.locator('img')).toHaveCount(9); // 5 old, 4 new
+    await flow.getByRole('button', { name: /^Screen 5, .*Couldn’t get here/ }).click();
+    await expect(page.getByText(/Next release A never gets to/)).toBeVisible();
   });
 
   test('the start page leads to a result in four named steps, with a way back at each', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: /Walk through the shop example/ }).click();
-    await expect(page.getByRole('navigation', { name: 'Steps' }).getByText('Try both versions')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Steps' }).getByText('See what changed')).toBeVisible();
     await page.getByRole('link', { name: /Next: see the code difference/ }).click();
     await expect(page.getByText('The difference doesn’t say').first()).toBeVisible();
     await page.getByRole('link', { name: 'Back', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'Click through both versions' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What changed, screen by screen' })).toBeVisible();
     await page.goto('/compare/nope');
     await expect(page.getByRole('link', { name: /Choose an app/ })).toBeVisible();
   });

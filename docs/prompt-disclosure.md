@@ -96,3 +96,6 @@ From 11 the assistant built decision 0014. The UI says a real browser tests and 
 12. "The phone screen should be clickable, like a clickable prototype, and not just like renders similarly for the website, build a simple HTML/CSS"
 
 From 12 the assistant replaced the preview servers with generated, clickable HTML/CSS prototypes. No model prompt changed and no paid call was made.
+13. "What are the evals we are running on this?" (answered, nothing built)
+14. "Evaluate the project against the rubric which I gave you..." (answered, nothing built)
+15. "the visual designs are not goof enough and also there is no way to visually show what changes have been made. it looks like the same flow" (decision 0015)

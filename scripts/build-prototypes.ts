@@ -111,7 +111,7 @@ async function build(version: string, buildId: BuildId, app: ScenarioId): Promis
     }
     await store.close();
     html = html
-      .replace(/<form method="\w+" action="([^"]*)">([\s\S]*?)<\/form>/g, (_m, action: string, block: string) => `<form method="get" action="${p.form(action, block)}.html">${block}</form>`)
+      .replace(/<form (class="\w+" )?method="\w+" action="([^"]*)">([\s\S]*?)<\/form>/g, (_m, cls: string | undefined, action: string, block: string) => `<form ${cls ?? ''}method="get" action="${p.form(action, block)}.html">${block}</form>`)
       .replace(/<a ([^>]*?)href="([^"]*)"/g, (_m, before: string, href: string) => `<a ${before}href="${p.link(href)}.html"`)
       .replace('</body>', `<script src="../prototype.js" data-version="${version}" data-screen="${p.screen}"></script>\n</body>`);
     if (/(?:href|action)="\//.test(html)) throw new Error(`${version} ${p.file} still points at a server path`);

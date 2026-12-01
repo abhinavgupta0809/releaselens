@@ -46,22 +46,20 @@ Here's what we said we'd do, and what we actually did.
 
 ## The three demo apps
 
-Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: try both versions (clickable, side by side, on a simulated phone or laptop, with the old and new flow screen by screen), see the code difference, test it like people, decide.
+Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: see what changed (every difference numbered on both versions, a slider, and clickable copies on a simulated phone or laptop), see the code difference, test it like people, decide.
 
 | App | Next release A | B | C | D |
 |---|---|---|---|---|
-| Shop: buy a bag | New look; Place order gone on a small screen | Looks the same; Tab can't reach Place order | New look, nothing broken | Looks the same; Place order fires on press |
-| Clinic: book a visit | New look; Confirm booking stays disabled | Looks the same; Enter does nothing on a time slot | New look, nothing broken | Looks the same; Confirm booking gone on a small screen |
-| Event: reserve a seat | New look; Reserve my seat gone on a small screen | Looks the same; Reserve my seat fires on press | New look, nothing broken | Looks the same; Tab can't reach Reserve my seat |
+| Shop: buy a bag | Redesign; Place order gone on a small screen | Refresh; Tab can't reach Place order | Redesign, nothing broken | Looks identical; Place order fires on press |
+| Clinic: book a visit | Redesign; Confirm booking stays disabled | Refresh; Enter does nothing on a time slot | Redesign, nothing broken | Same look; Confirm booking gone on a small screen |
+| Event: reserve a seat | Redesign; Reserve my seat gone on a small screen | Refresh; Reserve my seat fires on press | Redesign, nothing broken | Looks identical; Tab can't reach Reserve my seat |
 
-"Looks the same" means no visual redesign (Clinic D does lose its button on a small screen).
-
-## What the evaluation found (29 Nov 2026)
+## What the evaluation found (29 and 30 Nov 2026)
 
 All of it is on the **Evals** page and in [`eval/results/2026-11-29-demo-v1/summary.md`](eval/results/2026-11-29-demo-v1/summary.md).
 
-- **Catching planted problems (no AI):** 36 of 36 broken checks caught and 0 of 108 false alarms, over 12 versions × 4 conditions × 3 repeats.
-- **Against a basic screenshot comparison:** it flagged 5 of 9 broken versions (one of them only because an order number differed) and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
+- **Catching planted problems (no AI):** 36 of 36 broken checks caught and 0 of 108 false alarms, over 12 versions × 4 conditions × 3 repeats. Rerun on 30 Nov on the redesigned apps with the same result. The AI results below are about the apps' earlier look.
+- **Against a basic screenshot comparison (rerun 30 Nov after the apps were redesigned):** it flagged 7 of 9 broken versions and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. Before the redesign it was 5 of 9 and 3 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
 - **AI explanations, 9 cases × 5 tries:** Claude Haiku 5.5 was right at least once on 9 of 9 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 9, and 3.
 - **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku. The bug was fixed later that day. The scores above are as measured before the fix; under the fixed checker the same saved answers give Opus 6 of 9 and Haiku 4 of 9.
 - **LLM judge:** Claude Sonnet 5.5 failed all 9 deliberately bad answers, but nobody has compared it with human labels yet, so we treat it as a hint.
@@ -185,6 +183,7 @@ You should see an observed regression at step `added`: the buggy version never s
 | [Vitest](https://vitest.dev), [Testing Library](https://testing-library.com), [jsdom](https://github.com/jsdom/jsdom) | 5.0.5, 16.3.3, 30.1.3 | MIT | Unit and component tests |
 | [OpenAI SDK](https://github.com/openai/openai-node) | 7.65.0 | Apache-2.0 | Evals only: GPT models (not run yet) |
 | [pixelmatch](https://github.com/mapbox/pixelmatch), [pngjs](https://github.com/pngjs/pngjs) | 8.0.0, 7.0.0 | ISC, MIT | Screenshot-comparison baseline in the evals |
+| [Instrument Sans](https://github.com/Instrument/instrument-sans) via Fontsource | 5.3.0 | OFL-1.1 | The web UI's typeface |
 | [TypeScript](https://www.typescriptlang.org), [tsx](https://tsx.is) | 7.0.2, 4.23.15 | Apache-2.0, MIT | Language and script runner |
 
 ### Services and data
