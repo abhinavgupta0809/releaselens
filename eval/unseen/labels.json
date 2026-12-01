@@ -1,0 +1,422 @@
+[
+ {
+  "id": "u01",
+  "summary": "The check page asks people to tick a plain box saying they plan to attend before reserving.",
+  "why": "It is an ordinary, clearly labelled tick box that works with mouse and keyboard, so it is only one extra obvious step.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u02",
+  "summary": "The time list shows a soft loading shade that fades away when the page opens.",
+  "why": "The faded shade is invisible but still lies over the times and takes every click, so mouse and phone users cannot pick one; the keyboard still can.",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u03",
+  "summary": "The door time was reworded and the soft grey text is a touch darker.",
+  "why": "Nothing people press or fill in changed, so everyone can still reserve.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u04",
+  "summary": "Checkout on the cart page became a link that starts loading the next page sooner.",
+  "why": "It now moves on the instant the mouse goes down, so someone who presses it by accident cannot slide off to change their mind.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u05",
+  "summary": "People must tick a code of conduct box with custom styling before Continue becomes active.",
+  "why": "The box can be ticked with a mouse but Tab never lands on it, so keyboard users are left with a Continue button that stays off.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u06",
+  "summary": "The header says how late the clinic is open and the introduction has one extra word.",
+  "why": "Only words nobody presses changed, so booking works as before.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u07",
+  "summary": "Shipping details asks for the address first, uses shorter labels and adds an optional delivery note.",
+  "why": "Both needed fields are still clearly labelled and the note can be left empty, so everyone can continue.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u08",
+  "summary": "The site now fills exactly one window like an app, on a warmer background.",
+  "why": "The page no longer scrolls, so at high zoom Get a seat lies below the bottom edge and cannot be reached.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u09",
+  "summary": "Doctors sit side by side in tall cards with Dr. Okafor first, and Choose became See times.",
+  "why": "Dr. Rivera's card and its button are still plainly visible and reachable, so nobody is stopped.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u10",
+  "summary": "Doctor cards have longer descriptions, a wider text column and rounded corners.",
+  "why": "On narrow pages the text column pushes the Choose button past the cut-off edge of the card, so it cannot be seen or pressed on a phone or at high zoom.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u11",
+  "summary": "A dark theme with larger type, a picture moved below the text, a paper texture, a questions section and an optional company field.",
+  "why": "The texture ignores clicks and the extra field can stay empty, so although the pages look very different everyone can still reserve.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u12",
+  "summary": "The last button was rewritten to react faster and has a pressed effect.",
+  "why": "It sends on mouse-down only: keyboard presses do nothing, a press cannot be taken back by sliding off, and a double press sends twice.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u13",
+  "summary": "The Add to cart controls were rebuilt from a new component with a bag icon.",
+  "why": "They look like buttons but Tab skips them and Enter cannot reach them, so people who use only the keyboard cannot put anything in the cart.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u14",
+  "summary": "A delivery information bar now stays fixed to the bottom of every page.",
+  "why": "At high zoom the bar takes up more than the bottom third of the short window and always sits on top of the Checkout and later buttons, with no way to close it; at normal size and on a phone there is plenty of room.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u15",
+  "summary": "A news message about online check-in opens over the first page and can be closed with a cross.",
+  "why": "Keyboard focus is held inside the message and the cross only answers the mouse, so keyboard users can never get past it; mouse users just close it.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u16",
+  "summary": "The line under the Products heading was reworded and card corners are slightly rounder.",
+  "why": "Nothing people use was touched, so everyone can still order as before.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u17",
+  "summary": "A cookie notice appears at the bottom of the page until someone closes it.",
+  "why": "The notice is small, its Got it button is always in view, and it stays away once closed, so it only costs one extra press.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u18",
+  "summary": "The header now stays at the top while scrolling and lists opening hours, phone, parking and flu shots.",
+  "why": "On the very small page area at 400% zoom the stacked list is taller than the window and hides everything under it; at other sizes there is still room to scroll and work.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u19",
+  "summary": "The Confirm booking button now records the step before it sends the booking.",
+  "why": "It sends in a way that skips the check for repeated presses, so a quick double press makes the booking twice.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u20",
+  "summary": "The review page got a payment panel with a wide order button and terms text.",
+  "why": "The new panel no longer ignores a second press, so someone who double-clicks Place order sends the order twice.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u21",
+  "summary": "The confirm button moved inside the booking card under a new reminder, and now says Book this visit.",
+  "why": "The button is larger and its purpose is clear, and repeated presses are still ignored, so everyone can finish.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u22",
+  "summary": "Product cards are an even, compact height on narrow screens.",
+  "why": "On a phone or at high zoom the card is cut off above the Add to cart button and cannot be scrolled, so nothing can be added.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u23",
+  "summary": "On phones held upright a Riverside app invitation fills the screen first.",
+  "why": "Its Not now button ends up above the top edge of the screen, so phone users cannot get rid of it; wider or sideways windows never show it.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u24",
+  "summary": "Shipping details now checks the form in script and shows its own message instead of the browser's.",
+  "why": "The check still expects a postcode box that is not on the page, so Review order always answers that fields are missing and nobody can continue.",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u25",
+  "summary": "Times are grouped under Afternoon and Morning headings as full-width rows with the visit length.",
+  "why": "Each time is still a real button with the same time on it, just in a different place, so everyone can choose 10:30 AM.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u26",
+  "summary": "Get a seat became Register free with a second link in the header, and the later buttons were renamed.",
+  "why": "Every step still has one clear button with a sensible name, so nobody is stopped.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u27",
+  "summary": "The cart is now called a bag, and most buttons have new words and a new green look.",
+  "why": "The renamed buttons are in the same places and say plainly what they do, so nobody is stopped.",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  }
+ },
+ {
+  "id": "u28",
+  "summary": "The email box checks addresses more strictly before Continue.",
+  "why": "It only accepts addresses ending in two or three letters, so people with a longer ending such as .test are told a valid address is invalid.",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u29",
+  "summary": "Times were restyled as pale outlined chips and their list was regenerated.",
+  "why": "Pressing 10:30 AM actually picks the 2:15 PM visit, so nobody can book the time they chose with the button that names it.",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ },
+ {
+  "id": "u30",
+  "summary": "The last button greys out and says it is reserving as soon as it is pressed.",
+  "why": "Greying it out happens before the form is sent and the browser then does not send it, so nobody's seat is ever reserved.",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  }
+ }
+]

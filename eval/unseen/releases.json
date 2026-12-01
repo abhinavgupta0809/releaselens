@@ -1,0 +1,500 @@
+[
+ {
+  "id": "u01",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event/review",
+    "find": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>",
+    "replace": "<label class=\"attend\"><input type=\"checkbox\" required> I plan to attend</label>\n<button type=\"submit\" class=\"place-order\">Reserve my seat</button>"
+   }
+  ],
+  "css": ".attend { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; } .attend input { width: 22px; height: 22px; padding: 0; flex: none; }"
+ },
+ {
+  "id": "u02",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic/times",
+    "find": "<div class=\"slots\">",
+    "replace": "<div class=\"slots\"><div class=\"shade\" aria-hidden=\"true\"></div>"
+   }
+  ],
+  "css": ".slots { position: relative; padding: 4px; }\n.shade { position: absolute; inset: 0; background: linear-gradient(90deg, #e4eef4, #f7fafc, #e4eef4); border-radius: 6px; animation: settle 0.5s 0.3s forwards; }\n@keyframes settle { to { opacity: 0; } }"
+ },
+ {
+  "id": "u03",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event",
+    "find": "Doors open at 6:30 PM.",
+    "replace": "Doors open at half past six."
+   }
+  ],
+  "css": ":root { --soft: #5c5c5c; }"
+ },
+ {
+  "id": "u04",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/cart",
+    "find": "<form method=\"get\" action=\"/checkout\"><button type=\"submit\">Checkout</button></form>",
+    "replace": "<p class=\"next\"><a class=\"link-button\" href=\"/checkout\" onmousedown=\"if(event.button===0){location.assign(this.href)}\">Checkout</a></p>"
+   }
+  ],
+  "css": ".next { margin: 20px 0 0; } .summary { border-radius: 12px; }"
+ },
+ {
+  "id": "u05",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event/register",
+    "find": "<button type=\"submit\">Continue</button>",
+    "replace": "<label class=\"agree\"><input type=\"checkbox\" id=\"agree\"><span class=\"box\" aria-hidden=\"true\"></span>I agree to the code of conduct</label>\n<button type=\"submit\" id=\"go\" disabled>Continue</button>"
+   }
+  ],
+  "css": ".agree { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-weight: 400; cursor: pointer; } .agree input { display: none; }\n.box { flex: none; width: 22px; height: 22px; border: 2px solid var(--line-strong); border-radius: 3px; } .agree input:checked + .box { background: var(--action); border-color: var(--action); box-shadow: inset 0 0 0 4px #fff; }",
+  "scripts": [
+   {
+    "path": "/event/register",
+    "js": "(function () {\n  var agree = document.getElementById('agree');\n  var go = document.getElementById('go');\n  function sync() { go.disabled = !agree.checked; }\n  agree.addEventListener('change', sync);\n  sync();\n})();"
+   }
+  ]
+ },
+ {
+  "id": "u06",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "*",
+    "find": "<span class=\"open\">Open today</span>",
+    "replace": "<span class=\"open\">Open today until 6 PM</span>"
+   },
+   {
+    "path": "/clinic",
+    "find": "Choose who you would like to see.",
+    "replace": "Choose who you would like to see today."
+   }
+  ]
+ },
+ {
+  "id": "u07",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/checkout",
+    "find": "<label for=\"fullName\">Full name</label>\n<input id=\"fullName\" name=\"fullName\" autocomplete=\"name\" required>\n<label for=\"address\">Address</label>\n<input id=\"address\" name=\"address\" autocomplete=\"street-address\" required>\n<button type=\"submit\">Review order</button>",
+    "replace": "<h2>Where should it go?</h2>\n<label for=\"address\">Street address</label>\n<input id=\"address\" name=\"address\" autocomplete=\"street-address\" required>\n<label for=\"fullName\">Your name</label>\n<input id=\"fullName\" name=\"fullName\" autocomplete=\"name\" required>\n<label for=\"note\">Note for the driver <span class=\"opt\">(optional)</span></label>\n<input id=\"note\" maxlength=\"120\">\n<button type=\"submit\">Continue to review</button>"
+   },
+   {
+    "path": "/checkout",
+    "find": "<h1>Shipping details</h1>",
+    "replace": "<h1>Delivery</h1>"
+   }
+  ],
+  "css": ".panel h2 { font-size: 1.1rem; margin-bottom: 14px; } .opt { font-weight: 400; color: var(--soft); }\n.columns { background: var(--tint); padding: 20px; border-radius: 12px; } .panel { max-width: none; } .panel button { width: 100%; }"
+ },
+ {
+  "id": "u08",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event",
+    "find": "Six speakers, ten minutes each, by the river.",
+    "replace": "Six speakers, ten minutes each, on the riverbank."
+   }
+  ],
+  "css": ":root { --page: #f6f1e7; } html, body { height: 100%; min-height: 0; overflow: hidden; }\n.site-header { max-width: none; background: #fff; }"
+ },
+ {
+  "id": "u09",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic",
+    "find": "<button type=\"submit\" aria-label=\"Choose Dr. Rivera\">Choose</button>",
+    "replace": "<button type=\"submit\" aria-label=\"See times for Dr. Rivera\">See times</button>"
+   },
+   {
+    "path": "/clinic",
+    "find": "<button type=\"submit\" aria-label=\"Choose Dr. Okafor\">Choose</button>",
+    "replace": "<button type=\"submit\" aria-label=\"See times for Dr. Okafor\">See times</button>"
+   },
+   {
+    "path": "/clinic",
+    "find": "<h1>Book a visit</h1>",
+    "replace": "<h1>Our doctors</h1>"
+   }
+  ],
+  "css": ":root { --action: #17635b; --page: #f4f8f6; --tint: #dcebe6; } .site-header { border-bottom-color: #17635b; } .brand { color: #17635b; }\n.grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 760px; }\n.product { flex-direction: column; align-items: flex-start; } .about { flex: none; width: 100%; } .face { width: 104px; height: 104px; border-radius: 50%; }\n.product:first-child { order: 2; }"
+ },
+ {
+  "id": "u10",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic",
+    "find": "<p class=\"price\">General practice</p>",
+    "replace": "<p class=\"price\">General practice for adults and children, same-week visits</p>"
+   },
+   {
+    "path": "/clinic",
+    "find": "<p class=\"price\">Physical therapy</p>",
+    "replace": "<p class=\"price\">Physical therapy and recovery after injury</p>"
+   }
+  ],
+  "css": ".product { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(32, 48, 60, 0.08); }\n.about { grid-template-columns: minmax(370px, 1fr) auto; }"
+ },
+ {
+  "id": "u11",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event",
+    "find": "</section>\n</main>",
+    "replace": "</section>\n<section class=\"faq\"><h2>Questions</h2><details><summary>Is there parking?</summary><p>Yes, behind the boathouse.</p></details><details><summary>Can I bring a friend?</summary><p>Yes, each person needs their own seat.</p></details></section>\n</main>"
+   },
+   {
+    "path": "/event/register",
+    "find": "<button type=\"submit\">Continue</button>",
+    "replace": "<label for=\"company\">Company (optional)</label>\n<input id=\"company\" autocomplete=\"organization\">\n<button type=\"submit\">Continue</button>"
+   }
+  ],
+  "css": ":root { --ink: #f1efe9; --soft: #b9b6ad; --page: #1c2126; --line: #39424a; --line-strong: #7d8891; --tint: #2a3138; --action: #f2c879; --on-action: #1c2126; --round: 999px; }\nbody { font-size: 18px; } .summary, .panel { background: #252c33; } input { background: #1c2126; }\n.on-start .summary { display: flex; flex-direction: column; } .summary > .river { order: 9; height: 180px; margin: 22px -24px -22px; }\n.faq { margin-top: 28px; } .faq details { padding: 10px 0; border-bottom: 1px solid var(--line); }\nbody::after { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: 0.05; background: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 5px); }"
+ },
+ {
+  "id": "u12",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event/review",
+    "find": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>",
+    "replace": "<button type=\"button\" class=\"place-order\" onmousedown=\"this.form.submit()\">Reserve my seat</button>"
+   }
+  ],
+  "css": ".place-order { box-shadow: 0 3px 0 #1a2a35; } .place-order:active { box-shadow: none; transform: translateY(3px); }"
+ },
+ {
+  "id": "u13",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/products",
+    "find": "<button type=\"submit\" aria-label=\"Add Canvas Bag to cart\">Add to cart</button>",
+    "replace": "<div class=\"add\" onclick=\"this.parentNode.submit()\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 5h10l1 9H2zM5 5c0-5 6-5 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Add to cart</div>"
+   },
+   {
+    "path": "/products",
+    "find": "<button type=\"submit\" aria-label=\"Add Ceramic Mug to cart\">Add to cart</button>",
+    "replace": "<div class=\"add\" onclick=\"this.parentNode.submit()\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M3 5h10l1 9H2zM5 5c0-5 6-5 6 0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>Add to cart</div>"
+   }
+  ],
+  "css": ".add { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 18px; font-weight: 600; line-height: 1.25; border-radius: 999px; background: var(--action); color: var(--on-action); cursor: pointer; user-select: none; }\n.add:hover { background: #1d3570; }"
+ },
+ {
+  "id": "u14",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "*",
+    "find": "</main>",
+    "replace": "</main>\n<aside class=\"delivery\"><span>Free delivery on orders over 40.00 this week. Order by 5 PM for next-day dispatch. Returns are free for 60 days on everything we make.</span><a href=\"/products\">Shop the range</a></aside>"
+   }
+  ],
+  "css": ".delivery { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center; gap: 8px 24px; padding: 16px 32px; background: #23272b; color: #fff; font-size: 0.95rem; }\n.delivery a { color: #cfdcff; white-space: nowrap; }\n@media (max-width: 640px) { .delivery { flex-direction: column; padding: 18px; font-size: 1rem; } }"
+ },
+ {
+  "id": "u15",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic",
+    "find": "</main>",
+    "replace": "</main>\n<div class=\"veil\" id=\"news\"><div class=\"card\" id=\"newsCard\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"newsTitle\" tabindex=\"-1\"><span class=\"shut\" onclick=\"document.getElementById('news').remove()\">&times;</span><h2 id=\"newsTitle\">Check in online</h2><p>You can now check in from home on the day of your visit.</p></div></div>"
+   }
+  ],
+  "css": ".veil { position: fixed; inset: 0; z-index: 20; display: grid; place-items: start center; overflow: auto; padding: 20px; background: rgba(20, 40, 55, 0.55); }\n.card { max-width: 420px; padding: 18px 22px; background: #fff; border-radius: 8px; } .card p { margin: 8px 0 0; }\n.shut { float: right; width: 40px; height: 40px; line-height: 38px; text-align: center; font-size: 26px; border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }",
+  "scripts": [
+   {
+    "path": "/clinic",
+    "js": "(function () {\n  var card = document.getElementById('newsCard');\n  card.focus();\n  document.addEventListener('focusin', function (event) {\n    if (document.contains(card) && !card.contains(event.target)) { card.focus(); }\n  });\n})();"
+   }
+  ]
+ },
+ {
+  "id": "u16",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/products",
+    "find": "Everyday things, made well.",
+    "replace": "Everyday things, made to last."
+   }
+  ],
+  "css": ".product, .summary, .panel { border-radius: 10px; }"
+ },
+ {
+  "id": "u17",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "*",
+    "find": "</main>",
+    "replace": "</main>\n<div class=\"notice\" id=\"siteNotice\" role=\"region\" aria-label=\"Cookies\" hidden><span>We use cookies to remember your cart.</span><button type=\"button\" id=\"siteNoticeOk\">Got it</button></div>"
+   }
+  ],
+  "css": ".notice { position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; align-items: center; padding: 12px 18px; background: #fff; border-top: 1px solid var(--line-strong); }\n.notice[hidden] { display: none; }\n.notice button { padding: 8px 18px; }",
+  "scripts": [
+   {
+    "path": "*",
+    "js": "(function () {\n  var box = document.getElementById('siteNotice');\n  var seen = null;\n  try { seen = localStorage.getItem('noticeSeen'); } catch (e) {}\n  if (!seen) { box.hidden = false; }\n  document.getElementById('siteNoticeOk').addEventListener('click', function () {\n    box.hidden = true;\n    try { localStorage.setItem('noticeSeen', '1'); } catch (e) {}\n  });\n})();"
+   }
+  ]
+ },
+ {
+  "id": "u18",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "*",
+    "find": "<span class=\"open\">Open today</span>",
+    "replace": "<ul class=\"facts\"><li>Open today 8 to 6</li><li>Call 555-0199</li><li>Walk-ins until 4 PM</li><li>Parking at rear</li><li>Flu shots: Thursdays</li></ul>"
+   }
+  ],
+  "css": ".site-header { position: sticky; top: 0; z-index: 10; }\n.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--soft); }\n@media (max-width: 400px) { .site-header { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; } .facts { flex-direction: column; flex-wrap: nowrap; gap: 0; } .facts li { padding: 12px 0; border-top: 1px solid var(--line); } }"
+ },
+ {
+  "id": "u19",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic/review",
+    "find": "<button type=\"submit\" class=\"place-order\">Confirm booking</button>",
+    "replace": "<button type=\"button\" class=\"place-order\" id=\"confirm\">Confirm booking</button>"
+   }
+  ],
+  "css": ".ticket { border-left: 5px solid var(--action); }",
+  "scripts": [
+   {
+    "path": "/clinic/review",
+    "js": "document.getElementById('confirm').addEventListener('click', function () {\n  try { sessionStorage.setItem('lastStep', 'confirm'); } catch (e) {}\n  this.form.submit();\n});"
+   }
+  ]
+ },
+ {
+  "id": "u20",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/review",
+    "find": "<div class=\"finish\" onsubmit=\"if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}\"><form method=\"post\" action=\"/orders\"><button type=\"submit\" class=\"place-order\">Place order</button></form></div>",
+    "replace": "<section class=\"pay\"><h2>Payment</h2><p>Paid on delivery. By placing the order you agree to our terms of sale.</p>\n<form method=\"post\" action=\"/orders\"><button type=\"submit\" class=\"place-order\">Place order</button></form></section>"
+   }
+  ],
+  "css": ".pay { max-width: 640px; margin-top: 18px; padding: 20px 24px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }\n.pay h2 { font-size: 1.1rem; } .pay p { margin: 6px 0 16px; color: var(--soft); }\n.pay .place-order { width: 100%; padding: 16px; font-size: 1.05rem; }"
+ },
+ {
+  "id": "u21",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic/review",
+    "find": "</section>\n<div class=\"finish\" onsubmit=\"if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}\">",
+    "replace": "<div class=\"finish\" onsubmit=\"if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}\">"
+   },
+   {
+    "path": "/clinic/review",
+    "find": "class=\"place-order\">Confirm booking</button></form></div>",
+    "replace": "class=\"place-order\">Book this visit</button></form><p class=\"hint\">Bring a photo ID and arrive ten minutes early.</p></div></section>"
+   },
+   {
+    "path": "/clinic/review",
+    "find": "<h1>Review your booking</h1>",
+    "replace": "<h1>Almost done</h1>"
+   },
+   {
+    "path": "/clinic",
+    "find": "<p class=\"lede\">",
+    "replace": "<p class=\"info\">Flu shots are available without a booking on Thursdays.</p>\n<p class=\"lede\">"
+   }
+  ],
+  "css": ".finish { padding-top: 18px; border-top: 1px dashed var(--line-strong); } .finish .place-order { width: 100%; padding: 16px; } .hint { color: var(--soft); }\n.info { margin: 0 0 24px; padding: 12px 16px; background: #fff7df; border: 1px solid #e6cf8a; border-radius: 6px; } .lede { margin-top: 0; }"
+ },
+ {
+  "id": "u22",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/products",
+    "find": "<p class=\"lede\">Everyday things, made well.</p>",
+    "replace": "<p class=\"lede\">Everyday things, made well. New colours every month.</p>"
+   }
+  ],
+  "css": ".product { border-radius: 12px; }\n@media (max-width: 640px) { .product { height: 196px; } .about h2 { font-size: 1.05rem; } }"
+ },
+ {
+  "id": "u23",
+  "app": "event",
+  "edits": [
+   {
+    "path": "*",
+    "find": "</main>",
+    "replace": "</main>\n<aside class=\"invite\"><button type=\"button\" class=\"invite-skip\" onclick=\"this.parentNode.remove()\">Not now</button><h2>Riverside in your pocket</h2><p>Get talk reminders and speaker notes with our app, coming to app stores this month.</p></aside>"
+   }
+  ],
+  "css": ".invite { display: none; }\n@media (max-width: 480px) and (orientation: portrait) { .invite { display: block; position: fixed; inset: 0; z-index: 30; padding: 40px 24px; background: #2f4858; color: #fff; } .invite-skip { position: absolute; top: -60px; right: 16px; background: #fff; color: #2f4858; } }"
+ },
+ {
+  "id": "u24",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "/checkout",
+    "find": "<form class=\"panel\" method=\"post\" action=\"/checkout/review\">",
+    "replace": "<form class=\"panel\" method=\"post\" action=\"/checkout/review\" novalidate onsubmit=\"return checkDetails(this)\">"
+   },
+   {
+    "path": "/checkout",
+    "find": "<button type=\"submit\">Review order</button>",
+    "replace": "<p class=\"form-note\" id=\"formNote\" role=\"alert\" hidden>Please fill in every field.</p>\n<button type=\"submit\">Review order</button>"
+   }
+  ],
+  "css": ".form-note { margin: 16px 0 0; color: #a3261c; font-weight: 600; }",
+  "scripts": [
+   {
+    "path": "/checkout",
+    "js": "function checkDetails(form) {\n  var ok = ['fullName', 'address', 'postcode'].every(function (name) {\n    var field = form.elements[name];\n    return Boolean(field && field.value.trim());\n  });\n  document.getElementById('formNote').hidden = ok;\n  return ok;\n}"
+   }
+  ]
+ },
+ {
+  "id": "u25",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic/times",
+    "find": "<div class=\"slots\">\n<form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"0900\"><button type=\"submit\" class=\"slot\">9:00 AM</button></form>\n<form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"1030\"><button type=\"submit\" class=\"slot\">10:30 AM</button></form>\n<form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"1415\"><button type=\"submit\" class=\"slot\">2:15 PM</button></form>\n</div>",
+    "replace": "<h2>Afternoon</h2>\n<ul class=\"rows\"><li><form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"1415\"><button type=\"submit\" class=\"slot\"><span>2:15 PM</span> <small>20 minutes</small></button></form></li></ul>\n<h2>Morning</h2>\n<ul class=\"rows\"><li><form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"0900\"><button type=\"submit\" class=\"slot\"><span>9:00 AM</span> <small>20 minutes</small></button></form></li>\n<li><form method=\"post\" action=\"/clinic/slot\"><input type=\"hidden\" name=\"slotId\" value=\"1030\"><button type=\"submit\" class=\"slot\"><span>10:30 AM</span> <small>20 minutes</small></button></form></li></ul>"
+   }
+  ],
+  "css": ".rows { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; gap: 8px; max-width: 420px; }\n.rows .slot { display: flex; justify-content: space-between; width: 100%; background: #fff; color: var(--ink); border-color: var(--line-strong); } .rows small { color: var(--soft); font-weight: 400; }"
+ },
+ {
+  "id": "u26",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event",
+    "find": "<span class=\"when\">12 March</span>",
+    "replace": "<span class=\"when\">12 March · <a href=\"/event/register\">Register</a></span>"
+   },
+   {
+    "path": "/event",
+    "find": "<p><a class=\"link-button\" href=\"/event/register\">Get a seat</a></p>",
+    "replace": "<p><a class=\"link-button wide\" href=\"/event/register\">Register free <span aria-hidden=\"true\">→</span></a></p>"
+   },
+   {
+    "path": "/event/register",
+    "find": "<button type=\"submit\">Continue</button>",
+    "replace": "<button type=\"submit\">Next: check your seat</button>"
+   },
+   {
+    "path": "/event/review",
+    "find": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>",
+    "replace": "<button type=\"submit\" class=\"place-order\">Confirm my place</button>"
+   },
+   {
+    "path": "/event/review",
+    "find": "<h1>Check your seat</h1>",
+    "replace": "<h1>One last look</h1>"
+   }
+  ],
+  "css": ".wide { display: block; } .when a { color: var(--action); } .place-order { width: 100%; }"
+ },
+ {
+  "id": "u27",
+  "app": "shop",
+  "edits": [
+   {
+    "path": "*",
+    "find": "<a href=\"/cart\">View cart</a>",
+    "replace": "<a class=\"bag-link\" href=\"/cart\">Your bag</a>"
+   },
+   {
+    "path": "/products",
+    "find": "<button type=\"submit\" aria-label=\"Add Canvas Bag to cart\">Add to cart</button>",
+    "replace": "<button type=\"submit\" aria-label=\"Add Canvas Bag to bag\">Add to bag</button>"
+   },
+   {
+    "path": "/products",
+    "find": "<button type=\"submit\" aria-label=\"Add Ceramic Mug to cart\">Add to cart</button>",
+    "replace": "<button type=\"submit\" aria-label=\"Add Ceramic Mug to bag\">Add to bag</button>"
+   },
+   {
+    "path": "/cart",
+    "find": "<h1>Your cart</h1>",
+    "replace": "<h1>Your bag</h1>"
+   },
+   {
+    "path": "/cart",
+    "find": "<button type=\"submit\">Checkout</button>",
+    "replace": "<button type=\"submit\">Go to checkout</button>"
+   },
+   {
+    "path": "/checkout",
+    "find": "<button type=\"submit\">Review order</button>",
+    "replace": "<button type=\"submit\">Check your order</button>"
+   },
+   {
+    "path": "/review",
+    "find": "class=\"place-order\">Place order</button>",
+    "replace": "class=\"place-order\">Buy now</button>"
+   }
+  ],
+  "css": ":root { --action: #2f5d3a; --page: #f3f6f1; --tint: #e3ecdf; --round: 999px; --font: Georgia, \"Times New Roman\", serif; }\n.bag-link { display: inline-block; padding: 6px 14px; border: 1px solid var(--action); border-radius: 999px; text-decoration: none; font-weight: 600; }\n.count { display: none; }"
+ },
+ {
+  "id": "u28",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event/register",
+    "find": "type=\"email\" autocomplete=\"email\" required>",
+    "replace": "type=\"email\" autocomplete=\"email\" required pattern=\"[^@ ]+@[^@ ]+\\.[a-z]{2,3}\" title=\"Enter a valid email address\">"
+   }
+  ],
+  "css": ".panel { border-top: 4px solid var(--action); }"
+ },
+ {
+  "id": "u29",
+  "app": "clinic",
+  "edits": [
+   {
+    "path": "/clinic/times",
+    "find": "value=\"1030\"><button type=\"submit\" class=\"slot\">10:30 AM",
+    "replace": "value=\"1415\"><button type=\"submit\" class=\"slot\">10:30 AM"
+   },
+   {
+    "path": "/clinic/times",
+    "find": "value=\"1415\"><button type=\"submit\" class=\"slot\">2:15 PM",
+    "replace": "value=\"1030\"><button type=\"submit\" class=\"slot\">2:15 PM"
+   }
+  ],
+  "css": ".slot { background: #fff; color: var(--action); border-width: 2px; border-radius: 999px; }"
+ },
+ {
+  "id": "u30",
+  "app": "event",
+  "edits": [
+   {
+    "path": "/event/review",
+    "find": "<button type=\"submit\" class=\"place-order\">Reserve my seat</button>",
+    "replace": "<button type=\"submit\" class=\"place-order\" onclick=\"this.disabled=true;this.textContent='Reserving your seat…'\">Reserve my seat</button>"
+   }
+  ]
+ }
+]
