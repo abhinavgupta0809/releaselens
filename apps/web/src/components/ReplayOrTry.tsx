@@ -11,6 +11,7 @@ const HOW: Partial<Record<ProfileId, string>> = {
   keyboard: 'Click once inside a screen, then use only Tab and Enter on both.',
   zoom300: 'Open each copy in its own tab, then zoom your browser to 300% (Ctrl or ⌘ and +). The copies on this page don’t follow your zoom.',
   zoom400: 'Open each copy in its own tab, then zoom your browser to 400% (Ctrl or ⌘ and +). The copies on this page don’t follow your zoom.',
+  double_press: 'Double-click the last button on both.',
   pointer_cancel: 'Press the button, keep holding, slide off it and let go. Do it on both.',
 };
 

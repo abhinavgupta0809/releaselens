@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-21-double_press-submit",
+  "runId": "run_mx4k28zn_638e6c",
+  "findingId": "fnd_9421c371-8a1b-41ff-9783-e90ed8c501f9",
+  "task": "Buy one item using the prepared test account",
+  "bundleSha256": "22fdb4ccc7321bf5cf851c9d89fe888b43ecd0ff06ea932ed230f98aaa8f3c49",
+  "imageSha256": {
+    "art_c6be0b79-aec4-4bf7-9b88-a35595bb419d": "3c87243c78f1b0432c4019481e5c1c5d55d5a669785899909d9e6d067df84137",
+    "art_d04b39a9-400d-40de-b76e-4df663a818cd": "39d2611c62a16db26be0362860d144c495a5b17f185ca0e185b54084d3b2a44b",
+    "art_7bb4ef83-d16e-4234-9867-51b50e2f0292": "ff38288f496f126c9c5e9e52525c650e8550204dea10915bdb10c6d94638fa4e",
+    "art_c3a30e41-fb6d-45f9-b184-7922cfefa47f": "a7b81fc6fa4a2ab22f38e091b1fd27f803a5b25398e10cf93bf2e028495835e4"
+  },
+  "frozenAt": "2026-12-01T10:45:51.269Z"
+}

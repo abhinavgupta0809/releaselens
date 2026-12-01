@@ -1,6 +1,6 @@
 import { DOCTOR_ART } from './art';
 import type { BuildConfig } from './builds';
-import { escapeHtml, finalControl, page, progress } from './controls';
+import { escapeHtml, finish, page, progress } from './controls';
 import { DOCTORS, findDoctor, findSlot, type Session, SLOTS } from './sessions';
 
 const STEPS = ['Doctor', 'Time', 'Details', 'Confirm'];
@@ -58,6 +58,9 @@ export const clinicDetails = (build: BuildConfig) =>
 <button type="submit">Review booking</button>
 </form>`);
 
+// Fits on a laptop and a phone. Zoomed in, it wraps until it and the fixed header leave no room for the button.
+const NOTICE = `<aside class="notice" aria-label="Before you confirm"><strong>Before you confirm.</strong> Please arrive ten minutes early and bring a photo ID, your insurance card and a list of any medicines you take. If you need to change or cancel, tell us at least one day ahead so that someone else can have the time. Visits that are missed without notice may carry a small fee. If you feel unwell on the day, or have a fever or a cough, call us before you travel and we will find another way to see you.</aside>`;
+
 export const clinicReview = (build: BuildConfig, session: Session) => {
   const { doctorId, slotId, details } = session.clinic;
   const badge = build.look === 'redesign' ? '<p class="date" aria-hidden="true"><span>Tue</span><b>12</b></p>' : '';
@@ -66,7 +69,7 @@ export const clinicReview = (build: BuildConfig, session: Session) => {
 ${badge}<div><ul class="lines"><li>${DOCTOR_ART[doctorId ?? ''] ?? ''}<span>${findDoctor(doctorId)!.name}</span></li><li><span>Tuesday, ${findSlot(slotId)!.label}</span></li></ul>
 <p class="ship">For: ${escapeHtml(details!.fullName)}, ${escapeHtml(details!.phone)}</p></div>
 </section>
-<div class="finish"><form method="post" action="/clinic/book">${finalControl(build, 'Confirm booking', build.disableFinal)}</form></div>`);
+${finish(build, { action: '/clinic/book', label: 'Confirm booking', disabled: build.disableFinal })}${build.fixedNotice ? NOTICE : ''}`);
 };
 
 export const clinicDone = (build: BuildConfig) =>

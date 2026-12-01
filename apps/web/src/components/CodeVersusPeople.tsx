@@ -21,7 +21,7 @@ export function CodeVersusPeople({ run, buildId }: { run: Run; buildId: Candidat
             <div key={p.profileId} className="vp-row">
               <dt>{profileName(p)}</dt>
               <dd className={p.comparison === 'observed_regression' ? 'bad' : p.comparison === 'no_detected_regression' ? 'good' : undefined}>
-                {p.comparison === 'observed_regression' ? <><Icon name="cross" size={15} /> {p.profileId === 'pointer_cancel' ? 'can’t take back a mistake' : 'can’t finish'}</>
+                {p.comparison === 'observed_regression' ? <><Icon name="cross" size={15} /> {p.profileId === 'pointer_cancel' ? 'can’t take back a mistake' : p.profileId === 'double_press' ? 'counts twice' : 'can’t finish'}</>
                   : p.comparison === 'no_detected_regression' ? <><Icon name="check" size={15} /> same as today</> : 'no result'}
               </dd>
             </div>

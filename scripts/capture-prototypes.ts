@@ -23,6 +23,8 @@ type Screen = { id: string; label: string; act: (p: Page) => Promise<void> };
 const click = (role: 'button' | 'link', name: string) => async (p: Page) => {
   const before = p.url();
   await p.getByRole(role, { name, exact: true }).click({ timeout: 1_500 });
+  // A version may send in the background and move on a moment later.
+  if (!before.endsWith('/products')) await p.waitForURL((u) => u.toString() !== before, { timeout: 1_500 }).catch(() => undefined);
   await p.waitForLoadState('load');
   if (p.url() === before && !before.endsWith('/products')) throw new Error(`${name} did nothing`);
 };

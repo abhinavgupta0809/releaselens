@@ -6,6 +6,7 @@ import type { Browser, BrowserContext, Locator, Page } from 'playwright';
 import { isAllowedRequest, originOf } from './egress';
 import { pngSize } from './png';
 import { activationKeyFor, MAX_TAB_PRESSES, pressAndObserve, roleOf, traverseTo } from './keyboard';
+import { doublePress } from './double-press';
 import { SLIDE_OFF_PX, slideOffProbe } from './pointer-cancel';
 import { captureAccessibilityTree } from './a11y-tree';
 import { PROFILES } from './profiles';
@@ -62,6 +63,9 @@ const RESULT_FOR: Record<FailureReason, { status: ExecutionStatus; outcome: Task
   // could not be carried out, because the press already acted. Recorded as blocked so the old-vs-new
   // comparison reports it; the report's wording says the action happened, not that the user was stopped.
   pointer_not_cancellable: { status: 'finished', outcome: 'blocked' },
+  target_covered: { status: 'finished', outcome: 'blocked' },
+  // Decision 0017: the profile's task (two quick presses count once) was not met. Recorded like the slip-off.
+  repeated_submission: { status: 'finished', outcome: 'blocked' },
 };
 
 class StepFailure extends Error {
@@ -81,6 +85,8 @@ function targetMessage(reason: FailureReason, target: Target, facts: TargetFacts
       return `${what} exists in the page (${facts.hiddenMatchCount} hidden match) but was not visible within ${ms} ms.`;
     case 'target_missing':
       return `No ${what} was found within ${ms} ms.`;
+    case 'target_covered':
+      return `Found 1 visible, enabled ${what}, but another element covered it for ${ms} ms, so a press could not reach it.`;
     case 'target_ambiguous':
       return `${facts.matchCount} elements matched ${what}; the flow requires exactly one.`;
     default:
@@ -148,6 +154,7 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
 
     const deadline = Date.now() + t.executionMs;
     let failure: StepFailure | null = null;
+    const lastPress = opts.flow.steps.filter((s) => s.type === 'activate').at(-1)?.id;
 
     for (const [i, step] of opts.flow.steps.entries()) {
       const obs = steps[i]!;
@@ -159,7 +166,7 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
       obs.startedAt = new Date(started).toISOString();
       try {
         if (started > deadline) throw new StepFailure('browser_error', `Execution time budget of ${t.executionMs} ms exceeded.`);
-        await runStep(page, step, obs, capture, opts.values, opts.origin, t, PROFILES[opts.profileId].input, !!zoomed);
+        await runStep(page, step, obs, capture, opts.values, opts.origin, t, PROFILES[opts.profileId].input, !!zoomed, step.id === lastPress);
         const drift = await zoomed?.drift();
         if (drift) throw new StepFailure('browser_error', `The browser did not stay at ${factor! * 100}% zoom: the page was ${drift}.`);
         obs.status = 'passed';
@@ -209,8 +216,9 @@ async function runStep(
   values: Record<string, string>,
   origin: string,
   t: typeof DEFAULT_TIMEOUTS,
-  input: 'pointer' | 'keyboard' | 'pointer_cancel',
+  input: 'pointer' | 'keyboard' | 'pointer_cancel' | 'double_press',
   zoomedIn: boolean,
+  isLastPress: boolean,
 ): Promise<void> {
   // Act like a user: wait for the control to be visible, then act on it.
   // No force, no programmatic focus, no healing of locators.
@@ -225,7 +233,9 @@ async function runStep(
       if (err instanceof StepFailure || page.isClosed()) throw err;
       const facts = await collectFacts(page, target).catch(() => null);
       if (!facts) throw new StepFailure('browser_error', firstLine(err));
-      const reason = classifyTargetFailure(facts, 'action');
+      const seen = classifyTargetFailure(facts, 'action');
+      // Playwright's own account of why a visible, enabled control could not be pressed.
+      const reason = seen === 'action_timeout' && /intercepts pointer events/.test(String(err instanceof Error ? err.message : err)) ? 'target_covered' : seen;
       throw new StepFailure(reason, targetMessage(reason, target, facts, t.actionMs), facts);
     }
   };
@@ -314,6 +324,14 @@ async function runStep(
           }
           // The press was cancelled (or no release point fitted on screen): now a normal click, as in the standard profile.
           await loc.click();
+        });
+      } else if (input === 'double_press' && isLastPress) {
+        await actOn(step.target, async () => {
+          const probe = await doublePress(page, locatorFor(page, step.target));
+          obs.doublePress = probe;
+          if (probe.sent > 1) {
+            throw new StepFailure('repeated_submission', `Pressed ${describeTarget(step.target)} twice quickly; the browser sent ${probe.method} ${probe.path} ${probe.sent} times.`);
+          }
         });
       } else {
         await actOn(step.target, () => locatorFor(page, step.target).click());

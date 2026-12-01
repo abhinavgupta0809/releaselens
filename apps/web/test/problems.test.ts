@@ -33,6 +33,18 @@ describe('problems', () => {
     expect(problemsOf(run).map((p) => p.title)).toEqual(['“Place order” is missing from the screen', '“Place order” can’t be reached without a mouse']);
   });
 
+  test('a covered control and a second press read in plain words, and neither claims more than was seen', () => {
+    const run = seenBy('zoom400', 'double_press');
+    const reasonOf = (i: number) => run.pairs[i]!.candidate!.steps.find((s) => s.status === 'failed')!.failure!;
+    reasonOf(0).reason = 'target_covered';
+    reasonOf(1).reason = 'repeated_submission';
+    const [covered, twice] = problemsOf(run);
+    expect(covered!.title).toBe('“Place order” is covered by something else');
+    expect(twice).toMatchObject({ title: '“Place order” counts twice when it’s pressed twice', severity: 'May happen twice' });
+    expect(twice!.impact).toMatch(/may .* twice\. .* whether a server ignores the second one wasn’t tested/);
+    expect(stepsToSee(run, twice!, run.pairs[1]!).at(-1)).toBe('Press “Place order” twice, quickly.');
+  });
+
   test('a problem today’s version has too is not called new', () => {
     const run = seenBy('small_screen');
     run.pairs[0]!.comparison = 'preexisting_failure';

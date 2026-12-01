@@ -51,6 +51,8 @@ const STOP_LABEL: Partial<Record<string, string>> = {
   not_keyboard_reachable: 'Tab never gets here',
   not_keyboard_activatable: 'Enter does nothing here',
   target_hidden: 'Missing here',
+  target_covered: 'Covered: can’t be pressed',
+  repeated_submission: 'Pressed twice: sent twice',
 };
 
 export function buildReplay(run: Run, pair: ProfilePair): ReplayData {

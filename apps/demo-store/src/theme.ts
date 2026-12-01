@@ -161,5 +161,10 @@ const REDESIGN: Record<ScenarioId, string> = { shop: SHOP_REDESIGN, clinic: CLIN
 export const themeCss = (app: ScenarioId, look: Look): string =>
   BASE + (look === 'redesign' ? REDESIGN[app] : CLASSIC[app] + (look === 'refresh' ? REFRESH[app] : ''));
 
+/** Decision 0017: a header and a notice that stay put. Harmless with height to spare. */
+export const FIXED_NOTICE = `
+.on-review .site-header { position: sticky; top: 0; z-index: 2; }
+.notice { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding: 14px 24px; background: #fff3d6; color: #3d2a00; border-top: 2px solid #e0a100; font-size: 0.95rem; }`;
+
 export const HIDE_FINAL_NARROW = `
 @media (max-width: 480px) { .place-order { display: none; } }`;

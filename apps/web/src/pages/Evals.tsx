@@ -124,7 +124,7 @@ function ModelRow({ m, s }: { m: ModelResult; s: EvalSummary }) {
           <ul>{shown.why.map((w) => <li key={w}>{w}</li>)}</ul>
         </div>
       )}
-      {m.rescored?.rules.primary && (
+      {m.rescored?.rules.primary && m.rescored.withheld !== m.score.withheld && (
         <p className="strict-note">
           Same saved answers under the fixed checker: {m.rescored.withheld} withheld instead of {m.score.withheld}, right all {k} times {pct(m.rescored.rules.primary.passHat[k]!.mean)}.
           {' '}The numbers above were measured before the fix.
@@ -138,7 +138,7 @@ function ModelRow({ m, s }: { m: ModelResult; s: EvalSummary }) {
       )}
       <p className="note">
         pass^{k} 95% interval over cases: {pct(rule.passHat[k]!.low)}–{pct(rule.passHat[k]!.high)} ({m.score.cases} cases).
-        {' '}Accepting “blocked” on the two slip-off cases: {pct(m.score.rules.lenient_impact!.passHat[k]!.mean)}. Ignoring the too-many-observations rule: {pct(m.score.rules.ignore_length!.passHat[k]!.mean)}.
+        {' '}Accepting “blocked” where a press went through or counted twice: {pct(m.score.rules.lenient_impact!.passHat[k]!.mean)}. Ignoring the too-many-observations rule: {pct(m.score.rules.ignore_length!.passHat[k]!.mean)}.
         {m.score.meanCostUsd !== null && <> About ${m.score.meanCostUsd.toFixed(4)} and {((m.score.p50Ms ?? 0) / 1000).toFixed(0)} s per answer.</>}
         {m.score.incompleteCases.length > 0 && <> Incomplete and left out: {m.score.incompleteCases.join(', ')}.</>}
         {m.infraErrors > 0 && <> {m.infraErrors} calls failed for infrastructure reasons and were not scored.</>}
@@ -156,9 +156,14 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
         Each model explained {s.models.cases.length} failures, {s.models.tries} separate times each. A dot is one answer: filled means our checker accepted it, its category and impact match our label, and it cites evidence.
         Select a hollow dot to see what went wrong. People see one answer, so <strong>right every time (pass^k)</strong> matters more than <strong>right at least once (pass@k)</strong>.
       </p>
-      {s.models.results.some((m) => m.ran) && <p className="banner">The AI answered about the demo apps as they looked on 29 November 2026, before their redesign. Parts 1 and 2 use today’s look.</p>}
       {s.checker && <p className="banner">Measured {s.checker.measuredWith}. {s.checker.note}</p>}
       {s.models.results.map((m) => <ModelRow key={m.model} m={m} s={s} />)}
+      {s.earlierModels && (
+        <p className="note">
+          On {s.earlierModels.date}, on the apps’ earlier look and {s.earlierModels.cases} cases: {s.earlierModels.results.map((r) => `${r.label} ${pct(r.passAt)} right at least once, ${pct(r.passHat)} right all ${s.earlierModels!.tries} times`).join('; ')}.
+          {' '}Different cases, so the difference isn’t a trend.
+        </p>
+      )}
       <div className="judge">
         <h3>A second opinion: LLM judge</h3>
         {!j ? <p className="note">Not run.</p> : (

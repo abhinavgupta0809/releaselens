@@ -32,6 +32,7 @@ export type EvalSummary = {
     model: string; controls: number; controlsFailed: number; humanLabels: number; humanAgreement: number | null; validated: boolean; withheldJudged?: number; withheldSupported?: number; contradictedTotal?: number; contradictedSlipOff?: number;
     byModel: { model: string; answers: number; supported: number; claims: number; contradicted: number; notVerifiable: number }[];
   };
+  earlierModels?: { source: string; date: string; cases: number; tries: number; results: { model: string; label: string; passAt: number; passHat: number }[] };
   previousHaiku: { source: string; date: string; cases: number; tries: number; passAt3: number; passHat3: number };
   pilot: null | { sessions: number; changes: string[] };
 };

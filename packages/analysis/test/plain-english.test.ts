@@ -32,13 +32,15 @@ const MESSAGE: Record<FailureReason, string> = {
   not_keyboard_reachable: 'Found 1 visible, enabled button "Place order", but it never received focus from Tab; focus cycled back to its first stop.',
   not_keyboard_activatable: 'button "Place order" received focus, but pressing Enter had no observable effect.',
   unsupported_action: 'This step has no defined keyboard action.',
+  target_covered: 'Found 1 visible, enabled button "Place order", but another element covered it for 8000 ms, so a press could not reach it.',
+  repeated_submission: 'Pressed button "Place order" twice quickly; the browser sent POST /orders 2 times.',
   pointer_not_cancellable: 'Pressed button "Place order", slid the pointer 40 px off it and released there; the page still navigated, so the press could not be cancelled.',
 };
 const OUTCOME: Record<FailureReason, ExecutionAttempt['outcome']> = {
   target_disabled: 'blocked', target_hidden: 'blocked', action_timeout: 'blocked', assertion_timeout: 'blocked',
   target_missing: 'inconclusive', target_ambiguous: 'inconclusive', navigation_error: 'inconclusive', browser_error: 'inconclusive', cancelled: 'inconclusive',
   not_keyboard_reachable: 'blocked', not_keyboard_activatable: 'blocked', unsupported_action: 'inconclusive',
-  pointer_not_cancellable: 'blocked',
+  pointer_not_cancellable: 'blocked', target_covered: 'blocked', repeated_submission: 'blocked',
 };
 
 const steps = (failAt: string | null, reason: FailureReason): StepObservation[] => {
@@ -81,6 +83,8 @@ describe('every failure reason gets a PM headline, an impact, and the verbatim e
     cancelled: /the run was cancelled during this step/,
     not_keyboard_reachable: /Someone using only a keyboard can.t reach the "Place order" button on the new version: pressing Tab never landed on it/,
     not_keyboard_activatable: /the "Place order" button could be reached with Tab, but pressing Enter or Space did nothing/,
+    target_covered: /the "Place order" button was on the page, but something else covered it and took the press/,
+    repeated_submission: /pressing the "Place order" button twice quickly sent the same request several times/,
     pointer_not_cancellable: /Someone who presses the "Place order" button by mistake, for example because of a hand tremor, can.t cancel it on the new version: it still acted, even though the pointer slid off it before release/,
   };
 

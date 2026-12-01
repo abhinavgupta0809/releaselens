@@ -34,7 +34,7 @@ type PageDef = { file: string; screen: string; calls: Call[]; form: (action: str
 const value = (block: string, name: string) => new RegExp(`name="${name}" value="([^"]*)"`).exec(block)?.[1] ?? '';
 const person = { fullName: 'Ada Testperson' };
 
-function shopPages(): PageDef[] {
+function shopPages(build: BuildId): PageDef[] {
   const carts: Record<string, string[]> = { none: [], bag: ['canvas-bag'], mug: ['ceramic-mug'], both: ['canvas-bag', 'ceramic-mug'] };
   const withItem = (state: string, id: string) => {
     const items = new Set([...carts[state]!, id]);
@@ -58,6 +58,7 @@ function shopPages(): PageDef[] {
       pages.push({ file: `review-${state}`, screen: 'review', calls: [...add, ship, ['GET', '/review']], ...common });
     }
     if (state === 'bag') pages.push({ file: 'done', screen: 'done', calls: [...add, ship, ['POST', '/orders'], ['GET', '/confirmation']], form: common.form, link: (href) => (href === '/cart' ? 'cart-none' : 'start') });
+    if (state === 'bag' && build === 'cand-21') pages.push({ file: 'done-twice', screen: 'done', calls: [...add, ship, ['POST', '/orders'], ['POST', '/orders'], ['GET', '/confirmation']], form: common.form, link: (href) => (href === '/cart' ? 'cart-none' : 'start') });
     return pages;
   });
 }
@@ -94,12 +95,12 @@ function eventPages(): PageDef[] {
     { file: 'done', screen: 'done', calls: [post, ['POST', '/event/reserve'], ['GET', '/event/done']], ...nav },
   ];
 }
-const PAGES: Record<ScenarioId, () => PageDef[]> = { shop: shopPages, clinic: clinicPages, event: eventPages };
+const PAGES: Record<ScenarioId, (build: BuildId) => PageDef[]> = { shop: shopPages, clinic: clinicPages, event: eventPages };
 
 async function build(version: string, buildId: BuildId, app: ScenarioId): Promise<number> {
   const dir = resolve(out, version);
   mkdirSync(dir, { recursive: true });
-  const pages = PAGES[app]();
+  const pages = PAGES[app](buildId);
   for (const p of pages) {
     const store = buildStoreServer(buildId === 'baseline' ? { role: 'baseline', initialBuild: buildId } : { role: 'candidate', initialBuild: buildId });
     const { sessionId, cookieName } = (await store.inject({ method: 'POST', url: '/__fixture/sessions' })).json();
@@ -113,6 +114,8 @@ async function build(version: string, buildId: BuildId, app: ScenarioId): Promis
     html = html
       .replace(/<form (class="\w+" )?method="\w+" action="([^"]*)">([\s\S]*?)<\/form>/g, (_m, cls: string | undefined, action: string, block: string) => `<form ${cls ?? ''}method="get" action="${p.form(action, block)}.html">${block}</form>`)
       .replace(/<a ([^>]*?)href="([^"]*)"/g, (_m, before: string, href: string) => `<a ${before}href="${p.link(href)}.html"`)
+      // No server here: the planted release's background order becomes a short wait that counts presses.
+      .replace(/onsubmit="event\.preventDefault\(\);fetch[^"]*"/, `onsubmit="event.preventDefault();var d=this;d.n=(d.n||0)+1;clearTimeout(d.t);d.t=setTimeout(function(){location.href=d.n>1?'done-twice.html':'done.html'},500)"`)
       .replace('</body>', `<script src="../prototype.js" data-version="${version}" data-screen="${p.screen}"></script>\n</body>`);
     if (/(?:href|action)="\//.test(html)) throw new Error(`${version} ${p.file} still points at a server path`);
     writeFileSync(resolve(dir, `${p.file}.html`), html);

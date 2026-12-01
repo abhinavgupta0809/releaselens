@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-13-keyboard-slot",
+  "runId": "run_mx4jzqtv_0bbaa8",
+  "findingId": "fnd_90405199-43de-4691-90d5-af1540d996b5",
+  "task": "Book one visit using the prepared test patient",
+  "bundleSha256": "ef2dc8e3493e3b5f9e976bf19419673aad912af9a5de9ec4ae94328fb1693c7d",
+  "imageSha256": {
+    "art_601d19d0-348b-421d-af64-8b5ef64d38d0": "9bbf3896581567a396dcde7e9ab3ae25cc9c8cb77083a3db2ed395ad48a2e145",
+    "art_edbf827b-236d-442b-8cb5-ba0c54ccaccc": "f4f4bf23f44040622104243f8e23edf06d0e2959e2830ebe5dac373e1c24f774",
+    "art_8c32ee4f-3d85-4e54-bb1d-1b29a0667c94": "35a399998d9226fd0196a69b37cc2f8b72de7eb1144ad0122cac97de0f8dd552",
+    "art_7f890907-e158-4446-a3de-878c73a05682": "b99a668e0d13f13e16c4a9b6037f45366f8c1a95e135cee78f7e49a4878dc187"
+  },
+  "frozenAt": "2026-12-01T10:45:51.260Z"
+}

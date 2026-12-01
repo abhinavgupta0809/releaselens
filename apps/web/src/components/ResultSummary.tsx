@@ -6,17 +6,17 @@ import { CopyButton } from './CopyButton';
 import { Icon, type IconName } from './Icon';
 import { VersionLabel } from './VersionLabel';
 
-const PERSON: Partial<Record<ProfilePair['profileId'], IconName>> = { standard: 'mouse', small_screen: 'phone', reflow320: 'phone', keyboard: 'keyboard', pointer_cancel: 'slip', zoom300: 'zoom', zoom400: 'zoom' };
+const PERSON: Partial<Record<ProfilePair['profileId'], IconName>> = { standard: 'mouse', small_screen: 'phone', reflow320: 'phone', keyboard: 'keyboard', pointer_cancel: 'slip', double_press: 'twice', zoom300: 'zoom', zoom400: 'zoom' };
 
 function Cell({ pair, side, problem }: { pair: ProfilePair; side: 'old' | 'new'; problem: Problem | undefined }) {
   const state = checkState(pair);
   const ok = (words: string) => <td className="can"><Icon name="check" size={17} /> {words}</td>;
   if (state === 'not_supported') return <td className="cant-say"><Icon name="minus" size={17} /> Not tested</td>;
   if (state === 'couldnt_run' || state === 'needs_look') return <td className="cant-say"><Icon name="question" size={17} /> {state === 'needs_look' ? 'Needs a look' : 'No result'}</td>;
-  const slip = pair.profileId === 'pointer_cancel';
+  const [good, bad] = pair.profileId === 'pointer_cancel' ? ['Can take it back', 'Can’t take it back'] : pair.profileId === 'double_press' ? ['Counts once', 'Counts twice'] : ['Can finish', 'Can’t finish'];
   const broken = side === 'new' ? state !== 'passed' : state === 'already_broken' || (state === 'passed' && pair.baseline?.outcome !== 'completed');
-  if (!broken) return ok(slip ? 'Can take it back' : 'Can finish');
-  return <td className="cannot"><Icon name="cross" size={17} /> {slip ? 'Can’t take it back' : 'Can’t finish'}{side === 'new' && problem && <span>{problem.where.replace(/ \(.*\)$/, '')}</span>}</td>;
+  if (!broken) return ok(good!);
+  return <td className="cannot"><Icon name="cross" size={17} /> {bad}{side === 'new' && problem && <span>{problem.where.replace(/ \(.*\)$/, '')}</span>}</td>;
 }
 
 /** The answer first: is there a new problem, who is affected, and what still needs deciding. */

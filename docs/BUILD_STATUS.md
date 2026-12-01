@@ -4,6 +4,21 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-12-01 (second session) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decision 0017 (Clinic E, Shop E, double press, Reset demo, AI evaluation rerun). Branch `feat/demo-scenarios`.
+
+What runs end to end now: seven checks on fourteen releases; a Reset demo button.
+
+Changed contracts (additive): `ProfileId` + `double_press`; `BuildId` + `cand-20`, `cand-21`; `FailureReason` + `target_covered`, `repeated_submission`; optional `StepObservation.doublePress`; `POST /api/v1/demo/reset`.
+
+Commands and actual outcomes: see the commit message and decision 0017. Paid calls: $5.54 (evals only), $10.01 of $15 in total.
+
+Known limitations: zoom verified on this laptop only. Judge not validated by people; labels by one author; GPT models not run; pilot not run.
+
+Next smallest task: the pilot.
+
+---
+
 Date / contributor: 2026-12-01 / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: decision 0016 (P1-01 native zoom; product-manager results). Branch `feat/demo-scenarios`.
 

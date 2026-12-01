@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
+import { ResetDemo } from './components/ResetDemo';
 import { Compare } from './pages/Compare';
 import { Evals } from './pages/Evals';
 import { Help } from './pages/Help';
@@ -11,6 +12,8 @@ import { TestCases } from './pages/TestCases';
 
 export function App() {
   const [path, setPath] = useState(window.location.pathname + window.location.search);
+  // A reset starts every page again, so no prototype keeps an old cart.
+  const [reset, setReset] = useState<{ n: number; message: string | null }>({ n: 0, message: null });
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname + window.location.search);
@@ -21,6 +24,7 @@ export function App() {
   const navigate = useCallback((next: string) => {
     window.history.pushState(null, '', next);
     setPath(next);
+    setReset((r) => ({ ...r, message: null }));
     window.scrollTo(0, 0);
   }, []);
 
@@ -35,7 +39,7 @@ export function App() {
   const current = (match: boolean) => (match ? 'page' : undefined);
 
   const page = runId ? <RunReport runId={runId} navigate={navigate} />
-    : compareId ? <Compare key={compareId} buildId={compareId} step={step === 'code' || step === 'test' ? step : 'look'} navigate={navigate} />
+    : compareId ? <Compare key={compareId} buildId={compareId} step={step === 'code' || step === 'test' || step === 'changes' ? step : 'look'} runId={/^run_[a-z0-9_]+$/.test(params.get('run') ?? '') ? params.get('run')! : null} navigate={navigate} />
     : pathname === '/help' ? <Help />
     : pathname === '/runs' ? <Runs navigate={navigate} />
       : pathname === '/evals' ? <Evals />
@@ -60,8 +64,12 @@ export function App() {
           <a href="/help" onClick={go('/help')} aria-current={current(pathname === '/help')}>Help</a>
         </nav>
         <span className="scope">Local prototype, demo data only</span>
+        <ResetDemo onReset={(message) => { navigate('/'); setReset((r) => ({ n: r.n + 1, message })); }} />
       </header>
-      <main id="main" tabIndex={-1}>{page}</main>
+      <main id="main" tabIndex={-1}>
+        <div role="status">{reset.message && <p className="reset-done">{reset.message}</p>}</div>
+        <Fragment key={reset.n}>{page}</Fragment>
+      </main>
     </>
   );
 }

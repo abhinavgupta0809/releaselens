@@ -7,9 +7,10 @@ export type ProfileDefinition = {
   viewport: { width: number; height: number } | null;
   /**
    * How steps are performed: pointer actions, only real key events (decision 0007), or
-   * pointer actions where every click is preceded by a press that slides off (decision 0009).
+   * pointer actions where every click is preceded by a press that slides off (decision 0009), or
+   * pointer actions where the task's last press is made twice (decision 0017).
    */
-  input: 'pointer' | 'keyboard' | 'pointer_cancel';
+  input: 'pointer' | 'keyboard' | 'pointer_cancel' | 'double_press';
   /** The browser's own zoom (decision 0016), proved on every execution. Absent means 100%. */
   zoom?: number;
 };
@@ -43,6 +44,14 @@ export const PROFILES: Record<ProfileId, ProfileDefinition> = {
     verification: 'verified',
     viewport: { width: 1280, height: 960 },
     input: 'pointer_cancel',
+  },
+  // Decision 0017. A product check, not a WCAG criterion, and not a study with people whose hands shake.
+  double_press: {
+    id: 'double_press',
+    label: 'Double press · the last control is pressed twice quickly · 1280×960 viewport · 100% zoom',
+    verification: 'verified',
+    viewport: { width: 1280, height: 960 },
+    input: 'double_press',
   },
   reflow320: {
     id: 'reflow320',

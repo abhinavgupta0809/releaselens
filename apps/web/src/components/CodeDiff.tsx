@@ -21,7 +21,7 @@ export function CodeDiffView({ scenario, build }: { scenario: Scenario; build: {
   return (
     <>
       <table className="compare-table">
-        <caption>All four next releases of the {scenario.name.toLowerCase()}, by what changed in the code</caption>
+        <caption>All the next releases of the {scenario.name.toLowerCase()}, by what changed in the code</caption>
         <thead><tr><th scope="col">Release</th><th scope="col">HTML</th><th scope="col">CSS</th><th scope="col">API calls</th><th scope="col">Can everyone still finish?</th></tr></thead>
         <tbody>
           {scenario.builds.map((b) => {
@@ -37,7 +37,7 @@ export function CodeDiffView({ scenario, build }: { scenario: Scenario; build: {
         </tbody>
       </table>
       <p className="lede">
-        Guess which of these four stops someone. A big change can be harmless and a one-line change can lock people out, because code says <em>what changed</em>, not <em>who gets stuck</em>.
+        Guess which of these stops someone. A big change can be harmless and a one-line change can lock people out, because code says <em>what changed</em>, not <em>who gets stuck</em>.
         Checking that people can still finish is a <strong>regression test</strong>, and it means actually using both versions.
       </p>
       <details className="fold">

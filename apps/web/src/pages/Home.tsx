@@ -3,7 +3,7 @@ import { SlideCompare } from '../components/ChangeViewer';
 import type { ScreenMark } from '../components/Device';
 import { Prototype } from '../components/Prototype';
 import { Icon } from '../components/Icon';
-import { callsChanged, codeDiff, lastControl, linesChanged, lookSummary, nextScreens } from '../prototypes';
+import { callsChanged, codeDiff, lastControl, linesChanged, nextScreens } from '../prototypes';
 
 const SHOP = SCENARIOS[0]!;
 
@@ -64,14 +64,14 @@ export function Home({ navigate }: { navigate: (path: string) => void }) {
 
       <section aria-labelledby="pick-title">
         <h2 id="pick-title">Three apps, old and new. Click around, then pick a release to test.</h2>
-        <p className="section-lede">Each has the version people use today and four possible next releases. Some stop people from finishing. Open one to see every change marked, then test it.</p>
+        <p className="section-lede">Each has the version people use today and several possible next releases. Some stop people from finishing. Open one, try it, test it, then see every change marked.</p>
         <ul className="apps">
           {SCENARIOS.map((s) => (
             <li key={s.id}>
               <div className="app-info">
                 <h3>{s.name}: {s.task.charAt(0).toLowerCase() + s.task.slice(1)}</h3>
                 <p className="release-links">
-                  {s.builds.map((b) => <a key={b.id} href={`/compare/${b.id}`} onClick={go(`/compare/${b.id}`)} aria-label={`${s.name}: ${b.label}`}><strong>{b.label}</strong><span>{lookSummary(b.id)}</span></a>)}
+                  {s.builds.map((b) => <a key={b.id} href={`/compare/${b.id}`} onClick={go(`/compare/${b.id}`)} aria-label={`${s.name}: ${b.label}`}><strong>{b.label}</strong></a>)}
                 </p>
               </div>
               <div className="live-pair">

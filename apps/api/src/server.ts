@@ -6,6 +6,8 @@ import type { LoadValues } from './fixture-values';
 import type { ArtifactStore, JobDispatcher, RunRepository } from './ports';
 import type { DemoFlows } from './run-job';
 import type { ResolveHost } from './target-urls';
+import type { DemoReset } from './demo-reset';
+import { registerDemoRoutes } from './routes/demo';
 import { registerArtifactRoutes } from './routes/artifacts';
 import { registerHealthRoutes } from './routes/health';
 import { registerOptionsRoutes } from './routes/options';
@@ -29,6 +31,8 @@ export type ServerDeps = {
   resolveHost?: ResolveHost;
   /** Test case library (P2-01); its routes are registered only when it is supplied. */
   testCases?: TestCaseRepository;
+  /** The Reset demo button; its route is registered only when it is supplied. */
+  resetDemo?: DemoReset;
 };
 
 export const apiError = (code: string, message: string) => ({ error: { code, message } });
@@ -48,6 +52,7 @@ export function buildServer(deps: ServerDeps): FastifyInstance {
   registerArtifactRoutes(app, deps);
   registerReviewRoutes(app, deps);
   registerHealthRoutes(app, deps);
+  if (deps.resetDemo) registerDemoRoutes(app, deps);
   if (deps.testCases) registerTestCaseRoutes(app, deps.testCases);
   return app;
 }

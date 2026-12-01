@@ -76,6 +76,11 @@ export const PointerCancellationSchema = z.object({
 });
 export type PointerCancellation = z.infer<typeof PointerCancellationSchema>;
 
+// Decision 0017: what the browser sent when the task's last control was pressed twice quickly (the most repeated
+// request that isn't a plain page load). Evidence about the browser, not about what a server did with it.
+export const DoublePressSchema = z.object({ sent: z.number().int().min(0), method: z.string().nullable(), path: z.string().nullable() });
+export type DoublePress = z.infer<typeof DoublePressSchema>;
+
 // What the browser exposes to assistive technology at a checkpoint (decision 0010): Playwright's
 // ariaSnapshot of the page body, read-only. Evidence for an old-vs-new diff; it is not a screen-reader test.
 export const MAX_TREE_CHARS = 40_000;
@@ -103,6 +108,8 @@ export const StepObservationSchema = z.object({
   targetBox: z.object({ x: z.number(), y: z.number(), width: z.number(), height: z.number() }).optional(),
   // Absent on manifests written before decision 0009 and outside the pointer-cancellation profile.
   pointerCancellation: PointerCancellationSchema.optional(),
+  // Only on the last press of the double-press profile (decision 0017).
+  doublePress: DoublePressSchema.optional(),
   // Absent on manifests written before decision 0010 and on steps other than checkpoints.
   accessibilityTree: AccessibilityTreeSchema.optional(),
 });

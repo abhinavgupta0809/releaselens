@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-11-pointer_cancel-submit",
+  "runId": "run_mx4k1dfd_1c1c18",
+  "findingId": "fnd_d8ad869c-9fa2-4c4a-82d7-7f7651cfa3ad",
+  "task": "Buy one item using the prepared test account",
+  "bundleSha256": "df70ed88a0fd6b4e141ffab679ee0c7374b7271b1be1501bf6de44257e8610af",
+  "imageSha256": {
+    "art_cb43953b-2e73-464e-93c7-3297393987ab": "ff38288f496f126c9c5e9e52525c650e8550204dea10915bdb10c6d94638fa4e",
+    "art_94f0a50c-4529-4e9e-86d7-35a8e82cbe2e": "235b891a07126b384ade0c7795bd2b9ba6680af162e8d213074e86d43e917d12",
+    "art_9ba52b31-f5a1-433d-a50c-9bcd290945f2": "ff38288f496f126c9c5e9e52525c650e8550204dea10915bdb10c6d94638fa4e",
+    "art_2e0384e3-69ae-4807-9256-6f302504b951": "204e71715b6613fe7bb1935e1a656954dd98790768fcfdee31e1a1ea44999035"
+  },
+  "frozenAt": "2026-12-01T10:45:51.267Z"
+}

@@ -2,7 +2,7 @@
 
 A small change to a web app can look fine and still stop someone from finishing what they came to do. ReleaseLens is our attempt to catch that before it ships.
 
-You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, zoomed in to 300% and 400%, with a press that slides off the button, and on a small screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
+You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, zoomed in to 300% and 400%, pressing twice, with a press that slides off the button, and on a small screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
 
 **Demo video:** TODO: add the unlisted YouTube link.
 
@@ -46,25 +46,25 @@ Here's what we said we'd do, and what we actually did.
 
 ## The three demo apps
 
-Each app has a *Live today* version and four *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through four steps: see what changed (every difference numbered on both versions, a slider, and clickable copies on a simulated phone or laptop), see the code difference, test it like people, decide.
+Each app has a *Live today* version and four or five *Next release* versions. The start page shows Shop A and C as a worked example; apart from that it doesn't say which are broken. In the app you go through five steps: try both versions (clickable, on a simulated phone or laptop), see the code difference, test it like people, see the result and decide, then see what changed (every difference numbered, and a slider).
 
-| App | Next release A | B | C | D |
-|---|---|---|---|---|
-| Shop: buy a bag | Redesign; Place order gone on a small screen | Refresh; Tab can't reach Place order | Redesign, nothing broken | Looks identical; Place order fires on press |
-| Clinic: book a visit | Redesign; Confirm booking stays disabled | Refresh; Enter does nothing on a time slot | Redesign, nothing broken | Same look; Confirm booking gone on a small screen |
-| Event: reserve a seat | Redesign; Reserve my seat gone on a small screen | Refresh; Reserve my seat fires on press | Redesign, nothing broken | Looks identical; Tab can't reach Reserve my seat |
+| App | Next release A | B | C | D | E |
+|---|---|---|---|---|---|
+| Shop: buy a bag | Redesign; Place order gone on a small screen | Refresh; Tab can't reach Place order | Redesign, nothing broken | Looks identical; Place order fires on press | Redesign; two quick presses place two orders |
+| Clinic: book a visit | Redesign; Confirm booking stays disabled | Refresh; Enter does nothing on a time slot | Redesign, nothing broken | Same look; Confirm booking gone on a small screen | Redesign; Confirm booking is covered at 300% and 400% zoom |
+| Event: reserve a seat | Redesign; Reserve my seat gone on a small screen | Refresh; Reserve my seat fires on press | Redesign, nothing broken | Looks identical; Tab can't reach Reserve my seat | (none) |
 
 ## What the evaluation found (29 Nov to 1 Dec 2026)
 
-All of it is on the **Evals** page and in [`eval/results/2026-11-29-demo-v1/summary.md`](eval/results/2026-11-29-demo-v1/summary.md).
+All of it is on the **Evals** page and in [`eval/results/2026-12-01-detection-v2/summary.md`](eval/results/2026-12-01-detection-v2/summary.md).
 
-- **Catching planted problems (no AI):** 60 of 60 broken checks caught and 0 of 156 false alarms, over 12 versions × 6 conditions × 3 repeats (four conditions on 30 Nov, the two zoom levels on 1 Dec, same builds). Before zoom it was 36 of 36 and 0 of 108. The AI results below are about the apps' earlier look.
-- **Against a basic screenshot comparison (rerun 30 Nov after the apps were redesigned):** it flagged 7 of 9 broken versions and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. Before the redesign it was 5 of 9 and 3 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
-- **AI explanations, 9 cases × 5 tries:** Claude Haiku 5.5 was right at least once on 9 of 9 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 9, and 3.
-- **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku. The bug was fixed later that day. The scores above are as measured before the fix; under the fixed checker the same saved answers give Opus 6 of 9 and Haiku 4 of 9.
-- **LLM judge:** Claude Sonnet 5.5 failed all 9 deliberately bad answers, but nobody has compared it with human labels yet, so we treat it as a hint.
+- **Catching planted problems (no AI):** 72 of 72 broken checks caught and 0 of 222 false alarms, over 14 versions × 7 conditions × 3 repeats (1 Dec, all rerun on the current code).
+- **Against a basic screenshot comparison:** it flagged 9 of 11 broken versions and all 3 harmless redesigns. ReleaseLens flagged 11 of 11 and 0 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
+- **AI explanations, 10 cases × 5 tries (1 Dec):** Claude Haiku 5.5 was right at least once on 10 of 10 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 10, and 7. On 29 Nov, on the apps' earlier look and different cases: Haiku 9 of 9 and 4, Opus 9 of 9 and 3 (before we fixed a bug in our checker). Different cases, so not a trend.
+- **Where the AI is wrong:** both models call a double press "blocked" when our label says "degraded" (Opus 0 of 5, Haiku 1 of 5). Our evidence records that step as blocked, which probably leads them there.
+- **LLM judge:** Claude Sonnet 5.5 rejected all 9 deliberately bad answers, and called 37 of 50 Haiku and 34 of 50 Opus answers fully supported. Nobody has compared it with human labels yet, so we treat it as a hint.
 
-Limits: one person wrote the labels, the apps and bugs are ours, nine cases can't rank close models, and GPT models were not run. Design and its changes: [`docs/decisions/0012-demo-scenarios-and-model-eval.md`](docs/decisions/0012-demo-scenarios-and-model-eval.md).
+Limits: one person wrote the labels, the apps and bugs are ours, ten cases can't rank close models, and GPT models were not run. Design and its changes: [`docs/decisions/0012-demo-scenarios-and-model-eval.md`](docs/decisions/0012-demo-scenarios-and-model-eval.md).
 
 ## The earlier test builds
 
@@ -124,7 +124,7 @@ You'll need Node 24 (24.15 or newer) and pnpm (`npm install -g pnpm`). We develo
 pnpm install
 pnpm e2e:install       # once: Playwright's bundled Chromium
 pnpm dev:prototype     # web :3000, API :3001, stores :4100/:4101 (loopback only)
-pnpm demo:reset        # clear fixture sessions; add --delete-runs to remove local run data
+pnpm demo:reset        # or the Reset demo button: clear fixture sessions; add --delete-runs to remove local run data
 pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
 pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests
 pnpm typecheck

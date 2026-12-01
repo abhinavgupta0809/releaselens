@@ -34,6 +34,8 @@ const TITLE: Partial<Record<FailureReason, (c: string) => string>> = {
   not_keyboard_reachable: (c) => `${c} can’t be reached without a mouse`,
   not_keyboard_activatable: (c) => `${c} ignores the Enter key`,
   pointer_not_cancellable: (c) => `${c} goes through even if the press was a mistake`,
+  target_covered: (c) => `${c} is covered by something else`,
+  repeated_submission: (c) => `${c} counts twice when it’s pressed twice`,
   action_timeout: (c) => `${c} doesn’t respond`,
   assertion_timeout: (c) => `${c} never appears`,
 };
@@ -44,6 +46,8 @@ const ACTUAL: Partial<Record<FailureReason, (c: string) => string>> = {
   not_keyboard_reachable: (c) => `Pressing Tab moves past ${c} without ever landing on it.`,
   not_keyboard_activatable: (c) => `Tab reaches ${c}, but pressing Enter does nothing.`,
   pointer_not_cancellable: (c) => `Pressing ${c}, sliding off it and letting go still goes through.`,
+  target_covered: (c) => `${c} is on the page, but something else sits on top of it and takes the press.`,
+  repeated_submission: (c) => `Pressing ${c} twice quickly sends the same request more than once.`,
   action_timeout: (c) => `${c} looks normal, but using it never finishes.`,
   assertion_timeout: (c) => `${c} never shows up.`,
 };
@@ -54,7 +58,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 /** People, as they read in a sentence. */
 const PEOPLE: Partial<Record<ProfileId, string>> = {
   standard: 'people clicking with a mouse', small_screen: 'people on a phone-sized screen', keyboard: 'people who don’t use a mouse',
-  pointer_cancel: 'people whose finger or mouse slips', reflow320: 'people on a very narrow screen', zoom300: 'people zoomed in to 300%', zoom400: 'people zoomed in to 400%',
+  double_press: 'people who press twice', pointer_cancel: 'people whose finger or mouse slips', reflow320: 'people on a very narrow screen', zoom300: 'people zoomed in to 300%', zoom400: 'people zoomed in to 400%',
 };
 export const peopleOf = (pairs: ProfilePair[]) => {
   const both = pairs.some((p) => p.profileId === 'zoom300') && pairs.some((p) => p.profileId === 'zoom400');
@@ -101,9 +105,9 @@ export function problemsOf(run: Run): Problem[] {
     groups.set(key, {
       key, stepId, isNew: state === 'new_problem', pairs: [pair], findings: finding ? [finding] : [],
       title: TITLE[reason]?.(c) ?? `The test stopped at ${c}`,
-      severity: state === 'already_broken' ? 'Already broken today' : reason === 'pointer_not_cancellable' ? 'Mistakes can’t be undone' : reason === 'target_missing' || reason === 'target_ambiguous' ? 'Needs a look' : 'Stops people',
+      severity: state === 'already_broken' ? 'Already broken today' : reason === 'pointer_not_cancellable' ? 'Mistakes can’t be undone' : reason === 'repeated_submission' ? 'May happen twice' : reason === 'target_missing' || reason === 'target_ambiguous' ? 'Needs a look' : 'Stops people',
       impact: '', where: whereOf(run, stepId),
-      expected: reason === 'pointer_not_cancellable' ? `Sliding off ${c} before letting go cancels the press, as it does today.` : `${c} works, as it does today.`,
+      expected: reason === 'pointer_not_cancellable' ? `Sliding off ${c} before letting go cancels the press, as it does today.` : reason === 'repeated_submission' ? `The second press on ${c} is ignored, as it is today.` : `${c} works, as it does today.`,
       actual: ACTUAL[reason]?.(c) ?? failed?.failure?.message ?? 'The step did not finish.',
     });
   }
@@ -112,6 +116,7 @@ export function problemsOf(run: Run): Problem[] {
     const people = cap(peopleOf(p.pairs));
     p.impact = !p.isNew ? `${people} can’t ${taskOf(run)} today either. This release didn’t cause it and doesn’t fix it.`
       : p.severity === 'Mistakes can’t be undone' ? `${people} can ${taskOf(run)} by accident, with no way to take the press back. Live today, sliding off cancels it. It matters most for people whose hands shake, though this was a browser test, not a study with them.`
+        : p.severity === 'May happen twice' ? `${people} may ${taskOf(run)} twice. Live today, the second press is ignored. The browser sent the request twice; whether a server ignores the second one wasn’t tested.`
         : p.severity === 'Needs a look' ? `The test couldn’t carry on for ${peopleOf(p.pairs)}. It may be a real problem or a renamed control.`
           : `${people} can’t ${taskOf(run)}. Live today, they can.`;
   }
@@ -135,7 +140,7 @@ export function verdictOf(run: Run, problems: Problem[]): Verdict {
 const SETUP: Partial<Record<ProfileId, string>> = {
   standard: 'on a laptop, with a mouse', small_screen: 'in a window 390 pixels wide (a phone’s width)', reflow320: 'in a window 320 pixels wide',
   zoom300: 'on a laptop, with the browser zoomed to 300% (Ctrl or ⌘ and +)', zoom400: 'on a laptop, with the browser zoomed to 400% (Ctrl or ⌘ and +)',
-  keyboard: 'and put the mouse away: use only Tab and Enter', pointer_cancel: 'with a mouse or finger',
+  keyboard: 'and put the mouse away: use only Tab and Enter', double_press: 'on a laptop, with a mouse', pointer_cancel: 'with a mouse or finger',
 };
 
 /** How to see it yourself, for the first affected check. */
@@ -144,7 +149,7 @@ export function stepsToSee(run: Run, problem: Problem, pair: ProfilePair): strin
   const order = stepOrder(run);
   const before = order.slice(0, order.indexOf(problem.stepId)).filter((id) => !['checkpoint', 'navigate', 'assertVisible'].includes(steps[id]?.type ?? ''));
   const c = quoted(steps[problem.stepId]);
-  const last = pair.profileId === 'pointer_cancel' ? `Press ${c}, keep holding, slide off it and let go.` : pair.profileId === 'keyboard' ? `Press Tab until you reach ${c}, then Enter.` : `Look for ${c} and press it.`;
+  const last = pair.profileId === 'double_press' ? `Press ${c} twice, quickly.` : pair.profileId === 'pointer_cancel' ? `Press ${c}, keep holding, slide off it and let go.` : pair.profileId === 'keyboard' ? `Press Tab until you reach ${c}, then Enter.` : `Look for ${c} and press it.`;
   return [`Open ${candidateLabel(run)} ${SETUP[pair.profileId] ?? `as “${profileName(pair)}”`}.`, ...before.map((id) => `${cap(describeStepPlainly('', steps[id]))}${steps[id]?.type === 'enterText' ? ' with any test value' : ''}.`), last];
 }
 
@@ -183,7 +188,7 @@ export function summaryOf(run: Run, problems: Problem[], reviews: Review[]): str
   const v = verdictOf(run, problems);
   return [
     `${candidateLabel(run)}: ${v.headline}`, '',
-    ...run.pairs.map((p) => `- ${PROFILE_PLAIN[p.profileId]?.name ?? profileName(p)}: ${{ passed: 'can finish', new_problem: p.profileId === 'pointer_cancel' ? 'a mistaken press goes through' : 'can’t finish', already_broken: 'can’t finish, and can’t today', needs_look: 'needs a look', couldnt_run: 'no result', not_supported: 'not tested', running: 'still running' }[checkState(p)]}`),
+    ...run.pairs.map((p) => `- ${PROFILE_PLAIN[p.profileId]?.name ?? profileName(p)}: ${{ passed: 'can finish', new_problem: p.profileId === 'pointer_cancel' ? 'a mistaken press goes through' : p.profileId === 'double_press' ? 'a second press counts again' : 'can’t finish', already_broken: 'can’t finish, and can’t today', needs_look: 'needs a look', couldnt_run: 'no result', not_supported: 'not tested', running: 'still running' }[checkState(p)]}`),
     ...problems.map((p, i) => `\nProblem ${i + 1}: ${p.title}. ${p.where}. Decision: ${decisionOf(reviews.find((r) => p.findings.some((f) => f.id === r.findingId)) ?? null)?.label ?? 'not made yet'}.`),
     `\nNot tested: ${NOT_TESTED.join(' ')}`, `Details: ${origin()}`,
   ].join('\n');

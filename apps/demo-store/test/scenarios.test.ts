@@ -134,6 +134,25 @@ describe('planted changes (decision 0012)', () => {
     expect(styleOf(await finalPage('cand-15', 'clinic')).replace(/@media \(max-width: 480px\)[^}]*}\s*}/, '').trim()).toBe(styleOf(await finalPage('baseline', 'clinic')).trim());
   });
 
+  test('cand-20 and cand-21 differ from the harmless redesign only by their planted change (decision 0017)', async () => {
+    const without = (html: string) => html.replace(/<aside class="notice"[\s\S]*?<\/aside>/, '').replace(/\n\.on-review \.site-header[\s\S]*?font-size: 0\.95rem; }/, '').replace(/ onsubmit="[^"]*"/, '');
+    expect(without(await finalPage('cand-20', 'clinic'))).toBe(without(await finalPage('cand-14', 'clinic')));
+    expect(without(await finalPage('cand-21', 'shop'))).toBe(without(await finalPage('cand-10', 'shop')));
+    expect(await finalPage('cand-20', 'clinic')).toContain('class="notice"');
+  });
+
+  test('a second order request is ignored today and becomes a second order on cand-21', async () => {
+    for (const [build, orders] of [['baseline', 1], ['cand-10', 1], ['cand-21', 2]] as const) {
+      const v = await visitor(open(build));
+      await v.post('/cart/items', { productId: 'canvas-bag' });
+      await v.post('/checkout/review', { fullName: 'Ada', address: '1 Way' });
+      await v.post('/orders');
+      await v.post('/orders');
+      const page = (await v.get('/confirmation')).body;
+      expect(page.includes('2 orders placed'), build).toBe(orders === 2);
+    }
+  });
+
   test('a build changes only its own app', async () => {
     for (const scenario of SCENARIOS) {
       for (const { id } of scenario.builds) {

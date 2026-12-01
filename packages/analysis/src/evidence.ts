@@ -48,7 +48,7 @@ function describeObservation(side: Side, step: StepObservation): string {
   const slide = step.pointerCancellation
     ? ` · pointer slide-off: pressed at (${step.pointerCancellation.pressedAt.x}, ${step.pointerCancellation.pressedAt.y}), released off the control at (${step.pointerCancellation.releasedAt.x}, ${step.pointerCancellation.releasedAt.y}); effect: ${step.pointerCancellation.effect.replace('_', ' ')}${step.pointerCancellation.actedOn ? ` (${step.pointerCancellation.actedOn === 'press' ? 'before release' : 'on the release outside the control'})` : ''}`
     : '';
-  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}${step.keyboard ? describeKeyboard(step.keyboard) : ''}${slide}`;
+  const base = `${side} · step "${step.stepId}" (${step.stepType}) · ${step.status.replace('_', ' ')}${step.keyboard ? describeKeyboard(step.keyboard) : ''}${slide}${step.doublePress ? ` · pressed twice quickly: ${step.doublePress.sent === 0 ? 'no request was sent' : `${step.doublePress.method} ${step.doublePress.path} was sent ${step.doublePress.sent === 1 ? 'once' : `${step.doublePress.sent} times`}`}` : ''}`;
   if (!step.failure) return base;
   const facts = step.targetFacts
     ? ` · matches visible=${step.targetFacts.matchCount}, hidden=${step.targetFacts.hiddenMatchCount}, visible=${step.targetFacts.visible}, enabled=${step.targetFacts.enabled}`

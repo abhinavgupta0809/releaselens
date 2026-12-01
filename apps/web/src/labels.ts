@@ -87,6 +87,7 @@ export const PROFILE_PLAIN: Partial<Record<ProfileId, { name: string; hint: stri
   standard: { name: 'Clicking', hint: 'A mouse on a laptop-sized screen' },
   small_screen: { name: 'Small screen', hint: 'A phone-sized window' },
   keyboard: { name: 'No mouse', hint: 'Only Tab and Enter' },
+  double_press: { name: 'Presses twice', hint: 'A shaky hand or an impatient click' },
   pointer_cancel: { name: 'Finger or mouse slips off', hint: 'Matters for people whose hands shake' },
   reflow320: { name: 'Very narrow screen', hint: '320px wide' },
   zoom300: { name: 'Zoomed in to 300%', hint: 'Low vision, using the browser’s own zoom' },
@@ -169,6 +170,8 @@ export const FAILURE_SHORT: Record<AnyFailureReason, string> = {
   not_keyboard_activatable: 'Enter/Space did nothing',
   unsupported_action: 'not supported',
   pointer_not_cancellable: 'acted on press',
+  target_covered: 'covered by something else',
+  repeated_submission: 'sent more than once',
 };
 
 // The prepared demo flows give element names for demo runs. Custom runs carry
@@ -214,6 +217,7 @@ export function plainHeadline(run: Run): string | null {
   ].filter(Boolean).join(' or ');
   const parts = [
     who && `People ${who} can’t ${finish} on the next release.`,
+    broken.includes('double_press') && 'Pressing twice sends it twice on the next release.',
     broken.includes('pointer_cancel') && 'A press made by mistake can’t be cancelled on the next release.',
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(' ') : 'A check that worked on the live version failed on the next release.';

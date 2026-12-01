@@ -178,6 +178,7 @@ describe('custom target (decision 0004): the demo store used as if it were any a
     setBuild: async () => { throw new Error('fixture route used'); },
     getBuild: async () => { throw new Error('fixture route used'); },
     createSession: async () => { throw new Error('fixture route used'); },
+    reset: async () => { throw new Error('fixture route used'); },
   };
 
   async function runCustom(build: 'cand-01' | 'cand-02', candidateOrigin?: string): Promise<Run> {

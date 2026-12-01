@@ -6,6 +6,8 @@ export type FixtureClient = {
   setBuild(origin: string, build: CandidateBuildId): Promise<void>;
   getBuild(origin: string): Promise<string | null>;
   createSession(origin: string): Promise<{ sessionId: string; cookieName: string }>;
+  /** Forgets every visitor session. Null when the app isn't reachable. */
+  reset(origin: string): Promise<number | null>;
 };
 
 const TIMEOUT_MS = 5_000;
@@ -34,6 +36,13 @@ export function createFixtureClient(): FixtureClient {
     async getBuild(origin) {
       try {
         return ((await call(origin, '/__fixture/build')) as { build?: string }).build ?? null;
+      } catch {
+        return null;
+      }
+    },
+    async reset(origin) {
+      try {
+        return ((await call(origin, '/__fixture/reset', { method: 'POST' })) as { cleared: number }).cleared;
       } catch {
         return null;
       }

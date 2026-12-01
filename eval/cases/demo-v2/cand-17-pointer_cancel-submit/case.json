@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-17-pointer_cancel-submit",
+  "runId": "run_mx4jyxkd_f5b185",
+  "findingId": "fnd_b8c90757-5094-4ec1-9954-e78eb50b5445",
+  "task": "Reserve one seat using the prepared test guest",
+  "bundleSha256": "8c6c80909f4c2d3b48c4b59aeea866f9abdc85d647ec4cef9355d31f94fddffd",
+  "imageSha256": {
+    "art_2da4f8e0-0fd3-489c-9131-664b23ffdc54": "9622d56e3eb35734aea33cbf1cea0e0799ddc98176a3c5f58611c00820310372",
+    "art_7615261e-9e73-4372-8b3c-afd9f67cfee0": "997b5340b05025a5bfe8249caa0ef9e1cb666aa555350f2ee01869732835b9db",
+    "art_4d3affd4-5756-4be1-8ed4-fd1ec484f90f": "7a3f9a7c54e00863f3e86e171d8f5a9c2e915623167140d2ae54656ad50af0be",
+    "art_3af6ece4-696b-4200-a607-7eb026fe6fe4": "ae1b0ac5a6cb610ba4b6319fdc7941df845915f40048f84c7ed73fc26c7a131e"
+  },
+  "frozenAt": "2026-12-01T10:45:51.254Z"
+}

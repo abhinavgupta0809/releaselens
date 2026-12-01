@@ -59,7 +59,7 @@ h1 { font-size: 1.75rem; }
 <p class="total">Total: <strong>$36.00</strong></p>
 <p class="ship">Ship to: Ada Testperson, 1 Synthetic Way</p>
 </section>
-<div class="finish"><form method="get" action="done.html"><button type="submit" class="place-order" onpointerdown="if(!this.dataset.sent){this.dataset.sent='1';this.form.requestSubmit()}" onclick="if(this.dataset.sent)event.preventDefault()">Place order</button></form></div>
+<div class="finish" onsubmit="if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}"><form method="get" action="done.html"><button type="submit" class="place-order" onpointerdown="if(!this.dataset.sent){this.dataset.sent='1';this.form.requestSubmit()}" onclick="if(this.dataset.sent)event.preventDefault()">Place order</button></form></div>
 </main>
 <script src="../prototype.js" data-version="cand-11" data-screen="review"></script>
 </body>

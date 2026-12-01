@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-12-standard-submit",
+  "runId": "run_mx4jxno3_c1ad20",
+  "findingId": "fnd_397e32fb-880e-4e68-9214-6e61fdf24f78",
+  "task": "Book one visit using the prepared test patient",
+  "bundleSha256": "631764397b5f77c34bd7a11d126a53883e354e3778086dbd2aa05a92ba048ec3",
+  "imageSha256": {
+    "art_20be55ff-d31e-49e3-b6b6-6a3a5f095057": "991600d2d48d5b59c2384cca9bda05b7791e391ce28193afcd0059debd553010",
+    "art_74d812bd-99ef-4a93-8e15-24e1f05afd8d": "991600d2d48d5b59c2384cca9bda05b7791e391ce28193afcd0059debd553010",
+    "art_262b5051-0817-4036-921c-5f1ea4e43e0a": "2c44c66416b0c7a482deb1fc64d735bb6a0cfe7685e462e2f1d7d857e7c6343c",
+    "art_8e76d412-fb2a-4bfc-ab7d-43e059fc9652": "d18922c1ae94fd01cd0dbc2cf7b025f92157bc9e4360861149bfe3803376b876"
+  },
+  "frozenAt": "2026-12-01T10:45:51.248Z"
+}

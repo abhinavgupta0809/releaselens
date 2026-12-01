@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -13,7 +13,9 @@ import { InProcessDispatcher } from '../src/adapters/in-process-dispatcher';
 import { LocalArtifactStore } from '../src/adapters/local-artifact-store';
 import { loadConfig } from '../src/config';
 import { deterministicExplainer } from '../src/explainer';
+import { createDemoReset } from '../src/demo-reset';
 import { createFixtureClient } from '../src/fixture-client';
+import { importRecordedRuns } from '../src/recorded-runs';
 import { createRunJob } from '../src/run-job';
 import { buildServer } from '../src/server';
 
@@ -55,7 +57,8 @@ function makeApp(dataDir = mkdtempSync(join(tmpdir(), 'rl-api-')), candidateOrig
     repo, artifacts, fixtures, explain: deterministicExplainer, launchBrowser: () => chromium.launch(),
     origins: config.origins, flow, values, timeouts: { actionMs: 2_000, navigationMs: 5_000 },
   }));
-  return { app: buildServer({ repo, artifacts, dispatcher, fixtures, config, flow }), dataDir };
+  const resetDemo = createDemoReset({ dataDir, origins: config.origins, fixtures, restoreRecorded: () => importRecordedRuns(resolve(root, 'fixtures/recorded-runs'), dataDir), forgetRuns: () => repo.forgetRuns() });
+  return { app: buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, resetDemo }), dataDir };
 }
 
 const post = (app: FastifyInstance, url: string, payload: unknown) => app.inject({ method: 'POST', url, payload: payload as object });
@@ -83,12 +86,54 @@ describe('HTTP API', () => {
     const { app } = makeApp();
     const body = (await app.inject('/api/v1/options')).json();
     // Every label is a number only: nothing says what a build changed.
-    expect(body.builds).toEqual(Array.from({ length: 19 }, (_, i) => {
+    expect(body.builds).toEqual(Array.from({ length: 21 }, (_, i) => {
       const n = String(i + 1).padStart(2, '0');
       return { id: `cand-${n}`, label: `Candidate build ${n}` };
     }));
     expect(body.profiles.find((p: { id: string }) => p.id === 'zoom400').label).toContain('real Chromium zoom');
   });
+
+  test('reset moves results aside, brings the recorded ones back, and leaves the spend record and test cases alone', async () => {
+    const { app, dataDir } = makeApp();
+    const id = await createRun(app, 'cand-02');
+    const finished = await pollUntilTerminal(app, id);
+    const finding = finished.run.findings[0]!.id;
+    await post(app, `/api/v1/findings/${finding}/reviews`, { disposition: 'confirmed_regression', action: 'fix_before_release', note: 'kept' });
+    for (const keep of ['eval-spend/anthropic', 'test-cases']) {
+      mkdirSync(join(dataDir, keep), { recursive: true });
+      writeFileSync(join(dataDir, keep, 'keep.json'), '{}');
+    }
+    writeFileSync(join(dataDir, 'ai-spend.json'), '{"spentUsd":1}');
+
+    const kept = (await post(app, '/api/v1/demo/reset', { results: false })).json();
+    expect(kept).toMatchObject({ storesReached: 2, archivedRuns: 0, archive: null });
+    expect((await app.inject(`/api/v1/runs/${id}`)).statusCode).toBe(200);
+
+    const res = await post(app, '/api/v1/demo/reset', { results: true });
+    expect(res.statusCode).toBe(200);
+    const { archivedRuns, archive } = res.json() as { archivedRuns: number; archive: string };
+    expect(archivedRuns).toBeGreaterThanOrEqual(1);
+    expect((await app.inject(`/api/v1/runs/${id}`)).statusCode).toBe(404);
+    // Moved, not deleted: the manifest, its screenshots and the decision are all in the archive.
+    expect(existsSync(join(dataDir, archive, id, 'manifest.json'))).toBe(true);
+    expect(readdirSync(join(dataDir, archive, id, 'artifacts')).some((f) => f.endsWith('.png'))).toBe(true);
+    expect(readFileSync(join(dataDir, archive, id, 'reviews.jsonl'), 'utf8')).toContain('kept');
+    expect(((await app.inject('/api/v1/runs?all=1')).json() as { runs: { source: string }[] }).runs.every((r) => r.source === 'recorded')).toBe(true);
+    for (const f of ['eval-spend/anthropic/keep.json', 'test-cases/keep.json', 'ai-spend.json']) expect(existsSync(join(dataDir, f)), f).toBe(true);
+    // A decision can't land on a run that is no longer there, and the demo still runs.
+    expect((await post(app, `/api/v1/findings/${finding}/reviews`, { disposition: 'false_alarm', action: 'no_action', note: '' })).statusCode).toBe(404);
+    expect((await pollUntilTerminal(app, await createRun(app, 'cand-01'))).run.status).toBe('completed');
+  }, 90_000);
+
+  test('reset is refused while a test is running, and without saying what to clear', async () => {
+    const { app } = makeApp();
+    const id = await createRun(app, 'cand-02');
+    const res = await post(app, '/api/v1/demo/reset', { results: true });
+    expect(res.statusCode).toBe(409);
+    expect(res.json().error.code).toBe('run_in_progress');
+    expect((await post(app, '/api/v1/demo/reset', {})).statusCode).toBe(400);
+    await pollUntilTerminal(app, id);
+  }, 60_000);
 
   test('a build only runs with its own app’s flow', async () => {
     const { app } = makeApp();

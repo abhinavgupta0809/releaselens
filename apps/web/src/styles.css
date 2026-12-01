@@ -307,7 +307,7 @@ button.quiet:hover:not(:disabled) { background: var(--accent-soft); }
 .version-new { color: var(--new); background: var(--new-bg); }
 
 /* Stepper */
-.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; list-style: none; margin: 18px 0 28px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.stepper { display: grid; grid-template-columns: repeat(5, auto); gap: 0; list-style: none; margin: 18px 0 28px; padding: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .stepper li + li { border-left: 1px solid var(--border); }
 .stepper li > a, .stepper li > span { display: flex; align-items: center; gap: 10px; padding: 12px 16px; height: 100%; color: var(--muted); text-decoration: none; font-weight: 500; }
 .stepper li > a:hover { background: var(--accent-soft); }
@@ -561,6 +561,12 @@ button.quiet:hover:not(:disabled) { background: var(--accent-soft); }
 .decide-option input { margin: 4px 0 0; } .decide-option strong, .decide-option span span { display: block; line-height: 1.35; } .decide-option span span { margin-top: 2px; color: var(--muted); font-size: 0.88rem; }
 .decide-foot { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; } .decide-foot p { margin: 0; }
 .plain-list { margin: 8px 0 0; padding-left: 20px; max-width: 78ch; } .plain-list li { margin: 4px 0; }
+
+.reset-open { white-space: nowrap; }
+dialog.reset { max-width: 480px; padding: 28px 32px; border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: 0 24px 70px rgb(15 16 22 / 0.35); }
+dialog.reset::backdrop { background: rgb(15 16 22 / 0.5); }
+.reset h2 { margin: 0 0 8px; } .reset label { display: flex; gap: 10px; align-items: start; } .reset label input { margin-top: 6px; } .reset .actions { justify-content: end; }
+.reset-done { margin: 0 0 16px; padding: 10px 16px; border-radius: 10px; color: var(--ok); background: var(--ok-bg); font-weight: 600; }
 
 @media (max-width: 900px) {
   .trust, .live-screens { grid-template-columns: 1fr; }

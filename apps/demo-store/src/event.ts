@@ -1,6 +1,6 @@
 import { RIVER_ART, SKETCH_ART } from './art';
 import type { BuildConfig } from './builds';
-import { escapeHtml, finalControl, page, progress } from './controls';
+import { escapeHtml, finish, page, progress } from './controls';
 import type { Session } from './sessions';
 
 const STEPS = ['Details', 'Check', 'Done'];
@@ -45,7 +45,7 @@ export const eventReview = (build: BuildConfig, session: Session) => {
 ${build.look === 'redesign' ? RIVER_ART : ''}<div><ul class="lines"><li><span>Riverside Talks, 12 March</span></li><li><span>One seat, free</span></li></ul>
 <p class="ship">For: ${escapeHtml(details.fullName)}, ${escapeHtml(details.email)}</p></div>
 </section>
-<div class="finish"><form method="post" action="/event/reserve">${finalControl(build, 'Reserve my seat', build.disableFinal)}</form></div>`);
+${finish(build, { action: '/event/reserve', label: 'Reserve my seat', disabled: build.disableFinal })}`);
 };
 
 export const eventDone = (build: BuildConfig) =>

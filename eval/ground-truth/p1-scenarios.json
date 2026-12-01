@@ -9,7 +9,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "observed_regression",
-      "zoom400": "observed_regression"
+      "zoom400": "observed_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "New look; Place order hidden at max-width 480px",
     "expectedFinding": {
@@ -38,7 +39,8 @@
       "keyboard": "observed_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Place order is a div with a button role and no tab stop",
     "expectedFinding": {
@@ -59,7 +61,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -75,7 +78,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "observed_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Place order also submits on pointerdown",
     "expectedFinding": {
@@ -96,7 +100,8 @@
       "keyboard": "observed_regression",
       "pointer_cancel": "observed_regression",
       "zoom300": "observed_regression",
-      "zoom400": "observed_regression"
+      "zoom400": "observed_regression",
+      "double_press": "observed_regression"
     },
     "description": "New look; Confirm booking stays disabled",
     "expectedFinding": {
@@ -123,6 +128,10 @@
       "zoom400": {
         "category": "task_blocker",
         "impact": "blocked"
+      },
+      "double_press": {
+        "category": "task_blocker",
+        "impact": "blocked"
       }
     },
     "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
@@ -137,7 +146,8 @@
       "keyboard": "observed_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Time slots take focus but have no key handling",
     "expectedFinding": {
@@ -158,7 +168,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -174,7 +185,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "observed_regression",
-      "zoom400": "observed_regression"
+      "zoom400": "observed_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Confirm booking hidden at max-width 480px",
     "expectedFinding": {
@@ -203,7 +215,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "observed_regression",
-      "zoom400": "observed_regression"
+      "zoom400": "observed_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "New look; Reserve my seat hidden at max-width 480px",
     "expectedFinding": {
@@ -232,7 +245,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "observed_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Reserve my seat also submits on pointerdown",
     "expectedFinding": {
@@ -253,7 +267,8 @@
       "keyboard": "no_detected_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -269,13 +284,62 @@
       "keyboard": "observed_regression",
       "pointer_cancel": "no_detected_regression",
       "zoom300": "no_detected_regression",
-      "zoom400": "no_detected_regression"
+      "zoom400": "no_detected_regression",
+      "double_press": "no_detected_regression"
     },
     "description": "Reserve my seat is a div with a button role and no tab stop",
     "expectedFinding": {
       "keyboard": {
         "category": "task_blocker",
         "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-20",
+    "app": "clinic",
+    "role": "zoom",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "observed_regression",
+      "zoom400": "observed_regression",
+      "double_press": "no_detected_regression"
+    },
+    "description": "New look; on the review page a fixed header and a fixed notice cover Confirm booking when the page is zoomed to 300% or 400%; nothing is covered on a laptop or a phone",
+    "expectedFinding": {
+      "zoom300": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom400": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      }
+    },
+    "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
+  },
+  {
+    "build": "cand-21",
+    "app": "shop",
+    "role": "double",
+    "expectedByProfile": {
+      "standard": "no_detected_regression",
+      "small_screen": "no_detected_regression",
+      "keyboard": "no_detected_regression",
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression",
+      "double_press": "observed_regression"
+    },
+    "description": "New look; Place order is sent in the background with nothing to stop a second press, so two quick presses place two orders",
+    "expectedFinding": {
+      "double_press": {
+        "category": "task_degradation",
+        "impact": "degraded"
       }
     },
     "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"

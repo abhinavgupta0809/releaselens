@@ -9,6 +9,7 @@ import { RunProgress } from '../components/RunProgress';
 import { Stepper } from '../components/Stepper';
 import { VersionLabel } from '../components/VersionLabel';
 import { ResultsMatrix } from '../components/ResultsMatrix';
+import { Icon } from '../components/Icon';
 import { ProblemCard } from '../components/ProblemCard';
 import { ResultSummary } from '../components/ResultSummary';
 import { VerdictHeader } from '../components/VerdictHeader';
@@ -104,7 +105,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
 
   const problems = problemsOf(run);
   const unclear = run.pairs.filter((p) => ['needs_look', 'couldnt_run', 'not_supported'].includes(checkState(p, active)));
-  const notTried = (['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'pointer_cancel'] as const).filter((id) => !run.pairs.some((p) => p.profileId === id)).map((id) => PROFILE_PLAIN[id]!.name);
+  const notTried = (['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'double_press', 'pointer_cancel'] as const).filter((id) => !run.pairs.some((p) => p.profileId === id)).map((id) => PROFILE_PLAIN[id]!.name);
   const saved = (done: Review[]) => setView((v) => v && { ...v, reviews: [...v.reviews.filter((r) => !done.some((d) => d.findingId === r.findingId)), ...done] });
 
   return (
@@ -125,7 +126,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         <Stepper
           current={active ? 'test' : 'decide'}
           done={active ? ['look', 'code'] : ['look', 'code', 'test']}
-          hrefs={{ look: `/compare/${release.build.id}`, code: `/compare/${release.build.id}?step=code`, test: `/compare/${release.build.id}?step=test` }}
+          hrefs={{ look: `/compare/${release.build.id}`, code: `/compare/${release.build.id}?step=code`, test: `/compare/${release.build.id}?step=test`, ...(!active && { changes: `/compare/${release.build.id}?step=changes&run=${run.id}` }) }}
           navigate={navigate}
         />
       )}
@@ -153,6 +154,9 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
                 })}
               </ul>
             </section>
+          )}
+          {release && (
+            <p className="actions"><a className="button" href={`/compare/${release.build.id}?step=changes&run=${run.id}`} onClick={link(`/compare/${release.build.id}?step=changes&run=${run.id}`)}>Next: see what changed <Icon name="right" /></a></p>
           )}
           <section className="report-section limits" aria-labelledby="limits-title">
             <h2 id="limits-title">What this didn’t test</h2>

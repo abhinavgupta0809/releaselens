@@ -34,6 +34,12 @@ export class FileRunRepository implements RunRepository {
     this.ready = this.loadIndex();
   }
 
+  /** After the run files were moved aside: drop what was remembered about them. */
+  forgetRuns(): void {
+    this.findingIndex.clear();
+    this.writers.clear();
+  }
+
   private manifestPath(id: string) {
     return join(this.runsDir, id, 'manifest.json');
   }

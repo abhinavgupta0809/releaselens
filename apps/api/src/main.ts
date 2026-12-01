@@ -8,6 +8,7 @@ import { FileTestCaseRepository, loadBuiltinFlows } from './adapters/file-test-c
 import { InProcessDispatcher } from './adapters/in-process-dispatcher';
 import { LocalArtifactStore } from './adapters/local-artifact-store';
 import { loadConfig, REPO_ROOT } from './config';
+import { createDemoReset } from './demo-reset';
 import { createExplainerFromEnv } from './explainer';
 import { createFixtureClient } from './fixture-client';
 import { createValuesLoader } from './fixture-values';
@@ -59,8 +60,14 @@ const dispatcher = new InProcessDispatcher(createRunJob({
   repo, artifacts, fixtures, explain, launchBrowser: () => chromium.launch(), origins: config.origins, flow, values, demoFlows, loadValues,
 }));
 
+const resetDemo = createDemoReset({
+  dataDir: config.dataDir, origins: config.origins, fixtures,
+  restoreRecorded: () => importRecordedRuns(resolve(REPO_ROOT, 'fixtures/recorded-runs'), config.dataDir),
+  forgetRuns: () => repo.forgetRuns(),
+});
+
 const testCases = new FileTestCaseRepository(config.dataDir, loadBuiltinFlows(resolve(REPO_ROOT, 'fixtures/flows')));
 
-const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, demoFlows, loadValues, testCases });
+const app = buildServer({ repo, artifacts, dispatcher, fixtures, config, flow, demoFlows, loadValues, testCases, resetDemo });
 await app.listen({ host: config.host, port: config.port });
 console.log(`ReleaseLens API listening on http://${config.host}:${config.port} (data: ${config.dataDir})`);

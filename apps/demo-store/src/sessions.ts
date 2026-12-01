@@ -26,6 +26,8 @@ export type Session = {
   cart: Map<string, number>;
   shipping: { fullName: string; address: string } | null;
   orderNumber: string | null;
+  /** Orders placed since the cart last had something in it. */
+  orders: string[];
 };
 
 // In-memory, per-session fixture state. Each run side gets its own session,
@@ -37,7 +39,7 @@ export class SessionStore {
   create(): string {
     const id = randomUUID();
     this.sessions.set(id, {
-      cart: new Map(), shipping: null, orderNumber: null,
+      cart: new Map(), shipping: null, orderNumber: null, orders: [],
       clinic: { doctorId: null, slotId: null, details: null, booked: false },
       event: { details: null, reserved: false },
     });

@@ -26,6 +26,8 @@ export const api = {
   listRuns: () => request<{ runs: Run[] }>('/api/v1/runs'),
   listAllRuns: () => request<{ runs: Run[] }>('/api/v1/runs?all=1'),
   cancelRun: (id: string) => request<{ runId: string }>(`/api/v1/runs/${encodeURIComponent(id)}/cancel`, { method: 'POST', body: '{}' }),
+  resetDemo: (input: { results: boolean }) =>
+    request<{ sessionsCleared: number; storesReached: number; archivedRuns: number; archive: string | null }>('/api/v1/demo/reset', { method: 'POST', body: JSON.stringify(input) }),
   saveReview: (findingId: string, input: ReviewInput) =>
     request<Review>(`/api/v1/findings/${encodeURIComponent(findingId)}/reviews`, { method: 'POST', body: JSON.stringify(input) }),
 };

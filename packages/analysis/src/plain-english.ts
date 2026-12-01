@@ -146,6 +146,7 @@ const PROFILE_PHRASE: Partial<Record<string, string>> = {
   zoom300: 'browser zoom at 300%',
   zoom400: 'browser zoom at 400%',
   keyboard: 'only a keyboard',
+  double_press: 'a mouse, pressing the last button twice quickly',
   pointer_cancel: 'a pointer that slides off a control before releasing (a mis-press)',
 };
 
@@ -185,12 +186,16 @@ function failureClause(reason: AnyFailureReason, el: string, stepType: string, f
     }
     case 'unsupported_action':
       return `this kind of step can't be done with this setup yet`;
+    case 'target_covered':
+      return `${el} was on the page, but something else covered it and took the press`;
+    case 'repeated_submission':
+      return `pressing ${el} twice quickly sent the same request ${step?.doublePress?.sent ?? 'several'} times`;
     case 'pointer_not_cancellable':
       return `${el} ${actedPhrase(step)}`;
   }
 }
 
-type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown' | 'no_cancel';
+type ImpactKind = 'blocked' | 'unclear_target' | 'no_result' | 'unknown' | 'no_cancel' | 'repeated';
 
 const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   target_disabled: 'blocked',
@@ -206,6 +211,8 @@ const IMPACT_OF: Record<AnyFailureReason, ImpactKind> = {
   not_keyboard_activatable: 'blocked',
   unsupported_action: 'unknown',
   pointer_not_cancellable: 'no_cancel',
+  target_covered: 'blocked',
+  repeated_submission: 'repeated',
 };
 
 /** What the slide-off probe saw, without claiming more than its phase (decision 0009). */
@@ -355,6 +362,12 @@ function impactSentence(kind: ImpactKind, pair: ProfilePair, n: number, opts: Tr
       return "This says nothing about users yet. The test didn't run properly, so this check has no result. Run it again.";
     case 'unknown':
       return "Unknown. This step was never tried, so there's no evidence either way.";
+    case 'repeated':
+      return (
+        `In this test, two quick presses at step ${n} sent the same request more than once, so the task may be done twice.` +
+        (baselinePassed ? ' On the old version the second press changed nothing.' : '') +
+        ' This is what the browser sent; whether a server ignores the second request was not tested.'
+      );
     case 'no_cancel':
       return (
         `In this test, a mis-press at step ${n} still went through: the pointer slid off before release, which should cancel a press (WCAG 2.5.2). ` +

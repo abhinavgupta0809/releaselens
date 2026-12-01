@@ -35,7 +35,7 @@ export function FlowStrip({ scenario, build, size, screen, onPick }: {
           );
         })}
       </ol>
-      <p className="note">Pictures taken {formatTime(capturedAt)} by clicking through both real versions with a mouse. Changes are measured in the browser, not guessed by AI. People who don’t use a mouse may get further or less far; step 3 finds out.</p>
+      <p className="note">Pictures taken {formatTime(capturedAt)} by clicking through both real versions with a mouse. Changes are measured in the browser, not guessed by AI. People who don’t use a mouse may get further or less far; the test finds out.</p>
     </section>
   );
 }

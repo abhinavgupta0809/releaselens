@@ -51,6 +51,7 @@ describe.each([['zoom300', 3, 426], ['zoom400', 4, 320]] as const)('%s', (profil
 
   test.each([
     ['cand-08', ['submit', 'target_hidden']], ['cand-10', null], ['cand-12', ['submit', 'target_disabled']], ['cand-14', null], ['cand-16', ['submit', 'target_hidden']], ['cand-18', null],
+    ['cand-20', ['submit', 'target_covered']], ['cand-21', null],
   ] as const)('%s', async (id, expected) => {
     await build(id);
     const r = await run(origins.candidate, flowIdOfBuild(id), profile);
@@ -58,6 +59,17 @@ describe.each([['zoom300', 3, 426], ['zoom400', 4, 320]] as const)('%s', (profil
     expect(failed ? [failed.stepId, failed.failure!.reason] : null).toEqual(expected);
   }, 40_000);
 });
+
+// Found in an evaluation run on 1 Dec: the browser never answers a capture that a page change interrupts, and the run froze.
+test('a page that changes while its picture is being taken never freezes the run', async () => {
+  await build('cand-21');
+  for (let i = 0; i < 3; i += 1) {
+    const r = await Promise.race([run(origins.candidate, 'checkout-v1', 'zoom300'), new Promise<null>((done) => setTimeout(() => done(null), 25_000))]);
+    expect(r, `try ${i + 1} did not finish`).not.toBeNull();
+    expect(r!.outcome).toBe('completed');
+    for (const s of r!.shots) expect(pngSize(s.png)).toEqual({ width: 1280, height: 960 });
+  }
+}, 100_000);
 
 test('cancelling while the zoomed browser opens ends as cancelled, not as a result', async () => {
   const flow = FlowSchema.parse(json('fixtures/flows/checkout-v1.json'));

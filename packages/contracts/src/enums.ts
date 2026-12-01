@@ -33,17 +33,17 @@ export const ReviewActionSchema = z.enum(['fix_before_release', 'backlog', 'no_a
 export type ReviewAction = z.infer<typeof ReviewActionSchema>;
 
 // keyboard was added after the first manifests were written; older runs simply never list it.
-export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom300', 'zoom400', 'pointer_cancel', 'small_screen']);
+export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom300', 'zoom400', 'pointer_cancel', 'double_press', 'small_screen']);
 export type ProfileId = z.infer<typeof ProfileIdSchema>;
 
 export const ProfileVerificationSchema = z.enum(['verified', 'emulated_reflow', 'unsupported']);
 export type ProfileVerification = z.infer<typeof ProfileVerificationSchema>;
 
-// cand-08 to cand-19 are the demo scenario builds (decision 0012). IDs stay opaque: nothing here says what changed.
+// cand-08 to cand-21 are the demo scenario builds (decision 0012). IDs stay opaque: nothing here says what changed.
 export const BuildIdSchema = z.enum([
   'baseline', 'cand-01', 'cand-02', 'cand-03', 'cand-04', 'cand-05', 'cand-06', 'cand-07',
   'cand-08', 'cand-09', 'cand-10', 'cand-11', 'cand-12', 'cand-13', 'cand-14', 'cand-15',
-  'cand-16', 'cand-17', 'cand-18', 'cand-19',
+  'cand-16', 'cand-17', 'cand-18', 'cand-19', 'cand-20', 'cand-21',
 ]);
 export type BuildId = z.infer<typeof BuildIdSchema>;
 
@@ -74,5 +74,7 @@ export const FailureReasonSchema = z.enum([
   'not_keyboard_reachable', 'not_keyboard_activatable', 'unsupported_action',
   // Pointer-cancellation profile (decision 0009, WCAG 2.5.2): a press released off the control still acted.
   'pointer_not_cancellable',
+  // Decision 0017: another element takes the press meant for the control; the same request left the browser twice.
+  'target_covered', 'repeated_submission',
 ]);
 export type FailureReason = z.infer<typeof FailureReasonSchema>;

@@ -1,5 +1,5 @@
 import type { BuildId, ScenarioId } from '@releaselens/contracts';
-import { HIDE_FINAL_NARROW } from './theme';
+import { FIXED_NOTICE, HIDE_FINAL_NARROW } from './theme';
 
 // Store-internal build switches. The runner, API and model never see this
 // file; they only know opaque build IDs.
@@ -21,6 +21,10 @@ export type BuildConfig = {
   finalControl: 'button' | 'pointerOnly' | 'focusableNoKeys' | 'actsOnPress';
   /** Clinic only: time slots take focus but have no key handling. */
   slotsWithoutKeys?: boolean;
+  /** Shop only (decision 0017): the order is sent in the background with nothing to stop a second press. */
+  repeatableOrder?: boolean;
+  /** Clinic only (decision 0017): the review page has a fixed header and a fixed notice that together can fill a short page. */
+  fixedNotice?: boolean;
   /**
    * Accessibility-tree changes with no task impact (decision 0010): the header "Demo Store" link's
    * text is hidden from assistive technology (the link loses its name), and order lines render as
@@ -60,6 +64,8 @@ h1 { letter-spacing: 0.02em; }`,
   'cand-17': refresh({ finalControl: 'actsOnPress' }),
   'cand-18': redesign(),
   'cand-19': plain({ finalControl: 'pointerOnly' }),
+  'cand-20': redesign({ fixedNotice: true, extraCss: FIXED_NOTICE }),
+  'cand-21': redesign({ repeatableOrder: true }),
 };
 
 export const isBuildId = (value: unknown): value is BuildId =>

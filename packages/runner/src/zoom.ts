@@ -85,7 +85,18 @@ export async function openZoomed(factor: number): Promise<ZoomedBrowser> {
         const s = await size();
         return near(s.width, widthAt100 / factor, 2) && near(s.ratio, ratioAt100 * factor, 0.05) ? null : `${s.width} px wide, pixel ratio ${s.ratio}`;
       },
-      screenshot: async () => Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false })).data, 'base64'),
+      screenshot: async () => {
+        // Chromium never answers a capture that a page change interrupts, so each try has a limit; the second sees the new page.
+        for (const limitMs of [2_000, 5_000]) {
+          const shot = cdp.send('Page.captureScreenshot', { format: 'png', fromSurface: true, captureBeyondViewport: false });
+          shot.catch(() => undefined); // An abandoned try fails when the browser closes.
+          let timer: ReturnType<typeof setTimeout> | undefined;
+          const done = await Promise.race([shot, new Promise<null>((r) => { timer = setTimeout(() => r(null), limitMs); })]);
+          clearTimeout(timer);
+          if (done) return Buffer.from(done.data, 'base64');
+        }
+        throw new Error('The zoomed page could not be captured.');
+      },
     };
   } catch (err) {
     await close();

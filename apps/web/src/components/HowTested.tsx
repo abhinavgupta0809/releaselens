@@ -62,7 +62,7 @@ export function TrackRecord({ run, pair, finding, navigate }: { run: Run; pair: 
           {t.aiTries > 0 && <Bar n={t.aiRight} d={t.aiTries} label={`${t.aiModel} explanations accepted and right`} />}
           <p className="note">
             {t.inSet ? 'This release was one of them, so expect it to do well here. ' : ''}We built the apps and planted the problems, and one person wrote the labels, so this is not a rate for other websites.
-            {t.aiTries > 0 && ' AI numbers were measured before a checker fix.'}{' '}
+            {' '}
             <a href="/evals" onClick={(ev) => { if (!navigate) return; ev.preventDefault(); navigate('/evals'); }}>See every result</a>
           </p>
         </>

@@ -1,0 +1,254 @@
+[
+  {
+    "build": "cand-08",
+    "runId": "run_mx4jxnoh_b733df",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.67720458984375,
+        "frames": 15,
+        "where": "cart/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.39982986997205006,
+        "frames": 13,
+        "where": "add/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-09",
+    "runId": "run_mx4jz8t9_554d58",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.09510091145833334,
+        "frames": 15,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.16344027220804472,
+        "frames": 15,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-10",
+    "runId": "run_mx4k09gj_30425a",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.67720458984375,
+        "frames": 15,
+        "where": "cart/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.40155243650504313,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-11",
+    "runId": "run_mx4k1dfd_1c1c18",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.00005126953125,
+        "frames": 15,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.0001579778830963665,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-21",
+    "runId": "run_mx4k28zn_638e6c",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.67720458984375,
+        "frames": 15,
+        "where": "cart/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.4014521813100012,
+        "frames": 15,
+        "where": "success/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-12",
+    "runId": "run_mx4jxno3_c1ad20",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.2568741861979167,
+        "frames": 11,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2657765220561429,
+        "frames": 11,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-13",
+    "runId": "run_mx4jzqtv_0bbaa8",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.07059407552083333,
+        "frames": 13,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.1434013853445133,
+        "frames": 13,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-14",
+    "runId": "run_mx4k0rw4_d8b338",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.2568741861979167,
+        "frames": 13,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2657765220561429,
+        "frames": 13,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-15",
+    "runId": "run_mx4k1jdo_70ded1",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 13,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.021983230040102077,
+        "frames": 11,
+        "where": "review/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-20",
+    "runId": "run_mx4k2yjn_25e71d",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.2568741861979167,
+        "frames": 13,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2657765220561429,
+        "frames": 13,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-16",
+    "runId": "run_mx4jxno1_05b3c3",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.9891764322916666,
+        "frames": 11,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.9440150686596184,
+        "frames": 9,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-17",
+    "runId": "run_mx4jyxkd_f5b185",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.12114013671875,
+        "frames": 11,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.21572183740430187,
+        "frames": 11,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-18",
+    "runId": "run_mx4jzm94_8b0f20",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.9891764322916666,
+        "frames": 11,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.9665694495078382,
+        "frames": 11,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-19",
+    "runId": "run_mx4k0bqo_730a2f",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      }
+    ]
+  }
+]

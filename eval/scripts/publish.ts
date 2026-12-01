@@ -23,21 +23,21 @@ const json = (p: string) => JSON.parse(readFileSync(at(p), 'utf8'));
 type Truth = { build: string; app?: string; role?: string; expectedByProfile: Record<string, string>; description: string; labelStatus: string };
 type CellRow = { runId: string; build: string; repeat: number; cells: Record<string, { comparison: string; step: string | null; reason: string | null }> };
 
-const PROFILES = ['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'pointer_cancel'];
-const DETECTION = 'eval/results/2026-12-01-detection';
-const MODELS = 'eval/results/2026-11-29-demo-v1';
-const SET = 'eval/cases/demo-v1';
+const PROFILES = ['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'pointer_cancel', 'double_press'];
+const DETECTION = 'eval/results/2026-12-01-detection-v2';
+const MODELS = 'eval/results/2026-12-01-demo-v2';
+const SET = 'eval/cases/demo-v2';
+const OLD_MODELS = 'eval/results/2026-11-29-demo-v1';
+const OLD_SET = 'eval/cases/demo-v1';
 const PREVIOUS = 'eval/results/2026-11-24-live-dev-v2-v4';
 const TRIES = 5;
 
 // --- detection: copy the raw cells out of the scratch run directories once, then score from the copy
-const DIRS = ['.eval-data/v2-shop', '.eval-data/v2-clinic', '.eval-data/v2-event'];
-// The zoom checks ran on the same builds the next day (decision 0016); their rows add cells to the same grid.
-const ZOOM_DIRS = ['.eval-data/v3z-shop', '.eval-data/v3z-clinic', '.eval-data/v3z-event'];
+const DIRS = ['.eval-data/v5-shop', '.eval-data/v5-clinic', '.eval-data/v5-event'];
 mkdirSync(at(DETECTION), { recursive: true });
-if ([...DIRS, ...ZOOM_DIRS].every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
-  writeFileSync(at(`${DETECTION}/cells.jsonl`), [...DIRS, ...ZOOM_DIRS].map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
-  writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/v2-earlier/cells.jsonl'), 'utf8'));
+if (DIRS.every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
+  writeFileSync(at(`${DETECTION}/cells.jsonl`), DIRS.map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
+  writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/v5-earlier/cells.jsonl'), 'utf8'));
   const pixels = DIRS.flatMap((d) => lines<CellRow>(at(`${d}/cells.jsonl`)).filter((r) => r.repeat === 1).map((r) => {
     const runDir = at(`${d}/runs/${r.runId}`);
     const run = loadRun(runDir);
@@ -129,6 +129,10 @@ const models = CONTESTANTS.map((m) => ({
   score: rows.some((r) => r.model === m.model) ? scoreModel(m.model, rows, gold, caseIds, TRIES, validTrimmed) : null,
 }));
 
+// --- the 29 Nov batch, kept for reference
+const oldCaseIds = loadFrozenSet(at(OLD_SET)).map((c) => c.caseId);
+const oldRows = lines<TryRow>(at(`${OLD_MODELS}/tries.jsonl`));
+
 // --- judge
 const judged = lines<JudgeRow>(at(`${MODELS}/judge.jsonl`));
 const controls = judged.filter((j) => j.kind !== 'answer');
@@ -186,9 +190,13 @@ const summary = {
     source: PREVIOUS, date: '2026-11-24', cases: prev.length, tries: 3,
     passAt3: prev.filter((c) => passAtK(c.n, c.pass, 3) === 1).length, passHat3: prev.filter((c) => passHatK(c.n, c.pass, 3) === 1).length,
   },
-  checker: {
-    measuredWith: 'before the \u201ce.g.\u201d fix',
-    note: 'Scores were measured on 2026-11-29 before a bug in our checker was fixed (it ended sentences at \u201ce.g.\u201d). The app now uses the fixed checker.',
+  // The batch on the apps' earlier look, as measured that day (its checker had the "e.g." bug). Different cases, so not a trend.
+  earlierModels: {
+    source: OLD_MODELS, date: '2026-11-29', cases: oldCaseIds.length, tries: TRIES,
+    results: CONTESTANTS.filter((m) => oldRows.some((r) => r.model === m.model)).map((m) => {
+      const p = scoreModel(m.model, oldRows, gold, oldCaseIds, TRIES, () => false).rules.primary!;
+      return { model: m.model, label: m.label, passAt: p.passAt[TRIES]!.mean, passHat: p.passHat[TRIES]!.mean };
+    }),
   },
   pilot: null,
 };
@@ -199,7 +207,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 const t = summary.detection.totals;
 const out = [
   `# Evaluation summary (generated ${summary.generatedAt}, commit ${summary.commit})`, '',
-  `**Checker:** ${summary.checker.note} The "rescored" column applies the fixed checker to the same saved answers.`, '',
+  'Scored with the checker as it is now (after the "e.g." fix). The "rescored" column applies today\'s checker to the saved answers.', '',
   `Labels: ${summary.labelStatus}. Development set on apps we built; not a held-out result.`, '',
   `Detection: ${t.cellsAlwaysCorrect}/${t.cells} build×condition cells correct in every repeat; found ${t.truePositive}/${t.positives}, false alarms ${t.falsePositive}/${t.negatives}, unstable cells ${t.unstable}.`,
   `Earlier builds (p0 key): ${summary.detection.earlier.totals.cellsAlwaysCorrect}/${summary.detection.earlier.totals.cells}.`, '',

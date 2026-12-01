@@ -51,7 +51,7 @@ main { max-width: 860px; padding: 32px 24px 56px; } h1 { font-size: 1.55rem; }
 <div><ul class="lines"><li><svg class="art face" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="120" fill="#2b6cb0" opacity=".18"/><path d="M16 120c2-30 22-42 44-42s42 12 44 42z" fill="#fff"/><path d="M48 78l12 20 12-20z" fill="#2b6cb0"/><path d="M52 66h16v18c-4 6-12 6-16 0z" fill="#c98f6b"/><ellipse cx="60" cy="50" rx="21" ry="24" fill="#c98f6b"/><path d="M37 52c-6-38 52-40 46 0-2-14-10-20-18-21-6 6-18 8-24 6-2 4-4 9-4 15z" fill="#2f1d16"/><path d="M37 48c-4 16-2 28 4 32M83 48c4 16 2 28-4 32" fill="none" stroke="#2f1d16" stroke-width="8" stroke-linecap="round"/><path d="M52 60c4 5 12 5 16 0" fill="none" stroke="#5b2f22" stroke-width="2.5" stroke-linecap="round"/><circle cx="52" cy="50" r="2.4" fill="#2b1b16"/><circle cx="68" cy="50" r="2.4" fill="#2b1b16"/></svg><span>Dr. Rivera</span></li><li><span>Tuesday, 10:30 AM</span></li></ul>
 <p class="ship">For: Ada Testperson, 555-0100</p></div>
 </section>
-<div class="finish"><form method="get" action="done.html"><button type="submit" class="place-order">Confirm booking</button></form></div>
+<div class="finish" onsubmit="if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}"><form method="get" action="done.html"><button type="submit" class="place-order">Confirm booking</button></form></div>
 </main>
 <script src="../prototype.js" data-version="clinic-live" data-screen="review"></script>
 </body>

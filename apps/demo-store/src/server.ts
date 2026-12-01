@@ -83,8 +83,11 @@ export function buildStoreServer(opts: StoreOptions): FastifyInstance {
 
   app.post('/orders', (req, reply) => {
     const s = session(req, reply);
-    if (s.cart.size === 0 || !s.shipping) return reply.redirect('/cart', 303);
+    // The planted release takes a second request as a second order (decision 0017).
+    const again = config().repeatableOrder && s.cart.size === 0 && s.orders.length > 0;
+    if (!again && (s.cart.size === 0 || !s.shipping)) return reply.redirect('/cart', 303);
     s.orderNumber = sessions.nextOrderNumber();
+    s.orders = again ? [...s.orders, s.orderNumber] : [s.orderNumber];
     s.cart.clear();
     return reply.redirect('/confirmation', 303);
   });

@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-20-zoom400-submit",
+  "runId": "run_mx4k2yjn_25e71d",
+  "findingId": "fnd_3a61c9db-ebfa-46e3-961d-4b9960f6c6f4",
+  "task": "Book one visit using the prepared test patient",
+  "bundleSha256": "7dc9d452d9c83434f36dacc67aea7517c0e021fafeb1ebb719e23317ddaf159f",
+  "imageSha256": {
+    "art_2540efc7-a912-47cf-9ae8-7a755514a210": "e1fb69f560f6465b47ffbfe787b07131098ee0bd64ca59a1e22f07805bea5713",
+    "art_9be8349e-a455-43c4-9079-f173f34ad5e8": "e1fb69f560f6465b47ffbfe787b07131098ee0bd64ca59a1e22f07805bea5713",
+    "art_457918d0-7ecb-4114-ba8a-30372fe8720f": "7e0be9aa7a3082036741e97d952d7b009eb4a6df029d008b9c5cf178c10f9bd1",
+    "art_9ea334f9-b0dc-4af9-b230-6493ce909a0b": "be45750825ff3e18f1fae2fe0d0db0e85ea0a52193abaa953b2612cedc1dfbce"
+  },
+  "frozenAt": "2026-12-01T10:45:51.273Z"
+}

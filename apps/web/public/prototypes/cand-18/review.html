@@ -59,7 +59,7 @@ main { max-width: 1120px; padding: 12px 32px 64px; } h1 { font-size: 2.2rem; let
 <svg class="art river" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="420" fill="#1c1b3a"/><circle cx="610" cy="120" r="58" fill="#ffd9a0"/><path d="M0 250l90-60 80 46 110-92 120 100 90-58 130 78 180-64v220H0z" fill="#2b2a55"/><path d="M0 290l140-36 120 30 150-46 180 52 210-30v160H0z" fill="#3b3570"/><path d="M0 330c120-22 220 16 360 0s260-24 440 4v86H0z" fill="#e0715a"/><path d="M0 356c140-18 240 14 380 0s260-14 420 4v60H0z" fill="#c4544a"/><path d="M560 346h100M540 372h150M580 396h80" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round" opacity=".75"/><g fill="#fff" opacity=".8"><circle cx="90" cy="70" r="2.500"/><circle cx="220" cy="46" r="2"/><circle cx="340" cy="96" r="2.500"/><circle cx="460" cy="54" r="2"/><circle cx="720" cy="60" r="2.500"/></g></svg><div><ul class="lines"><li><span>Riverside Talks, 12 March</span></li><li><span>One seat, free</span></li></ul>
 <p class="ship">For: Ada Testperson, ada@example.test</p></div>
 </section>
-<div class="finish"><form method="get" action="done.html"><button type="submit" class="place-order">Reserve my seat</button></form></div>
+<div class="finish" onsubmit="if(this.dataset.sent){event.preventDefault()}else{this.dataset.sent='1';setTimeout(()=>{delete this.dataset.sent},3000)}"><form method="get" action="done.html"><button type="submit" class="place-order">Reserve my seat</button></form></div>
 </main>
 <script src="../prototype.js" data-version="cand-18" data-screen="review"></script>
 </body>

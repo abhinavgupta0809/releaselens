@@ -1,6 +1,6 @@
 import { PRODUCT_ART, SHELF_ART } from './art';
 import type { BuildConfig } from './builds';
-import { escapeHtml, finalControl, page, progress } from './controls';
+import { escapeHtml, finish, page, progress } from './controls';
 import { cartLines, PRODUCTS, type Session } from './sessions';
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
@@ -79,11 +79,11 @@ export function reviewPage(build: BuildConfig, session: Session): string {
 ${linesHtml(build, session, build.treeOnlyChanges)}
 <p class="ship">Ship to: ${escapeHtml(shipping.fullName)}, ${escapeHtml(shipping.address)}</p>
 </section>
-<div class="finish">${bar}<form method="post" action="/orders">${finalControl(build, 'Place order', disabled)}</form></div>`);
+${finish(build, { action: '/orders', label: 'Place order', disabled, beside: bar })}`);
 }
 
 export function confirmationPage(build: BuildConfig, session: Session): string {
   return layout(build, session, 'done', 'Order confirmed', `<section class="thanks" aria-label="Receipt"><span class="tick" aria-hidden="true"></span><h1>Order confirmed</h1>
-<p>Order number ${escapeHtml(session.orderNumber ?? '')}. This is a simulated order; nothing was charged.</p>
+<p>${session.orders.length > 1 ? `<strong>${session.orders.length} orders placed:</strong> ${session.orders.map(escapeHtml).join(' and ')}. These are simulated orders; nothing was charged.` : `Order number ${escapeHtml(session.orderNumber ?? '')}. This is a simulated order; nothing was charged.`}</p>
 <p><a href="/products">Continue shopping</a></p></section>`);
 }

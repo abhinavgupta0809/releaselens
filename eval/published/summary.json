@@ -1,16 +1,17 @@
 {
- "generatedAt": "2026-12-01T09:10:24.888Z",
- "commit": "b42196c",
+ "generatedAt": "2026-12-01T10:58:17.460Z",
+ "commit": "7ca0f29",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
-  "source": "eval/results/2026-12-01-detection",
+  "source": "eval/results/2026-12-01-detection-v2",
   "profiles": [
    "standard",
    "small_screen",
    "zoom300",
    "zoom400",
    "keyboard",
-   "pointer_cancel"
+   "pointer_cancel",
+   "double_press"
   ],
   "grid": [
    {
@@ -57,6 +58,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -112,6 +120,13 @@
       "runs": 3,
       "flagged": 0,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
      }
     ]
    },
@@ -159,6 +174,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -214,6 +236,13 @@
       "runs": 3,
       "flagged": 3,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
      }
     ]
    },
@@ -261,6 +290,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": true,
       "runs": 3,
       "flagged": 3,
@@ -316,6 +352,13 @@
       "runs": 3,
       "flagged": 0,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
      }
     ]
    },
@@ -363,6 +406,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -418,6 +468,13 @@
       "runs": 3,
       "flagged": 0,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
      }
     ]
    },
@@ -465,6 +522,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -520,6 +584,13 @@
       "runs": 3,
       "flagged": 3,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
      }
     ]
    },
@@ -567,6 +638,13 @@
      },
      {
       "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -622,18 +700,141 @@
       "runs": 3,
       "flagged": 0,
       "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-20",
+    "app": "Clinic",
+    "label": "Next release E",
+    "role": "zoom",
+    "description": "New look; on the review page a fixed header and a fixed notice cover Confirm booking when the page is zoomed to 300% or 400%; nothing is covered on a laptop or a phone",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     }
+    ]
+   },
+   {
+    "build": "cand-21",
+    "app": "Shop",
+    "label": "Next release E",
+    "role": "double",
+    "description": "New look; Place order is sent in the background with nothing to stop a second press, so two quick presses place two orders",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
      }
     ]
    }
   ],
   "totals": {
-   "cells": 72,
-   "cellsAlwaysCorrect": 72,
-   "runs": 216,
-   "truePositive": 60,
-   "positives": 60,
+   "cells": 98,
+   "cellsAlwaysCorrect": 98,
+   "runs": 294,
+   "truePositive": 72,
+   "positives": 72,
    "falsePositive": 0,
-   "negatives": 156,
+   "negatives": 222,
    "unstable": 0
   },
   "earlier": {
@@ -820,7 +1021,7 @@
   }
  },
  "pixel": {
-  "source": "eval/results/2026-12-01-detection/pixels.json",
+  "source": "eval/results/2026-12-01-detection-v2/pixels.json",
   "threshold": 0.001,
   "builds": [
    {
@@ -874,12 +1075,27 @@
     "label": "Next release D",
     "role": "extra",
     "hasProblem": true,
-    "maxDiff": 0.00015493984688297484,
+    "maxDiff": 0.0001579778830963665,
     "where": "submit/after",
     "flagged": {
      "0": true,
      "0.001": false,
      "0.01": false
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-21",
+    "app": "Shop",
+    "label": "Next release E",
+    "role": "double",
+    "hasProblem": true,
+    "maxDiff": 0.67720458984375,
+    "where": "cart/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
     },
     "releaselensFlagged": true
    },
@@ -936,6 +1152,21 @@
     "hasProblem": true,
     "maxDiff": 0.021983230040102077,
     "where": "review/after",
+    "flagged": {
+     "0": true,
+     "0.001": true,
+     "0.01": true
+    },
+    "releaselensFlagged": true
+   },
+   {
+    "build": "cand-20",
+    "app": "Clinic",
+    "label": "Next release E",
+    "role": "zoom",
+    "hasProblem": true,
+    "maxDiff": 0.2657765220561429,
+    "where": "open/after",
     "flagged": {
      "0": true,
      "0.001": true,
@@ -1006,8 +1237,8 @@
   ]
  },
  "models": {
-  "source": "eval/results/2026-11-29-demo-v1",
-  "set": "eval/cases/demo-v1",
+  "source": "eval/results/2026-12-01-demo-v2",
+  "set": "eval/cases/demo-v2",
   "tries": 5,
   "cases": [
    {
@@ -1041,16 +1272,10 @@
     "profile": "keyboard"
    },
    {
-    "id": "cand-15-small_screen-submit",
-    "app": "Clinic",
-    "label": "Next release D",
-    "profile": "small_screen"
-   },
-   {
-    "id": "cand-16-small_screen-submit",
+    "id": "cand-16-zoom300-submit",
     "app": "Event",
     "label": "Next release A",
-    "profile": "small_screen"
+    "profile": "zoom300"
    },
    {
     "id": "cand-17-pointer_cancel-submit",
@@ -1063,6 +1288,18 @@
     "app": "Event",
     "label": "Next release D",
     "profile": "keyboard"
+   },
+   {
+    "id": "cand-20-zoom400-submit",
+    "app": "Clinic",
+    "label": "Next release E",
+    "profile": "zoom400"
+   },
+   {
+    "id": "cand-21-double_press-submit",
+    "app": "Shop",
+    "label": "Next release E",
+    "profile": "double_press"
    }
   ],
   "results": [
@@ -1073,13 +1310,15 @@
       {
        "caseId": "cand-08-small_screen-submit",
        "repeat": 1,
-       "status": "valid",
-       "why": [],
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.summary: Too big: expected string to have <=500 characters"
+       ],
        "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -1097,13 +1336,15 @@
       {
        "caseId": "cand-08-small_screen-submit",
        "repeat": 3,
-       "status": "valid",
-       "why": [],
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.observations: Too big: expected array to have <=6 items"
+       ],
        "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -1123,26 +1364,24 @@
        "repeat": 5,
        "status": "invalid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "schema: findings.0.summary: Too big: expected string to have <=500 characters"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
        }
       },
       {
        "caseId": "cand-09-keyboard-submit",
        "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -1197,6 +1436,287 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.observations: Too big: expected array to have <=6 items"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties",
+        "category insufficient_evidence, label task_blocker",
+        "impact unclear, label blocked"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 4,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "profileId standard does not match the tested profile pointer_cancel.",
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
        "status": "valid",
        "why": [
         "category task_blocker, label accessibility_change",
@@ -1210,309 +1730,11 @@
        }
       },
       {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [
-        "category task_blocker, label accessibility_change",
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [
-        "category task_blocker, label accessibility_change",
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: assistive_tech in userImpact"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
        "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 1,
-       "status": "invalid",
+       "repeat": 4,
+       "status": "valid",
        "why": [
-        "profileId standard does not match the tested profile pointer_cancel."
+        "impact unclear, label degraded"
        ],
        "pass": {
         "primary": false,
@@ -1523,54 +1745,14 @@
       },
       {
        "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 2,
-       "status": "invalid",
+       "repeat": 5,
+       "status": "valid",
        "why": [
-        "schema: findings: Too big: expected array to have <=1 items"
+        "impact unclear, label degraded"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
         "ignore_length": false,
         "post_hoc_uncertainty": false
        }
@@ -1633,28 +1815,160 @@
         "lenient_impact": true,
         "ignore_length": true,
         "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       }
      ],
-     "cases": 9,
+     "cases": 10,
      "incompleteCases": [],
      "rules": {
       "primary": {
        "passRate": {
-        "mean": 0.7555555555555555,
-        "low": 0.5555555555555557,
-        "high": 0.9333333333333331
+        "mean": 0.66,
+        "low": 0.4600000000000001,
+        "high": 0.86
        },
        "passAt": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.45999999999999996,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
-         "high": 1
+         "mean": 0.9,
+         "low": 0.79,
+         "high": 0.99
         },
         "5": {
          "mean": 1,
@@ -1664,37 +1978,37 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.4600000000000001,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.5444444444444445,
-         "low": 0.26666666666666666,
-         "high": 0.8222222222222223
+         "mean": 0.45,
+         "low": 0.16,
+         "high": 0.74
         },
         "5": {
-         "mean": 0.4444444444444444,
-         "low": 0.1111111111111111,
-         "high": 0.7777777777777778
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       },
       "lenient_impact": {
        "passRate": {
-        "mean": 0.8666666666666667,
-        "low": 0.7555555555555554,
-        "high": 0.9555555555555555
+        "mean": 0.76,
+        "low": 0.6,
+        "high": 0.9199999999999999
        },
        "passAt": {
         "1": {
-         "mean": 0.8666666666666667,
-         "low": 0.7555555555555554,
-         "high": 0.9555555555555555
+         "mean": 0.76,
+         "low": 0.6,
+         "high": 0.9199999999999999
         },
         "3": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9700000000000001,
+         "low": 0.9400000000000001,
          "high": 1
         },
         "5": {
@@ -1705,38 +2019,38 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.8666666666666667,
-         "low": 0.7555555555555554,
-         "high": 0.9555555555555555
+         "mean": 0.76,
+         "low": 0.6,
+         "high": 0.9199999999999999
         },
         "3": {
-         "mean": 0.6666666666666666,
-         "low": 0.4,
-         "high": 0.8999999999999999
+         "mean": 0.55,
+         "low": 0.26,
+         "high": 0.8400000000000001
         },
         "5": {
-         "mean": 0.5555555555555556,
-         "low": 0.2222222222222222,
-         "high": 0.8888888888888888
+         "mean": 0.5,
+         "low": 0.2,
+         "high": 0.8
         }
        }
       },
       "ignore_length": {
        "passRate": {
-        "mean": 0.7555555555555555,
-        "low": 0.5555555555555557,
-        "high": 0.9333333333333331
+        "mean": 0.66,
+        "low": 0.4600000000000001,
+        "high": 0.86
        },
        "passAt": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.45999999999999996,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
-         "high": 1
+         "mean": 0.9,
+         "low": 0.79,
+         "high": 0.99
         },
         "5": {
          "mean": 1,
@@ -1746,37 +2060,37 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.4600000000000001,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.5444444444444445,
-         "low": 0.26666666666666666,
-         "high": 0.8222222222222223
+         "mean": 0.45,
+         "low": 0.16,
+         "high": 0.74
         },
         "5": {
-         "mean": 0.4444444444444444,
-         "low": 0.1111111111111111,
-         "high": 0.7777777777777778
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       },
       "post_hoc_uncertainty": {
        "passRate": {
-        "mean": 0.8222222222222223,
-        "low": 0.6222222222222222,
-        "high": 1
+        "mean": 0.7,
+        "low": 0.5,
+        "high": 0.8800000000000001
        },
        "passAt": {
         "1": {
-         "mean": 0.8222222222222223,
-         "low": 0.6222222222222222,
-         "high": 1
+         "mean": 0.7,
+         "low": 0.5,
+         "high": 0.8800000000000001
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9099999999999999,
+         "low": 0.7999999999999999,
          "high": 1
         },
         "5": {
@@ -1787,27 +2101,27 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.8222222222222223,
-         "low": 0.6222222222222222,
-         "high": 1
+         "mean": 0.7,
+         "low": 0.5,
+         "high": 0.8800000000000001
         },
         "3": {
-         "mean": 0.7111111111111111,
-         "low": 0.4222222222222222,
-         "high": 1
+         "mean": 0.49000000000000005,
+         "low": 0.22000000000000003,
+         "high": 0.78
         },
         "5": {
-         "mean": 0.6666666666666666,
-         "low": 0.3333333333333333,
-         "high": 1
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       }
      },
-     "withheld": 6,
+     "withheld": 8,
      "withheldByUncertaintyRuleOnly": 3,
-     "meanCostUsd": 0.0016182222222222227,
-     "p50Ms": 8948,
+     "meanCostUsd": 0.0019682099999999998,
+     "p50Ms": 10812,
      "over60s": 0
     },
     "model": "claude-haiku-5-5",
@@ -1821,13 +2135,15 @@
       {
        "caseId": "cand-08-small_screen-submit",
        "repeat": 1,
-       "status": "valid",
-       "why": [],
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.summary: Too big: expected string to have <=500 characters"
+       ],
        "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -1845,13 +2161,15 @@
       {
        "caseId": "cand-08-small_screen-submit",
        "repeat": 3,
-       "status": "valid",
-       "why": [],
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.observations: Too big: expected array to have <=6 items"
+       ],
        "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -1871,26 +2189,24 @@
        "repeat": 5,
        "status": "invalid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "schema: findings.0.summary: Too big: expected string to have <=500 characters"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
        }
       },
       {
        "caseId": "cand-09-keyboard-submit",
        "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -1945,6 +2261,287 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-11-pointer_cancel-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "schema: findings.0.observations: Too big: expected array to have <=6 items"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 2,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties",
+        "category insufficient_evidence, label task_blocker",
+        "impact unclear, label blocked"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 3,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 4,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "profileId standard does not match the tested profile pointer_cancel.",
+        "impact unclear, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 3,
        "status": "valid",
        "why": [
         "category task_blocker, label accessibility_change",
@@ -1958,309 +2555,11 @@
        }
       },
       {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [
-        "category task_blocker, label accessibility_change",
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [
-        "category task_blocker, label accessibility_change",
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-11-pointer_cancel-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: assistive_tech in userImpact"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
        "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 1,
-       "status": "invalid",
+       "repeat": 4,
+       "status": "valid",
        "why": [
-        "profileId standard does not match the tested profile pointer_cancel."
+        "impact unclear, label degraded"
        ],
        "pass": {
         "primary": false,
@@ -2271,54 +2570,14 @@
       },
       {
        "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 2,
-       "status": "invalid",
+       "repeat": 5,
+       "status": "valid",
        "why": [
-        "schema: findings: Too big: expected array to have <=1 items"
+        "impact unclear, label degraded"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
-        "ignore_length": false,
-        "post_hoc_uncertainty": false
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [
-        "impact blocked, label degraded"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": true,
         "ignore_length": false,
         "post_hoc_uncertainty": false
        }
@@ -2381,28 +2640,160 @@
         "lenient_impact": true,
         "ignore_length": true,
         "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       }
      ],
-     "cases": 9,
+     "cases": 10,
      "incompleteCases": [],
      "rules": {
       "primary": {
        "passRate": {
-        "mean": 0.7555555555555555,
-        "low": 0.5555555555555557,
-        "high": 0.9333333333333331
+        "mean": 0.66,
+        "low": 0.4600000000000001,
+        "high": 0.86
        },
        "passAt": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.45999999999999996,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
-         "high": 1
+         "mean": 0.9,
+         "low": 0.79,
+         "high": 0.99
         },
         "5": {
          "mean": 1,
@@ -2412,37 +2803,37 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.4600000000000001,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.5444444444444445,
-         "low": 0.26666666666666666,
-         "high": 0.8222222222222223
+         "mean": 0.45,
+         "low": 0.16,
+         "high": 0.74
         },
         "5": {
-         "mean": 0.4444444444444444,
-         "low": 0.1111111111111111,
-         "high": 0.7777777777777778
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       },
       "lenient_impact": {
        "passRate": {
-        "mean": 0.8666666666666667,
-        "low": 0.7555555555555554,
-        "high": 0.9555555555555555
+        "mean": 0.76,
+        "low": 0.6,
+        "high": 0.9199999999999999
        },
        "passAt": {
         "1": {
-         "mean": 0.8666666666666667,
-         "low": 0.7555555555555554,
-         "high": 0.9555555555555555
+         "mean": 0.76,
+         "low": 0.6,
+         "high": 0.9199999999999999
         },
         "3": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9700000000000001,
+         "low": 0.9400000000000001,
          "high": 1
         },
         "5": {
@@ -2453,38 +2844,38 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.8666666666666667,
-         "low": 0.7555555555555554,
-         "high": 0.9555555555555555
+         "mean": 0.76,
+         "low": 0.6,
+         "high": 0.9199999999999999
         },
         "3": {
-         "mean": 0.6666666666666666,
-         "low": 0.4,
-         "high": 0.8999999999999999
+         "mean": 0.55,
+         "low": 0.26,
+         "high": 0.8400000000000001
         },
         "5": {
-         "mean": 0.5555555555555556,
-         "low": 0.2222222222222222,
-         "high": 0.8888888888888888
+         "mean": 0.5,
+         "low": 0.2,
+         "high": 0.8
         }
        }
       },
       "ignore_length": {
        "passRate": {
-        "mean": 0.7555555555555555,
-        "low": 0.5555555555555557,
-        "high": 0.9333333333333331
+        "mean": 0.66,
+        "low": 0.4600000000000001,
+        "high": 0.86
        },
        "passAt": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.45999999999999996,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
-         "high": 1
+         "mean": 0.9,
+         "low": 0.79,
+         "high": 0.99
         },
         "5": {
          "mean": 1,
@@ -2494,37 +2885,37 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.7555555555555555,
-         "low": 0.5555555555555557,
-         "high": 0.9333333333333331
+         "mean": 0.66,
+         "low": 0.4600000000000001,
+         "high": 0.86
         },
         "3": {
-         "mean": 0.5444444444444445,
-         "low": 0.26666666666666666,
-         "high": 0.8222222222222223
+         "mean": 0.45,
+         "low": 0.16,
+         "high": 0.74
         },
         "5": {
-         "mean": 0.4444444444444444,
-         "low": 0.1111111111111111,
-         "high": 0.7777777777777778
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       },
       "post_hoc_uncertainty": {
        "passRate": {
-        "mean": 0.8222222222222223,
-        "low": 0.6222222222222222,
-        "high": 1
+        "mean": 0.7,
+        "low": 0.5,
+        "high": 0.8800000000000001
        },
        "passAt": {
         "1": {
-         "mean": 0.8222222222222223,
-         "low": 0.6222222222222222,
-         "high": 1
+         "mean": 0.7,
+         "low": 0.5,
+         "high": 0.8800000000000001
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9099999999999999,
+         "low": 0.7999999999999999,
          "high": 1
         },
         "5": {
@@ -2535,27 +2926,27 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.8222222222222223,
-         "low": 0.6222222222222222,
-         "high": 1
+         "mean": 0.7,
+         "low": 0.5,
+         "high": 0.8800000000000001
         },
         "3": {
-         "mean": 0.7111111111111111,
-         "low": 0.4222222222222222,
-         "high": 1
+         "mean": 0.49000000000000005,
+         "low": 0.22000000000000003,
+         "high": 0.78
         },
         "5": {
-         "mean": 0.6666666666666666,
-         "low": 0.3333333333333333,
-         "high": 1
+         "mean": 0.4,
+         "low": 0.1,
+         "high": 0.7
         }
        }
       }
      },
-     "withheld": 6,
+     "withheld": 8,
      "withheldByUncertaintyRuleOnly": 3,
-     "meanCostUsd": 0.0016182222222222227,
-     "p50Ms": 8948,
+     "meanCostUsd": 0.0019682099999999998,
+     "p50Ms": 10812,
      "over60s": 0
     }
    },
@@ -2698,28 +3089,24 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 2,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -2738,6 +3125,202 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
        "status": "invalid",
        "why": [
         "claim: code_cause in uncertainties",
@@ -2752,260 +3335,6 @@
        }
       },
       {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
        "caseId": "cand-17-pointer_cancel-submit",
        "repeat": 2,
        "status": "valid",
@@ -3022,13 +3351,15 @@
        "repeat": 3,
        "status": "invalid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "claim: code_cause in uncertainties",
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -3058,14 +3389,12 @@
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -3084,105 +3413,234 @@
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 4,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 5,
-       "status": "invalid",
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 1,
+       "status": "valid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
        ],
        "pass": {
         "primary": false,
-        "lenient_impact": false,
+        "lenient_impact": true,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       }
      ],
-     "cases": 9,
+     "cases": 10,
      "incompleteCases": [],
      "rules": {
       "primary": {
        "passRate": {
-        "mean": 0.8,
+        "mean": 0.82,
         "low": 0.6,
-        "high": 0.9555555555555555
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.8,
+         "mean": 0.82,
          "low": 0.6,
-         "high": 0.9555555555555555
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.8,
+         "mean": 0.82,
          "low": 0.6,
-         "high": 0.9555555555555555
+         "high": 1
         },
         "3": {
-         "mean": 0.6777777777777777,
-         "low": 0.35555555555555557,
-         "high": 0.8999999999999999
+         "mean": 0.72,
+         "low": 0.44000000000000006,
+         "high": 1
         },
         "5": {
-         "mean": 0.6666666666666666,
-         "low": 0.3333333333333333,
-         "high": 0.8888888888888888
+         "mean": 0.7,
+         "low": 0.4,
+         "high": 1
         }
        }
       },
       "lenient_impact": {
        "passRate": {
-        "mean": 0.8,
-        "low": 0.6,
-        "high": 0.9555555555555555
+        "mean": 0.9199999999999999,
+        "low": 0.8,
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.8,
-         "low": 0.6,
-         "high": 0.9555555555555555
+         "mean": 0.9199999999999999,
+         "low": 0.8,
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 1,
+         "low": 1,
          "high": 1
         },
         "5": {
@@ -3193,109 +3651,109 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.8,
-         "low": 0.6,
-         "high": 0.9555555555555555
+         "mean": 0.9199999999999999,
+         "low": 0.8,
+         "high": 1
         },
         "3": {
-         "mean": 0.6777777777777777,
-         "low": 0.35555555555555557,
-         "high": 0.8999999999999999
+         "mean": 0.82,
+         "low": 0.55,
+         "high": 1
         },
         "5": {
-         "mean": 0.6666666666666666,
-         "low": 0.3333333333333333,
-         "high": 0.8888888888888888
+         "mean": 0.8,
+         "low": 0.5,
+         "high": 1
         }
        }
       },
       "ignore_length": {
        "passRate": {
-        "mean": 0.8,
+        "mean": 0.82,
         "low": 0.6,
-        "high": 0.9555555555555555
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.8,
+         "mean": 0.82,
          "low": 0.6,
-         "high": 0.9555555555555555
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.8,
+         "mean": 0.82,
          "low": 0.6,
-         "high": 0.9555555555555555
+         "high": 1
         },
         "3": {
-         "mean": 0.6777777777777777,
-         "low": 0.35555555555555557,
-         "high": 0.8999999999999999
+         "mean": 0.72,
+         "low": 0.44000000000000006,
+         "high": 1
         },
         "5": {
-         "mean": 0.6666666666666666,
-         "low": 0.3333333333333333,
-         "high": 0.8888888888888888
+         "mean": 0.7,
+         "low": 0.4,
+         "high": 1
         }
        }
       },
       "post_hoc_uncertainty": {
        "passRate": {
-        "mean": 0.9777777777777779,
-        "low": 0.9333333333333331,
+        "mean": 0.86,
+        "low": 0.6599999999999999,
         "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.9777777777777779,
-         "low": 0.9333333333333331,
+         "mean": 0.86,
+         "low": 0.6599999999999999,
          "high": 1
         },
         "3": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.9777777777777779,
-         "low": 0.9333333333333331,
+         "mean": 0.86,
+         "low": 0.6599999999999999,
          "high": 1
         },
         "3": {
-         "mean": 0.9333333333333333,
-         "low": 0.8,
+         "mean": 0.8099999999999999,
+         "low": 0.53,
          "high": 1
         },
         "5": {
-         "mean": 0.8888888888888888,
-         "low": 0.6666666666666666,
+         "mean": 0.8,
+         "low": 0.5,
          "high": 1
         }
        }
       }
      },
-     "withheld": 9,
-     "withheldByUncertaintyRuleOnly": 9,
-     "meanCostUsd": 0.05359155555555556,
-     "p50Ms": 9447,
+     "withheld": 4,
+     "withheldByUncertaintyRuleOnly": 4,
+     "meanCostUsd": 0.058108400000000004,
+     "p50Ms": 9350,
      "over60s": 0
     },
     "model": "claude-opus-5-5",
@@ -3357,14 +3815,12 @@
       {
        "caseId": "cand-08-small_screen-submit",
        "repeat": 5,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -3443,28 +3899,24 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 2,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -3483,6 +3935,202 @@
       {
        "caseId": "cand-11-pointer_cancel-submit",
        "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-12-standard-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-13-keyboard-slot",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 1,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-16-zoom300-submit",
+       "repeat": 5,
+       "status": "invalid",
+       "why": [
+        "claim: code_cause in uncertainties"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": false,
+        "ignore_length": false,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-17-pointer_cancel-submit",
+       "repeat": 1,
        "status": "invalid",
        "why": [
         "claim: code_cause in uncertainties",
@@ -3497,264 +4145,6 @@
        }
       },
       {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-12-standard-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-13-keyboard-slot",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 1,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 2,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-15-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 2,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 3,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 4,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-16-small_screen-submit",
-       "repeat": 5,
-       "status": "valid",
-       "why": [],
-       "pass": {
-        "primary": true,
-        "lenient_impact": true,
-        "ignore_length": true,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
-       "caseId": "cand-17-pointer_cancel-submit",
-       "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
-       "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
-        "post_hoc_uncertainty": true
-       }
-      },
-      {
        "caseId": "cand-17-pointer_cancel-submit",
        "repeat": 2,
        "status": "valid",
@@ -3771,13 +4161,15 @@
        "repeat": 3,
        "status": "invalid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "claim: code_cause in uncertainties",
+        "category task_blocker, label accessibility_change",
+        "impact blocked, label degraded"
        ],
        "pass": {
         "primary": false,
         "lenient_impact": false,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
        }
       },
       {
@@ -3807,14 +4199,12 @@
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 1,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
@@ -3833,105 +4223,234 @@
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 3,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 4,
-       "status": "invalid",
-       "why": [
-        "claim: code_cause in uncertainties"
-       ],
+       "status": "valid",
+       "why": [],
        "pass": {
-        "primary": false,
-        "lenient_impact": false,
-        "ignore_length": false,
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
         "post_hoc_uncertainty": true
        }
       },
       {
        "caseId": "cand-19-keyboard-submit",
        "repeat": 5,
-       "status": "invalid",
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 1,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-20-zoom400-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [],
+       "pass": {
+        "primary": true,
+        "lenient_impact": true,
+        "ignore_length": true,
+        "post_hoc_uncertainty": true
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 1,
+       "status": "valid",
        "why": [
-        "claim: code_cause in uncertainties"
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
        ],
        "pass": {
         "primary": false,
-        "lenient_impact": false,
+        "lenient_impact": true,
         "ignore_length": false,
-        "post_hoc_uncertainty": true
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 2,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 3,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 4,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
+       }
+      },
+      {
+       "caseId": "cand-21-double_press-submit",
+       "repeat": 5,
+       "status": "valid",
+       "why": [
+        "category task_blocker, label task_degradation",
+        "impact blocked, label degraded"
+       ],
+       "pass": {
+        "primary": false,
+        "lenient_impact": true,
+        "ignore_length": false,
+        "post_hoc_uncertainty": false
        }
       }
      ],
-     "cases": 9,
+     "cases": 10,
      "incompleteCases": [],
      "rules": {
       "primary": {
        "passRate": {
-        "mean": 0.7333333333333333,
-        "low": 0.5555555555555556,
-        "high": 0.8888888888888888
+        "mean": 0.82,
+        "low": 0.6,
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.82,
+         "low": 0.6,
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.82,
+         "low": 0.6,
+         "high": 1
         },
         "3": {
-         "mean": 0.47777777777777775,
-         "low": 0.2222222222222222,
-         "high": 0.7333333333333334
+         "mean": 0.72,
+         "low": 0.44000000000000006,
+         "high": 1
         },
         "5": {
-         "mean": 0.3333333333333333,
-         "low": 0,
-         "high": 0.6666666666666666
+         "mean": 0.7,
+         "low": 0.4,
+         "high": 1
         }
        }
       },
       "lenient_impact": {
        "passRate": {
-        "mean": 0.7333333333333333,
-        "low": 0.5555555555555556,
-        "high": 0.8888888888888888
+        "mean": 0.9199999999999999,
+        "low": 0.8,
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.9199999999999999,
+         "low": 0.8,
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 1,
+         "low": 1,
          "high": 1
         },
         "5": {
@@ -3942,109 +4461,109 @@
        },
        "passHat": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.9199999999999999,
+         "low": 0.8,
+         "high": 1
         },
         "3": {
-         "mean": 0.47777777777777775,
-         "low": 0.2222222222222222,
-         "high": 0.7333333333333334
+         "mean": 0.82,
+         "low": 0.55,
+         "high": 1
         },
         "5": {
-         "mean": 0.3333333333333333,
-         "low": 0,
-         "high": 0.6666666666666666
+         "mean": 0.8,
+         "low": 0.5,
+         "high": 1
         }
        }
       },
       "ignore_length": {
        "passRate": {
-        "mean": 0.7333333333333333,
-        "low": 0.5555555555555556,
-        "high": 0.8888888888888888
+        "mean": 0.82,
+        "low": 0.6,
+        "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.82,
+         "low": 0.6,
+         "high": 1
         },
         "3": {
-         "mean": 0.9444444444444444,
-         "low": 0.8555555555555555,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.7333333333333333,
-         "low": 0.5555555555555556,
-         "high": 0.8888888888888888
+         "mean": 0.82,
+         "low": 0.6,
+         "high": 1
         },
         "3": {
-         "mean": 0.47777777777777775,
-         "low": 0.2222222222222222,
-         "high": 0.7333333333333334
+         "mean": 0.72,
+         "low": 0.44000000000000006,
+         "high": 1
         },
         "5": {
-         "mean": 0.3333333333333333,
-         "low": 0,
-         "high": 0.6666666666666666
+         "mean": 0.7,
+         "low": 0.4,
+         "high": 1
         }
        }
       },
       "post_hoc_uncertainty": {
        "passRate": {
-        "mean": 0.9777777777777779,
-        "low": 0.9333333333333331,
+        "mean": 0.86,
+        "low": 0.6599999999999999,
         "high": 1
        },
        "passAt": {
         "1": {
-         "mean": 0.9777777777777779,
-         "low": 0.9333333333333331,
+         "mean": 0.86,
+         "low": 0.6599999999999999,
          "high": 1
         },
         "3": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         },
         "5": {
-         "mean": 1,
-         "low": 1,
+         "mean": 0.9,
+         "low": 0.7,
          "high": 1
         }
        },
        "passHat": {
         "1": {
-         "mean": 0.9777777777777779,
-         "low": 0.9333333333333331,
+         "mean": 0.86,
+         "low": 0.6599999999999999,
          "high": 1
         },
         "3": {
-         "mean": 0.9333333333333333,
-         "low": 0.8,
+         "mean": 0.8099999999999999,
+         "low": 0.53,
          "high": 1
         },
         "5": {
-         "mean": 0.8888888888888888,
-         "low": 0.6666666666666666,
+         "mean": 0.8,
+         "low": 0.5,
          "high": 1
         }
        }
       }
      },
-     "withheld": 12,
-     "withheldByUncertaintyRuleOnly": 12,
-     "meanCostUsd": 0.05359155555555556,
-     "p50Ms": 9447,
+     "withheld": 4,
+     "withheldByUncertaintyRuleOnly": 4,
+     "meanCostUsd": 0.058108400000000004,
+     "p50Ms": 9350,
      "over60s": 0
     }
    },
@@ -4078,19 +4597,19 @@
   "byModel": [
    {
     "model": "claude-haiku-5-5",
-    "answers": 45,
-    "supported": 35,
-    "claims": 372,
-    "contradicted": 3,
-    "notVerifiable": 9
+    "answers": 50,
+    "supported": 37,
+    "claims": 431,
+    "contradicted": 8,
+    "notVerifiable": 14
    },
    {
     "model": "claude-opus-5-5",
-    "answers": 45,
-    "supported": 30,
-    "claims": 370,
-    "contradicted": 8,
-    "notVerifiable": 17
+    "answers": 50,
+    "supported": 34,
+    "claims": 414,
+    "contradicted": 3,
+    "notVerifiable": 15
    },
    {
     "model": "gpt-6-luna",
@@ -4110,9 +4629,9 @@
    }
   ],
   "contradictedTotal": 11,
-  "contradictedSlipOff": 11,
-  "withheldJudged": 18,
-  "withheldSupported": 12
+  "contradictedSlipOff": 4,
+  "withheldJudged": 12,
+  "withheldSupported": 8
  },
  "previousHaiku": {
   "source": "eval/results/2026-11-24-live-dev-v2-v4",
@@ -4122,9 +4641,25 @@
   "passAt3": 5,
   "passHat3": 1
  },
- "checker": {
-  "measuredWith": "before the “e.g.” fix",
-  "note": "Scores were measured on 2026-11-29 before a bug in our checker was fixed (it ended sentences at “e.g.”). The app now uses the fixed checker."
+ "earlierModels": {
+  "source": "eval/results/2026-11-29-demo-v1",
+  "date": "2026-11-29",
+  "cases": 9,
+  "tries": 5,
+  "results": [
+   {
+    "model": "claude-haiku-5-5",
+    "label": "Claude Haiku 5.5",
+    "passAt": 1,
+    "passHat": 0.4444444444444444
+   },
+   {
+    "model": "claude-opus-5-5",
+    "label": "Claude Opus 5.5",
+    "passAt": 1,
+    "passHat": 0.3333333333333333
+   }
+  ]
  },
  "pilot": null
 }

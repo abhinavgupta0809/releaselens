@@ -102,3 +102,5 @@ From 12 the assistant replaced the preview servers with generated, clickable HTM
 16. "add to github branch." (the two made-up fixture files)
 17. "Getting there. Can you add the 300, 400% zoom option for test as well? Also when the results come, structure it how a product manager would want to see it. Right now the results are not very clear so the output has to be much more coherent and much more understandable" (decision 0016)
 18. "Also what other test cases can be built in?" (answered, nothing built)
+19. "yes, build those two and rerun the AI evals. also add a reset demo button" (decision 0017; 100 explanation calls and 110 judge calls, about $5.54)
+20. "see whats changed should be later" (decision 0017, step order)

@@ -12,7 +12,7 @@ const root = resolve(import.meta.dirname, '../../..');
 const json = (p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
 const candidate = buildStoreServer({ role: 'candidate', initialBuild: 'cand-08' });
 const baseline = buildStoreServer({ role: 'baseline', initialBuild: 'baseline' });
-const PROFILES_RUN = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'] as const;
+const PROFILES_RUN = ['standard', 'small_screen', 'keyboard', 'pointer_cancel', 'double_press'] as const;
 
 let browser: Browser;
 let origins: { baseline: string; candidate: string };
@@ -54,6 +54,9 @@ const EXPECTED: Partial<Record<CandidateBuildId, Expected>> = {
   'cand-17': { pointer_cancel: ['submit', 'pointer_not_cancellable'] },
   'cand-18': {},
   'cand-19': { keyboard: ['submit', 'not_keyboard_reachable'] },
+  // Decision 0017: one shows only when zoomed (zoom.test.ts), the other only when pressed twice.
+  'cand-20': {},
+  'cand-21': { double_press: ['submit', 'repeated_submission'] },
 };
 
 describe.each(SCENARIOS)('$id baseline', ({ flowId }) => {

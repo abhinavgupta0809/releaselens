@@ -26,7 +26,8 @@ export type ModelScore = {
 
 const KS = [1, 3, 5];
 /** Accepted in the lenient-impact secondary number: the runner records these as blocked and the prompt defines no impact terms. */
-const LENIENT = new Set(['cand-11', 'cand-17']);
+// cand-21 was added on 1 Dec before any paid call on it, for the same reason.
+const LENIENT = new Set(['cand-11', 'cand-17', 'cand-21']);
 
 export function scoreTry(row: TryRow, gold: Gold, validIgnoringLength: boolean): TryScore {
   const expected = gold.expected.get(`${row.buildId}:${row.profileId}`);

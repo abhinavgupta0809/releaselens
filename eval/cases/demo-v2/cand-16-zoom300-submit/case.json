@@ -1,0 +1,14 @@
+{
+  "caseId": "cand-16-zoom300-submit",
+  "runId": "run_mx4jxno1_05b3c3",
+  "findingId": "fnd_6641fc4b-96f8-4d03-b360-a169c150197b",
+  "task": "Reserve one seat using the prepared test guest",
+  "bundleSha256": "a4159edbad304d019da56beed8f258e0f8fb76dfed1f00ca570d70f9d039f0ac",
+  "imageSha256": {
+    "art_ad05f03e-096e-40fb-9298-66209e9fada8": "9986a3c3eba16bf672b843a064056c39e37479ef6d7a5a7e9b5c31fa7ad09f70",
+    "art_f39baa85-62b9-4bc5-a962-46b24e26510a": "e35ecab363beeaef51a88625e715da6dfb48023256a9c70fe39e5b0ae60e6346",
+    "art_38c8edbd-722e-4269-ac1d-90e249ff3833": "2fd458c8a47aed68852bdc7547f761f235c0fff779e82216f8f25d51b38d9787",
+    "art_d6ae6861-3c46-49b4-9789-8a657ec53480": "f33920f60f14dbb18725172bbd48f634bb1bf72a1e30c434a8dafdbe9f68a886"
+  },
+  "frozenAt": "2026-12-01T10:45:51.244Z"
+}

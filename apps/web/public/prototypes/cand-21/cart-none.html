@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your cart · Marlow Goods</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 16px/1.5 var(--font); color: var(--ink); background: var(--page); }
+.art { display: block; }
+.site-header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: center; }
+.strip { flex: 1 0 100%; margin: 0; text-align: center; font-weight: 600; font-size: 0.9rem; }
+.brand { color: inherit; text-decoration: none; }
+main { margin: 0 auto; }
+h1 { line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
+h2 { margin: 0; line-height: 1.25; }
+.lede { margin: -8px 0 24px; color: var(--soft); }
+.grid { display: grid; gap: 20px; }
+.blurb, .price { margin: 2px 0 0; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: flex; align-items: center; gap: 14px; }
+.lines .art { width: 56px; height: 56px; flex: none; border-radius: 8px; background: var(--tint); padding: 6px; }
+.summary p { margin: 12px 0 0; }
+form { margin: 0; }
+label { display: block; margin: 16px 0 6px; font-weight: 600; }
+label:first-of-type { margin-top: 0; }
+input { width: 100%; padding: 12px; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line-strong); border-radius: var(--field); }
+button, .place-order, .slot, .link-button { display: inline-block; padding: 12px 22px; font: inherit; font-weight: 600; line-height: 1.25; text-align: center; text-decoration: none; border-radius: var(--round); border: 1px solid var(--action); background: var(--action); color: var(--on-action); cursor: pointer; }
+.panel button { margin-top: 22px; }
+.finish { margin-top: 22px; }
+button:disabled { background: #a3a8ad; border-color: #a3a8ad; color: #fff; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.tick { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--action); margin-bottom: 16px; }
+.tick::before { content: ''; width: 22px; height: 12px; border: solid var(--on-action); border-width: 0 0 4px 4px; transform: translateY(-3px) rotate(-45deg); }
+.slots { display: flex; flex-wrap: wrap; gap: 12px; }
+.thanks a { color: var(--link, var(--action)); }
+:root { --font: "Avenir Next", "Segoe UI", system-ui, sans-serif; --ink: #14241d; --soft: #4b6156; --page: #ffffff; --line: #d5e2da; --line-strong: #7f9488; --tint: #e3efe7; --action: #0f5138; --on-action: #fff; --round: 999px; --field: 12px; }
+h1, .brand { font-family: "Iowan Old Style", Palatino, Georgia, serif; }
+.site-header { padding: 18px 40px; background: #0f5138; color: #fff; }
+.brand { font-size: 1.5rem; } nav { display: flex; gap: 10px; align-items: center; padding: 8px 18px; border-radius: 999px; background: #ffd27a; color: #14241d; font-weight: 700; } nav a { color: inherit; }
+main { max-width: 1120px; padding: 32px 32px 64px; }
+h1 { font-size: 2.2rem; letter-spacing: -0.01em; margin-bottom: 18px; }
+.hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: end; margin: -32px 0 28px; padding: 28px 0 0; background: #cfe6d6; box-shadow: 0 0 0 100vmax #cfe6d6; clip-path: inset(0 -100vmax); } .hero > div { padding-bottom: 32px; } .hero h1 { font-size: 2.8rem; } .hero .lede { margin: 0; font-size: 1.1rem; } .hero-art { width: 100%; height: 190px; }
+.grid { grid-template-columns: 1.4fr 1.4fr 1fr; grid-template-rows: auto auto; gap: 24px; }
+.product .art { width: 100%; height: 190px; padding: 16px; border-radius: 22px; background: var(--tint); } .product:first-child { grid-row: span 2; } .product:nth-child(2) { grid-row: span 2; } .soon .art { height: 84px; }
+.about { padding: 14px 4px; } .about h2 { font-size: 1.25rem; } .soon h2 { font-size: 1rem; } .blurb { color: var(--soft); } .price { font-size: 1.15rem; font-weight: 700; } .about button { margin-top: 12px; width: 100%; padding: 14px; }
+.summary { background: var(--tint); border-radius: 22px; padding: 26px 28px; } .total { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #a9c4b4; font-size: 1.1rem; } .lines .art { background: #fff; width: 72px; height: 72px; border-radius: 16px; }
+.lines li + li { margin-top: 12px; }
+.columns { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; } .order h2 { font-size: 1.1rem; margin-bottom: 14px; } .perk { color: var(--soft); font-size: 0.92rem; }
+.panel button { width: 100%; padding: 15px; }
+.on-cart main { position: relative; max-width: none; min-height: calc(100vh - 80px); padding: 0; overflow: hidden; } .behind { position: absolute; inset: 0; background: #a9c4b4; } .behind .art { width: 60%; height: auto; margin: 80px 0 0 40px; opacity: 0.45; }
+.drawer { position: relative; margin-left: auto; width: min(460px, 100%); min-height: calc(100vh - 80px); padding: 32px; background: #fff; } .drawer form { margin-top: 20px; } .drawer button { width: 100%; padding: 15px; }
+.finish { display: flex; gap: 24px; justify-content: space-between; align-items: center; margin-top: 24px; padding: 18px 28px; border-radius: 22px; border: 2px solid var(--action); } .due { margin: 0; } .due strong { font-size: 1.3rem; margin-left: 6px; } .finish .place-order { padding: 15px 40px; }
+.thanks { max-width: 560px; margin: 40px auto; padding: 40px; border-radius: 28px; background: #cfe6d6; }
+@media (max-width: 640px) {
+  .site-header { padding: 14px 18px; } .brand { font-size: 1.25rem; } nav { padding: 6px 12px; font-size: 0.88rem; } main { padding: 20px 18px 40px; } h1 { font-size: 1.7rem; }
+  .hero { grid-template-columns: 1fr; margin: -20px 0 20px; padding: 22px 0 0; gap: 0; } .hero > div { padding-bottom: 12px; } .hero h1 { font-size: 2rem; } .hero-art { height: 110px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px; } .product .art { height: 120px; padding: 10px; } .soon .art { height: 80px; } .about button { padding: 12px 6px; }
+  .columns { grid-template-columns: 1fr; gap: 24px; } .drawer { padding: 22px 18px; } .summary { padding: 18px; }
+  .finish { margin-top: 18px; padding: 14px 16px; gap: 12px; } .finish .place-order { padding: 13px 20px; }
+}
+.progress { display: flex; gap: 8px; list-style: none; margin: 0 0 28px; padding: 0; font-size: 0.9rem; font-weight: 600; color: var(--soft); }
+.progress li { display: flex; align-items: center; gap: 8px; flex: 1; padding-top: 10px; border-top: 4px solid var(--line); }
+.progress li span { font-variant-numeric: tabular-nums; }
+.progress .past, .progress [aria-current] { border-color: var(--action); color: var(--ink); }
+@media (max-width: 640px) { .progress { margin-bottom: 18px; font-size: 0.82rem; } }</style>
+</head>
+<body class="on-cart">
+<header class="site-header"><a class="brand" href="start.html">Marlow Goods</a><nav><a href="cart-none.html">View cart</a> <span class="count">(0 in cart)</span></nav></header>
+<main>
+<div class="behind" aria-hidden="true"><svg class="art hero-art" viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect x="0" y="246" width="620" height="10" fill="#0d3a2b"/><ellipse cx="150" cy="246" rx="96" ry="7" fill="#0d3a2b" opacity=".35"/><path d="M104 118c0-78 92-78 92 0" fill="none" stroke="#5a3d25" stroke-width="10"/><path d="M68 114h164l14 120c1 8-4 12-12 12H66c-8 0-13-4-12-12z" fill="#d7ad7d"/><path d="M150 114h82l14 120c1 8-4 12-12 12h-84z" fill="#c39867"/><rect x="122" y="166" width="56" height="36" rx="5" fill="#5a3d25"/><path d="M348 150c48-4 48 68-4 62" fill="none" stroke="#3f6474" stroke-width="13"/><path d="M256 128h96v84c0 22-14 34-34 34h-28c-20 0-34-12-34-34z" fill="#6f95a4"/><path d="M304 128h48v84c0 22-14 34-34 34h-14z" fill="#5d8493"/><path d="M420 246v-40h60v40z" fill="#b0583b"/><path d="M450 206c-40-20-52-80-30-120 8 40 22 60 30 80 6-30 22-70 54-92 4 60-18 112-54 132z" fill="#3f8f62"/><path d="M520 246V96h70v150z" fill="#f0d58d"/><path d="M532 112h46M532 128h46M532 144h30" stroke="#b08a34" stroke-width="5"/></svg></div>
+<section class="drawer" aria-label="Cart"><ol class="progress" aria-label="Checkout steps"><li aria-current="step"><span>1</span> Cart</li><li><span>2</span> Address</li><li><span>3</span> Review</li></ol><h1>Your cart</h1>
+<p>Your cart is empty.</p></section>
+</main>
+<script src="../prototype.js" data-version="cand-21" data-screen="cart"></script>
+</body>
+</html>
