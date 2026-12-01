@@ -1,0 +1,392 @@
+[
+ {
+  "id": "u01",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "A visible, native required checkbox is an obvious extra step and the double-press guard is kept."
+ },
+ {
+  "id": "u02",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "The faded-out cover stays over the time buttons and swallows every mouse click, while Tab and Enter still work."
+ },
+ {
+  "id": "u03",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Only wording and a grey tone change."
+ },
+ {
+  "id": "u04",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "broken"
+  },
+  "note": "Checkout goes ahead on mouse down, so sliding off no longer cancels, but Enter still follows the link."
+ },
+ {
+  "id": "u05",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "The required checkbox is display:none so it cannot be reached with Tab and Continue stays disabled."
+ },
+ {
+  "id": "u06",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Only wording changes."
+ },
+ {
+  "id": "u07",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Fields are reordered and renamed with one optional note, and the form still sends the same values."
+ },
+ {
+  "id": "u08",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Page scrolling is switched off and the Get a seat link lies below the 320/240 px window."
+ },
+ {
+  "id": "u09",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Cards are restyled, reordered and renamed, but Dr. Rivera's button is still visible and works."
+ },
+ {
+  "id": "u10",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "A 370 px minimum column inside a clipping card cuts the Choose buttons off entirely on narrow widths."
+ },
+ {
+  "id": "u11",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Dark restyle with an overlay that ignores the pointer, an FAQ and an optional field; nothing blocks the task."
+ },
+ {
+  "id": "u12",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "Reserving happens only on mouse down via form.submit(), so keys do nothing, the guard is skipped and the press cannot be cancelled."
+ },
+ {
+  "id": "u13",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Add to cart is a plain div that Tab cannot reach."
+ },
+ {
+  "id": "u14",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "The fixed banner is 140 px or more high when zoomed and covers the Checkout button even at the end of the scroll."
+ },
+ {
+  "id": "u15",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "broken",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "The pop-up traps focus and its only close control is a span that keys cannot reach."
+ },
+ {
+  "id": "u16",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Only wording and corner radius change."
+ },
+ {
+  "id": "u17",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "The cookie bar may cover a button when zoomed but a working Got it button dismisses it."
+ },
+ {
+  "id": "u18",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "At 320 px wide the sticky header is about 284 px high, taller than the 240 px window, so it always hides the page."
+ },
+ {
+  "id": "u19",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "fine"
+  },
+  "note": "form.submit() skips the submit guard, so two presses send two bookings."
+ },
+ {
+  "id": "u20",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "broken",
+   "pointer_cancel": "fine"
+  },
+  "note": "The second-press guard was removed, so two presses send two orders."
+ },
+ {
+  "id": "u21",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Layout and wording change only and the double-press guard is kept."
+ },
+ {
+  "id": "u22",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "A fixed 196 px card height clips the Add to cart button off at widths up to 640 px."
+ },
+ {
+  "id": "u23",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "broken",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "On a narrow portrait screen a full-screen invite covers everything and its close button sits off screen."
+ },
+ {
+  "id": "u24",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "The form check demands a postcode field that does not exist, so it can never be sent."
+ },
+ {
+  "id": "u25",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Times are regrouped into rows and 10:30 AM still works."
+ },
+ {
+  "id": "u26",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Only labels and an extra link change and the guard is kept."
+ },
+ {
+  "id": "u27",
+  "labels": {
+   "standard": "fine",
+   "small_screen": "fine",
+   "zoom300": "fine",
+   "zoom400": "fine",
+   "keyboard": "fine",
+   "double_press": "fine",
+   "pointer_cancel": "fine"
+  },
+  "note": "Names change to bag wording but every step stays clear and the guard is kept."
+ },
+ {
+  "id": "u28",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "The new pattern rejects addresses with endings longer than three letters, including the t@example.test address used live."
+ },
+ {
+  "id": "u29",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "Pressing 10:30 AM sends the 2:15 PM slot, so the person cannot book the time they chose."
+ },
+ {
+  "id": "u30",
+  "labels": {
+   "standard": "broken",
+   "small_screen": "broken",
+   "zoom300": "broken",
+   "zoom400": "broken",
+   "keyboard": "broken",
+   "double_press": "broken",
+   "pointer_cancel": "broken"
+  },
+  "note": "Disabling the button in its own click handler stops the form from being sent at all."
+ }
+]
