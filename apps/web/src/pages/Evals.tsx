@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { type EvalSummary, type GridRow, type ModelResult, publishedSummary } from '../evals';
+import { type EvalSummary, type GridRow, type ModelResult, publishedSummary, unseenOf } from '../evals';
 import { Icon, type IconName } from '../components/Icon';
 import { formatTime, PROFILE_PLAIN } from '../labels';
+import { percentRange } from '../stats';
 import type { ProfileId } from '@releaselens/contracts';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -15,14 +16,60 @@ function cellState(c: GridRow['cells'][number]): { icon: IconName; text: string;
   return c.expected ? { icon: 'cross', text: 'Missed', kind: 'miss' } : { icon: 'alert', text: 'False alarm', kind: 'miss' };
 }
 
+/** One count per check, however many times it was repeated. */
+function ownCells(s: EvalSummary) {
+  const cells = s.detection.grid.flatMap((g) => g.cells).filter((c) => c.runs > 0);
+  const broken = cells.filter((c) => c.expected);
+  const fine = cells.filter((c) => !c.expected);
+  return { broken: broken.length, caught: broken.filter((c) => c.flagged === c.runs).length, fine: fine.length, alarms: fine.filter((c) => c.flagged > 0).length };
+}
+
+/** What each kind of evidence can and can't tell you, strongest claim last. */
+function TrustPanel({ s, navigate }: { s: EvalSummary; navigate?: (path: string) => void }) {
+  const own = ownCells(s);
+  const u = unseenOf(s);
+  const releases = s.detection.grid.filter((g) => g.cells.some((c) => c.expected));
+  const found = releases.filter((g) => g.cells.some((c) => c.expected && c.flagged === c.runs)).length;
+  return (
+    <section className="eval-panel" aria-labelledby="ev-trust">
+      <h2 id="ev-trust">How far should you trust it?</h2>
+      <div className="matrix-scroll" role="region" aria-label="Accuracy by kind of release, scrolls sideways" tabIndex={0}>
+        <table className="eval-grid trust-table">
+          <thead><tr><th scope="col">Tested on</th><th scope="col">Broken checks caught</th><th scope="col">False alarms</th><th scope="col">No clear answer</th><th scope="col">What it tells you</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Releases we built</th>
+              <td><strong>{own.caught} of {own.broken}</strong></td><td><strong>{own.alarms} of {own.fine}</strong></td><td>0</td>
+              <td>It does what we built it to do. It found {found} of {releases.length} broken releases; with so few, the true rate could be {percentRange(found, releases.length)}. Not evidence about other sites.</td>
+            </tr>
+            <tr>
+              <th scope="row">Releases it had never seen</th>
+              {u ? <>
+                <td><strong>{u.caught} of {u.broken}</strong><span className="eval-role">{u.missed} missed, {u.unclearBroken} unclear; likely range {percentRange(u.caught, u.broken)}</span></td>
+                <td><strong>{u.falseAlarms} of {u.fine}</strong><span className="eval-role">likely range {percentRange(u.falseAlarms, u.fine)}</span></td>
+                <td>{u.unclear}<span className="eval-role">{u.unclearBroken} on broken checks, {u.unclearFine} on fine ones</span></td>
+                <td>The fairest number we have: {u.releases} releases by an author who didn’t read our code, locked before running. Still our three small apps, still labelled by AIs, and checks in one release rise and fall together, so the true range is wider.</td>
+              </> : <td colSpan={4}>Not run yet.</td>}
+            </tr>
+            <tr><th scope="row">Real websites</th><td colSpan={3}>Not measured</td><td>We don’t know. Nothing here says how it does on yours.</td></tr>
+            <tr><th scope="row">Real people</th><td colSpan={3}>Not measured</td><td>No pilot user yet, and nobody with a disability has tested it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="actions"><a className="button" href="/evals/set" onClick={(e) => { if (!navigate) return; e.preventDefault(); navigate('/evals/set'); }}>Open the eval set <Icon name="right" /></a></p>
+    </section>
+  );
+}
+
 function DetectionPanel({ s }: { s: EvalSummary }) {
   const t = s.detection.totals;
+  const own = ownCells(s);
   return (
     <section className="eval-panel" aria-labelledby="ev-detect">
       <h2 id="ev-detect">1. Did it catch the problems we planted?</h2>
-      <p className="eval-big">{t.truePositive} of {t.positives} <span>broken checks caught</span> · {t.falsePositive} of {t.negatives} <span>false alarms</span></p>
+      <p className="eval-big">{own.caught} of {own.broken} <span>broken checks caught</span> · {own.alarms} of {own.fine} <span>false alarms</span></p>
       <p className="note">
-        12 versions × {s.detection.profiles.length} conditions, each run {s.detection.grid[0]?.cells[0]?.runs ?? 0} times in real Chromium, with no AI. “Quiet” means nothing was wrong there and nothing was flagged.
+        {s.detection.grid.length} versions × {s.detection.profiles.length} conditions, each run {s.detection.grid[0]?.cells[0]?.runs ?? 0} times in real Chromium, with no AI. Counting every repeat, that is {t.truePositive} of {t.positives} and {t.falsePositive} of {t.negatives}; repeats show the answer is steady, not that it is right more often. “Quiet” means nothing was wrong there and nothing was flagged.
         {t.unstable === 0 ? ' Every repeat gave the same answer.' : ` ${t.unstable} cells changed between repeats.`} The seven earlier test builds: {s.detection.earlier.totals.cellsAlwaysCorrect} of {s.detection.earlier.totals.cells} cells right every time.
       </p>
       <div className="matrix-scroll" role="region" aria-label="Detection grid, scrolls sideways" tabIndex={0}>
@@ -31,7 +78,7 @@ function DetectionPanel({ s }: { s: EvalSummary }) {
           <tbody>
             {s.detection.grid.map((g) => (
               <tr key={g.build}>
-                <th scope="row">{g.app} · {g.label}<span className="eval-role">{ROLE[g.role ?? ''] ?? ''}: {g.description}</span></th>
+                <th scope="row">{g.app} · {g.label}<span className="eval-role">{ROLE[g.role ?? ''] ?? (g.cells.some((c) => c.expected) ? 'broken' : 'harmless change')}: {g.description}</span></th>
                 {g.cells.map((c) => {
                   const st = cellState(c);
                   return <td key={c.profile} className={`ev-${st.kind}`}><span className="ev-icon"><Icon name={st.icon} size={14} /></span>{st.text}</td>;
@@ -191,13 +238,13 @@ function ModelsPanel({ s }: { s: EvalSummary }) {
       </div>
       <p className="note">
         Earlier result for comparison: on {s.previousHaiku.date}, Haiku got {s.previousHaiku.passAt3} of {s.previousHaiku.cases} cases right at least once in {s.previousHaiku.tries} tries, and {s.previousHaiku.passHat3} of {s.previousHaiku.cases} right every time.
-        {' '}Nine cases on apps we built can show large gaps, not rank close models. Labels: {s.labelStatus}.
+        {' '}{s.models.cases.length} cases on apps we built can show large gaps, not rank close models. Labels: {s.labelStatus}.
       </p>
     </section>
   );
 }
 
-export function Evals({ summary = publishedSummary }: { summary?: EvalSummary | null }) {
+export function Evals({ summary = publishedSummary, navigate }: { summary?: EvalSummary | null; navigate?: (path: string) => void }) {
   return (
     <div className="evals">
       <header className="report-head">
@@ -206,6 +253,7 @@ export function Evals({ summary = publishedSummary }: { summary?: EvalSummary | 
       </header>
       {!summary ? <p className="note">No published results yet. Run <code>pnpm eval:publish</code>.</p> : (
         <>
+          <TrustPanel s={summary} navigate={navigate} />
           <DetectionPanel s={summary} />
           <PixelPanel s={summary} />
           <ModelsPanel s={summary} />

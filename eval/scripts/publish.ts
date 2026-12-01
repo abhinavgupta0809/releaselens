@@ -3,6 +3,7 @@
 //
 //   pnpm tsx eval/scripts/publish.ts
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { type ModelCallRecord, resolveAliases, validateAnalysis } from '@releaselens/analysis';
@@ -13,6 +14,7 @@ import { answerSupported, type JudgeRow, trimToLimits } from './lib/judge-claims
 import { passAtK, passHatK } from './lib/kpass';
 import { CONTESTANTS, JUDGE_MODEL } from './lib/models';
 import { scoreModel } from './lib/model-score';
+import { unseenCells, type UnseenCellRow, type UnseenLabel } from './lib/unseen-score';
 import { pairMaxDiff } from './lib/pixel';
 import { loadGold } from './lib/score';
 import type { InfraRow, TryRow } from './lib/tries';
@@ -31,6 +33,28 @@ const OLD_MODELS = 'eval/results/2026-11-29-demo-v1';
 const OLD_SET = 'eval/cases/demo-v1';
 const PREVIOUS = 'eval/results/2026-11-24-live-dev-v2-v4';
 const TRIES = 5;
+const UNSEEN = 'eval/results/2026-12-01-unseen';
+
+// --- the unseen set (decision 0018): null until it has been run
+function unseenSummary() {
+  if (!existsSync(at(`${UNSEEN}/cells.jsonl`))) return null;
+  const read = (p: string) => readFileSync(at(p));
+  const hash = (p: string) => createHash('sha256').update(read(p)).digest('hex');
+  const labels = json('eval/unseen/labels.json') as UnseenLabel[];
+  const second = existsSync(at('eval/unseen/second-labels.json')) ? (json('eval/unseen/second-labels.json') as Pick<UnseenLabel, 'id' | 'labels'>[]) : null;
+  const apps = new Map((json('eval/unseen/releases.json') as { id: string; app: string }[]).map((r) => [r.id, r.app]));
+  const runs = lines<UnseenCellRow>(at(`${UNSEEN}/cells.jsonl`));
+  const rows = labels.map((l) => ({
+    id: l.id, app: apps.get(l.id)!, summary: l.summary, why: l.why, shot: existsSync(at(`${UNSEEN}/shots/${l.id}.png`)) ? `${l.id}.png` : null,
+    cells: unseenCells(l, second?.find((s) => s.id === l.id) ?? null, runs.filter((r) => r.release === l.id), PROFILES),
+  }));
+  const pairs = second ? rows.flatMap((r) => r.cells) : [];
+  return {
+    source: UNSEEN, lockedCommit: (json(`${UNSEEN}/lock.json`) as { commit: string }).commit, releasesSha: hash('eval/unseen/releases.json'), labelsSha: hash('eval/unseen/labels.json'),
+    secondSha: second ? hash('eval/unseen/second-labels.json') : null, ranAt: runs[0]!.at, profiles: PROFILES,
+    agreement: second ? { same: pairs.filter((c) => c.second === c.expected).length, of: pairs.length } : null, repeats: Math.max(...runs.map((r) => r.repeat)), rows,
+  };
+}
 
 // --- detection: copy the raw cells out of the scratch run directories once, then score from the copy
 const DIRS = ['.eval-data/v5-shop', '.eval-data/v5-clinic', '.eval-data/v5-event'];
@@ -199,9 +223,48 @@ const summary = {
     }),
   },
   pilot: null,
+  unseen: unseenSummary(),
 };
 mkdirSync(at('eval/published'), { recursive: true });
 writeFileSync(join(at('eval/published'), 'summary.json'), `${JSON.stringify(summary, null, 1)}\n`);
+
+// --- the eval set itself, for the app's "Eval set" page: every label, every answer, and why it passed or failed
+const sha = (p: string) => createHash('sha256').update(readFileSync(at(p))).digest('hex');
+const expectedOf = (caseId: string, profile: string) => gold.expected.get(`${caseId.slice(0, 7)}:${profile}`)!;
+const evalSet = {
+  files: [
+    { what: 'The right answers for our own releases', path: 'eval/ground-truth/p1-scenarios.json' },
+    { what: 'What the browser reported, every run', path: `${DETECTION}/cells.jsonl` },
+    { what: 'Every AI answer and its score', path: `${MODELS}/tries.jsonl` },
+    { what: 'Every judge verdict', path: `${MODELS}/judge.jsonl` },
+    ...(existsSync(at('eval/unseen/labels.json')) ? [
+      { what: 'Unseen releases', path: 'eval/unseen/releases.json' }, { what: 'Unseen answers, first labeller', path: 'eval/unseen/labels.json' },
+      ...(existsSync(at('eval/unseen/second-labels.json')) ? [{ what: 'Unseen answers, second labeller', path: 'eval/unseen/second-labels.json' }] : []),
+      ...(existsSync(at(`${UNSEEN}/cells.jsonl`)) ? [{ what: 'Unseen runs, every check', path: `${UNSEEN}/cells.jsonl` }] : []),
+    ] : []),
+  ].map((f) => ({ ...f, sha256: sha(f.path) })),
+  labelStatus: gold.labelStatus,
+  cases: caseIds.map((id) => {
+    const c = set.get(id)!;
+    const build = (c.run.request as { candidateBuild: string }).candidateBuild;
+    const shots = JSON.parse(readFileSync(at(`${SET}/${id}/case.json`), 'utf8')).imageSha256 as Record<string, string>;
+    return {
+      id, build, ...releaseLabel(build), profile: c.pair.profileId, step: c.finding.stepId, what: truth.find((t) => t.build === build)!.description, expected: expectedOf(id, c.pair.profileId),
+      shots: Object.keys(shots).map((a) => { const ref = c.run.artifacts.find((x) => x.id === a)!; return { id: a, side: ref.side, stage: ref.stage, step: ref.stepId }; }),
+      answers: rows.filter((r) => r.caseId === id).map((r) => {
+        const raw = (recordOf(r).raw as { findings?: Record<string, unknown>[] } | null)?.findings?.[0] ?? {};
+        const j = judged.find((x) => x.key === `answer|${r.model}|${id}|${r.repeat}`);
+        const s = models.find((m) => m.model === r.model)!.score!.tries.find((t) => t.caseId === id && t.repeat === r.repeat)!;
+        return {
+          model: r.model, label: CONTESTANTS.find((m) => m.model === r.model)!.label, repeat: r.repeat, pass: s.pass.primary, shown: s.status === 'valid', why: s.why,
+          title: raw.title ?? null, summary: raw.summary ?? null, category: raw.proposedCategory ?? null, impact: (raw.userImpact as { level?: string } | undefined)?.level ?? r.proposedImpact ?? null,
+          judge: j ? { supported: answerSupported(j), problems: j.claims.filter((x) => x.verdict !== 'supported').map((x) => ({ text: x.text, verdict: x.verdict, reason: x.reason })) } : null,
+        };
+      }),
+    };
+  }),
+};
+writeFileSync(join(at('eval/published'), 'eval-set.json'), `${JSON.stringify(evalSet)}\n`);
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const t = summary.detection.totals;
@@ -219,5 +282,5 @@ const out = [
   judge ? `Judge (${judge.model}): controls failed ${judge.controlsFailed}/${judge.controls}; human agreement ${judge.humanAgreement === null ? 'none yet' : pct(judge.humanAgreement)}; ${judge.validated ? 'validated' : 'NOT VALIDATED'}. ${judge.byModel.filter((m) => m.answers).map((m) => `${m.model}: ${m.supported}/${m.answers} answers supported, ${m.contradicted}/${m.claims} claims contradicted`).join('; ')}.` : 'Judge: not run.',
   `Haiku 24 Nov batch: pass@3 ${summary.previousHaiku.passAt3}/${summary.previousHaiku.cases}, pass^3 ${summary.previousHaiku.passHat3}/${summary.previousHaiku.cases}.`,
 ].join('\n');
-if (existsSync(at(MODELS))) writeFileSync(at(`${DETECTION}/summary.md`), `${out}\n`);
+if (existsSync(at(MODELS)) && !existsSync(at(`${DETECTION}/summary.md`))) writeFileSync(at(`${DETECTION}/summary.md`), `${out}\n`);
 console.log(out);

@@ -24,19 +24,25 @@ export function checkerRules(e: Explanation): Rule[] | null {
   }));
 }
 
+/** The answer key for one of our own releases: check → broken. Null when we don't have one. */
+export function keyFor(s: EvalSummary | null, build: string): Partial<Record<string, boolean>> | null {
+  const row = s?.detection.grid.find((g) => g.build === build);
+  return row ? Object.fromEntries(row.cells.map((c) => [c.profile, c.expected])) : null;
+}
+
 export type Track = { caught: number; broken: number; falseAlarms: number; fine: number; aiRight: number; aiTries: number; aiModel: string | null; inSet: boolean };
 
 /** How this kind of check did in the published evaluation. Null when there is none for it. */
 export function trackRecord(s: EvalSummary | null, profileId: ProfileId, build: string | null, model: string): Track | null {
   if (!s || !s.detection.profiles.includes(profileId)) return null;
   const cells = s.detection.grid.map((g) => g.cells.find((c) => c.profile === profileId)).filter((c) => c !== undefined);
-  const sum = (xs: typeof cells, f: (c: (typeof cells)[number]) => number) => xs.reduce((n, c) => n + f(c), 0);
   const broken = cells.filter((c) => c.expected);
   const fine = cells.filter((c) => !c.expected);
   const caseIds = s.models.cases.filter((c) => c.profile === profileId).map((c) => c.id);
   const tries = s.models.results.find((m) => m.model === model)?.score?.tries.filter((t) => caseIds.includes(t.caseId)) ?? [];
   return {
-    caught: sum(broken, (c) => c.flagged), broken: sum(broken, (c) => c.runs), falseAlarms: sum(fine, (c) => c.flagged), fine: sum(fine, (c) => c.runs),
+    // One count per release, however often it was repeated.
+    caught: broken.filter((c) => c.runs > 0 && c.flagged === c.runs).length, broken: broken.length, falseAlarms: fine.filter((c) => c.flagged > 0).length, fine: fine.length,
     aiRight: tries.filter((t) => t.pass.primary).length, aiTries: tries.length, aiModel: tries.length ? model : null,
     inSet: build !== null && s.detection.grid.some((g) => g.build === build),
   };

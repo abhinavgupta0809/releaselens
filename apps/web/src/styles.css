@@ -436,6 +436,7 @@ button.quiet:hover:not(:disabled) { background: var(--accent-soft); }
 .mark-stop { outline: 3px solid var(--danger); outline-offset: 4px; }
 .mark-label { position: absolute; left: 0; top: calc(100% + 12px); width: max-content; max-width: 210px; padding: 5px 10px; border-radius: 6px; font-size: 0.82rem; line-height: 1.3; font-weight: 700; color: #fff; background: var(--accent); }
 .mark-label-left { left: auto; right: 0; }
+.sim-phone .mark-label { max-width: 150px; font-size: 0.72rem; }
 .mark-ghost .mark-label, .mark-stop .mark-label { background: var(--danger); }
 @media (prefers-reduced-motion: no-preference) {
   .mark-tap::after { animation: tap 1.4s ease-out infinite; }
@@ -590,3 +591,30 @@ dialog.reset::backdrop { background: rgb(15 16 22 / 0.5); }
 @media (prefers-reduced-motion: no-preference) {
   a, button, .app-nav a { transition: background-color 120ms ease, color 120ms ease; }
 }
+
+/* Results: what was recorded, and how far to trust it (decision 0018) */
+.trust-strip { margin: 28px 0; padding: 28px 36px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+.trust-strip-head { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; } .trust-strip h2 { margin: 0 0 6px; font-size: 1.4rem; }
+.trust-strip dl { margin: 0; } .trust-strip dl > div { display: grid; grid-template-columns: 260px 1fr; gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--border); }
+.trust-strip dt { display: flex; gap: 10px; align-items: center; font-weight: 600; } .trust-strip dd { margin: 0; max-width: 78ch; } .trust-strip dd button { margin-right: 10px; }
+.recorded { margin-top: 32px; } .recorded h3 span { font-weight: 400; color: var(--muted); }
+.recorded-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .recorded-table caption { text-align: left; font-weight: 700; margin: 16px 0 6px; }
+.recorded-table th, .recorded-table td { padding: 9px 12px; text-align: left; border-top: 1px solid var(--border); vertical-align: top; } .recorded-table thead th { border-top: 0; } .recorded-table tbody th { font-weight: 500; width: 30%; }
+.recorded-differs td:last-child { color: var(--danger); background: var(--danger-bg); font-weight: 600; }
+.key-table tbody th { width: auto; }
+.recorded-message { margin: 14px 0; padding: 12px 16px; border-radius: 10px; background: var(--surface-2); }
+.recorded-code h4 { margin: 18px 0 8px; } .recorded-code pre { margin: 0; padding: 12px 16px; border-radius: 10px; background: var(--surface-2); white-space: pre-wrap; overflow-wrap: anywhere; } .recorded-code pre span { display: block; }
+.ai-states { margin: 0 0 12px; padding: 0; list-style: none; font-size: 0.93rem; } .ai-states .ai-withheld { color: var(--warn); }
+@media (max-width: 900px) { .trust-strip { padding: 20px; } .trust-strip dl > div { grid-template-columns: 1fr; } }
+
+.case { border: 1px solid var(--border); border-radius: 12px; margin-top: 12px; padding: 0 18px; } .case[open] { padding-bottom: 18px; }
+.case > summary { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; align-items: center; padding: 14px 0; cursor: pointer; } .case > summary > span:first-child { flex: 1 1 420px; } .case > summary strong { margin-right: 8px; }
+.case-tags { display: flex; flex-wrap: wrap; gap: 6px; } .case-shot { display: block; width: min(560px, 100%); border: 1px solid var(--border); border-radius: 8px; margin: 0 0 16px; }
+.case-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 0 0 16px; } .case-shots figure { margin: 0; } .case-shots img { display: block; width: 100%; max-height: 320px; object-fit: contain; object-position: top left; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; } .case-shots figcaption { margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
+.answer { padding: 8px 0; border-top: 1px solid var(--border); } .answer summary { cursor: pointer; } .answer blockquote { margin: 10px 0; padding: 12px 16px; border-radius: 10px; background: var(--surface-2); }
+.trust-table td:last-child { min-width: 280px; }
+
+.problem, .problem > *, .problem-two > *, .trust > *, .report > * { min-width: 0; }
+.case-shots img { object-position: top center; }
+.ai-more { margin-top: 12px; }
+@media (max-width: 900px) { .segmented { display: flex; flex-wrap: wrap; max-width: 100%; } .segmented button { flex: 1 1 auto; } }

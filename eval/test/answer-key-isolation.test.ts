@@ -19,10 +19,10 @@ function reach(file: string, seen = new Set<string>()): Set<string> {
 }
 
 describe('the answer key never reaches a model (decision 0012)', () => {
-  test.each(['models', 'judge', 'detect', 'freeze-demo', 'label-sheet'])('%s.ts and everything it imports do not touch ground truth', (name) => {
+  test.each(['models', 'judge', 'detect', 'freeze-demo', 'label-sheet', 'unseen-run'])('%s.ts and everything it imports do not touch ground truth', (name) => {
     for (const file of reach(`eval/scripts/${name}.ts`)) {
       const code = read(file).replace(/\/\/.*$|\/\*[\s\S]*?\*\//gm, '');
-      expect(code, file).not.toMatch(/ground-truth|loadGold|p1-scenarios|p0-cases/);
+      expect(code, file).not.toMatch(/ground-truth|loadGold|p1-scenarios|p0-cases|unseen\/labels|second-labels|unseen-score/);
     }
   });
 

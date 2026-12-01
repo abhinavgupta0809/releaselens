@@ -35,7 +35,29 @@ export type EvalSummary = {
   earlierModels?: { source: string; date: string; cases: number; tries: number; results: { model: string; label: string; passAt: number; passHat: number }[] };
   previousHaiku: { source: string; date: string; cases: number; tries: number; passAt3: number; passHat3: number };
   pilot: null | { sessions: number; changes: string[] };
+  /** Decision 0018: releases written by someone who never saw the tool, locked before any run. Absent until run. */
+  unseen?: Unseen | null;
+};
+export type UnseenCell = { profile: string; expected: boolean; second: boolean | null; agreed: boolean; runs: { comparison: string | null; note: string | null; step: string | null; reason: string | null }[]; verdict: 'right' | 'missed' | 'false_alarm' | 'unclear' | 'mixed' };
+export type UnseenRow = { id: string; app: string; summary: string; why: string; shot: string | null; cells: UnseenCell[] };
+export type Unseen = {
+  source: string; lockedCommit: string; releasesSha: string; labelsSha: string; secondSha: string | null; ranAt: string; profiles: string[];
+  agreement: { same: number; of: number } | null; repeats: number; rows: UnseenRow[];
 };
 
 const files = import.meta.glob<EvalSummary>('../../../eval/published/summary.json', { eager: true, import: 'default' });
 export const publishedSummary: EvalSummary | null = Object.values(files)[0] ?? null;
+
+/** One count per check, not per repeat. Checks the two labellers disagreed on are left out. */
+export function unseenOf(s: EvalSummary | null) {
+  if (!s?.unseen) return null;
+  const cells = s.unseen.rows.flatMap((r) => r.cells).filter((c) => c.agreed);
+  const broken = cells.filter((c) => c.expected);
+  const fine = cells.filter((c) => !c.expected);
+  const count = (xs: UnseenCell[], ...v: UnseenCell['verdict'][]) => xs.filter((c) => v.includes(c.verdict)).length;
+  return {
+    broken: broken.length, caught: count(broken, 'right'), missed: count(broken, 'missed'), fine: fine.length, falseAlarms: count(fine, 'false_alarm'),
+    unclear: count(cells, 'unclear', 'mixed'), unclearBroken: count(broken, 'unclear', 'mixed'), unclearFine: count(fine, 'unclear', 'mixed'), disputed: s.unseen.rows.flatMap((r) => r.cells).filter((c) => !c.agreed).length,
+    releases: s.unseen.rows.length,
+  };
+}

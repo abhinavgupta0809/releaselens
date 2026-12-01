@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-01T10:58:17.460Z",
- "commit": "7ca0f29",
+ "generatedAt": "2026-12-01T16:45:45.378Z",
+ "commit": "fe3e47c",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
   "source": "eval/results/2026-12-01-detection-v2",
@@ -4661,5 +4661,6 @@
    }
   ]
  },
- "pilot": null
+ "pilot": null,
+ "unseen": null
 }

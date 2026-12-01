@@ -57,8 +57,6 @@ export function ExplanationPanel({ explanation: e, evidenceLabels }: { explanati
         <>
           <p className="ai-title">{a.title}</p>
           <p>{a.summary}</p>
-          <details className="fold">
-          <summary>The evidence it cites, its doubts and what to check next</summary>
           <h5>Observed</h5>
           <ul>
             {a.observations.map((o) => (
@@ -67,6 +65,7 @@ export function ExplanationPanel({ explanation: e, evidenceLabels }: { explanati
           </ul>
           <h5>Affected task and condition</h5>
           <p>{a.userImpact.statement} ({a.userImpact.affectedCondition}) <EvidenceLinks ids={a.userImpact.evidenceIds} labels={evidenceLabels} /></p>
+          <details className="fold ai-more"><summary>Its doubts and what to check next</summary>
           <h5>Suggested cause</h5>
           <p>{a.suggestedCause ? `Hypothesis: ${a.suggestedCause.statement}` : 'None suggested — no code diff was supplied.'}</p>
           {a.uncertainties.length > 0 && (

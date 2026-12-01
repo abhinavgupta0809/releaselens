@@ -95,12 +95,12 @@ describe('RunReport page order and decision', () => {
   test('the answer, who is affected, the problem, the decision, what wasn’t tested, then engineers; no "safe" wording', async () => {
     const run = recorded(REFLOW);
     const view = { run, reviews: [] };
-    globalThis.fetch = (async () => new Response(JSON.stringify(view), { status: 200 })) as typeof fetch;
+    globalThis.fetch = (async (url: string) => new Response(JSON.stringify(url.includes('?all') ? { runs: [] } : view), { status: 200 })) as typeof fetch;
     render(<RunReport runId={run.id} navigate={() => undefined} />);
     expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('People on a small screen can’t finish “Complete checkout” on the next release.');
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(headings.slice(0, 4)).toEqual([
-      '1 “Place order” is missing from the screen', 'No clear result', 'What this didn’t test', '1 of 3 checks failed on the new version · 1 not supported',
+    expect(headings.slice(0, 5)).toEqual([
+      'Can you trust this result?', '1 “Place order” is missing from the screen', 'No clear result', 'What this didn’t test', '1 of 3 checks failed on the new version · 1 not supported',
     ]);
     expect(headings).toContain('Results by step');
     const who = screen.getByRole('table', { name: 'Who can do it, before and after' });

@@ -39,8 +39,8 @@ describe('track record', () => {
   const cell = (expected: boolean, flagged: number) => ({ profile: 'keyboard', expected, runs: 3, flagged, correct: 3 });
   const s = { detection: { profiles: ['keyboard'], grid: [{ build: 'cand-09', cells: [cell(true, 2)] }, { build: 'cand-10', cells: [cell(false, 1)] }] },
     models: { cases: [{ id: 'c1', profile: 'keyboard' }, { id: 'c2', profile: 'standard' }], results: [{ model: 'm', score: { tries: [{ caseId: 'c1', pass: { primary: true } }, { caseId: 'c1', pass: { primary: false } }, { caseId: 'c2', pass: { primary: true } }] } }] } } as unknown as EvalSummary;
-  test('counts misses, false alarms and AI tries for this kind of check only, and says when this release was in the set', () => {
-    expect(trackRecord(s, 'keyboard', 'cand-09', 'm')).toEqual({ caught: 2, broken: 3, falseAlarms: 1, fine: 3, aiRight: 1, aiTries: 2, aiModel: 'm', inSet: true });
+  test('counts each release once, misses, false alarms and AI tries for this kind of check only, and says when this release was in the set', () => {
+    expect(trackRecord(s, 'keyboard', 'cand-09', 'm')).toEqual({ caught: 0, broken: 1, falseAlarms: 1, fine: 1, aiRight: 1, aiTries: 2, aiModel: 'm', inSet: true });
     expect(trackRecord(s, 'keyboard', null, 'm')!.inSet).toBe(false);
     expect(trackRecord(s, 'reflow320', null, 'm')).toBeNull();
     expect(trackRecord(null, 'keyboard', null, 'm')).toBeNull();

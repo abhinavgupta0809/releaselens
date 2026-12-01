@@ -1,0 +1,14 @@
+import { buildStoreServer } from '@releaselens/demo-store';
+import { writeFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+const out=process.argv[2]!; const app=buildStoreServer({role:'baseline',initialBuild:'baseline'}); const o=await app.listen({host:'127.0.0.1',port:0});
+const b=await chromium.launch();
+const go=async(name:string,start:string,acts:[string,(p:any)=>Promise<void>][])=>{const p=await (await b.newContext({viewport:{width:1280,height:960}})).newPage();let last:any=null;p.on('response',(r:any)=>{if(r.request().resourceType()==='document'&&r.status()<300)last=r});
+ const save=async(n:string)=>{await p.waitForTimeout(200);writeFileSync(`${out}/${name}-${n}.html`,`<!-- path: ${new URL(p.url()).pathname} -->\n`+await last.text())};
+ await p.goto(o+start);await save('1-start');let i=2;for(const [n,f] of acts){await f(p);await save(`${i++}-${n}`)}};
+const btn=(n:string,r='button')=>(p:any)=>p.getByRole(r,{name:n,exact:true}).click();
+const fill=(a:[string,string][],n:string)=>async(p:any)=>{for(const [l,v] of a)await p.getByLabel(l,{exact:true}).fill(v);await btn(n)(p)};
+await go('shop','/products',[['added',btn('Add Canvas Bag to cart')],['cart',btn('View cart','link')],['checkout',btn('Checkout')],['review',fill([['Full name','Test Person'],['Address','1 Test Way']],'Review order')],['done',btn('Place order')]]);
+await go('clinic','/clinic',[['times',btn('Choose Dr. Rivera')],['details',btn('10:30 AM')],['review',fill([['Full name','Test Person'],['Phone','5550100']],'Review booking')],['done',btn('Confirm booking')]]);
+await go('event','/event',[['register',btn('Get a seat','link')],['review',fill([['Full name','Test Person'],['Email','t@example.test']],'Continue')],['done',btn('Reserve my seat')]]);
+await b.close();await app.close();

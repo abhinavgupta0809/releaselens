@@ -26,6 +26,7 @@
     "eval:detect": "tsx eval/scripts/detect.ts",
     "eval:models": "tsx eval/scripts/models.ts",
     "eval:judge": "tsx eval/scripts/judge.ts",
+    "eval:verify": "tsx eval/scripts/verify.ts",
     "eval:publish": "tsx eval/scripts/publish.ts",
     "demo:prototypes": "tsx scripts/build-prototypes.ts && tsx scripts/capture-prototypes.ts"
   },

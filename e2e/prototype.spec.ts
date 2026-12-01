@@ -190,9 +190,8 @@ test.describe('demo apps (decision 0012)', () => {
     await card.getByRole('button', { name: 'Zoomed in to 400%' }).click();
     await expect(card.getByText('Clicks here')).toBeVisible();
     await expect(card.getByRole('img', { name: /^Live today:/ })).toHaveAttribute('width', '1280');
-    await card.getByText('How sure can you be?').click();
     await expect(card.getByRole('region', { name: 'How this was tested' }).getByText(/A real browser tried both/)).toBeVisible();
-    await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('15 of 15')).toBeVisible();
+    await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('5 of 5')).toBeVisible();
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
     await card.getByRole('button', { name: 'Copy as a ticket' }).click();
     await expect(card.getByText('Copied. Paste it where you need it.')).toBeVisible();

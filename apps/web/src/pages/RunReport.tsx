@@ -12,6 +12,7 @@ import { ResultsMatrix } from '../components/ResultsMatrix';
 import { Icon } from '../components/Icon';
 import { ProblemCard } from '../components/ProblemCard';
 import { ResultSummary } from '../components/ResultSummary';
+import { TrustStrip } from '../components/TrustStrip';
 import { VerdictHeader } from '../components/VerdictHeader';
 import { buildLabel, candidateLabel, flowStepsById, formatTime, isActive, PROFILE_PLAIN, profileName, runFlow, testCaseName } from '../labels';
 import { NOT_TESTED, problemsOf } from '../problems';
@@ -139,6 +140,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
           {run.source === 'recorded' && <p className="banner">Recorded run from {formatTime(run.createdAt)} — not a live execution</p>}
           {run.error && <p className="error" role="alert">The run ended early: {run.error.message}</p>}
           <ResultSummary run={run} problems={problems} reviews={view.reviews} />
+          <TrustStrip run={run} navigate={navigate} />
           {problems.length > 0 && (
             <div className="problems">
               {problems.map((p, n) => <ProblemCard key={p.key} run={run} problem={p} n={n + 1} reviews={view.reviews} onSaved={saved} navigate={navigate} />)}

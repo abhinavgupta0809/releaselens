@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useState } from 'react';
 import { ResetDemo } from './components/ResetDemo';
 import { Compare } from './pages/Compare';
 import { Evals } from './pages/Evals';
+import { EvalSet } from './pages/EvalSet';
 import { Help } from './pages/Help';
 import { Home } from './pages/Home';
 import { NewComparison } from './pages/NewComparison';
@@ -42,7 +43,8 @@ export function App() {
     : compareId ? <Compare key={compareId} buildId={compareId} step={step === 'code' || step === 'test' || step === 'changes' ? step : 'look'} runId={/^run_[a-z0-9_]+$/.test(params.get('run') ?? '') ? params.get('run')! : null} navigate={navigate} />
     : pathname === '/help' ? <Help />
     : pathname === '/runs' ? <Runs navigate={navigate} />
-      : pathname === '/evals' ? <Evals />
+      : pathname === '/evals' ? <Evals navigate={navigate} />
+      : pathname === '/evals/set' ? <EvalSet navigate={navigate} />
       : pathname === '/test-cases' ? <TestCases navigate={navigate} />
         : pathname === '/test-cases/new' ? <TestCaseEditor key={path} navigate={navigate} search={search} />
           : testCaseId ? <TestCaseEditor key={testCaseId} navigate={navigate} id={testCaseId} search={search} />
@@ -58,7 +60,7 @@ export function App() {
         <nav className="app-nav" aria-label="Main">
           <a href="/" onClick={go('/')} aria-current={current(pathname === '/' || !!compareId)}>Start</a>
           <a href="/runs" onClick={go('/runs')} aria-current={current(pathname.startsWith('/runs'))}>Past results</a>
-          <a href="/evals" onClick={go('/evals')} aria-current={current(pathname === '/evals')}>How well it works</a>
+          <a href="/evals" onClick={go('/evals')} aria-current={current(pathname.startsWith('/evals'))}>How well it works</a>
           <a href="/advanced" onClick={go('/advanced')} aria-current={current(pathname === '/advanced')}>Your own app</a>
           <a href="/test-cases" onClick={go('/test-cases')} aria-current={current(pathname.startsWith('/test-cases'))}>Test cases</a>
           <a href="/help" onClick={go('/help')} aria-current={current(pathname === '/help')}>Help</a>
