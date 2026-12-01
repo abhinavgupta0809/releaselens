@@ -26,7 +26,7 @@ Open http://127.0.0.1:3000. **Run Shop A, Shop B and Shop C once beforehand** (a
 6. **The AI and you (45 s).** Open *How sure can you be?* (the browser tests, the AI explains, a checker reads the answer) and *How far to trust this* (12 of 12 caught, 0 of 24 false alarms for small screens, on apps we built). Then save a decision and reload.
 7. **What you can't see (45 s).** Release D: every pixel matches, yet a slipped press places the order. **Release E**: choose only *Presses twice*; two quick presses place two orders, and the screenshot says so. **Clinic E**: fine on a laptop and a phone, covered when zoomed in.
 8. **No crying wolf (15 s).** Release C: full redesign, nothing flagged.
-9. **How well it works (90 s).** 72 of 72 caught, 0 of 222 false alarms; screenshots flag 9 of 11 broken and all 3 harmless redesigns; right every time: Haiku 4 of 10, Opus 7 of 10 (intervals overlap: don't name a winner). Where it's wrong: both call a double press "blocked". The judge has no human labels yet.
+9. **How well it works (90 s).** On our own releases 24 of 24 caught and 0 of 74 false alarms, as expected, since we built them; on 30 releases it had never seen, 22 of 55 caught, 18 missed, 15 unclear, 21 false alarms of 155. Say both; screenshots flag 9 of 11 broken and all 3 harmless redesigns; right every time: Haiku 4 of 10, Opus 7 of 10 (intervals overlap: don't name a winner). Where it's wrong: both call a double press "blocked". The judge has no human labels yet.
 
 ## Say plainly
 

@@ -49,10 +49,16 @@ function unseenSummary() {
     cells: unseenCells(l, second?.find((s) => s.id === l.id) ?? null, runs.filter((r) => r.release === l.id), PROFILES),
   }));
   const pairs = second ? rows.flatMap((r) => r.cells) : [];
+  // Reasons were written after scoring; the counts are always recomputed, and every wrong or unclear check must have one.
+  const notes = json(`${UNSEEN}/notes.json`) as { causes: { verdict: string; ids: string[]; whose: string; what: string; checked: string }[] };
+  const causes = notes.causes.map((c) => ({ ...c, checks: rows.filter((r) => c.ids.includes(r.id)).flatMap((r) => r.cells).filter((x) => x.agreed && x.verdict === c.verdict).length }));
+  const explained = causes.reduce((n, c) => n + c.checks, 0);
+  const wrong = rows.flatMap((r) => r.cells).filter((c) => c.agreed && c.verdict !== 'right').length;
+  if (explained !== wrong) throw new Error(`${wrong} wrong or unclear checks but ${explained} explained`);
   return {
     source: UNSEEN, lockedCommit: (json(`${UNSEEN}/lock.json`) as { commit: string }).commit, releasesSha: hash('eval/unseen/releases.json'), labelsSha: hash('eval/unseen/labels.json'),
     secondSha: second ? hash('eval/unseen/second-labels.json') : null, ranAt: runs[0]!.at, profiles: PROFILES,
-    agreement: second ? { same: pairs.filter((c) => c.second === c.expected).length, of: pairs.length } : null, repeats: Math.max(...runs.map((r) => r.repeat)), rows,
+    agreement: second ? { same: pairs.filter((c) => c.second === c.expected).length, of: pairs.length } : null, repeats: Math.max(...runs.map((r) => r.repeat)), causes, rows,
   };
 }
 

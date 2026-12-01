@@ -104,3 +104,6 @@ From 12 the assistant replaced the preview servers with generated, clickable HTM
 18. "Also what other test cases can be built in?" (answered, nothing built)
 19. "yes, build those two and rerun the AI evals. also add a reset demo button" (decision 0017; 100 explanation calls and 110 judge calls, about $5.54)
 20. "see whats changed should be later" (decision 0017, step order)
+21. "the results page is still not good enough. first of all it does not give details it needs to. second where is the eval set. how do i trust its accuracy" (decision 0018). Two AI agents wrote and labelled the unseen releases; their brief is `eval/unseen/BRIEF.md`. No model prompt changed and no paid call was made.
+22. "put the new results page in my app now"
+23. Requests to review the slides, update the speaking script for slides 1–4, and write a prompt for another assistant to edit the deck. An AI agent reviewed the slides and the assistant wrote the new script text.

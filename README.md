@@ -58,7 +58,8 @@ Each app has a *Live today* version and four or five *Next release* versions. Th
 
 All of it is on the **Evals** page and in [`eval/results/2026-12-01-detection-v2/summary.md`](eval/results/2026-12-01-detection-v2/summary.md).
 
-- **Catching planted problems (no AI):** 72 of 72 broken checks caught and 0 of 222 false alarms, over 14 versions × 7 conditions × 3 repeats (1 Dec, all rerun on the current code).
+- **Catching planted problems (no AI):** 24 of 24 broken checks caught and 0 of 74 false alarms, over 14 versions × 7 conditions, the same in all 3 repeats (1 Dec). We built these apps and problems.
+- **On 30 releases it had never seen (no AI):** 22 of 55 broken checks caught, 18 missed, 15 unclear; 21 false alarms and 54 unclear of 155 fine checks (1 Dec, decision 0018). AI-written and AI-labelled, locked before running. Open every one under How well it works → Open the eval set.
 - **Against a basic screenshot comparison:** it flagged 9 of 11 broken versions and all 3 harmless redesigns. ReleaseLens flagged 11 of 11 and 0 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
 - **AI explanations, 10 cases × 5 tries (1 Dec):** Claude Haiku 5.5 was right at least once on 10 of 10 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 10, and 7. On 29 Nov, on the apps' earlier look and different cases: Haiku 9 of 9 and 4, Opus 9 of 9 and 3 (before we fixed a bug in our checker). Different cases, so not a trend.
 - **Where the AI is wrong:** both models call a double press "blocked" when our label says "degraded" (Opus 0 of 5, Haiku 1 of 5). Our evidence records that step as blocked, which probably leads them there.
@@ -128,6 +129,7 @@ pnpm demo:reset        # or the Reset demo button: clear fixture sessions; add -
 pnpm demo:stop         # free the four ports if a previous dev:prototype was killed
 pnpm test:prototype    # all unit/integration tests, then real-stack UI end-to-end tests
 pnpm typecheck
+pnpm eval:verify       # check file fingerprints and recount the published numbers (no model calls)
 pnpm eval:publish      # rebuild the Evals page's numbers from saved results (no model calls)
 ```
 

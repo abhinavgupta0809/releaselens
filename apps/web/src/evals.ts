@@ -43,6 +43,7 @@ export type UnseenRow = { id: string; app: string; summary: string; why: string;
 export type Unseen = {
   source: string; lockedCommit: string; releasesSha: string; labelsSha: string; secondSha: string | null; ranAt: string; profiles: string[];
   agreement: { same: number; of: number } | null; repeats: number; rows: UnseenRow[];
+  causes?: { verdict: string; ids: string[]; whose: string; what: string; checked: string; checks: number }[];
 };
 
 const files = import.meta.glob<EvalSummary>('../../../eval/published/summary.json', { eager: true, import: 'default' });
@@ -59,5 +60,9 @@ export function unseenOf(s: EvalSummary | null) {
     broken: broken.length, caught: count(broken, 'right'), missed: count(broken, 'missed'), fine: fine.length, falseAlarms: count(fine, 'false_alarm'),
     unclear: count(cells, 'unclear', 'mixed'), unclearBroken: count(broken, 'unclear', 'mixed'), unclearFine: count(fine, 'unclear', 'mixed'), disputed: s.unseen.rows.flatMap((r) => r.cells).filter((c) => !c.agreed).length,
     releases: s.unseen.rows.length,
+    brokenReleases: s.unseen.rows.filter((r) => r.cells.some((c) => c.agreed && c.expected)).length,
+    foundReleases: s.unseen.rows.filter((r) => r.cells.some((c) => c.agreed && c.expected && c.verdict === 'right')).length,
+    harmlessReleases: s.unseen.rows.filter((r) => r.cells.every((c) => c.agreed && !c.expected)).length,
+    quietReleases: s.unseen.rows.filter((r) => r.cells.every((c) => c.agreed && !c.expected && c.verdict === 'right')).length,
   };
 }

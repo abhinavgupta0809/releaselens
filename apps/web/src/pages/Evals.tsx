@@ -48,7 +48,7 @@ function TrustPanel({ s, navigate }: { s: EvalSummary; navigate?: (path: string)
                 <td><strong>{u.caught} of {u.broken}</strong><span className="eval-role">{u.missed} missed, {u.unclearBroken} unclear; likely range {percentRange(u.caught, u.broken)}</span></td>
                 <td><strong>{u.falseAlarms} of {u.fine}</strong><span className="eval-role">likely range {percentRange(u.falseAlarms, u.fine)}</span></td>
                 <td>{u.unclear}<span className="eval-role">{u.unclearBroken} on broken checks, {u.unclearFine} on fine ones</span></td>
-                <td>The fairest number we have: {u.releases} releases by an author who didn’t read our code, locked before running. Still our three small apps, still labelled by AIs, and checks in one release rise and fall together, so the true range is wider.</td>
+                <td>The fairest number we have, and far lower: {u.releases} releases by an author who didn’t read our code, locked before running. It found a problem in {u.foundReleases} of {u.brokenReleases} broken releases and stayed quiet on {u.quietReleases} of {u.harmlessReleases} harmless ones. Still our three small apps, labelled only by AIs, and checks in one release rise and fall together, so the true range is wider.</td>
               </> : <td colSpan={4}>Not run yet.</td>}
             </tr>
             <tr><th scope="row">Real websites</th><td colSpan={3}>Not measured</td><td>We don’t know. Nothing here says how it does on yours.</td></tr>
@@ -56,6 +56,20 @@ function TrustPanel({ s, navigate }: { s: EvalSummary; navigate?: (path: string)
           </tbody>
         </table>
       </div>
+      {s.unseen?.causes && (
+        <>
+          <h3>Why it got {u!.missed + u!.falseAlarms + u!.unclear} of the unseen checks wrong or unclear</h3>
+          <div className="matrix-scroll" role="region" aria-label="Reasons, scrolls sideways" tabIndex={0}>
+            <table className="eval-grid trust-table">
+              <thead><tr><th scope="col">Result</th><th scope="col">Checks</th><th scope="col">Whose fault</th><th scope="col">What happened, and how we know</th></tr></thead>
+              <tbody>{s.unseen.causes.map((c) => (
+                <tr key={c.ids.join()}><th scope="row">{c.verdict === 'missed' ? 'Missed' : c.verdict === 'false_alarm' ? 'False alarm' : 'No clear answer'}</th><td>{c.checks}</td><td>{c.whose}</td><td>{c.what}<span className="eval-role">{c.checked} Releases {c.ids.join(', ')}.</span></td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className="note">Written after scoring. Nothing was changed to improve the score, and once we fix any of these, this set is no longer unseen.</p>
+        </>
+      )}
       <p className="actions"><a className="button" href="/evals/set" onClick={(e) => { if (!navigate) return; e.preventDefault(); navigate('/evals/set'); }}>Open the eval set <Icon name="right" /></a></p>
     </section>
   );

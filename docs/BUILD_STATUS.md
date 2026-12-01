@@ -4,6 +4,21 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-12-01 (third session) / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decision 0018 (results detail, eval set page, unseen set). Branch `feat/demo-scenarios`.
+
+What runs end to end now: results with measurements and reasons to trust or doubt them; `/evals/set`; `pnpm eval:verify`.
+
+Changed contracts: none. Published summary gains `unseen`; new `eval/published/eval-set.json`.
+
+Commands and actual outcomes: unseen set, 30 releases × 7 checks × 3 runs: 22 of 55 broken checks caught, 18 missed, 15 unclear; 21 false alarms and 54 unclear of 155 fine checks. Evidence: `eval/results/2026-12-01-unseen`. No model calls in the app or evals.
+
+Known limitations: the runner can press a control a person can't scroll to (found by the unseen set, not fixed). Fixed steps can't follow renamed controls or added steps. Labels by AI only; zoom on one laptop; judge not validated; pilot not run.
+
+Next smallest task: stop the runner scrolling where a person can't, then a new unseen set; the pilot.
+
+---
+
 Date / contributor: 2026-12-01 (second session) / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: decision 0017 (Clinic E, Shop E, double press, Reset demo, AI evaluation rerun). Branch `feat/demo-scenarios`.
 

@@ -38,7 +38,7 @@ function UnseenSet({ u }: { u: Unseen }) {
     <>
       <p className="note">
         An AI author wrote these from the live pages and a plain description of the seven checks, without reading our code or tests; a second AI then labelled them without seeing the first one’s answers. Both sets were locked on GitHub (commit {u.lockedCommit}) before any run. It wasn’t perfectly blind: the author’s session also showed it this project’s instructions file, which it says it didn’t use.
-        {u.agreement && <> The two agreed on {u.agreement.same} of {u.agreement.of} checks; the rest aren’t scored.</>} No person has checked these labels yet.
+        {u.agreement && <> The two agreed on {u.agreement.same} of {u.agreement.of} checks. They’re the same AI model, so they share blind spots and that agreement is weak evidence.</>} No person has checked these labels yet.
       </p>
       <div className="segmented" role="group" aria-label="Which releases to show">
         {([['all', 'All'], ['wrong', 'Wrong or unclear'], ['disputed', 'Labellers disagreed']] as const).map(([id, label]) => <button key={id} type="button" aria-pressed={only === id} onClick={() => setOnly(id)}>{label}</button>)}

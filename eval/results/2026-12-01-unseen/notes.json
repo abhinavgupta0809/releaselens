@@ -1,0 +1,12 @@
+{
+  "writtenAfterScoring": true,
+  "probe": "eval/scripts/unseen-probe.ts",
+  "causes": [
+    { "verdict": "missed", "ids": ["u08", "u10", "u22"], "whose": "Our tool", "what": "The control was cut off where a person can’t scroll to it. Our test tool scrolls there anyway, so it pressed a button nobody could see.", "checked": "Confirmed by hand: after using the mouse wheel the control was still hidden or cut off; after the test tool’s own scrolling it wasn’t." },
+    { "verdict": "missed", "ids": ["u29"], "whose": "Our test case", "what": "The 10:30 button books 2:15. Our test checks that a booking was confirmed, not which time.", "checked": "Read from the release’s own change." },
+    { "verdict": "missed", "ids": ["u12", "u19", "u20"], "whose": "Unsettled", "what": "Both labellers expected two presses to send twice. In a real double-click here the server received one request, so the label may be wrong. A slower server could behave differently. We left the label and the miss as they are.", "checked": "Confirmed by hand on this computer only." },
+    { "verdict": "false_alarm", "ids": ["u01", "u05", "u15", "u17"], "whose": "Our tool", "what": "The release added a step a person would work out: a tick box, a message or a cookie notice to close. Our test follows fixed steps, so it got stuck and called it a problem.", "checked": "Read from the recorded step and reason." },
+    { "verdict": "unclear", "ids": ["u04", "u07", "u09", "u13", "u21", "u25", "u26", "u27"], "whose": "Our tool", "what": "A control was renamed or rebuilt, so the fixed steps couldn’t find it. It says “needs a look” instead of guessing.", "checked": "Read from the recorded step and reason." },
+    { "verdict": "unclear", "ids": ["u24", "u28"], "whose": "Our tool", "what": "A form refused to continue. The test stopped on the next screen’s missing button and said “needs a look”, so it noticed something without saying what.", "checked": "Read from the recorded step and reason." }
+  ]
+}

@@ -53,7 +53,7 @@ export function TrustStrip({ run, navigate }: { run: Run; navigate: (path: strin
         </div>
         <div>
           <dt><Icon name="question" /> On releases it had never seen</dt>
-          <dd>{!unseen ? 'Not measured yet.' : <>Found {unseen.caught} of {unseen.broken} broken checks ({percentRange(unseen.caught, unseen.broken)} likely range); {unseen.falseAlarms} false alarms in {unseen.fine} fine ones; {unseen.unclear} with no clear answer. <a href="/evals" onClick={link('/evals')}>What it got wrong</a></>}</dd>
+          <dd>{!unseen ? 'Not measured yet.' : <><strong>Much weaker.</strong> It caught {unseen.caught} of {unseen.broken} broken checks (likely range {percentRange(unseen.caught, unseen.broken)}), missed {unseen.missed} and couldn’t say on {unseen.unclearBroken}. On {unseen.fine} fine checks it raised {unseen.falseAlarms} false alarms. So a quiet result doesn’t mean nothing is broken, and a problem needs your own check. <a href="/evals" onClick={link('/evals')}>What it got wrong</a></>}</dd>
         </div>
         <div><dt><Icon name="dots" /> The AI’s words</dt><dd>{ai.length === 0 ? 'None: nothing new failed, so no AI was asked.' : wrote + withheld === 0 ? 'No AI was used for this run.' : <>{wrote} shown, {withheld} not shown. <strong>They are the weakest part</strong> of this page, so read the recordings first.</>}</dd></div>
       </dl>

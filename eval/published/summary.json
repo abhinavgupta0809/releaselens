@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-01T16:45:45.378Z",
- "commit": "fe3e47c",
+ "generatedAt": "2026-12-01T17:14:47.405Z",
+ "commit": "b4be200",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
   "source": "eval/results/2026-12-01-detection-v2",
@@ -4662,5 +4662,6045 @@
   ]
  },
  "pilot": null,
- "unseen": null
+ "unseen": {
+  "source": "eval/results/2026-12-01-unseen",
+  "lockedCommit": "fe3e47c",
+  "releasesSha": "8fdd95a0048d5e803ea7278c4214c1cd754162cd4ef26e88a9be10db976b071c",
+  "labelsSha": "26b7e0564e7ba82b031f654fffa68915845a54dae644c4f75dde626bf9d52b37",
+  "secondSha": "d4342e49e081e4501488a71597f2f0678fca56c6f89748bd5c0f1c5ddd861054",
+  "ranAt": "2026-12-01T16:39:36.510Z",
+  "profiles": [
+   "standard",
+   "small_screen",
+   "zoom300",
+   "zoom400",
+   "keyboard",
+   "pointer_cancel",
+   "double_press"
+  ],
+  "agreement": {
+   "same": 210,
+   "of": 210
+  },
+  "repeats": 3,
+  "causes": [
+   {
+    "verdict": "missed",
+    "ids": [
+     "u08",
+     "u10",
+     "u22"
+    ],
+    "whose": "Our tool",
+    "what": "The control was cut off where a person can’t scroll to it. Our test tool scrolls there anyway, so it pressed a button nobody could see.",
+    "checked": "Confirmed by hand: after using the mouse wheel the control was still hidden or cut off; after the test tool’s own scrolling it wasn’t.",
+    "checks": 8
+   },
+   {
+    "verdict": "missed",
+    "ids": [
+     "u29"
+    ],
+    "whose": "Our test case",
+    "what": "The 10:30 button books 2:15. Our test checks that a booking was confirmed, not which time.",
+    "checked": "Read from the release’s own change.",
+    "checks": 7
+   },
+   {
+    "verdict": "missed",
+    "ids": [
+     "u12",
+     "u19",
+     "u20"
+    ],
+    "whose": "Unsettled",
+    "what": "Both labellers expected two presses to send twice. In a real double-click here the server received one request, so the label may be wrong. A slower server could behave differently. We left the label and the miss as they are.",
+    "checked": "Confirmed by hand on this computer only.",
+    "checks": 3
+   },
+   {
+    "verdict": "false_alarm",
+    "ids": [
+     "u01",
+     "u05",
+     "u15",
+     "u17"
+    ],
+    "whose": "Our tool",
+    "what": "The release added a step a person would work out: a tick box, a message or a cookie notice to close. Our test follows fixed steps, so it got stuck and called it a problem.",
+    "checked": "Read from the recorded step and reason.",
+    "checks": 21
+   },
+   {
+    "verdict": "unclear",
+    "ids": [
+     "u04",
+     "u07",
+     "u09",
+     "u13",
+     "u21",
+     "u25",
+     "u26",
+     "u27"
+    ],
+    "whose": "Our tool",
+    "what": "A control was renamed or rebuilt, so the fixed steps couldn’t find it. It says “needs a look” instead of guessing.",
+    "checked": "Read from the recorded step and reason.",
+    "checks": 56
+   },
+   {
+    "verdict": "unclear",
+    "ids": [
+     "u24",
+     "u28"
+    ],
+    "whose": "Our tool",
+    "what": "A form refused to continue. The test stopped on the next screen’s missing button and said “needs a look”, so it noticed something without saying what.",
+    "checked": "Read from the recorded step and reason.",
+    "checks": 13
+   }
+  ],
+  "rows": [
+   {
+    "id": "u01",
+    "app": "event",
+    "summary": "The check page asks people to tick a plain box saying they plan to attend before reserving.",
+    "why": "It is an ordinary, clearly labelled tick box that works with mouse and keyboard, so it is only one extra obvious step.",
+    "shot": "u01.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "false_alarm"
+     }
+    ]
+   },
+   {
+    "id": "u02",
+    "app": "clinic",
+    "summary": "The time list shows a soft loading shade that fades away when the page opens.",
+    "why": "The faded shade is invisible but still lies over the times and takes every click, so mouse and phone users cannot pick one; the keyboard still can.",
+    "shot": "u02.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "slot",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u03",
+    "app": "event",
+    "summary": "The door time was reworded and the soft grey text is a touch darker.",
+    "why": "Nothing people press or fill in changed, so everyone can still reserve.",
+    "shot": "u03.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u04",
+    "app": "shop",
+    "summary": "Checkout on the cart page became a link that starts loading the next page sooner.",
+    "why": "It now moves on the instant the mouse goes down, so someone who presses it by accident cannot slide off to change their mind.",
+    "shot": "u04.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "checkout",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u05",
+    "app": "event",
+    "summary": "People must tick a code of conduct box with custom styling before Continue becomes active.",
+    "why": "The box can be ticked with a mouse but Tab never lands on it, so keyboard users are left with a Continue button that stays off.",
+    "shot": "u05.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "target_disabled"
+       }
+      ],
+      "verdict": "false_alarm"
+     }
+    ]
+   },
+   {
+    "id": "u06",
+    "app": "clinic",
+    "summary": "The header says how late the clinic is open and the introduction has one extra word.",
+    "why": "Only words nobody presses changed, so booking works as before.",
+    "shot": "u06.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u07",
+    "app": "shop",
+    "summary": "Shipping details asks for the address first, uses shorter labels and adds an optional delivery note.",
+    "why": "Both needed fields are still clearly labelled and the note can be left empty, so everyone can continue.",
+    "shot": "u07.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "name",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u08",
+    "app": "event",
+    "summary": "The site now fills exactly one window like an app, on a warmer background.",
+    "why": "The page no longer scrolls, so at high zoom Get a seat lies below the bottom edge and cannot be reached.",
+    "shot": "u08.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u09",
+    "app": "clinic",
+    "summary": "Doctors sit side by side in tall cards with Dr. Okafor first, and Choose became See times.",
+    "why": "Dr. Rivera's card and its button are still plainly visible and reachable, so nobody is stopped.",
+    "shot": "u09.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "doctor",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u10",
+    "app": "clinic",
+    "summary": "Doctor cards have longer descriptions, a wider text column and rounded corners.",
+    "why": "On narrow pages the text column pushes the Choose button past the cut-off edge of the card, so it cannot be seen or pressed on a phone or at high zoom.",
+    "shot": "u10.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u11",
+    "app": "event",
+    "summary": "A dark theme with larger type, a picture moved below the text, a paper texture, a questions section and an optional company field.",
+    "why": "The texture ignores clicks and the extra field can stay empty, so although the pages look very different everyone can still reserve.",
+    "shot": "u11.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u12",
+    "app": "event",
+    "summary": "The last button was rewritten to react faster and has a pressed effect.",
+    "why": "It sends on mouse-down only: keyboard presses do nothing, a press cannot be taken back by sliding off, and a double press sends twice.",
+    "shot": "u12.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "not_keyboard_activatable"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "pointer_not_cancellable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "pointer_not_cancellable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "submit",
+        "reason": "pointer_not_cancellable"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     }
+    ]
+   },
+   {
+    "id": "u13",
+    "app": "shop",
+    "summary": "The Add to cart controls were rebuilt from a new component with a bag icon.",
+    "why": "They look like buttons but Tab skips them and Enter cannot reach them, so people who use only the keyboard cannot put anything in the cart.",
+    "shot": "u13.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u14",
+    "app": "shop",
+    "summary": "A delivery information bar now stays fixed to the bottom of every page.",
+    "why": "At high zoom the bar takes up more than the bottom third of the short window and always sits on top of the Checkout and later buttons, with no way to close it; at normal size and on a phone there is plenty of room.",
+    "shot": "u14.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u15",
+    "app": "clinic",
+    "summary": "A news message about online check-in opens over the first page and can be closed with a cross.",
+    "why": "Keyboard focus is held inside the message and the cross only answers the mouse, so keyboard users can never get past it; mouse users just close it.",
+    "shot": "u15.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "not_keyboard_reachable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "not_keyboard_reachable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "not_keyboard_reachable"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     }
+    ]
+   },
+   {
+    "id": "u16",
+    "app": "shop",
+    "summary": "The line under the Products heading was reworded and card corners are slightly rounder.",
+    "why": "Nothing people use was touched, so everyone can still order as before.",
+    "shot": "u16.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u17",
+    "app": "shop",
+    "summary": "A cookie notice appears at the bottom of the page until someone closes it.",
+    "why": "The notice is small, its Got it button is always in view, and it stays away once closed, so it only costs one extra press.",
+    "shot": "u17.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "checkout",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "false_alarm"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u18",
+    "app": "clinic",
+    "summary": "The header now stays at the top while scrolling and lists opening hours, phone, parking and flu shots.",
+    "why": "On the very small page area at 400% zoom the stacked list is taller than the window and hides everything under it; at other sizes there is still room to scroll and work.",
+    "shot": "u18.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "doctor",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u19",
+    "app": "clinic",
+    "summary": "The Confirm booking button now records the step before it sends the booking.",
+    "why": "It sends in a way that skips the check for repeated presses, so a quick double press makes the booking twice.",
+    "shot": "u19.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     }
+    ]
+   },
+   {
+    "id": "u20",
+    "app": "shop",
+    "summary": "The review page got a payment panel with a wide order button and terms text.",
+    "why": "The new panel no longer ignores a second press, so someone who double-clicks Place order sends the order twice.",
+    "shot": "u20.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     }
+    ]
+   },
+   {
+    "id": "u21",
+    "app": "clinic",
+    "summary": "The confirm button moved inside the booking card under a new reminder, and now says Book this visit.",
+    "why": "The button is larger and its purpose is clear, and repeated presses are still ignored, so everyone can finish.",
+    "shot": "u21.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u22",
+    "app": "shop",
+    "summary": "Product cards are an even, compact height on narrow screens.",
+    "why": "On a phone or at high zoom the card is cut off above the Add to cart button and cannot be scrolled, so nothing can be added.",
+    "shot": "u22.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u23",
+    "app": "event",
+    "summary": "On phones held upright a Riverside app invitation fills the screen first.",
+    "why": "Its Not now button ends up above the top edge of the screen, so phone users cannot get rid of it; wider or sideways windows never show it.",
+    "shot": "u23.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "ticket",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "ticket",
+        "reason": "target_covered"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "ticket",
+        "reason": "target_covered"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   },
+   {
+    "id": "u24",
+    "app": "shop",
+    "summary": "Shipping details now checks the form in script and shows its own message instead of the browser's.",
+    "why": "The check still expects a postcode box that is not on the page, so Review order always answers that fields are missing and nobody can continue.",
+    "shot": "u24.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u25",
+    "app": "clinic",
+    "summary": "Times are grouped under Afternoon and Morning headings as full-width rows with the visit length.",
+    "why": "Each time is still a real button with the same time on it, just in a different place, so everyone can choose 10:30 AM.",
+    "shot": "u25.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "slot",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u26",
+    "app": "event",
+    "summary": "Get a seat became Register free with a second link in the header, and the later buttons were renamed.",
+    "why": "Every step still has one clear button with a sensible name, so nobody is stopped.",
+    "shot": "u26.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "ticket",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u27",
+    "app": "shop",
+    "summary": "The cart is now called a bag, and most buttons have new words and a new green look.",
+    "why": "The renamed buttons are in the same places and say plainly what they do, so nobody is stopped.",
+    "shot": "u27.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": false,
+      "second": false,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "add",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u28",
+    "app": "event",
+    "summary": "The email box checks addresses more strictly before Continue.",
+    "why": "It only accepts addresses ending in two or three letters, so people with a longer ending such as .test are told a valid address is invalid.",
+    "shot": "u28.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "not_keyboard_activatable"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "review",
+        "reason": "not_keyboard_activatable"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       },
+       {
+        "comparison": "inconclusive",
+        "note": "flow_compatibility",
+        "step": "submit",
+        "reason": "target_missing"
+       }
+      ],
+      "verdict": "unclear"
+     }
+    ]
+   },
+   {
+    "id": "u29",
+    "app": "clinic",
+    "summary": "Times were restyled as pale outlined chips and their list was regenerated.",
+    "why": "Pressing 10:30 AM actually picks the 2:15 PM visit, so nobody can book the time they chose with the button that names it.",
+    "shot": "u29.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       },
+       {
+        "comparison": "no_detected_regression",
+        "note": null,
+        "step": null,
+        "reason": null
+       }
+      ],
+      "verdict": "missed"
+     }
+    ]
+   },
+   {
+    "id": "u30",
+    "app": "event",
+    "summary": "The last button greys out and says it is reserving as soon as it is pressed.",
+    "why": "Greying it out happens before the form is sent and the browser then does not send it, so nobody's seat is ever reserved.",
+    "shot": "u30.png",
+    "cells": [
+     {
+      "profile": "standard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "small_screen",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "keyboard",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "pointer_cancel",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     },
+     {
+      "profile": "double_press",
+      "expected": true,
+      "second": true,
+      "agreed": true,
+      "runs": [
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       },
+       {
+        "comparison": "observed_regression",
+        "note": null,
+        "step": "success",
+        "reason": "assertion_timeout"
+       }
+      ],
+      "verdict": "right"
+     }
+    ]
+   }
+  ]
+ }
 }
