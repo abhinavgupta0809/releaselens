@@ -2,7 +2,7 @@
 
 A small change to a web app can look fine and still stop someone from finishing what they came to do. ReleaseLens is our attempt to catch that before it ships.
 
-You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, with a press that slides off the button, and on a small screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
+You give it the old and new version of a web app and a task, like checking out. It does the task on both versions in a real browser, under a few different ways people use the web: with a mouse, with the keyboard only, zoomed in to 300% and 400%, with a press that slides off the button, and on a small screen. Then it shows you where things went differently, the old and new screenshots side by side, and an AI explanation of what that means for the person using the app. You make the final call.
 
 **Demo video:** TODO: add the unlisted YouTube link.
 
@@ -32,7 +32,7 @@ This is a human-AI interaction class, and this is the part we cared about most. 
 
 Here's what we said we'd do, and what we actually did.
 
-- **400% zoom** was part of our minimum goal. The easy ways to fake it in Playwright (CSS zoom, a narrow window, a higher device scale) aren't what a low-vision person's browser actually does, and we didn't want to claim something we hadn't really tested. We got real browser zoom working in a side experiment, but it isn't wired into the app yet. So the app runs **small-screen** checks (390×844 and 320×240) and calls them exactly that. Ask for 400% and it says "not run", never "passed".
+- **400% zoom** was part of our minimum goal, and it now runs, at **300% and 400%**. It's the browser's own zoom: the easy ways to fake it in Playwright (CSS zoom, a narrow window, a higher device scale) aren't what a low-vision person's browser does. Every run proves the zoom took effect, or the check reports no result. Tested on our laptop only; a person hasn't repeated it by hand yet.
 - **"Point to the cause in the code"** was a reach goal. The model doesn't see code changes yet, and in our first live runs it guessed a code cause anyway, twice. The validator caught both. Now the AI isn't allowed to name a code cause unless it has been shown the code.
 - **Things we added that weren't in the plan:**
   - keyboard-only runs that really press Tab, Enter and Space, with no forced clicks;
@@ -54,11 +54,11 @@ Each app has a *Live today* version and four *Next release* versions. The start 
 | Clinic: book a visit | Redesign; Confirm booking stays disabled | Refresh; Enter does nothing on a time slot | Redesign, nothing broken | Same look; Confirm booking gone on a small screen |
 | Event: reserve a seat | Redesign; Reserve my seat gone on a small screen | Refresh; Reserve my seat fires on press | Redesign, nothing broken | Looks identical; Tab can't reach Reserve my seat |
 
-## What the evaluation found (29 and 30 Nov 2026)
+## What the evaluation found (29 Nov to 1 Dec 2026)
 
 All of it is on the **Evals** page and in [`eval/results/2026-11-29-demo-v1/summary.md`](eval/results/2026-11-29-demo-v1/summary.md).
 
-- **Catching planted problems (no AI):** 36 of 36 broken checks caught and 0 of 108 false alarms, over 12 versions × 4 conditions × 3 repeats. Rerun on 30 Nov on the redesigned apps with the same result. The AI results below are about the apps' earlier look.
+- **Catching planted problems (no AI):** 60 of 60 broken checks caught and 0 of 156 false alarms, over 12 versions × 6 conditions × 3 repeats (four conditions on 30 Nov, the two zoom levels on 1 Dec, same builds). Before zoom it was 36 of 36 and 0 of 108. The AI results below are about the apps' earlier look.
 - **Against a basic screenshot comparison (rerun 30 Nov after the apps were redesigned):** it flagged 7 of 9 broken versions and all 3 harmless redesigns. ReleaseLens flagged 9 of 9 and 0 of 3. Before the redesign it was 5 of 9 and 3 of 3. We chose which versions change visually, so this illustrates the difference; it isn't a real-world rate.
 - **AI explanations, 9 cases × 5 tries:** Claude Haiku 5.5 was right at least once on 9 of 9 cases (pass@5) but right every time on 4 (pass^5). Claude Opus 5.5: 9 of 9, and 3.
 - **Why Opus scored lower:** all 12 of its withheld answers were stopped by one rule in *our checker*, for naming a possible code cause while listing what it doesn't know. They read as honest to us. Three are a bug in the checker. With that rule off (worked out after seeing the results, so not a score), right every time would be 8 of 9 for Opus and 6 of 9 for Haiku. The bug was fixed later that day. The scores above are as measured before the fix; under the fixed checker the same saved answers give Opus 6 of 9 and Haiku 4 of 9.

@@ -1,5 +1,5 @@
-import { checkState } from '@releaselens/analysis/plain-english';
-import type { Run, RunView } from '@releaselens/contracts';
+import { checkState, translatePair } from '@releaselens/analysis/plain-english';
+import type { Review, Run, RunView } from '@releaselens/contracts';
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { AccessibilityTreeChanges } from '../components/AccessibilityTreeChanges';
@@ -8,11 +8,12 @@ import { CodeVersusPeople } from '../components/CodeVersusPeople';
 import { RunProgress } from '../components/RunProgress';
 import { Stepper } from '../components/Stepper';
 import { VersionLabel } from '../components/VersionLabel';
-import { CheckTag } from '../components/CheckTag';
 import { ResultsMatrix } from '../components/ResultsMatrix';
-import { ReviewPanel } from '../components/ReviewPanel';
+import { ProblemCard } from '../components/ProblemCard';
+import { ResultSummary } from '../components/ResultSummary';
 import { VerdictHeader } from '../components/VerdictHeader';
-import { buildLabel, candidateLabel, formatTime, isActive, plainHeadline, PROFILE_PLAIN, profileName, profileShort, testCaseName } from '../labels';
+import { buildLabel, candidateLabel, flowStepsById, formatTime, isActive, PROFILE_PLAIN, profileName, runFlow, testCaseName } from '../labels';
+import { NOT_TESTED, problemsOf } from '../problems';
 
 import { findRelease } from '../prototypes';
 
@@ -83,11 +84,11 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
     const reveal = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
       const target = id ? document.getElementById(id) : null;
-      const fold = target?.closest('details');
-      if (fold && !fold.open) {
-        fold.open = true;
-        target!.scrollIntoView();
+      let opened = false;
+      for (let fold = target?.closest('details'); fold; fold = fold.parentElement?.closest('details')) {
+        if (!fold.open) opened = fold.open = true;
       }
+      if (opened) target!.scrollIntoView();
     };
     window.addEventListener('hashchange', reveal);
     return () => window.removeEventListener('hashchange', reveal);
@@ -101,13 +102,10 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
   const others = run.pairs.filter((p) => !needsAttention.includes(p));
   const link = (path: string) => (e: React.MouseEvent) => { e.preventDefault(); navigate(path); };
 
-  const detail = (
-    <>
-      <AccessibilityTreeChanges run={run} />
-      <ResultsMatrix run={run} />
-      <RunDetails run={run} />
-    </>
-  );
+  const problems = problemsOf(run);
+  const unclear = run.pairs.filter((p) => ['needs_look', 'couldnt_run', 'not_supported'].includes(checkState(p, active)));
+  const notTried = (['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'pointer_cancel'] as const).filter((id) => !run.pairs.some((p) => p.profileId === id)).map((id) => PROFILE_PLAIN[id]!.name);
+  const saved = (done: Review[]) => setView((v) => v && { ...v, reviews: [...v.reviews.filter((r) => !done.some((d) => d.findingId === r.findingId)), ...done] });
 
   return (
     <div className="report">
@@ -117,7 +115,7 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
         <a href="/" onClick={link('/')}>Start</a>
       </nav>
       <header className="report-head">
-        <h1>{release ? `${release.scenario.name}: ${release.scenario.task.charAt(0).toLowerCase()}${release.scenario.task.slice(1)}` : testCaseName(run)}</h1>
+        <p className="report-task">{release ? `${release.scenario.name}: ${release.scenario.task.charAt(0).toLowerCase()}${release.scenario.task.slice(1)}` : testCaseName(run)}</p>
         <p className="report-subject">
           <VersionLabel side="old" /> <span>compared with</span> <VersionLabel side="new" name={release?.build.label ?? candidateLabel(run)} />
           <span>started {formatTime(run.createdAt)}</span>
@@ -133,64 +131,48 @@ export function RunReport({ runId, navigate }: { runId: string; navigate: (path:
       )}
       {error && <p className="error" role="alert">Connection problem: {error}. Retrying.</p>}
 
-      {plainHeadline(run) && <p className="plain-headline">{plainHeadline(run)}</p>}
       {active && <RunProgress run={run} onCancel={() => api.cancelRun(run.id).catch((e: Error) => setError(e.message))} />}
-      {release && !active && <CodeVersusPeople run={run} buildId={release.build.id} />}
-      {!active && !release && <ul className="who" aria-label="Who is affected">
-        {run.pairs.map((p) => (
-          <li key={p.profileId} className={`who-tile who-${checkState(p, active)}`}>
-            <span className="who-name">{profileName(p)}</span>
-            {PROFILE_PLAIN[p.profileId] && <span className="who-hint">{PROFILE_PLAIN[p.profileId]!.hint}</span>}
-            <CheckTag state={checkState(p, active)} />
-          </li>
-        ))}
-      </ul>}
 
-      {!active && !release && <VerdictHeader run={run} />}
-
-      {!active && needsAttention.length > 0 && (
-        <section className="report-section" aria-labelledby="failures-title">
-          <h2 id="failures-title">What went wrong</h2>
-          <p className="section-lede">Each card says what the test saw in plain words. Raw errors are kept, unchanged, under “For engineers”.</p>
-          {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} navigate={navigate} />)}
-        </section>
+      {!active && (
+        <>
+          {run.source === 'recorded' && <p className="banner">Recorded run from {formatTime(run.createdAt)} — not a live execution</p>}
+          {run.error && <p className="error" role="alert">The run ended early: {run.error.message}</p>}
+          <ResultSummary run={run} problems={problems} reviews={view.reviews} />
+          {problems.length > 0 && (
+            <div className="problems">
+              {problems.map((p, n) => <ProblemCard key={p.key} run={run} problem={p} n={n + 1} reviews={view.reviews} onSaved={saved} navigate={navigate} />)}
+            </div>
+          )}
+          {unclear.length > 0 && (
+            <section className="report-section" aria-labelledby="unclear-title">
+              <h2 id="unclear-title">No clear result</h2>
+              <ul className="plain-list">
+                {unclear.map((pair) => {
+                  const t = translatePair(pair, { flowSteps: flowStepsById(run), task: runFlow(run)?.task });
+                  return <li key={pair.profileId}><strong>{profileName(pair)}.</strong> {t?.headline} {t?.userImpact}</li>;
+                })}
+              </ul>
+            </section>
+          )}
+          <section className="report-section limits" aria-labelledby="limits-title">
+            <h2 id="limits-title">What this didn’t test</h2>
+            <ul className="plain-list">
+              {notTried.length > 0 && <li>{notTried.join(', ')}. You can add {notTried.length === 1 ? 'it' : 'them'} when you run the test again.</li>}
+              {NOT_TESTED.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </section>
+          <details className="fold more-detail">
+            <summary>For engineers: every check, step, screenshot and raw error</summary>
+            <VerdictHeader run={run} />
+            {release && <CodeVersusPeople run={run} buildId={release.build.id} />}
+            {needsAttention.map((pair) => <FailureCard key={pair.profileId} run={run} pair={pair} />)}
+            {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} open={needsAttention.length === 0 && pair === others[0]} />)}
+            <AccessibilityTreeChanges run={run} />
+            <ResultsMatrix run={run} />
+            <RunDetails run={run} />
+          </details>
+        </>
       )}
-
-      {run.findings.length > 0 && (
-        <section className="report-section decision" id="decide" aria-labelledby="decision-title">
-          <h2 id="decision-title">Your release decision</h2>
-          <p className="section-lede">The test reports what it saw. Whether to ship is your call.</p>
-          {run.findings.map((finding) => {
-            const pair = run.pairs.find((p) => p.profileId === finding.profileId);
-            const review = view.reviews.find((r) => r.findingId === finding.id) ?? null;
-            return (
-              <ReviewPanel
-                key={`${finding.id}-${review?.revision ?? 0}`}
-                finding={finding}
-                review={review}
-                title={pair ? `For “${profileName(pair)}”${profileName(pair) === profileShort(pair.label) ? '' : ` (${profileShort(pair.label)})`}` : undefined}
-              />
-            );
-          })}
-        </section>
-      )}
-
-      {!active && release && <VerdictHeader run={run} />}
-
-      {!active && others.length > 0 && (
-        <section className="report-section" aria-labelledby="others-title">
-          <h2 id="others-title">{needsAttention.length > 0 ? 'Other checks' : 'Checks'}</h2>
-          {others.map((pair) => <CheckSummaryCard key={pair.profileId} run={run} pair={pair} open={needsAttention.length === 0 && pair === others[0]} />)}
-        </section>
-      )}
-
-      {!active && release && (
-        <details className="fold more-detail">
-          <summary>More detail: every step, assistive technology, run details</summary>
-          {detail}
-        </details>
-      )}
-      {!active && !release && detail}
     </div>
   );
 }

@@ -32,8 +32,16 @@ describe('integrity boundaries', () => {
     const calls = source.match(/\.evaluate\(/g) ?? [];
     expect(calls).toHaveLength(1);
     expect(source).toMatch(/async function measure[\s\S]*?\.evaluate\(\(\) => \(\{\s*innerWidth: window\.innerWidth/);
-    for (const other of filesUnder('packages/runner/src').filter((p) => !p.endsWith('execute.ts'))) {
+    for (const other of filesUnder('packages/runner/src').filter((p) => !p.endsWith('execute.ts') && !p.endsWith('zoom.ts'))) {
       expect(readFileSync(other, 'utf8')).not.toContain('.evaluate(');
     }
+  });
+
+  test('zoom.ts reads the page size and calls the zoom extension, and scripts nothing else (decision 0016)', () => {
+    const source = readFileSync(resolve(root, 'packages/runner/src/zoom.ts'), 'utf8');
+    expect(source.match(/\.evaluate\(/g)).toHaveLength(2);
+    expect(source).toMatch(/page\.evaluate\(\(\) => \(\{ width: window\.innerWidth, height: window\.innerHeight, ratio: window\.devicePixelRatio \}\)\)/);
+    expect(source).toMatch(/worker\.evaluate\([\s\S]{0,200}releaselensZoom/);
+    expect(source).not.toMatch(/addInitScript|addStyleTag|addScriptTag|style\.zoom|deviceScaleFactor:|setDeviceMetricsOverride/);
   });
 });

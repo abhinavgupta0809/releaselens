@@ -118,6 +118,8 @@ export const ProfileMeasurementSchema = z.object({
   screenshotWidth: z.number(),
   screenshotHeight: z.number(),
   browserVersion: z.string(),
+  // Real browser zoom (decision 0016). Absent on every other profile and on older manifests.
+  zoom: z.object({ requested: z.number(), reported: z.number(), widthAt100: z.number(), widthZoomed: z.number() }).optional(),
 });
 export type ProfileMeasurement = z.infer<typeof ProfileMeasurementSchema>;
 
@@ -198,7 +200,7 @@ export type Finding = z.infer<typeof FindingSchema>;
 const RequestedProfilesSchema = z
   .array(ProfileIdSchema)
   .min(1)
-  .max(4)
+  .max(ProfileIdSchema.options.length)
   .refine((p) => new Set(p).size === p.length, { message: 'profiles must be unique' });
 
 export const CreateDemoRunInputSchema = z.strictObject({

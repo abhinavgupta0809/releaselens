@@ -59,9 +59,14 @@ export function buildReplay(run: Run, pair: ProfilePair): ReplayData {
   const flowSteps = flowStepsById(run);
   const total = baseline.steps.length;
 
+  // Recorded positions are page pixels; under browser zoom a screenshot has several of its own pixels for each.
+  const scaleOf = (a: ExecutionAttempt) => (a.measurements?.zoom ? a.measurements.screenshotWidth / a.measurements.innerWidth : 1);
+  const zoomBy = <T extends { x: number; y: number; width: number; height: number }>(box: T, by: number): T => ({ ...box, x: box.x * by, y: box.y * by, width: box.width * by, height: box.height * by });
+
   const cell = (attempt: ExecutionAttempt, side: Side, step: StepObservation, stages: CaptureStage[], caption: string | null = null, mark: Mark | null = null): ReplayCell => {
     const mine = run.artifacts.filter((a) => a.side === side && a.stepId === step.stepId && a.profileId === pair.profileId && step.artifactIds.includes(a.id));
     const ref = stages.map((stage) => mine.find((a) => a.stage === stage)).find(Boolean);
+    if (mark?.kind === 'box') mark = zoomBy(mark, scaleOf(attempt));
     const inside = (p: { x: number; y: number }) => ref && p.x >= 0 && p.y >= 0 && p.x <= ref.width && p.y <= ref.height;
     const visible = mark && (mark.kind === 'box' ? inside(mark) : inside(mark.from) && inside(mark.to));
     return { artifactId: ref?.id ?? null, width: ref?.width ?? 0, height: ref?.height ?? 0, status: step.status, caption, mark: visible ? mark : null };

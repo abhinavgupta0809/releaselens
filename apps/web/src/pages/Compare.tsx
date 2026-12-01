@@ -14,6 +14,8 @@ const PEOPLE: { id: ProfileId; icon: IconName; who: string }[] = [
   { id: 'standard', icon: 'mouse', who: 'Someone clicking with a mouse on a laptop' },
   { id: 'small_screen', icon: 'phone', who: 'Someone on a phone-sized screen' },
   { id: 'keyboard', icon: 'keyboard', who: 'Someone who can’t use a mouse, so presses Tab and Enter' },
+  { id: 'zoom300', icon: 'zoom', who: 'Someone with low vision who zooms the browser to 300%' },
+  { id: 'zoom400', icon: 'zoom', who: 'Someone with low vision who zooms the browser to 400%' },
   { id: 'pointer_cancel', icon: 'slip', who: 'Someone whose hand shakes: they press by mistake, slide off and let go' },
 ];
 
@@ -147,7 +149,7 @@ export function Compare({ buildId, step, navigate }: { buildId: string; step: St
           <p className="actions">
             <a className="button secondary" href={at('code')} onClick={go(at('code'))}><Icon name="left" /> Back</a>
             <button type="button" onClick={run} disabled={chosen.length === 0 || starting} aria-describedby="run-hint">{starting ? 'Starting…' : 'Run the test'}</button>
-            <span id="run-hint" className="note">{chosen.length === 0 ? 'Choose at least one person.' : 'Usually under a minute. You can cancel.'}</span>
+            <span id="run-hint" className="note">{chosen.length === 0 ? 'Choose at least one person.' : 'Up to a minute and a half with everyone. You can cancel.'}</span>
           </p>
         </section>
       )}

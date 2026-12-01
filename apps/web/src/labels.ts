@@ -89,7 +89,8 @@ export const PROFILE_PLAIN: Partial<Record<ProfileId, { name: string; hint: stri
   keyboard: { name: 'No mouse', hint: 'Only Tab and Enter' },
   pointer_cancel: { name: 'Finger or mouse slips off', hint: 'Matters for people whose hands shake' },
   reflow320: { name: 'Very narrow screen', hint: '320px wide' },
-  zoom400: { name: '400% browser zoom', hint: 'Not supported yet' },
+  zoom300: { name: 'Zoomed in to 300%', hint: 'Low vision, using the browser’s own zoom' },
+  zoom400: { name: 'Zoomed in to 400%', hint: 'Low vision; leaves 320 px, the width WCAG’s reflow rule uses' },
 };
 export const profileName = (p: Pick<ProfilePair, 'profileId' | 'label'>) => PROFILE_PLAIN[p.profileId]?.name ?? profileShort(p.label);
 
@@ -208,6 +209,7 @@ export function plainHeadline(run: Run): string | null {
   if (broken.includes('standard')) return `People can’t ${finish} on the next release, even with a mouse.`;
   const who = [
     broken.some((p) => p === 'small_screen' || p === 'reflow320') && 'on a small screen',
+    broken.some((p) => p === 'zoom300' || p === 'zoom400') && 'zoomed in',
     broken.includes('keyboard') && 'without a mouse',
   ].filter(Boolean).join(' or ');
   const parts = [

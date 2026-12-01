@@ -10,14 +10,14 @@ import { SLIDE_OFF_PX, slideOffProbe } from './pointer-cancel';
 import { captureAccessibilityTree } from './a11y-tree';
 import { PROFILES } from './profiles';
 import { measureTargetSize } from './target-size';
+import { openZoomed, type ZoomedBrowser, type ZoomEvidence } from './zoom';
 import { classifyTargetFailure, collectFacts, describeTarget, locatorFor } from './targets';
 
 export type ExecuteOptions = {
   browser: Browser;
   flow: Flow;
   values: Record<string, string>;
-  /** zoom400 is never executed (unsupported until native zoom is integrated). */
-  profileId: Exclude<ProfileId, 'zoom400'>;
+  profileId: ProfileId;
   origin: string;
   /** Extra origins this side's page may load from; everything else is aborted. */
   alsoAllow?: string[];
@@ -102,7 +102,10 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
   }));
   if (opts.signal.aborted) return { status: 'cancelled', outcome: 'not_executed', steps, measurements: null, error: null };
 
+  const { zoom: factor, viewport } = PROFILES[opts.profileId];
   let context: BrowserContext | undefined;
+  let zoomed: ZoomedBrowser | undefined;
+  let zoomEvidence: ZoomEvidence | undefined;
   let measurements: ProfileMeasurement | null = null;
   // Closing the context interrupts whatever Playwright call is waiting. It is
   // only safe once setup has finished: closing a context while newPage() is in
@@ -114,9 +117,9 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
   opts.signal.addEventListener('abort', onAbort, { once: true });
 
   try {
-    context = await opts.browser.newContext({
-      viewport: PROFILES[opts.profileId].viewport!, deviceScaleFactor: 1, locale: 'en-US', timezoneId: 'UTC',
-    });
+    // Zoom needs its own throwaway browser: the setting belongs to a browser profile, not to a page.
+    if (factor) zoomed = await openZoomed(factor);
+    context = zoomed?.context ?? (await opts.browser.newContext({ viewport: viewport!, deviceScaleFactor: 1, locale: 'en-US', timezoneId: 'UTC' }));
     if (opts.session) {
       await context.addCookies([{ name: opts.session.cookieName, value: opts.session.sessionId, url: opts.origin }]);
     }
@@ -126,15 +129,16 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
       blocked.add(originOf(url));
       return route.abort('blockedbyclient');
     });
-    const page = await context.newPage();
+    const page = zoomed?.page ?? (await context.newPage());
     page.setDefaultTimeout(t.actionMs);
     page.setDefaultNavigationTimeout(t.navigationMs);
     setupDone = true;
     if (opts.signal.aborted) return { status: 'cancelled', outcome: 'not_executed', steps, measurements: null, error: null };
+    if (zoomed) zoomEvidence = await zoomed.apply(opts.origin);
 
     const capture = async (obs: StepObservation, stage: CaptureStage): Promise<Buffer | null> => {
       try {
-        const png = await page.screenshot({ timeout: 5_000 });
+        const png = zoomed ? await zoomed.screenshot() : await page.screenshot({ timeout: 5_000 });
         obs.artifactIds.push(await opts.capture({ stepId: obs.stepId, stage, png }));
         return png;
       } catch {
@@ -155,10 +159,12 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
       obs.startedAt = new Date(started).toISOString();
       try {
         if (started > deadline) throw new StepFailure('browser_error', `Execution time budget of ${t.executionMs} ms exceeded.`);
-        await runStep(page, step, obs, capture, opts.values, opts.origin, t, PROFILES[opts.profileId].input);
+        await runStep(page, step, obs, capture, opts.values, opts.origin, t, PROFILES[opts.profileId].input, !!zoomed);
+        const drift = await zoomed?.drift();
+        if (drift) throw new StepFailure('browser_error', `The browser did not stay at ${factor! * 100}% zoom: the page was ${drift}.`);
         obs.status = 'passed';
         const png = await capture(obs, 'after');
-        if (!measurements && step.type === 'navigate' && png) measurements = await measure(page, png, opts.browser);
+        if (!measurements && step.type === 'navigate' && png) measurements = { ...(await measure(page, png, zoomed?.browserVersion ?? opts.browser.version())), ...(zoomEvidence && { zoom: zoomEvidence }) };
       } catch (err) {
         failure = opts.signal.aborted
           ? new StepFailure('cancelled', 'The run was cancelled during this step.')
@@ -191,7 +197,7 @@ async function executeSteps(opts: ExecuteOptions, blocked: Set<string>): Promise
     return { status: 'infrastructure_error', outcome: 'inconclusive', steps, measurements, error: { code: 'browser_error', message: firstLine(err) } };
   } finally {
     opts.signal.removeEventListener('abort', onAbort);
-    await context?.close().catch(() => undefined);
+    await (zoomed ? zoomed.close() : context?.close())?.catch(() => undefined);
   }
 }
 
@@ -204,6 +210,7 @@ async function runStep(
   origin: string,
   t: typeof DEFAULT_TIMEOUTS,
   input: 'pointer' | 'keyboard' | 'pointer_cancel',
+  zoomedIn: boolean,
 ): Promise<void> {
   // Act like a user: wait for the control to be visible, then act on it.
   // No force, no programmatic focus, no healing of locators.
@@ -273,6 +280,7 @@ async function runStep(
       return;
     }
     case 'activate': {
+      if (zoomedIn) await lookFor(page, locatorFor(page, step.target), t.actionMs);
       await capture(obs, 'before');
       if (input === 'keyboard') {
         const loc = locatorFor(page, step.target);
@@ -351,6 +359,18 @@ async function runStep(
   }
 }
 
+// Zoomed in, most of a page is off screen. Scroll to the control as a person would; when it can't be seen, scroll to the
+// end looking for it, so the screenshot shows where it should have been. Scrolling only: nothing is clicked or focused.
+async function lookFor(page: Page, loc: Locator, ms: number): Promise<void> {
+  try {
+    await loc.waitFor({ state: 'visible', timeout: Math.min(ms, 1_500) });
+    await loc.scrollIntoViewIfNeeded({ timeout: 1_500 });
+  } catch {
+    await page.mouse.wheel(0, 20_000).catch(() => undefined);
+    await page.waitForTimeout(150);
+  }
+}
+
 // Read-only: poll until the control is enabled, as a pointer user would wait for it.
 async function waitEnabled(loc: Locator, ms: number): Promise<boolean> {
   const until = Date.now() + ms;
@@ -362,7 +382,7 @@ async function waitEnabled(loc: Locator, ms: number): Promise<boolean> {
 }
 
 // Read-only geometry measurement; nothing on the page is changed.
-async function measure(page: Page, png: Buffer, browser: Browser): Promise<ProfileMeasurement> {
+async function measure(page: Page, png: Buffer, browserVersion: string): Promise<ProfileMeasurement> {
   const m = await page.evaluate(() => ({
     innerWidth: window.innerWidth,
     innerHeight: window.innerHeight,
@@ -372,5 +392,5 @@ async function measure(page: Page, png: Buffer, browser: Browser): Promise<Profi
     visualViewportScale: window.visualViewport ? window.visualViewport.scale : null,
   }));
   const size = pngSize(png);
-  return { ...m, screenshotWidth: size.width, screenshotHeight: size.height, browserVersion: browser.version() };
+  return { ...m, screenshotWidth: size.width, screenshotHeight: size.height, browserVersion };
 }

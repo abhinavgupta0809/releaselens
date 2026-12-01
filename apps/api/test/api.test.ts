@@ -87,7 +87,7 @@ describe('HTTP API', () => {
       const n = String(i + 1).padStart(2, '0');
       return { id: `cand-${n}`, label: `Candidate build ${n}` };
     }));
-    expect(body.profiles.find((p: { id: string }) => p.id === 'zoom400').verification).toBe('unsupported');
+    expect(body.profiles.find((p: { id: string }) => p.id === 'zoom400').label).toContain('real Chromium zoom');
   });
 
   test('a build only runs with its own app’s flow', async () => {

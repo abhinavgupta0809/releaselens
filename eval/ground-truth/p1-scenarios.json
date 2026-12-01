@@ -7,11 +7,21 @@
       "standard": "no_detected_regression",
       "small_screen": "observed_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "observed_regression",
+      "zoom400": "observed_regression"
     },
     "description": "New look; Place order hidden at max-width 480px",
     "expectedFinding": {
       "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom300": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom400": {
         "category": "task_blocker",
         "impact": "blocked"
       }
@@ -26,7 +36,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "observed_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "Place order is a div with a button role and no tab stop",
     "expectedFinding": {
@@ -45,7 +57,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -59,7 +73,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "observed_regression"
+      "pointer_cancel": "observed_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "Place order also submits on pointerdown",
     "expectedFinding": {
@@ -78,7 +94,9 @@
       "standard": "observed_regression",
       "small_screen": "observed_regression",
       "keyboard": "observed_regression",
-      "pointer_cancel": "observed_regression"
+      "pointer_cancel": "observed_regression",
+      "zoom300": "observed_regression",
+      "zoom400": "observed_regression"
     },
     "description": "New look; Confirm booking stays disabled",
     "expectedFinding": {
@@ -97,6 +115,14 @@
       "pointer_cancel": {
         "category": "task_blocker",
         "impact": "blocked"
+      },
+      "zoom300": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom400": {
+        "category": "task_blocker",
+        "impact": "blocked"
       }
     },
     "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)"
@@ -109,7 +135,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "observed_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "Time slots take focus but have no key handling",
     "expectedFinding": {
@@ -128,7 +156,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -142,11 +172,21 @@
       "standard": "no_detected_regression",
       "small_screen": "observed_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "observed_regression",
+      "zoom400": "observed_regression"
     },
     "description": "Confirm booking hidden at max-width 480px",
     "expectedFinding": {
       "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom300": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom400": {
         "category": "task_blocker",
         "impact": "blocked"
       }
@@ -161,11 +201,21 @@
       "standard": "no_detected_regression",
       "small_screen": "observed_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "observed_regression",
+      "zoom400": "observed_regression"
     },
     "description": "New look; Reserve my seat hidden at max-width 480px",
     "expectedFinding": {
       "small_screen": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom300": {
+        "category": "task_blocker",
+        "impact": "blocked"
+      },
+      "zoom400": {
         "category": "task_blocker",
         "impact": "blocked"
       }
@@ -180,7 +230,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "observed_regression"
+      "pointer_cancel": "observed_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "Reserve my seat also submits on pointerdown",
     "expectedFinding": {
@@ -199,7 +251,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "no_detected_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "New look only",
     "expectedFinding": {},
@@ -213,7 +267,9 @@
       "standard": "no_detected_regression",
       "small_screen": "no_detected_regression",
       "keyboard": "observed_regression",
-      "pointer_cancel": "no_detected_regression"
+      "pointer_cancel": "no_detected_regression",
+      "zoom300": "no_detected_regression",
+      "zoom400": "no_detected_regression"
     },
     "description": "Reserve my seat is a div with a button role and no tab stop",
     "expectedFinding": {

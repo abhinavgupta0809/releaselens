@@ -46,8 +46,10 @@ describe('flowHash', () => {
 });
 
 describe('profiles', () => {
-  test('zoom400 is unsupported and reflow is labelled as emulation', () => {
-    expect(PROFILES.zoom400).toMatchObject({ verification: 'unsupported', viewport: null });
+  test('zoom is the browser’s own and reflow is labelled as emulation', () => {
+    expect(PROFILES.zoom300).toMatchObject({ verification: 'verified', viewport: null, zoom: 3 });
+    expect(PROFILES.zoom400).toMatchObject({ verification: 'verified', viewport: null, zoom: 4 });
+    for (const id of ['standard', 'small_screen', 'reflow320', 'keyboard', 'pointer_cancel'] as const) expect(PROFILES[id].zoom).toBeUndefined();
     expect(PROFILES.reflow320).toMatchObject({ verification: 'emulated_reflow', viewport: { width: 320, height: 240 } });
     expect(PROFILES.reflow320.label).toContain('not native browser zoom');
     expect(PROFILES.standard).toMatchObject({ verification: 'verified', viewport: { width: 1280, height: 960 } });

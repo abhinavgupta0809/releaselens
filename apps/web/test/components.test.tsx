@@ -134,27 +134,44 @@ describe('CoverageSummary', () => {
 });
 
 describe('ReviewPanel', () => {
-  test('saves and shows the revision; note HTML renders as text', async () => {
+  test('one decision is saved for every check that saw the problem; note HTML renders as text', async () => {
     const saved: { findingId: string; body: unknown }[] = [];
     const save = async (findingId: string, body: { disposition: Review['disposition']; action: Review['action']; note: string }): Promise<Review> => {
       saved.push({ findingId, body });
       return { id: 'rev_1', findingId, runId: 'run_t', revision: 1, createdAt: '2026-10-20T20:05:00.000Z', ...body };
     };
-    render(<ReviewPanel finding={finding} review={null} save={save} />);
-    fireEvent.click(screen.getByRole('radio', { name: 'Confirmed regression' }));
+    render(<ReviewPanel findings={[finding, { ...finding, id: 'fnd_2', profileId: 'zoom400' }]} reviews={[]} save={save} />);
     fireEvent.click(screen.getByRole('radio', { name: 'Fix before release' }));
     fireEvent.change(screen.getByLabelText('Note'), { target: { value: '<img src=x onerror=alert(1)>' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Save review' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save decision' }));
     await waitFor(() => expect(screen.getByText(/Saved revision 1/)).toBeTruthy());
     expect(saved[0]).toEqual({ findingId: 'fnd_1', body: { disposition: 'confirmed_regression', action: 'fix_before_release', note: '<img src=x onerror=alert(1)>' } });
+    expect(saved.map((x) => x.findingId)).toEqual(['fnd_1', 'fnd_2']);
     expect(within(screen.getByRole('status')).getByText('<img src=x onerror=alert(1)>')).toBeTruthy();
     expect(document.querySelector('img[src="x"]')).toBeNull();
   });
 
   test('preloads the latest saved review', () => {
     const review: Review = { id: 'rev_2', findingId: 'fnd_1', runId: 'run_t', revision: 2, disposition: 'false_alarm', action: 'no_action', note: 'ok', createdAt: '2026-10-20T20:05:00.000Z' };
-    render(<ReviewPanel finding={finding} review={review} save={async () => review} />);
-    expect((screen.getByRole('radio', { name: 'False alarm' }) as HTMLInputElement).checked).toBe(true);
+    render(<ReviewPanel findings={[finding]} reviews={[review]} save={async () => review} />);
+    expect((screen.getByRole('radio', { name: 'The test got it wrong' }) as HTMLInputElement).checked).toBe(true);
     expect(screen.getByText(/Saved revision 2/)).toBeTruthy();
+  });
+
+  test('an older decision that fits none of the choices is still shown in words', () => {
+    const review: Review = { id: 'rev_3', findingId: 'fnd_1', runId: 'run_t', revision: 1, disposition: 'confirmed_regression', action: 'investigate', note: '', createdAt: '2026-10-20T20:05:00.000Z' };
+    render(<ReviewPanel findings={[finding]} reviews={[review]} save={async () => review} />);
+    expect(screen.getByText(/Confirmed regression, Investigate\. Saved revision 1/)).toBeTruthy();
+  });
+
+  test('a save that stops part-way says how many were saved', async () => {
+    const save = async (findingId: string, body: { disposition: Review['disposition']; action: Review['action']; note: string }): Promise<Review> => {
+      if (findingId === 'fnd_2') throw new Error('offline');
+      return { id: 'r', findingId, runId: 'run_t', revision: 1, createdAt: '2026-10-20T20:05:00.000Z', ...body };
+    };
+    render(<ReviewPanel findings={[finding, { ...finding, id: 'fnd_2' }]} reviews={[]} save={save} />);
+    fireEvent.click(screen.getByRole('radio', { name: 'Release, fix later' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Save decision' }));
+    await waitFor(() => expect(screen.getByText(/Saved for 1 of 2 checks, then stopped: offline/)).toBeTruthy());
   });
 });

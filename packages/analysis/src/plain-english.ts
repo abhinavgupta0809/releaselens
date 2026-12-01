@@ -143,6 +143,7 @@ const PROFILE_PHRASE: Partial<Record<string, string>> = {
   standard: 'a mouse on a 1280×960 screen',
   reflow320: 'a narrow 320px-wide window (a reflow emulation, not real browser zoom)',
   small_screen: 'a small phone-sized window (390px wide; not a real phone)',
+  zoom300: 'browser zoom at 300%',
   zoom400: 'browser zoom at 400%',
   keyboard: 'only a keyboard',
   pointer_cancel: 'a pointer that slides off a control before releasing (a mis-press)',

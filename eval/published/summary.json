@@ -1,12 +1,14 @@
 {
- "generatedAt": "2026-12-01T01:03:31.752Z",
- "commit": "da5d3a6",
+ "generatedAt": "2026-12-01T09:10:24.888Z",
+ "commit": "b42196c",
  "labelStatus": "draft: one author, needs a second reviewer (EVALUATION_PLAN §2)",
  "detection": {
-  "source": "eval/results/2026-11-30-detection",
+  "source": "eval/results/2026-12-01-detection",
   "profiles": [
    "standard",
    "small_screen",
+   "zoom300",
+   "zoom400",
    "keyboard",
    "pointer_cancel"
   ],
@@ -27,6 +29,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": true,
       "runs": 3,
       "flagged": 3,
@@ -70,6 +86,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": true,
       "runs": 3,
@@ -101,6 +131,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -144,6 +188,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": false,
       "runs": 3,
@@ -175,6 +233,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": true,
       "runs": 3,
       "flagged": 3,
@@ -218,6 +290,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": true,
       "runs": 3,
@@ -249,6 +335,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -292,6 +392,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": false,
       "runs": 3,
@@ -323,6 +437,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": true,
+      "runs": 3,
+      "flagged": 3,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": true,
       "runs": 3,
       "flagged": 3,
@@ -366,6 +494,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": false,
       "runs": 3,
@@ -397,6 +539,20 @@
      },
      {
       "profile": "small_screen",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
       "expected": false,
       "runs": 3,
       "flagged": 0,
@@ -440,6 +596,20 @@
       "correct": 3
      },
      {
+      "profile": "zoom300",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
+      "profile": "zoom400",
+      "expected": false,
+      "runs": 3,
+      "flagged": 0,
+      "correct": 3
+     },
+     {
       "profile": "keyboard",
       "expected": true,
       "runs": 3,
@@ -457,13 +627,13 @@
    }
   ],
   "totals": {
-   "cells": 48,
-   "cellsAlwaysCorrect": 48,
-   "runs": 144,
-   "truePositive": 36,
-   "positives": 36,
+   "cells": 72,
+   "cellsAlwaysCorrect": 72,
+   "runs": 216,
+   "truePositive": 60,
+   "positives": 60,
    "falsePositive": 0,
-   "negatives": 108,
+   "negatives": 156,
    "unstable": 0
   },
   "earlier": {
@@ -650,7 +820,7 @@
   }
  },
  "pixel": {
-  "source": "eval/results/2026-11-30-detection/pixels.json",
+  "source": "eval/results/2026-12-01-detection/pixels.json",
   "threshold": 0.001,
   "builds": [
    {

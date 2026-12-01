@@ -21,7 +21,9 @@ test('a copied built-in is edited, saved as a new version, and that version runs
   await page.getByLabel(/Candidate URL/).fill('http://127.0.0.1:4301');
   await page.getByRole('button', { name: 'Run comparison' }).click();
   await expect(page).toHaveURL(/\/runs\/run_/);
-  await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });
+  await expect(page.locator('#result-headline')).toBeVisible({ timeout: 90_000 });
+  await page.getByText('For engineers: every check, step, screenshot and raw error').click();
+  await expect(page.getByText('Observed regression', { exact: true })).toBeVisible();
 });
 
 test('validation problems are shown in plain English and block saving', async ({ page }) => {

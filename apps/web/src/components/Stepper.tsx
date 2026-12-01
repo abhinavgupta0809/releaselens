@@ -5,7 +5,7 @@ export const STEPS: { id: StepId; label: string }[] = [
   { id: 'look', label: 'See what changed' },
   { id: 'code', label: 'See the code difference' },
   { id: 'test', label: 'Test it like people' },
-  { id: 'decide', label: 'Decide' },
+  { id: 'decide', label: 'See the result and decide' },
 ];
 
 /** Where you are, what's done and what's next. A step without a link isn't available yet. */

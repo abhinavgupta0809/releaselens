@@ -4,6 +4,21 @@ Update this at the end of every implementation session (template in `BACKLOG.md`
 
 ---
 
+Date / contributor: 2026-12-01 / Abhinav with Claude Code (Opus 5.5)
+Current phase and task IDs: decision 0016 (P1-01 native zoom; product-manager results). Branch `feat/demo-scenarios`.
+
+What runs end to end now: the same walk-through with six checks, including real browser zoom at 300% and 400%, ending in a result grouped by problem with one decision each.
+
+Changed contracts (additive): `ProfileId` + `zoom300`; `zoom400` now runs; optional `ProfileMeasurement.zoom`; a run may request every profile.
+
+Commands and actual outcomes: see the commit message. Detection 72/72 cells (60/60, 0/156). No model calls.
+
+Known limitations: zoom verified on this laptop only; no zoom-only planted bug; AI not evaluated on zoom; AI results describe the apps' earlier look. Pilot, labels and GPT models as before.
+
+Next smallest task: the pilot.
+
+---
+
 Date / contributor: 2026-11-30 / Abhinav with Claude Code (Opus 5.5)
 Current phase and task IDs: decision 0015 (designed demo apps, marked changes). Branch `feat/demo-scenarios`.
 

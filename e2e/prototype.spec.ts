@@ -12,6 +12,12 @@ async function startRun(page: Page, build: string, profiles: RegExp[]) {
   await expect(page).toHaveURL(/\/runs\/run_/);
 }
 
+/** The full record of every check sits in a fold under the answer. */
+async function openEngineers(page: Page) {
+  await expect(page.locator('#result-headline')).toBeVisible({ timeout: 180_000 });
+  await page.getByText('For engineers: every check, step, screenshot and raw error').click();
+}
+
 async function expectImagesLoaded(page: Page) {
   const images = await page.getByRole('img').all();
   expect(images.length).toBeGreaterThan(0);
@@ -23,40 +29,47 @@ async function expectImagesLoaded(page: Page) {
 
 test('regression → review → reload keeps the review', async ({ page }) => {
   await startRun(page, 'Candidate build 02', [/Standard pointer/]);
-  await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });
-  await expectImagesLoaded(page);
-  await expect(page.getByText(/Deterministic evidence summary|Live AI explanation|AI explanation unavailable/)).toBeVisible();
-  await page.getByRole('radio', { name: 'Confirmed regression' }).check();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('can’t', { timeout: 90_000 });
+  await expect(page.getByText(/No AI was used|Live AI explanation|AI explanation unavailable/).first()).toBeVisible();
   await page.getByRole('radio', { name: 'Fix before release' }).check();
   await page.getByLabel('Note').fill('Place order cannot be used.');
-  await page.getByRole('button', { name: 'Save review' }).click();
+  await page.getByRole('button', { name: 'Save decision' }).click();
   await expect(page.getByText(/Saved revision 1/)).toBeVisible();
+  await expect(page.getByText('Decided: Fix before release')).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('radio', { name: 'Confirmed regression' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Fix before release' })).toBeChecked();
   await expect(page.getByText(/Saved revision 1/)).toBeVisible();
+  await openEngineers(page);
+  await expect(page.getByText('Observed regression', { exact: true })).toBeVisible();
+  await expectImagesLoaded(page);
 });
 
 test('benign control shows no detected regression', async ({ page }) => {
   await startRun(page, 'Candidate build 01', [/Standard pointer/]);
+  await openEngineers(page);
   await expect(page.getByText('No regression detected in 1 completed comparison')).toBeVisible({ timeout: 90_000 });
   await expect(page.getByText(/safe/i)).toHaveCount(0);
 });
 
-test('reflow emulation is labelled honestly and native zoom is not claimed', async ({ page }) => {
-  await startRun(page, 'Candidate build 03', [/Standard pointer/, /Reflow emulation/, /Native 400%/]);
-  await expect(page.getByText(/^Partially completed/)).toBeVisible({ timeout: 150_000 });
+test('reflow emulation and real browser zoom are both run, and neither is called the other', async ({ page }) => {
+  await startRun(page, 'Candidate build 03', [/Standard pointer/, /Reflow emulation/, /Browser zoom 400%/]);
+  await openEngineers(page);
   const reflow = page.getByRole('region', { name: /Reflow emulation/ });
   await expect(reflow.getByText('Observed regression', { exact: true })).toBeVisible();
   await expect(reflow.getByText('Emulation — not native browser zoom')).toBeVisible();
+  const zoom = page.getByRole('region', { name: /Browser zoom 400%/ });
+  await expect(zoom.getByText('Observed regression', { exact: true })).toBeVisible();
+  await expect(zoom.getByText('Executed as labelled')).toBeVisible();
+  await zoom.getByText('For engineers: recorded errors and step timelines').click();
+  await expect(zoom.getByText(/Measured viewport: 320×240 CSS px, device pixel ratio 4/)).toBeVisible();
   await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
-  await expect(page.getByText(/Not executed — unsupported/).first()).toBeVisible();
 });
 
 test('keyboard-only defect: mouse passes, keyboard fails, and the report says why in plain English', async ({ page }) => {
   await startRun(page, 'Candidate build 04', [/Standard pointer/, /Keyboard only/]);
+  await openEngineers(page);
   const keyboard = page.getByRole('region', { name: /Keyboard only/ });
-  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 180_000 });
   await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
   await expect(page.getByText(/Someone using only a keyboard can.t reach the "Place order" button on the new version/).first()).toBeVisible();
   await expect(page.getByText(/safe/i)).toHaveCount(0);
@@ -64,8 +77,9 @@ test('keyboard-only defect: mouse passes, keyboard fails, and the report says wh
 
 test('keyboard activation defect: Place order takes focus but Enter does nothing, said in plain English', async ({ page }) => {
   await startRun(page, 'Candidate build 05', [/Standard pointer/, /Keyboard only/]);
+  await openEngineers(page);
   const keyboard = page.getByRole('region', { name: /Keyboard only/ });
-  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(keyboard.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 180_000 });
   await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
   await expect(page.getByText(/the "Place order" button could be reached with Tab, but pressing Enter did nothing/).first()).toBeVisible();
   await expect(page.getByText(/safe/i)).toHaveCount(0);
@@ -73,8 +87,9 @@ test('keyboard activation defect: Place order takes focus but Enter does nothing
 
 test('pointer cancellation: Place order acts on press, so a mis-press cannot be cancelled, said in plain English', async ({ page }) => {
   await startRun(page, 'Candidate build 06', [/Standard pointer/, /Pointer slip-off/]);
+  await openEngineers(page);
   const slip = page.getByRole('region', { name: /Pointer slip-off/ });
-  await expect(slip.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 150_000 });
+  await expect(slip.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 180_000 });
   await expect(page.getByRole('region', { name: /Standard pointer/ }).getByText('No detected regression', { exact: true })).toBeVisible();
   await expect(page.getByText(/presses the "Place order" button by mistake.*can.t cancel it on the new version/).first()).toBeVisible();
   await expect(page.getByText(/safe/i)).toHaveCount(0);
@@ -82,6 +97,7 @@ test('pointer cancellation: Place order acts on press, so a mis-press cannot be 
 
 test('accessibility tree: cand-07 passes every check, and the report shows what assistive technology is told differently', async ({ page }) => {
   await startRun(page, 'Candidate build 07', [/Standard pointer/]);
+  await openEngineers(page);
   await expect(page.getByText('No regression detected in 1 completed comparison')).toBeVisible({ timeout: 90_000 });
   const panel = page.getByRole('region', { name: 'What assistive technology is told' });
   await expect(panel.getByText(/what the new version tells assistive technology changed/)).toBeVisible();
@@ -109,7 +125,8 @@ test.describe('your app (custom target, decision 0004)', () => {
     await request.put('http://127.0.0.1:4301/__fixture/build', { data: { build: 'cand-02' } });
     await startCustomRun(page, 'http://127.0.0.1:4301');
     await expect(page).toHaveURL(/\/runs\/run_/);
-    await expect(page.getByText('Observed regression', { exact: true })).toBeVisible({ timeout: 90_000 });
+    await openEngineers(page);
+    await expect(page.getByText('Observed regression', { exact: true })).toBeVisible();
     await expect(page.getByText('http://127.0.0.1:4301', { exact: true })).toBeVisible();
     await expect(page.getByText(/app’s own data is not reset/)).toBeVisible();
     await expectImagesLoaded(page);
@@ -143,14 +160,19 @@ test.describe('demo apps (decision 0012)', () => {
   test('shop: the missing button is the headline, the replay stops on it, and the decision survives a refresh', async ({ page }) => {
     await startDemo(page, 'Shop: Next release A');
     await expect(page.getByRole('img', { name: /latest screen the test saw/ }).first()).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText('People on a small screen can’t buy a bag on the next release.')).toBeVisible({ timeout: 150_000 });
-    const card = page.getByRole('region', { name: /Small screen/ });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('People on a small screen or zoomed in can’t buy a bag on the next release.', { timeout: 180_000 });
+    const row = (name: RegExp) => page.getByRole('table', { name: 'Who can do it, before and after' }).getByRole('row', { name });
+    await expect(row(/Clicking/)).toContainText('Can finish');
+    for (const who of [/Small screen/, /Zoomed in to 300%/, /Zoomed in to 400%/]) await expect(row(who)).toContainText('Can’t finish');
+    // One problem for the three kinds of people, not three.
+    await expect(page.getByRole('article')).toHaveCount(1);
+    const card = page.getByRole('article', { name: /“Place order” is missing from the screen/ });
+    await expect(card.getByText('Review the order (screen 4 of 5)')).toBeVisible();
     await expect(card.getByText('Stuck here')).toBeVisible();
     await expect(card.getByText('The control is not visible on this screen')).toBeVisible();
     await expect(card.getByText('Taps here')).toBeVisible();
     await expect(card.getByText('It’s here on the other version. Missing here.')).toBeVisible();
-    await expect(card.getByRole('region', { name: 'How this was tested' }).getByText(/A real browser tried both/)).toBeVisible();
-    await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('12 of 12')).toBeVisible();
+    await expect(card.getByRole('listitem').filter({ hasText: 'Look for “Place order” and press it.' })).toBeVisible();
     await card.getByRole('button', { name: 'Click through it yourself' }).click();
     await expect(card.frameLocator('iframe[title="Live today: click through it"]').getByRole('button', { name: 'Place order' })).toBeVisible();
     await expect(card.frameLocator('iframe[title="Next release A: click through it"]').getByRole('button', { name: 'Place order' })).toBeHidden();
@@ -159,30 +181,43 @@ test.describe('demo apps (decision 0012)', () => {
     await expect(card.getByText('Step 1 of 10')).toBeVisible();
     await card.getByRole('button', { name: 'Play' }).click();
     await expect(card.getByText('Stuck here')).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('radio', { name: 'Confirmed regression' }).check();
+    // The same problem, zoomed in: full-size pictures with the mark on the button.
+    await card.getByRole('button', { name: 'Zoomed in to 400%' }).click();
+    await expect(card.getByText('Clicks here')).toBeVisible();
+    await expect(card.getByRole('img', { name: /^Live today:/ })).toHaveAttribute('width', '1280');
+    await card.getByText('How sure can you be?').click();
+    await expect(card.getByRole('region', { name: 'How this was tested' }).getByText(/A real browser tried both/)).toBeVisible();
+    await expect(card.getByRole('region', { name: 'How far to trust this' }).getByText('12 of 12')).toBeVisible();
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    await card.getByRole('button', { name: 'Copy as a ticket' }).click();
+    await expect(card.getByText('Copied. Paste it where you need it.')).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/^# “Place order” is missing from the screen/);
     await page.getByRole('radio', { name: 'Fix before release' }).check();
-    await page.getByRole('button', { name: 'Save review' }).click();
+    await page.getByRole('button', { name: 'Save decision' }).click();
     await expect(page.getByText(/Saved revision 1/)).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('radio', { name: 'Confirmed regression' })).toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Fix before release' })).toBeChecked();
+    await expect(page.getByText('Decided: Fix before release')).toBeVisible();
     await expect(page.getByText(/safe/i)).toHaveCount(0);
   });
 
   test('clinic: a time slot the keyboard cannot use stops people without a mouse', async ({ page }) => {
     await startDemo(page, 'Clinic: Next release B');
-    await expect(page.getByText('People without a mouse can’t book a visit on the next release.')).toBeVisible({ timeout: 150_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'People without a mouse can’t book a visit on the next release.' })).toBeVisible({ timeout: 180_000 });
   });
 
   test('event: a slipped press still submits, and the replay shows the two outcomes side by side', async ({ page }) => {
     await startDemo(page, 'Event: Next release B');
-    await expect(page.getByText('A press made by mistake can’t be cancelled on the next release.')).toBeVisible({ timeout: 150_000 });
-    await expect(page.getByText('Let go outside the button: nothing happened')).toBeVisible();
-    await expect(page.getByText('Let go outside the button: it went through anyway')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'A press made by mistake can’t be cancelled on the next release.' })).toBeVisible({ timeout: 180_000 });
+    await expect(page.getByRole('article').getByText('Let go outside the button: nothing happened')).toBeVisible();
+    await expect(page.getByRole('article').getByText('Let go outside the button: it went through anyway')).toBeVisible();
   });
 
   test('a full redesign that breaks nothing raises no alarm', async ({ page }) => {
     await startDemo(page, 'Shop: Next release C');
-    await expect(page.getByText('No regression detected in 4 completed comparisons')).toBeVisible({ timeout: 150_000 });
+    await expect(page.getByRole('heading', { level: 1, name: 'No new problem found in the 6 ways we tried to buy a bag.' })).toBeVisible({ timeout: 180_000 });
+    await openEngineers(page);
+    await expect(page.getByText('No regression detected in 6 completed comparisons')).toBeVisible();
     await expect(page.getByText(/safe/i)).toHaveCount(0);
   });
 });

@@ -16,6 +16,8 @@ const PATHS = {
   keyboard: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14h8',
   mouse: 'M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zM12 7v3',
   slip: 'M6 18L17 7M17 7h-6M17 7v6M4 20h.01',
+  zoom: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM16.2 16.2L21 21M8 11h6M11 8v6',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   code: 'M9 7l-5 5 5 5M15 7l5 5-5 5',
   person: 'M12 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM5 20c.6-4 3.4-6 7-6s6.400 2 7 6',
 } as const;

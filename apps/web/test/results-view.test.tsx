@@ -92,27 +92,30 @@ describe('FailureCard', () => {
 });
 
 describe('RunReport page order and decision', () => {
-  test('verdict, failure card, the release decision, then every step; no "safe" wording', async () => {
+  test('the answer, who is affected, the problem, the decision, what wasn’t tested, then engineers; no "safe" wording', async () => {
     const run = recorded(REFLOW);
     const view = { run, reviews: [] };
     globalThis.fetch = (async () => new Response(JSON.stringify(view), { status: 200 })) as typeof fetch;
     render(<RunReport runId={run.id} navigate={() => undefined} />);
-    await screen.findByText(/checks failed on the new version/);
+    expect((await screen.findByRole('heading', { level: 1 })).textContent).toBe('People on a small screen can’t finish “Complete checkout” on the next release.');
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings.slice(0, 4)).toEqual([
-      '1 of 3 checks failed on the new version · 1 not supported', 'What went wrong', 'Your release decision', 'Other checks',
+      '1 “Place order” is missing from the screen', 'No clear result', 'What this didn’t test', '1 of 3 checks failed on the new version · 1 not supported',
     ]);
     expect(headings).toContain('Results by step');
-    expect(screen.getByText('People on a small screen can’t finish “Complete checkout” on the next release.')).toBeTruthy();
-    const who = screen.getByRole('list', { name: 'Who is affected' });
-    expect(within(who).getByText('Very narrow screen')).toBeTruthy();
+    const who = screen.getByRole('table', { name: 'Who can do it, before and after' });
+    const row = (name: RegExp) => within(who).getByRole('row', { name }).textContent;
+    expect(row(/Very narrow screen/)).toMatch(/Can finish.*Can’t finish/);
+    expect(row(/Clicking/)).toMatch(/Can finish.*Can finish/);
+    expect(row(/400%/)).toMatch(/Not tested.*Not tested/); // recorded before zoom could run
+    expect(screen.getByText('Stops people')).toBeTruthy();
     const reflow = screen.getByRole('region', { name: /Reflow emulation/ });
     expect(within(reflow).getByText('Observed regression', { exact: true })).toBeTruthy();
     expect(within(reflow).getByText('Emulation — not native browser zoom')).toBeTruthy();
     expect(within(screen.getByRole('region', { name: /^Standard pointer/ })).getByText('No detected regression', { exact: true })).toBeTruthy();
     expect(screen.getAllByText(/Not executed — unsupported/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('radio', { name: 'Confirmed regression' })).toBeTruthy();
-    expect(screen.getByRole('group', { name: 'Is this a real problem?' })).toBeTruthy();
+    expect(screen.getByRole('radio', { name: 'Fix before release' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Your decision' })).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/safe/i);
   });
 });

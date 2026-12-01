@@ -33,7 +33,7 @@ export const ReviewActionSchema = z.enum(['fix_before_release', 'backlog', 'no_a
 export type ReviewAction = z.infer<typeof ReviewActionSchema>;
 
 // keyboard was added after the first manifests were written; older runs simply never list it.
-export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom400', 'pointer_cancel', 'small_screen']);
+export const ProfileIdSchema = z.enum(['standard', 'keyboard', 'reflow320', 'zoom300', 'zoom400', 'pointer_cancel', 'small_screen']);
 export type ProfileId = z.infer<typeof ProfileIdSchema>;
 
 export const ProfileVerificationSchema = z.enum(['verified', 'emulated_reflow', 'unsupported']);

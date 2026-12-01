@@ -10,10 +10,11 @@ export type ProfileDefinition = {
    * pointer actions where every click is preceded by a press that slides off (decision 0009).
    */
   input: 'pointer' | 'keyboard' | 'pointer_cancel';
+  /** The browser's own zoom (decision 0016), proved on every execution. Absent means 100%. */
+  zoom?: number;
 };
 
 // BUILD_PLAN §8.1. A 320px viewport is reflow emulation, never zoom.
-// zoom400 stays unsupported until native zoom is verified and integrated (P1-01).
 export const PROFILES: Record<ProfileId, ProfileDefinition> = {
   standard: {
     id: 'standard',
@@ -58,11 +59,21 @@ export const PROFILES: Record<ProfileId, ProfileDefinition> = {
     viewport: { width: 390, height: 844 },
     input: 'pointer',
   },
-  zoom400: {
-    id: 'zoom400',
-    label: 'Native 400% browser zoom — not verified; not executed',
-    verification: 'unsupported',
+  // Decision 0016. Real Chromium zoom in the standard 1280×960 window; the page is laid out in what's left (427 or 320 px).
+  zoom300: {
+    id: 'zoom300',
+    label: 'Browser zoom 300% · real Chromium zoom · 1280×960 window · mouse',
+    verification: 'verified',
     viewport: null,
     input: 'pointer',
+    zoom: 3,
+  },
+  zoom400: {
+    id: 'zoom400',
+    label: 'Browser zoom 400% · real Chromium zoom · 1280×960 window · mouse',
+    verification: 'verified',
+    viewport: null,
+    input: 'pointer',
+    zoom: 4,
   },
 };

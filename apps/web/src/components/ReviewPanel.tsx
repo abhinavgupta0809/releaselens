@@ -1,83 +1,66 @@
-import type { Finding, Review, ReviewAction, ReviewDisposition, ReviewInput } from '@releaselens/contracts';
+import type { Finding, Review, ReviewInput } from '@releaselens/contracts';
 import { useState } from 'react';
-import { Icon } from './Icon';
 import { api } from '../api';
 import { ACTIONS, DISPOSITIONS, formatTime } from '../labels';
+import { decisionOf, DECISIONS } from '../problems';
+import { Icon } from './Icon';
 
 type Save = (findingId: string, input: ReviewInput) => Promise<Review>;
 
-/**
- * The PM's release decision for one finding, kept separate from the AI
- * suggestion. Contract values are unchanged; only the wording is PM-facing.
- */
-export function ReviewPanel({ finding, review, save = api.saveReview, title }: { finding: Finding; review: Review | null; save?: Save; title?: string }) {
-  const [disposition, setDisposition] = useState<ReviewDisposition | null>(review?.disposition ?? null);
-  const [action, setAction] = useState<ReviewAction | null>(review?.action ?? null);
-  const [note, setNote] = useState(review?.note ?? '');
-  const [saved, setSaved] = useState<Review | null>(review);
+const inWords = (r: Review) => decisionOf(r)?.label
+  ?? `${DISPOSITIONS.find((d) => d.value === r.disposition)?.label ?? r.disposition}, ${ACTIONS.find((a) => a.value === r.action)?.label ?? r.action}`;
+
+/** The person's decision about one problem, saved against every check that saw it, apart from the AI's words. */
+export function ReviewPanel({ findings, reviews, save = api.saveReview, onSaved }: { findings: Finding[]; reviews: Review[]; save?: Save; onSaved?: (reviews: Review[]) => void }) {
+  const mine = reviews.filter((r) => findings.some((f) => f.id === r.findingId));
+  const latest = [...mine].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null;
+  const [choice, setChoice] = useState<string | null>(decisionOf(latest)?.id ?? null);
+  const [note, setNote] = useState(latest?.note ?? '');
+  const [saved, setSaved] = useState<Review | null>(latest);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const picked = DECISIONS.find((d) => d.id === choice) ?? null;
+  const group = `decision-${findings[0]?.id}`;
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!disposition || !action) return;
+    if (!picked) return;
     setSaving(true);
     setError(null);
+    const done: Review[] = [];
     try {
-      setSaved(await save(finding.id, { disposition, action, note }));
+      for (const f of findings) done.push(await save(f.id, { disposition: picked.disposition, action: picked.action, note }));
+      setSaved(done.at(-1)!);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Saving failed.');
+      const why = err instanceof Error ? err.message : 'Saving failed.';
+      setError(done.length ? `Saved for ${done.length} of ${findings.length} checks, then stopped: ${why} Save again to finish.` : why);
     } finally {
       setSaving(false);
+      if (done.length) onSaved?.(done);
     }
   };
 
-  const group = `review-${finding.id}`;
   return (
-    <form className="review" onSubmit={submit} aria-label={title ? `Your release decision: ${title}` : 'Your release decision'}>
-      <h3 className="review-title">{title ?? 'Your release decision'}</h3>
-      <p className="note">ReleaseLens records what the test saw. You decide what it means for the release; your decision is saved as a new revision each time.</p>
-      <div className="review-groups">
-        <fieldset>
-          <legend>Is this a real problem?</legend>
-          {DISPOSITIONS.map((d) => (
-            <div key={d.value} className="choice">
-              <label>
-                <input type="radio" name={`${group}-disposition`} value={d.value} checked={disposition === d.value}
-                  onChange={() => setDisposition(d.value)} aria-describedby={`${group}-${d.value}-hint`} />
-                {d.label}
-              </label>
-              <span id={`${group}-${d.value}-hint`} className="choice-hint">{d.hint}</span>
-            </div>
+    <form className="decide" onSubmit={submit} aria-label="Your decision">
+      <fieldset>
+        <legend>Your decision</legend>
+        <div className="decide-options">
+          {DECISIONS.map((d) => (
+            <label key={d.id} className={choice === d.id ? 'decide-option decide-on' : 'decide-option'}>
+              <input type="radio" name={group} value={d.id} checked={choice === d.id} onChange={() => setChoice(d.id)} aria-describedby={`${group}-${d.id}`} aria-label={d.label} />
+              <span><strong>{d.label}</strong><span id={`${group}-${d.id}`}>{d.hint}</span></span>
+            </label>
           ))}
-        </fieldset>
-        <fieldset>
-          <legend>What should happen next?</legend>
-          {ACTIONS.map((a) => (
-            <div key={a.value} className="choice">
-              <label>
-                <input type="radio" name={`${group}-action`} value={a.value} checked={action === a.value}
-                  onChange={() => setAction(a.value)} aria-describedby={`${group}-${a.value}-hint`} />
-                {a.label}
-              </label>
-              <span id={`${group}-${a.value}-hint`} className="choice-hint">{a.hint}</span>
-            </div>
-          ))}
-        </fieldset>
-      </div>
-      <label className="note-field">
-        Note
-        <textarea value={note} maxLength={2000} rows={3} onChange={(e) => setNote(e.target.value)} />
-      </label>
-      <button type="submit" disabled={!disposition || !action || saving}>{saving ? 'Saving…' : 'Save review'}</button>
-      <div role="status" aria-live="polite">
-        {saved && (
-          <>
-            <p className="saved"><Icon name="check" size={16} /> Saved revision {saved.revision} at {formatTime(saved.createdAt)}</p>
-            {saved.note && <p className="saved-note">{saved.note}</p>}
-          </>
-        )}
-        {error && <p className="error">Could not save: {error}</p>}
+        </div>
+      </fieldset>
+      <label className="note-field">Why (optional)<textarea value={note} maxLength={2000} rows={2} onChange={(e) => setNote(e.target.value)} aria-label="Note" /></label>
+      <div className="decide-foot">
+        <button type="submit" disabled={!picked || saving}>{saving ? 'Saving…' : 'Save decision'}</button>
+        <div role="status" aria-live="polite">
+          {saved && <p className="saved"><Icon name="check" size={16} /> {inWords(saved)}. Saved revision {saved.revision} at {formatTime(saved.createdAt)}</p>}
+          {saved?.note && <p className="saved-note">{saved.note}</p>}
+          {error && <p className="error">Could not save: {error}</p>}
+        </div>
       </div>
     </form>
   );

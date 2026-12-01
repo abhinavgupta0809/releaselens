@@ -23,8 +23,8 @@ const json = (p: string) => JSON.parse(readFileSync(at(p), 'utf8'));
 type Truth = { build: string; app?: string; role?: string; expectedByProfile: Record<string, string>; description: string; labelStatus: string };
 type CellRow = { runId: string; build: string; repeat: number; cells: Record<string, { comparison: string; step: string | null; reason: string | null }> };
 
-const PROFILES = ['standard', 'small_screen', 'keyboard', 'pointer_cancel'];
-const DETECTION = 'eval/results/2026-11-30-detection';
+const PROFILES = ['standard', 'small_screen', 'zoom300', 'zoom400', 'keyboard', 'pointer_cancel'];
+const DETECTION = 'eval/results/2026-12-01-detection';
 const MODELS = 'eval/results/2026-11-29-demo-v1';
 const SET = 'eval/cases/demo-v1';
 const PREVIOUS = 'eval/results/2026-11-24-live-dev-v2-v4';
@@ -32,9 +32,11 @@ const TRIES = 5;
 
 // --- detection: copy the raw cells out of the scratch run directories once, then score from the copy
 const DIRS = ['.eval-data/v2-shop', '.eval-data/v2-clinic', '.eval-data/v2-event'];
+// The zoom checks ran on the same builds the next day (decision 0016); their rows add cells to the same grid.
+const ZOOM_DIRS = ['.eval-data/v3z-shop', '.eval-data/v3z-clinic', '.eval-data/v3z-event'];
 mkdirSync(at(DETECTION), { recursive: true });
-if (DIRS.every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
-  writeFileSync(at(`${DETECTION}/cells.jsonl`), DIRS.map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
+if ([...DIRS, ...ZOOM_DIRS].every((d) => existsSync(at(`${d}/cells.jsonl`)))) {
+  writeFileSync(at(`${DETECTION}/cells.jsonl`), [...DIRS, ...ZOOM_DIRS].map((d) => readFileSync(at(`${d}/cells.jsonl`), 'utf8')).join(''));
   writeFileSync(at(`${DETECTION}/cells-earlier.jsonl`), readFileSync(at('.eval-data/v2-earlier/cells.jsonl'), 'utf8'));
   const pixels = DIRS.flatMap((d) => lines<CellRow>(at(`${d}/cells.jsonl`)).filter((r) => r.repeat === 1).map((r) => {
     const runDir = at(`${d}/runs/${r.runId}`);

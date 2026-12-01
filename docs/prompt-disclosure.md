@@ -99,3 +99,6 @@ From 12 the assistant replaced the preview servers with generated, clickable HTM
 13. "What are the evals we are running on this?" (answered, nothing built)
 14. "Evaluate the project against the rubric which I gave you..." (answered, nothing built)
 15. "the visual designs are not goof enough and also there is no way to visually show what changes have been made. it looks like the same flow" (decision 0015)
+16. "add to github branch." (the two made-up fixture files)
+17. "Getting there. Can you add the 300, 400% zoom option for test as well? Also when the results come, structure it how a product manager would want to see it. Right now the results are not very clear so the output has to be much more coherent and much more understandable" (decision 0016)
+18. "Also what other test cases can be built in?" (answered, nothing built)

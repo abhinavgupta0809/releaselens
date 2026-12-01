@@ -101,13 +101,14 @@ describe('run job against real stores and Chromium', () => {
     expect(run.findings.map((f) => f.profileId)).toEqual(['reflow320']);
   });
 
-  test('zoom400 requested: unsupported pair, never executed, run partial', async () => {
-    const run = await runToEnd({ candidateBuild: 'cand-01', profiles: ['standard', 'zoom400'] });
-    const zoom = run.pairs.find((p) => p.profileId === 'zoom400')!;
-    expect(zoom).toMatchObject({ verification: 'unsupported', baseline: null, candidate: null, comparison: null });
-    expect(run.progress.totalExecutions).toBe(2);
-    expect(run.status).toBe('partial');
-  });
+  test('cand-03 at real 400% zoom: a regression, with the zoom measured on both versions', async () => {
+    const run = await runToEnd({ candidateBuild: 'cand-03', profiles: ['standard', 'zoom400'] });
+    expect(run.pairs.map((p) => p.comparison)).toEqual(['no_detected_regression', 'observed_regression']);
+    const zoom = run.pairs[1]!;
+    for (const side of [zoom.baseline!, zoom.candidate!]) expect(side.measurements!.zoom).toMatchObject({ requested: 4, widthZoomed: 320 });
+    expect(run.progress.totalExecutions).toBe(4);
+    expect(run.status).toBe('completed');
+  }, 60_000);
 
   test('candidate store down: inconclusive, no regression finding, run partial', async () => {
     const run = await runToEnd({ candidateBuild: 'cand-02', profiles: ['standard'] }, { candidateOrigin: `http://127.0.0.1:${await unusedPort()}` });

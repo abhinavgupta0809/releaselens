@@ -36,6 +36,8 @@ Per-tab scope (informational): zoom applied correctly but **reset to 100% (inner
 - Native zoom via the worker-only extension, **per-origin scope, headless Chromium**, is the path to integrate in P1-01.
 - **The Phase 0 demo does not claim native zoom.** `zoom400` stays `unsupported` in `packages/runner/src/profiles.ts`; the narrow-condition demo uses `reflow320`, labelled "Reflow emulation … (not native browser zoom)".
 
+> Update 2026-12-01: integrated with per-execution checks and full-size screenshots; see 0016. The Linux worker and the human check below are still open.
+
 ## Still open (required before zoom400 can be called complete)
 
 - Integrate as a runner profile with per-execution verification (getZoom + measured width) and correct screenshot scale.

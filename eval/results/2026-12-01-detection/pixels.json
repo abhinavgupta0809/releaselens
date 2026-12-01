@@ -1,0 +1,218 @@
+[
+  {
+    "build": "cand-08",
+    "runId": "run_mx3z1gao_41379a",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.67720458984375,
+        "frames": 15,
+        "where": "cart/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.39982986997205006,
+        "frames": 13,
+        "where": "add/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-09",
+    "runId": "run_mx3z2an4_9654a3",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.09510091145833334,
+        "frames": 15,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.16344027220804472,
+        "frames": 15,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-10",
+    "runId": "run_mx3z2yc0_78387a",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.67720458984375,
+        "frames": 15,
+        "where": "cart/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.4014218009478673,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-11",
+    "runId": "run_mx3z3m7y_a93f7d",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.000023600260416666666,
+        "frames": 15,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.00015493984688297484,
+        "frames": 15,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-12",
+    "runId": "run_mx3z1gb2_4d63e4",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.2568741861979167,
+        "frames": 11,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2657765220561429,
+        "frames": 11,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-13",
+    "runId": "run_mx3z2ods_c210e0",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.07059407552083333,
+        "frames": 13,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.1434013853445133,
+        "frames": 13,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-14",
+    "runId": "run_mx3z3dy1_62d6b1",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.2568741861979167,
+        "frames": 13,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.2657765220561429,
+        "frames": 13,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-15",
+    "runId": "run_mx3z3xgr_605243",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 13,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.021983230040102077,
+        "frames": 11,
+        "where": "review/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-16",
+    "runId": "run_mx3z1gar_abf781",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.9891764322916666,
+        "frames": 11,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.9440150686596184,
+        "frames": 9,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-17",
+    "runId": "run_mx3z21cb_36dd63",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.12114013671875,
+        "frames": 11,
+        "where": "open/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.21572183740430187,
+        "frames": 11,
+        "where": "open/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-18",
+    "runId": "run_mx3z2e7w_43c3f8",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0.9891764322916666,
+        "frames": 11,
+        "where": "submit/after"
+      },
+      {
+        "profile": "small_screen",
+        "max": 0.9665694495078382,
+        "frames": 11,
+        "where": "submit/after"
+      }
+    ]
+  },
+  {
+    "build": "cand-19",
+    "runId": "run_mx3z2szf_611132",
+    "diffs": [
+      {
+        "profile": "standard",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      },
+      {
+        "profile": "small_screen",
+        "max": 0,
+        "frames": 11,
+        "where": null
+      }
+    ]
+  }
+]
