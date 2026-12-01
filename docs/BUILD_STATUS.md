@@ -13,9 +13,11 @@ Changed contracts: none. Store pages gained a `look`; generated `prototypes.json
 
 Commands and actual outcomes (2026-11-30): see the commit message. Detection rerun 48/48 cells (36/36, 0/108), earlier 15/15; screenshot comparison now 7/9 and 3/3. No model calls.
 
-Known limitations: **a fresh clone does not start**: `fixtures/data/booking-standard-v1.json` and `signup-standard-v1.json` are ignored by the `data/` rule (40 tests fail there; found 2026-11-29, waiting for the owner's approval to add them). AI results describe the apps' earlier look. Pilot, labels and GPT models as before.
+Fixed 2026-11-30: a fresh clone didn't start, because the `data/` ignore rule hid `fixtures/data/booking-standard-v1.json` and `signup-standard-v1.json`. Both are now tracked (owner approved); `*.local.json` and every other `data/` folder stay ignored.
 
-Next smallest task: approve and fix the fresh clone, then the pilot.
+Known limitations: AI results describe the apps' earlier look. Pilot, labels and GPT models as before.
+
+Next smallest task: the pilot.
 
 ---
 
