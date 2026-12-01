@@ -40,7 +40,7 @@ export function TrustStrip({ run, navigate }: { run: Run; navigate: (path: strin
           <dt><Icon name="restart" /> Same answer twice?</dt>
           <dd>{repeat === null ? 'Looking at earlier runs…'
             : repeat.runs === 0 ? <>This is the only run of it here. <strong>Run it again</strong> to see if the answer holds.</>
-              : repeat.agree === repeat.runs ? <><strong>Yes.</strong> {repeat.runs === 1 ? 'The earlier run' : `All ${repeat.runs} earlier runs`} of this release gave the same answer on every check both tried.</>
+              : repeat.agree === repeat.runs ? <><strong>Yes.</strong> {repeat.runs === 1 ? 'The earlier run' : `All ${repeat.runs} earlier runs`} under this release’s name gave the same answer on every check both tried. The release may have been edited in between.</>
                 : <><strong>Not every time.</strong> {repeat.agree} of {repeat.runs} earlier runs agree. {repeat.differing.map((d) => `${PROFILE_PLAIN[d.profileId]?.name ?? d.profileId}: same in ${d.same} of ${d.of}`).join('; ')}.</>}</dd>
         </div>
         <div>
